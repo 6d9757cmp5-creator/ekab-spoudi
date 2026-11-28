@@ -54,7 +54,7 @@ export const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg
 const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτη'],['practice.html','target','Εξάσκηση'],['tools.html','tools','Εργαλεία'],['progress-v6.html','chart','Εσύ']];
 // Pages that sit inside a section light up that section in the menu and the tab bar.
 const SECTION={'theory.html':'study.html','written_exam.html':'study.html','exam_focus.html':'study.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'tools.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
- 'saek-exams.html':'practice.html','theory.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
+ 'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'tools.html','contacts.html':'tools.html','pdf-library.html':'tools.html',
  'study-plan.html':'progress-v6.html'};
 
@@ -72,6 +72,7 @@ export function legacy(current){
  shell(current,{legacy:true});
  lessonReader();
  courseIntros();
+ pagedReading();
  // Older pages colour some text (links, small headings) with the button blue; as text it uses the link colour instead.
  const BLUE='rgb(0, 113, 227)';
  const relink=()=>{for(const e of document.querySelectorAll('main *,footer *,body>footer')){if(e.classList.contains('b-linktext')||!e.firstChild)continue;const s=getComputedStyle(e);if(s.color===BLUE&&s.backgroundColor!==BLUE)e.classList.add('b-linktext')}};
@@ -128,6 +129,8 @@ export function shell(current,opts={}){
  tabs.innerHTML=NAV.map(([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}<span>${label}</span></a>`).join('');
  const backdrop=document.createElement('button');backdrop.type='button';backdrop.className='b-backdrop';backdrop.tabIndex=-1;backdrop.setAttribute('aria-label','Κλείσιμο μενού');
 
+ // The EOPPEP theory page without a mode is the catalogue (its counters and per-group bars are progress, shown in Εσύ).
+ if(here==='theory.html'&&!/[?&](mode|view|question)=/.test(location.search)){location.replace(at('theory.html?view=catalog'+location.search.replace(/^\?/,'&')));return}
  // A seminar opened from Study returns to the Study seminars tab; the old in-page list is the same as that tab.
  if(here==='seminar-prep.html'&&!/[?&]section=practice/.test(location.search)){
   if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash)){location.replace(at('study.html?type=seminars'));return}
@@ -339,4 +342,55 @@ function courseIntros(){
  const m=/^saek-course-(\d\d)\.html$/.exec(here);
  if(m){const actions=document.querySelector('main.reader-main>section.panel:not(.course-sources):not(.saek-series)');const name=document.querySelector('.saek-lesson-heading .reader-title')?.textContent.split(' · ')[0].trim()||'';
   if(actions&&!actions.querySelector('.b-intro'))actions.append(introButton(m[1],name));}
+}
+
+/* Reading one item at a time (lesson chapters, EOPPEP questions): the item slides in from the side it comes from
+   (view transitions, when supported), and on touch screens a horizontal swipe turns the page. */
+function turnPage(btn,dir){
+ if(!btn||btn.disabled||btn.hidden)return;
+ const go=()=>{btn.dataset.bTurn='1';btn.click();delete btn.dataset.bTurn;scrollTo({top:0,behavior:'instant'})};
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){go();return}
+ try{document.startViewTransition({update:go,types:[dir]})}catch(_){document.startViewTransition(go)}
+}
+function pagedReading(){
+ const here=relPath();
+ const sets=[];
+ if(/^saek-course-\d\d\.html$/.test(here))sets.push(['main.reader-main','#saekChapterPrev','#saekChapterNext']);
+ if(here==='theory.html')sets.push(['#catalogReader','#catalogReaderPrevious','#catalogReaderNext']);
+ if(!sets.length)return;
+ for(const [area,prev,next] of sets){
+  // buttons pressed by the user also slide
+  document.addEventListener('click',e=>{const b=e.target.closest(prev+','+next);if(!b||b.dataset.bTurn)return;e.preventDefault();e.stopImmediatePropagation();turnPage(b,b.matches(next)?'forward':'backward')},true);
+  let x0=null,y0=0;
+  document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.target.closest(area)&&!e.target.closest('input,textarea,select,video,.b-viewer,[contenteditable]')&&e.touches.length===1?t.clientX:null;y0=t.clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)turnPage(document.querySelector(dx<0?next:prev),dx<0?'forward':'backward')},{passive:true});
+ }
+ // EOPPEP catalogue: while a question is open the page is only that question (one column); the top-left back closes it.
+ if(here==='theory.html'){
+  const content=document.getElementById('catalogReaderContent'),close=document.getElementById('catalogReaderClose');
+  if(!content||!close)return;
+  const back=document.querySelector('.b-top .b-back'),label=back?.querySelector('span'),orig=label?.textContent;
+  const reader=document.getElementById('catalogReader'),home=document.getElementById('homeView');
+  const sync=()=>{const on=!content.hidden&&!reader?.classList.contains('hidden');const was=document.documentElement.classList.contains('b-reading');
+   // on phones the reader sits inside the (now hidden) list: bring it to the top of the page while reading
+   if(on&&home&&reader.parentNode!==home)home.prepend(reader);
+   document.documentElement.classList.toggle('b-reading',on);if(on&&!was)requestAnimationFrame(()=>scrollTo({top:0}));if(label)label.textContent=on?'Ερωτήσεις':orig;
+   if(back)back.setAttribute('aria-label','Πίσω: '+(on?'Ερωτήσεις':orig))};
+  back?.addEventListener('click',e=>{if(!document.documentElement.classList.contains('b-reading'))return;e.preventDefault();e.stopImmediatePropagation();close.click();scrollTo({top:0})},true);
+  new MutationObserver(sync).observe(content,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(sync).observe(reader,{attributes:true,attributeFilter:['class']});
+  sync();
+  if(/view=catalog/.test(location.search)){
+   // catalogue page: title + one line, then the list (same on phone and laptop); counters live in Εσύ
+   document.documentElement.classList.add('b-catalog');
+   const panel=document.getElementById('allQuestionsPanel');
+   if(home&&panel&&!home.querySelector('.b-cat-head')){
+    const head=document.createElement('header');head.className='b-cat-head';
+    head.innerHTML='<h1>Θεωρία ΕΟΠΠΕΠ</h1><p>314 ερωτήσεις με ενδεικτική απάντηση και βιβλιογραφία.</p>';
+    home.prepend(head);if(panel.parentNode!==home)head.after(panel);panel.open=true;
+   }
+   if(!/question=/.test(location.search))setTimeout(()=>scrollTo({top:0}),400);
+  }
+ }
 }
