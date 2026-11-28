@@ -30,9 +30,9 @@ html.b-legacy h1{font-size:clamp(26px,4vw,32px);font-weight:700}
 html.b-legacy :is(.muted,.small.muted,small){color:var(--muted)}
 html.b-legacy a:not(.btn):not(.b-btn):not([class*="b-"]){color:var(--link)}
 html.b-legacy :is(.btn,button.btn,a.btn){min-height:44px;border:0!important;border-radius:var(--radius-in)!important;background:var(--accent)!important;color:#fff!important;font-weight:500;box-shadow:none!important;text-decoration:none}
-html.b-legacy :is(.btn.secondary,.btn.ghost,.btn.soft,.read-button){background:rgba(118,118,128,.12)!important;color:var(--ink)!important}
+html.b-legacy :is(.btn.secondary,.btn.ghost,.btn.soft,.read-button){background:var(--accent-soft)!important;color:var(--ink)!important}
 html.b-legacy .read-button[aria-pressed="true"]{background:rgba(52,199,89,.16)!important;color:#1d6e31!important}
-html.b-legacy :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border:0;border-radius:var(--radius-in);background:rgba(118,118,128,.12);color:var(--ink)}
+html.b-legacy :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border:0;border-radius:var(--radius-in);background:var(--accent-soft);color:var(--ink)}
 html.b-legacy details>summary{cursor:pointer}
 html.b-legacy .lesson-sos{background:var(--sos)!important;border-left:4px solid var(--sos-line)!important;border-radius:0 var(--radius-in) var(--radius-in) 0}
 html.b-legacy .lesson-progress .bar{background:rgba(118,118,128,.16)!important;border-radius:4px}
@@ -51,8 +51,8 @@ html.b-legacy[data-theme="dark"],html.b-legacy[data-theme="dark"] body{--bg:#000
 /* Shell controls keep their own look whatever the page styles buttons, links and inputs with */
 html.b-legacy :is(.b-top,.b-side,.b-tabbar,.b-results) :is(button,a,input){font-family:inherit!important;letter-spacing:0!important;text-transform:none!important}
 html.b-legacy .b-top .b-icon{border:0!important;background:none!important;box-shadow:none!important;min-height:44px!important;width:44px!important;padding:0!important;color:var(--ink)!important}
-html.b-legacy .b-top .b-icon:hover{background:rgba(118,118,128,.12)!important}
-html.b-legacy .b-search input{height:36px!important;min-height:36px!important;margin:0!important;padding:0 64px 0 36px!important;border:0!important;border-radius:var(--radius-in)!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;font-size:14px!important;box-shadow:none!important}
+html.b-legacy .b-top .b-icon:hover{background:var(--accent-soft)!important}
+html.b-legacy .b-search input{height:36px!important;min-height:36px!important;margin:0!important;padding:0 64px 0 36px!important;border:0!important;border-radius:var(--radius-in)!important;background:var(--accent-soft)!important;color:var(--ink)!important;font-size:14px!important;box-shadow:none!important}
 html.b-legacy .b-search svg{position:absolute!important}
 html.b-legacy .b-side a,html.b-legacy .b-side .b-side-btn{color:var(--ink)!important;text-decoration:none!important;border:0!important;box-shadow:none!important;background:none;font-size:15px!important;font-weight:400}
 html.b-legacy .b-side a[aria-current="page"]{background:var(--accent-soft)!important;font-weight:600}
@@ -106,7 +106,7 @@ html.b-legacy .saek-hub :is(.hub-study,.hub-media) h3,html.b-legacy .saek-hub .h
 html.b-legacy .saek-hub .hub-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 html.b-legacy .saek-hub .hub-actions h3{grid-column:1/-1}
 @media (max-width:720px){html.b-legacy .saek-hub .hub-actions{grid-template-columns:1fr}}
-html.b-legacy .saek-hub .hub-semester-tabs{display:flex!important;gap:0!important;padding:3px!important;border-radius:12px!important;background:rgba(118,118,128,.12)!important;border:0!important}
+html.b-legacy .saek-hub .hub-semester-tabs{display:flex!important;gap:0!important;padding:3px!important;border-radius:12px!important;background:var(--accent-soft)!important;border:0!important}
 html.b-legacy .saek-hub .hub-semester-tabs button{flex:1;min-height:52px;border:0!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:var(--ink)!important}
 html.b-legacy .saek-hub .hub-semester-tabs button[aria-pressed=true]{background:var(--raise)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
 html.b-legacy .saek-hub .hub-semester-tabs button strong{color:var(--ink)!important;font-size:17px}
@@ -120,7 +120,7 @@ html.b-legacy .saek-hub .course-tile strong{color:var(--ink)!important;font-weig
 html.b-legacy .saek-hub .course-tile small{color:var(--muted)!important}
 html.b-legacy .saek-hub .tile-arrow{margin-left:auto;color:var(--muted)!important}
 html.b-legacy .saek-hub .hub-list-head{display:none}
-html.b-legacy .saek-hub .hub-course-count{min-height:36px;border:0!important;border-radius:999px!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;padding:0 14px!important}
+html.b-legacy .saek-hub .hub-course-count{min-height:36px;border:0!important;border-radius:999px!important;background:var(--accent-soft)!important;color:var(--ink)!important;padding:0 14px!important}
 html.b-legacy .saek-hub .hub-course-count[aria-pressed=true]{background:var(--accent)!important;color:var(--accent-ink)!important}
 html.b-legacy .saek-hub .hub-media-thumb{max-height:120px;overflow:hidden}
 html.b-legacy main.saek-hub .hub-semester-tabs button[aria-pressed="true"],html.b-legacy main.saek-hub .hub-semester-tabs button[aria-pressed="true"]:hover{background:var(--raise)!important;background-image:none!important;color:var(--ink)!important}
@@ -169,7 +169,7 @@ html.b-legacy main.reader-main>section.panel:not(.course-sources):not(.saek-seri
 html.b-legacy main.reader-main .saek-lesson-heading{display:flex!important;align-items:center;gap:12px;flex:1 1 auto;margin:0!important}
 html.b-legacy main.reader-main .saek-lesson-heading .reader-title{margin:0!important;font-size:clamp(22px,3vw,28px)!important}
 html.b-legacy main.reader-main .saek-source-actions{display:flex!important;gap:8px;margin:0!important;padding:0!important;border:0!important;background:none!important}
-html.b-legacy main.reader-main :is(.saek-compact-toc>summary,.saek-source-action){min-height:44px!important;display:inline-flex!important;align-items:center;padding:10px 18px!important;border:0!important;border-radius:var(--radius-in)!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important;box-shadow:none!important}
+html.b-legacy main.reader-main :is(.saek-compact-toc>summary,.saek-source-action){min-height:44px!important;display:inline-flex!important;align-items:center;padding:10px 18px!important;border:0!important;border-radius:var(--radius-in)!important;background:var(--accent-soft)!important;color:var(--ink)!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important;box-shadow:none!important}
 html.b-legacy main.reader-main .saek-compact-toc{position:relative}
 html.b-legacy main.reader-main .saek-compact-toc[open] .chapter-toc-links{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:min(360px,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:var(--radius);background:var(--raise);box-shadow:0 16px 40px rgba(0,0,0,.18)}
 html.b-legacy main.reader-main .chapter-toc-links a{display:block;padding:10px 12px;border-radius:var(--radius-in);color:var(--ink)!important;text-decoration:none!important;font-size:15px}
@@ -253,10 +253,10 @@ html.b-legacy main.reader-main .b-group>details>:not(summary){padding:0 16px 16p
 /* buttons: primary blue, secondary grey */
 html.b-legacy main.reader-main .reader-fold .reader-actions{display:grid!important;gap:12px;padding:0!important;border:0!important;background:none!important}
 html.b-legacy main.reader-main .reader-fold .read-button{width:100%;min-height:44px!important;padding:10px 18px!important;border:0!important;border-radius:var(--radius-in)!important;background:var(--accent)!important;color:var(--accent-ink)!important;font:500 15px/1.2 inherit!important;box-shadow:none!important}
-html.b-legacy main.reader-main .reader-fold .read-button[aria-pressed="true"]{background:rgba(118,118,128,.12)!important;color:var(--ink)!important}
+html.b-legacy main.reader-main .reader-fold .read-button[aria-pressed="true"]{background:var(--accent-soft)!important;color:var(--ink)!important}
 html.b-legacy main.reader-main .reader-fold .saek-reader-nav{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0!important;padding:0!important;border:0!important;background:none!important}
 html.b-legacy main.reader-main .reader-fold .saek-reader-nav .btn{min-height:44px!important;padding:10px 18px!important;border:0!important;border-radius:var(--radius-in)!important;box-shadow:none!important;font:500 15px/1.2 inherit!important}
-html.b-legacy main.reader-main .reader-fold #saekChapterPrev{justify-self:start;background:rgba(118,118,128,.12)!important;color:var(--ink)!important}
+html.b-legacy main.reader-main .reader-fold #saekChapterPrev{justify-self:start;background:var(--accent-soft)!important;color:var(--ink)!important}
 html.b-legacy main.reader-main .reader-fold #saekChapterNext{justify-self:end;background:var(--accent)!important;color:var(--accent-ink)!important}
 html.b-legacy main.reader-main .reader-fold .saek-reader-nav .btn:disabled{opacity:.35}
 html.b-legacy main.reader-main .reader-fold .saek-reader-count{color:var(--muted)!important;font-size:14px;font-variant-numeric:tabular-nums}
@@ -264,7 +264,7 @@ html.b-legacy main.reader-main .reader-fold .atlas-chapter-practice{order:6}
 
 /* Buttons on every page in the new shell follow the home page (.b-btn): primary blue, secondary grey, 44px, 10px corners */
 html.b-legacy main :is(.btn,button.btn,a.btn){min-height:44px!important;padding:10px 18px!important;border:0!important;border-radius:var(--radius-in)!important;font:500 15px/1.2 inherit!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
-html.b-legacy main :is(.btn.secondary,.btn.ghost,.btn.soft){background:rgba(118,118,128,.12)!important;color:var(--ink)!important}
+html.b-legacy main :is(.btn.secondary,.btn.ghost,.btn.soft){background:var(--accent-soft)!important;color:var(--ink)!important}
 html.b-legacy main :is(.panel,.card,.hub-action,.hub-media-card,.course-list,.hub-top){border-radius:var(--radius)!important}
 /* Buttons use exactly the home page primary (#0071e3, white text) in both themes */
 html.b-legacy main.reader-main .reader-fold .read-button:not([aria-pressed="true"]),html.b-legacy main.reader-main .reader-fold #saekChapterNext,html.b-legacy main :is(.btn:not(.secondary):not(.ghost):not(.soft):not(.read-button),button.btn:not(.secondary):not(.ghost):not(.soft):not(.read-button)){background:#0071e3!important;color:#fff!important}
@@ -329,7 +329,7 @@ html.b-legacy main :is(.eyebrow){display:none!important}
 html.b-legacy main #seminarBack{display:none!important}
 html.b-legacy main .seminar-external{font-size:14px!important;font-weight:500!important;text-decoration:none!important}
 /* "▶ Εισαγωγή" keeps its secondary-button look on older pages; icon only on phones */
-html.b-legacy main .b-intro{display:inline-flex!important;align-items:center;gap:6px;min-height:44px!important;padding:10px 16px!important;border:0!important;border-radius:var(--radius-in)!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;font:500 15px/1.2 inherit!important;box-shadow:none!important}
+html.b-legacy main .b-intro{display:inline-flex!important;align-items:center;gap:6px;min-height:44px!important;padding:10px 16px!important;border:0!important;border-radius:var(--radius-in)!important;background:var(--accent-soft)!important;color:var(--ink)!important;font:500 15px/1.2 inherit!important;box-shadow:none!important}
 @media (max-width:720px){html.b-legacy main .b-course-row>.b-intro{width:44px;padding:0!important;justify-content:center;font-size:0!important}html.b-legacy main .b-course-row>.b-intro svg{width:16px;height:16px}}
 
 /* ---- Practical exam (ΕΟΠΠΕΠ): title + one line, neutral colours, videos first, original pages and notes at the end */
@@ -338,11 +338,11 @@ html.b-legacy main.practical-main .practical-introduction{padding:0!important;ma
 html.b-legacy main.practical-main .practical-introduction h1{margin:0 0 4px}
 html.b-legacy main.practical-main .practical-introduction>p{margin:0 0 16px;color:var(--muted);font-size:16px}
 html.b-legacy main.practical-main .practical-jump{display:flex;flex-wrap:wrap;gap:8px}
-html.b-legacy main.practical-main .practical-jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px!important;border:0!important;border-radius:999px!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;font:500 14px/1 inherit!important;text-decoration:none!important;box-shadow:none!important}
+html.b-legacy main.practical-main .practical-jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px!important;border:0!important;border-radius:999px!important;background:var(--accent-soft)!important;color:var(--ink)!important;font:500 14px/1 inherit!important;text-decoration:none!important;box-shadow:none!important}
 html.b-legacy main.practical-main .practical-jump a:hover{background:rgba(118,118,128,.2)!important}
 html.b-legacy main.practical-main section.panel{padding:24px!important;margin:0 0 24px!important;border-radius:16px!important;background:var(--raise)!important;border:1px solid var(--line)!important}
 html.b-legacy main.practical-main section h2{font-size:20px!important;font-weight:600!important;margin:0 0 4px!important;color:var(--ink)!important}
-html.b-legacy main.practical-main .practical-video-order{background:rgba(118,118,128,.12)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy main.practical-main .practical-video-order{background:var(--accent-soft)!important;color:var(--ink)!important;border:0!important}
 html.b-legacy main.practical-main :is(.practical-video-card,.practical-verified){border:1px solid var(--line)!important;border-radius:12px!important;background:var(--raise)!important;box-shadow:none!important}
 html.b-legacy main.practical-main .practical-verified>summary,html.b-legacy main.practical-main .practical-verified>summary *{background:none!important;color:var(--ink)!important;font-weight:500!important}
 html.b-legacy main.practical-main .practical-verified{background:var(--surface)!important}
@@ -384,3 +384,47 @@ html.b-legacy :is(#_,.b-tabbar) a,html.b-legacy :is(#_,.b-tabbar) a span{color:v
 html.b-legacy :is(#_,.b-tabbar) a[aria-current="page"],html.b-legacy :is(#_,.b-tabbar) a[aria-current="page"] span{color:var(--link)!important}
 html.b-legacy main :is(#_,.saek-source-figure) h4{color:var(--ink)!important}
 html.b-legacy main :is(#_,.btn.secondary.full){background:var(--accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;min-height:44px}
+
+/* ---- Handbook pages per course (study_map.html): grouped list, course opens the lesson, page opens the PDF */
+html.b-legacy main.study-map-main{max-width:760px}
+html.b-legacy main.study-map-main>section.map-head{padding:0!important;margin:0 0 24px!important;border:0!important;background:none!important;box-shadow:none!important}
+html.b-legacy main.study-map-main .map-head h1{margin:0 0 4px}
+html.b-legacy main.study-map-main .map-head p{margin:0;color:var(--muted)}
+html.b-legacy main.study-map-main h2{font-size:15px!important;font-weight:600!important;color:var(--muted)!important;margin:24px 0 8px!important}
+html.b-legacy main.study-map-main .map-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--raise);overflow:hidden}
+html.b-legacy main.study-map-main .map-list li{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-top:1px solid var(--line)}
+html.b-legacy main.study-map-main .map-list li:first-child{border-top:0}
+html.b-legacy main.study-map-main .map-course{flex:1;min-width:0;padding:12px 0;color:var(--ink)!important;text-decoration:none!important;font-size:16px}
+html.b-legacy main.study-map-main .map-page{flex:none;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--link)!important;text-decoration:none!important;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+html.b-legacy main.study-map-main .map-links{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+html.b-legacy main.study-map-main .map-links a{color:var(--link)!important}
+
+/* ---- One palette, as on the home page: page / card / nested, neutral fills for secondary controls.
+   Every old variable (v6, en-, navy, warm, sos) points at these three surfaces so no other tone can appear. */
+html.b-legacy,html.b-legacy body{--bg:#f5f5f7!important;--raise:#fff!important;--surface:#f2f2f7!important;--ink:#1d1d1f!important;--muted:#6e6e73!important;--line:rgba(0,0,0,.08)!important;--accent-soft:rgba(118,118,128,.12)!important;--sos:#f2f2f7!important;--sos-line:transparent!important;--v6-surface:#fff!important;--v6-paper:#fff!important;--v6-soft:#f2f2f7!important;--v6-ink:#1d1d1f!important;--v6-muted:#6e6e73!important;--v6-line:rgba(0,0,0,.08)!important;--v6-green:#1d1d1f!important;--v6-gold:#6e6e73!important;--v6-accent-strong:#0071e3!important;--en-paper:#fff!important;--en-soft:#f2f2f7!important;--en-ink:#1d1d1f!important;--en-muted:#6e6e73!important;--en-border:rgba(0,0,0,.08)!important;--en-primary:#0071e3!important;--navy:#fff!important;--light:#f2f2f7!important;--warm:#f2f2f7!important;--green:#1d1d1f!important;--paper:#fff!important;--card:#fff!important;--panel:#fff!important}
+@media (prefers-color-scheme:dark){html.b-legacy:not([data-theme="light"]),html.b-legacy:not([data-theme="light"]) body{--bg:#000!important;--raise:#1c1c1e!important;--surface:#2c2c2e!important;--ink:#f5f5f7!important;--muted:#98989d!important;--line:rgba(255,255,255,.1)!important;--accent-soft:rgba(118,118,128,.18)!important;--sos:#2c2c2e!important;--sos-line:transparent!important;--v6-surface:#1c1c1e!important;--v6-paper:#1c1c1e!important;--v6-soft:#2c2c2e!important;--v6-ink:#f5f5f7!important;--v6-muted:#98989d!important;--v6-line:rgba(255,255,255,.1)!important;--v6-green:#f5f5f7!important;--v6-gold:#98989d!important;--v6-accent-strong:#0071e3!important;--en-paper:#1c1c1e!important;--en-soft:#2c2c2e!important;--en-ink:#f5f5f7!important;--en-muted:#98989d!important;--en-border:rgba(255,255,255,.1)!important;--en-primary:#0071e3!important;--navy:#1c1c1e!important;--light:#2c2c2e!important;--warm:#2c2c2e!important;--green:#f5f5f7!important;--paper:#1c1c1e!important;--card:#1c1c1e!important;--panel:#1c1c1e!important}}
+html.b-legacy[data-theme="dark"],html.b-legacy[data-theme="dark"] body{--bg:#000!important;--raise:#1c1c1e!important;--surface:#2c2c2e!important;--ink:#f5f5f7!important;--muted:#98989d!important;--line:rgba(255,255,255,.1)!important;--accent-soft:rgba(118,118,128,.18)!important;--sos:#2c2c2e!important;--sos-line:transparent!important;--v6-surface:#1c1c1e!important;--v6-paper:#1c1c1e!important;--v6-soft:#2c2c2e!important;--v6-ink:#f5f5f7!important;--v6-muted:#98989d!important;--v6-line:rgba(255,255,255,.1)!important;--v6-green:#f5f5f7!important;--v6-gold:#98989d!important;--v6-accent-strong:#0071e3!important;--en-paper:#1c1c1e!important;--en-soft:#2c2c2e!important;--en-ink:#f5f5f7!important;--en-muted:#98989d!important;--en-border:rgba(255,255,255,.1)!important;--en-primary:#0071e3!important;--navy:#1c1c1e!important;--light:#2c2c2e!important;--warm:#2c2c2e!important;--green:#f5f5f7!important;--paper:#1c1c1e!important;--card:#1c1c1e!important;--panel:#1c1c1e!important}
+html.b-legacy :is(#_,body){background:var(--bg)!important}
+/* secondary buttons: neutral fill, ink text */
+html.b-legacy main :is(#_,.btn.secondary:not(.full),.btn.ghost,#saekChapterPrev,.atlas-practice-btn){background:var(--accent-soft)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+/* inside the grouped list every row is the card colour; open content too */
+html.b-legacy main.reader-main :is(#_,.b-group) :is(details,summary,.lesson-more,.knowledge-check,.atlas-chapter-practice,.saek-anatomy-jump,.compact-sources){background:transparent!important}
+html.b-legacy main :is(#_,textarea,input:not([type=checkbox]):not([type=radio]),select){background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+/* "Σημαντικό" callout: nested surface, label in the link colour */
+html.b-legacy main :is(#_,.lesson-sos){background:var(--surface)!important;border:0!important;color:var(--ink)!important}
+/* chapter list inside a lesson */
+html.b-legacy main :is(#_,.chapter-toc,.chapter-toc-links) {background:var(--raise)!important}
+html.b-legacy main :is(#_,.chapter-toc-links) a{background:transparent!important;color:var(--ink)!important}
+
+/* nested controls share one fill (= #2C2C2E on a dark card, #F2F2F7 on a light one); inner link tiles are hairline rows, not a third tone */
+html.b-legacy main :is(#_,.b-intro,.hub-semester-tabs,.hub-course-count,.map-page,.practical-jump a,.b-seg){background:var(--accent-soft)!important}
+html.b-legacy main :is(#_,#eopRead,#eopPractice,.practical-verified,.practical-page-button,.stat,.saek-anatomy-link){background:transparent!important;border:1px solid var(--line)!important}
+html.b-legacy main :is(#_,#saekChapterPrev){background:var(--accent-soft)!important}
+html.b-legacy main :is(#_,.chapter-toc)>summary{background:transparent!important}
+html.b-legacy main :is(#_,.box,article:not(.seminar-card)){background:var(--raise)!important;border-color:var(--line)!important;color:var(--ink)!important}
+/* the page itself has no panel behind the content (old #0a0a0a main) */
+html.b-legacy :is(#_,main){background:transparent!important}
+/* "Ολοκλήρωσα την ανάγνωση" is the chapter's primary action: blue until done, then grey "Διαβάστηκε" */
+html.b-legacy main :is(#_,.read-button):not([aria-pressed="true"]){background:var(--accent)!important;color:#fff!important}
+html.b-legacy main :is(#_,.read-button)[aria-pressed="true"]{background:var(--accent-soft)!important;color:var(--ink)!important}
+html.b-legacy main.study-map-main .map-list li{max-width:none!important}
