@@ -91,7 +91,8 @@ if (type === 'saek') {
     const start = link('Έναρξη εξάσκησης', 'theory.html?mode=exam&section=practice'); start.id = 'eoppep-start';
     bank.addEventListener('change', () => { start.href = 'theory.html?mode=exam&section=practice' + (bank.value === 'all' ? '&bank=all' : ''); });
     content.append(label, bank, node('p', 'Οι συμπληρωματικές ασκήσεις επισημαίνονται ξεχωριστά και δεν προσμετρώνται στην επίσημη πρόοδο.'), start,
-      link('Πρακτικό μέρος ΕΟΠΠΕΠ', 'practical_exam.html'));
+      link('Πρακτικό μέρος ΕΟΠΠΕΠ', 'practical_exam.html'), link('Θέματα ανάπτυξης', 'written_exam.html'),
+      link('Πρόσθετες ασκήσεις', 'supplementary_practice.html'), link('Εξεταστική προετοιμασία', 'exam_focus.html'));
   }
 } else {
   content.append(node('h2', 'Ποια σεμινάρια θέλεις;'), node('p', 'Επίλεξε ένα ή περισσότερα.'));

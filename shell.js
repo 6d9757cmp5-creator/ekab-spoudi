@@ -54,7 +54,7 @@ export const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg
 const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτη'],['practice.html','target','Εξάσκηση'],['tools.html','tools','Εργαλεία'],['progress-v6.html','chart','Εσύ']];
 // Pages that sit inside a section light up that section in the menu and the tab bar.
 const SECTION={'theory.html':'study.html','written_exam.html':'study.html','exam_focus.html':'study.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'tools.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
- 'saek-exams.html':'practice.html','theory.html':'practice.html','practical_exam.html':'practice.html','mentor-oral.html':'practice.html',
+ 'saek-exams.html':'practice.html','theory.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'tools.html','contacts.html':'tools.html','pdf-library.html':'tools.html',
  'study-plan.html':'progress-v6.html'};
 
@@ -72,6 +72,13 @@ export function legacy(current){
  shell(current,{legacy:true});
  lessonReader();
  courseIntros();
+ // Older pages colour some text (links, small headings) with the button blue; as text it uses the link colour instead.
+ const BLUE='rgb(0, 113, 227)';
+ const relink=()=>{for(const e of document.querySelectorAll('main *,footer *,body>footer')){if(e.classList.contains('b-linktext')||!e.firstChild)continue;const s=getComputedStyle(e);if(s.color===BLUE&&s.backgroundColor!==BLUE)e.classList.add('b-linktext')}};
+ let rl=0;const later=()=>{clearTimeout(rl);rl=setTimeout(relink,250)};
+ relink();setTimeout(relink,1500);new MutationObserver(later).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+ // Practical exam: the original pages open in the full-screen viewer.
+ if(relPath()==='practical_exam.html')document.addEventListener('click',e=>{const b=e.target.closest('.practical-page-button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const all=[...document.querySelectorAll('.practical-page-button')];photoViewer(all.map(x=>({src:new URL(x.dataset.practicalPage,location.href).href,title:x.dataset.practicalLabel||'',caption:''})),all.indexOf(b))},true);
  // Video gallery (Βίντεο ΣΑΕΚ): the page's own player resolves the file; it is then shown in the full-screen viewer.
  if(relPath()==='saek-videos.html')document.addEventListener('click',e=>{
   const btn=e.target.closest('.saek-video-thumb');if(!btn)return;const card=btn.closest('.saek-gallery-card');
@@ -110,7 +117,7 @@ export function shell(current,opts={}){
  document.documentElement.classList.toggle('b-hubpage',hub);
  // Inner pages: "‹ Parent" at the top left, as in iOS navigation bars.
  const PARENT={'saek-videos.html':['saek.html','ΣΑΕΚ'],'saek-images.html':['saek.html','ΣΑΕΚ'],'ui-tools/anatomy-3d/index.html':['tools.html','Εργαλεία'],'eoppep.html':['study.html','Μελέτη'],'theory.html':['eoppep.html','ΕΟΠΠΕΠ'],'practical_exam.html':['eoppep.html','ΕΟΠΠΕΠ'],'written_exam.html':['eoppep.html','ΕΟΠΠΕΠ'],'exam_focus.html':['eoppep.html','ΕΟΠΠΕΠ'],'study_map.html':['eoppep.html','ΕΟΠΠΕΠ']};
- const parent=PARENT[here]||(/^saek-course-\d\d\.html$/.test(here)?['saek.html','ΣΑΕΚ']:null)||(()=>{const s=SECTION[here]||current;const n=NAV.find(([h])=>h===s);return n?[n[0],n[2]]:null})();
+ let parent=PARENT[here]||(/^saek-course-\d\d\.html$/.test(here)?['saek.html','ΣΑΕΚ']:null)||(()=>{const s=SECTION[here]||current;const n=NAV.find(([h])=>h===s);return n?[n[0],n[2]]:null})();
  const item=([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}${label}</a>`;
  side.innerHTML=NAV.map(item).join('')+
   `<div class="b-side-sub"><a href="${at('study-plan.html')}"${here==='study-plan.html'?' aria-current="page"':''}>${svg('cal')}Ημερολόγιο εξετάσεων</a><button type="button" class="b-side-btn" data-account-open>${svg('user')}Λογαριασμός</button></div>`+
@@ -120,10 +127,14 @@ export function shell(current,opts={}){
  const tabs=document.createElement('nav');tabs.className='b-tabbar';tabs.setAttribute('aria-label','Ενότητες');
  tabs.innerHTML=NAV.map(([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}<span>${label}</span></a>`).join('');
  const backdrop=document.createElement('button');backdrop.type='button';backdrop.className='b-backdrop';backdrop.tabIndex=-1;backdrop.setAttribute('aria-label','Κλείσιμο μενού');
- // Inside one seminar the top-left back returns to the list of seminars (the page's own back button does the same).
- const inSeminar=here==='seminar-prep.html'&&/^#(bls|pbls|ils|phtls|als)$/.test(location.hash);
- if(inSeminar){const nb=()=>document.getElementById('seminarBack');const bk=document.createElement('a');bk.className='b-back';bk.href=at('seminar-prep.html');bk.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Σεμινάρια</span>`;bk.setAttribute('aria-label','Πίσω: Σεμινάρια');bk.addEventListener('click',e=>{const x=nb();if(x){e.preventDefault();x.click();bk.remove();document.documentElement.classList.remove('b-has-back')}});top.querySelector('.b-brand').after(bk);document.documentElement.classList.add('b-has-back')}
- else if(!hub&&parent){
+
+ // A seminar opened from Study returns to the Study seminars tab; the old in-page list is the same as that tab.
+ if(here==='seminar-prep.html'&&!/[?&]section=practice/.test(location.search)){
+  if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash)){location.replace(at('study.html?type=seminars'));return}
+  addEventListener('hashchange',()=>{if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash))location.replace(at('study.html?type=seminars'))});
+  parent=['study.html?type=seminars','Μελέτη'];
+ }
+ if(!hub&&parent){
   const back=document.createElement('a');back.className='b-back';back.href=at(parent[0]);
   back.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>${parent[1]}</span>`;
   back.setAttribute('aria-label','Πίσω: '+parent[1]);
