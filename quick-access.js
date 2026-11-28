@@ -17,7 +17,7 @@
     ['eoppep-practice', 'theory.html?mode=exam&section=practice', 'Εξάσκηση ΕΟΠΠΕΠ'],
     ['additional-practice', 'supplementary_practice.html', 'Πρόσθετες ασκήσεις'],
     ['practical', 'practical_exam.html', 'Πρακτικό ΕΟΠΠΕΠ'],
-    ['study-map', 'study_map.html', 'Χάρτης μελέτης'],
+    ['study-map', 'study_map.html', 'Εγχειρίδιο ανά μάθημα'],
     ['skills', 'paramedic.html#skills', 'Εργαστήρια δεξιοτήτων'],
     ['anatomy', 'ui-tools/anatomy-3d/index.html', '3D Ανατομία'],
     ['pharmacology', 'farmaka.html', 'Φαρμακολογία'],

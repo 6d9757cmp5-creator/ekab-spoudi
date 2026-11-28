@@ -706,3 +706,49 @@ html body dialog.b-viewer .ekab-video-controls{display:none!important}
 .b-course-row>a{flex:1;min-width:0;border-top:0!important}
 .b-course-row>.b-intro{margin-right:10px;flex:none}
 @media (max-width:720px){.b-course-row>.b-intro{padding:8px 12px;font-size:14px}}
+
+/* ---- Liquid Glass on the floating chrome (top bar, phone tab bar, live chips, radio button, toasts, segmented
+   controls): translucent, blurred, with a light edge; content stays on the calm three-tone palette. ---------- */
+:root{--lg-bg:rgba(255,255,255,.6);--lg-edge:rgba(255,255,255,.75);--lg-line:rgba(0,0,0,.07);--lg-shadow:0 8px 28px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg-bg:rgba(36,36,38,.55);--lg-edge:rgba(255,255,255,.14);--lg-line:rgba(255,255,255,.08);--lg-shadow:0 10px 30px rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{--lg-bg:rgba(36,36,38,.55);--lg-edge:rgba(255,255,255,.14);--lg-line:rgba(255,255,255,.08);--lg-shadow:0 10px 30px rgba(0,0,0,.55)}
+:is(.b-top,.b-tabbar,.lb-item,.radio-launch,.b-toast,.b-seg,.b-jump){background:var(--lg-bg)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px 0 var(--lg-edge),var(--lg-shadow)!important}
+.b-top{border-width:0 0 1px!important;box-shadow:inset 0 -1px 0 var(--lg-line)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.b-top,.b-tabbar,.lb-item,.radio-launch,.b-toast,.b-seg,.b-jump){background:var(--raise)!important}}
+/* Windows 'transparency effects off' reports reduced transparency: the glass stays, only a little more opaque */
+@media (prefers-reduced-transparency:reduce){:root{--lg-bg:rgba(255,255,255,.74)}:root[data-theme="dark"]{--lg-bg:rgba(36,36,38,.74)}}
+@media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg-bg:rgba(36,36,38,.74)}}
+/* phone: the tab bar floats as a glass pill above the content */
+@media (max-width:720px){
+ .b-tabbar{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px 4px!important;border-radius:28px!important}
+ .b-main,html.b-legacy main{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+}
+/* radio: a small glass button that never covers content (icon only on phones, above the tab bar) */
+.radio-launch{color:var(--ink)!important}
+.radio-launch svg{stroke:var(--accent)!important}
+.radio-launch-badge{background:none!important;color:var(--muted)!important;border:0!important;padding:0!important;font-weight:400!important}
+@media (max-width:720px){.radio-launch{right:14px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;width:48px;height:48px;min-height:48px!important;padding:0!important;border-radius:50%!important}.radio-launch span{display:none!important}}
+/* secondary "ghost" buttons: the same neutral fill in both themes */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-btn.ghost{background:rgba(118,118,128,.24)}}
+:root[data-theme="dark"] .b-btn.ghost{background:rgba(118,118,128,.24)}
+/* live points on the home page */
+.lb-duty>svg{animation:b-beat 2.4s ease-in-out infinite;transform-origin:50% 60%}
+.lb-gps>svg{animation:b-ping 3s ease-out infinite}
+.w-cal .today{position:relative}
+.w-cal .today::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);animation:b-halo 2.6s ease-out infinite;pointer-events:none}
+.w-num{display:inline-block;animation:b-pop .5s cubic-bezier(.2,.8,.2,1) both .2s}
+.b-btn:not(.ghost):active,.b-intro:active{transform:scale(.97)}
+@keyframes b-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+@keyframes b-ping{0%{filter:drop-shadow(0 0 0 rgba(0,113,227,.6))}70%,100%{filter:drop-shadow(0 0 6px rgba(0,113,227,0))}}
+@keyframes b-halo{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lb-duty>svg,.lb-gps>svg,.w-cal .today::after,.w-num{animation:none!important}}
+.radio-launch>svg{display:block!important;width:22px!important;height:22px!important;flex:none;fill:none!important;stroke:var(--accent)!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.radio-launch>svg circle{fill:var(--accent)}
+/* radio button docked in the top bar */
+.b-top .radio-launch{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:grid!important;place-items:center}
+.b-top .radio-launch:hover{background:rgba(118,118,128,.12)!important}
+.b-top .radio-launch>span{display:none!important}
+.b-top .radio-launch>svg{width:20px!important;height:20px!important;stroke:var(--ink)!important}
+.b-top .radio-launch>svg circle{fill:var(--ink)}
+.b-top .radio-launch::before{position:absolute!important;top:6px!important;right:6px!important;left:auto!important;margin:0!important;width:7px!important;height:7px!important}
+.radio-panel{top:calc(var(--top) + 8px)!important;bottom:auto!important;right:12px!important}

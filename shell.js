@@ -123,7 +123,7 @@ export function shell(current,opts={}){
  side.innerHTML=NAV.map(item).join('')+
   `<div class="b-side-sub"><a href="${at('study-plan.html')}"${here==='study-plan.html'?' aria-current="page"':''}>${svg('cal')}Ημερολόγιο εξετάσεων</a><button type="button" class="b-side-btn" data-account-open>${svg('user')}Λογαριασμός</button></div>`+
   `<section class="ekab-quick-access" data-ekab-quick-access></section>`+
-  `<a class="old" href="${at('index-v6.html#/home')}">Παλιά όψη αρχικής</a>`;
+  '';
  // Phone: the five sections as a tab bar at the bottom, within reach of the thumb.
  const tabs=document.createElement('nav');tabs.className='b-tabbar';tabs.setAttribute('aria-label','Ενότητες');
  tabs.innerHTML=NAV.map(([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}<span>${label}</span></a>`).join('');
@@ -146,7 +146,7 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
- if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261122-1',import.meta.url).href;n.defer=true;document.body.append(n)}
+ if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-2',import.meta.url).href;n.defer=true;document.body.append(n)}
 
  // Phone drawer
  const menu=top.querySelector('.b-menu'),phone=matchMedia('(max-width:720px)');
@@ -216,7 +216,7 @@ function features(){
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
  css('global-tools.css?v=27.1.129');css('quick-access.css?v=20261122-1');
  add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
- add('quick-access.js?v=20261122-1');    // pinned and rotating shortcuts in the side menu
+ add('quick-access.js?v=20261129-2');    // pinned and rotating shortcuts in the side menu
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read
@@ -393,4 +393,12 @@ function pagedReading(){
    if(!/question=/.test(location.search))setTimeout(()=>scrollTo({top:0}),400);
   }
  }
+}
+
+/* The student radio button lives in the top bar next to search (it never covers content); its panel opens
+   under the bar. radio.js finds the button by id, so moving it keeps its behaviour. */
+{
+ const dock=()=>{const r=document.getElementById('radioLaunch'),t=document.querySelector('.b-top .b-tools');
+  if(!r||!t)return false;if(r.parentNode!==t){t.insertBefore(r,t.querySelector('[data-theme-toggle]'));r.classList.add('b-icon')}return true};
+ let n=0;const iv=setInterval(()=>{if(dock()||++n>60)clearInterval(iv)},250);
 }

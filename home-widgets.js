@@ -4,7 +4,7 @@
 import { heraklionOnDuty } from './services/on-duty/heraklion.mjs';
 import { weakestStudyArea } from './services/progress/study-pulse.mjs';
 import { STORAGE_KEY, EXAM_TYPES, SAEK_COURSES, parseExams, daysUntil, examItems, buildPlan } from './services/study-plan/plan.mjs';
-import { store, esc } from './shell.js?v=29';
+import { store, esc } from './shell.js?v=32';
 import { TOOLS } from './home-tools.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -218,7 +218,7 @@ function gps() {
       dispatchEvent(new Event('ekab:geo'));
     }, e => {
       refresh.classList.remove('spin'); refresh.disabled = false;
-      coords.textContent = e.code === 1 ? 'Η θέση δεν επιτράπηκε. Άλλαξέ το από τις ρυθμίσεις του browser.' : 'Δεν βρέθηκε σήμα. Πάτα ανανέωση.';
+      coords.textContent = e.code === 1 ? 'Απενεργοποιημένη' : 'Χωρίς σήμα · πάτα ↻';
     }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
   };
   refresh.addEventListener('click', locate);
