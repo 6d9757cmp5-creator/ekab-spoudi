@@ -66,9 +66,8 @@ html.b-legacy :is(h1,h2,h3,h4,.overline,.eyebrow,.kicker){font-family:inherit!im
 html.b-legacy :is(.overline,.eyebrow,.kicker){text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important;font-size:14px!important;font-weight:600!important}
 
 /* On older pages the accent is also used for text: a darker blue (lighter in dark mode) keeps 4.5:1 everywhere */
-html.b-legacy,html.b-legacy body{--accent:#0066cc!important;--accent-ink:#fff!important}
-@media (prefers-color-scheme:dark){html.b-legacy:not([data-theme="light"]),html.b-legacy:not([data-theme="light"]) body{--accent:#4da3ff!important;--accent-ink:#000!important}}
-html.b-legacy[data-theme="dark"],html.b-legacy[data-theme="dark"] body{--accent:#4da3ff!important;--accent-ink:#000!important}
+/* one blue for primary actions in both themes (as on the home page), white text; old v6 accent locked to it */
+html.b-legacy,html.b-legacy body{--accent:#0071e3!important;--accent-ink:#fff!important;--v6-accent:#0071e3!important;--blue:#0071e3!important}
 html.b-legacy :is(.btn,button.btn,a.btn){background:var(--accent)!important;color:var(--accent-ink)!important}
 html.b-legacy .b-brand,html.b-legacy .b-brand span{color:var(--ink)!important}
 html.b-legacy .b-btn{color:var(--accent-ink)!important}
@@ -332,3 +331,56 @@ html.b-legacy main .seminar-external{font-size:14px!important;font-weight:500!im
 /* "▶ Εισαγωγή" keeps its secondary-button look on older pages; icon only on phones */
 html.b-legacy main .b-intro{display:inline-flex!important;align-items:center;gap:6px;min-height:44px!important;padding:10px 16px!important;border:0!important;border-radius:var(--radius-in)!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;font:500 15px/1.2 inherit!important;box-shadow:none!important}
 @media (max-width:720px){html.b-legacy main .b-course-row>.b-intro{width:44px;padding:0!important;justify-content:center;font-size:0!important}html.b-legacy main .b-course-row>.b-intro svg{width:16px;height:16px}}
+
+/* ---- Practical exam (ΕΟΠΠΕΠ): title + one line, neutral colours, videos first, original pages and notes at the end */
+html.b-legacy body{background:var(--bg)!important}
+html.b-legacy main.practical-main .practical-introduction{padding:0!important;margin:0 0 24px!important;border:0!important;background:none!important;box-shadow:none!important}
+html.b-legacy main.practical-main .practical-introduction h1{margin:0 0 4px}
+html.b-legacy main.practical-main .practical-introduction>p{margin:0 0 16px;color:var(--muted);font-size:16px}
+html.b-legacy main.practical-main .practical-jump{display:flex;flex-wrap:wrap;gap:8px}
+html.b-legacy main.practical-main .practical-jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px!important;border:0!important;border-radius:999px!important;background:rgba(118,118,128,.12)!important;color:var(--ink)!important;font:500 14px/1 inherit!important;text-decoration:none!important;box-shadow:none!important}
+html.b-legacy main.practical-main .practical-jump a:hover{background:rgba(118,118,128,.2)!important}
+html.b-legacy main.practical-main section.panel{padding:24px!important;margin:0 0 24px!important;border-radius:16px!important;background:var(--raise)!important;border:1px solid var(--line)!important}
+html.b-legacy main.practical-main section h2{font-size:20px!important;font-weight:600!important;margin:0 0 4px!important;color:var(--ink)!important}
+html.b-legacy main.practical-main .practical-video-order{background:rgba(118,118,128,.12)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy main.practical-main :is(.practical-video-card,.practical-verified){border:1px solid var(--line)!important;border-radius:12px!important;background:var(--raise)!important;box-shadow:none!important}
+html.b-legacy main.practical-main .practical-verified>summary,html.b-legacy main.practical-main .practical-verified>summary *{background:none!important;color:var(--ink)!important;font-weight:500!important}
+html.b-legacy main.practical-main .practical-verified{background:var(--surface)!important}
+html.b-legacy main.practical-main .practical-player{background:#000!important;border-radius:10px;overflow:hidden}
+html.b-legacy main.practical-main .practical-external-video{color:var(--link)!important}
+/* original pages: two small thumbnails */
+html.b-legacy main.practical-main .practical-page-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,180px));gap:16px}
+html.b-legacy main.practical-main .practical-page-button{display:grid!important;gap:4px;padding:8px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface)!important;color:var(--ink)!important;text-align:left;cursor:zoom-in;box-shadow:none!important}
+html.b-legacy main.practical-main .practical-page-button img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:8px;background:#fff}
+html.b-legacy main.practical-main .practical-page-button small{display:none!important}
+html.b-legacy main.practical-main .practical-page-button span{color:var(--muted)!important}
+/* notes at the end, quiet */
+html.b-legacy main.practical-main .practical-notes{margin:0 0 24px;padding:0;border:0;background:none}
+html.b-legacy main.practical-main .practical-notes>h2{font-size:15px!important;color:var(--muted)!important;font-weight:500!important}
+html.b-legacy main.practical-main .practical-notes details{border-radius:12px;background:var(--raise);border:1px solid var(--line);padding:0 16px}
+html.b-legacy main.practical-main .practical-notes summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--ink)!important;font-weight:500}
+html.b-legacy main.practical-main .practical-notes p{color:var(--muted)!important;font-size:14px}
+
+/* ---- Seminars inside Study: one accent (blue, white text), neutral everything else */
+html.b-legacy main :is(.seminar-tab.active,.seminar-unit.active){background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html.b-legacy main .seminar-unit{border-radius:10px!important}
+html.b-legacy main .seminar-tabs:not(:has(.seminar-tab:not([hidden]):nth-of-type(2))){display:none!important}
+html.b-legacy main .seminar-course-progress{font-size:13px!important}
+html.b-legacy main #seminarStudy .btn.secondary.full,html.b-legacy main .btn.secondary.full{background:var(--accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;min-height:44px}
+/* green/cream tints left on older study pages become neutral surfaces */
+html.b-legacy main :is(.chapter-toc-links,.saek-anatomy-link,.tag){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html.b-legacy main .tag strong{color:var(--ink)!important}
+html.b-legacy main.study-map-main section,html.b-legacy main section:has(>.tag){background:var(--raise)!important;border-color:var(--line)!important}
+html.b-legacy main.practical-main .practical-video-copy>span{color:var(--muted)!important}
+/* text drawn in the button blue becomes the link colour (readable on both themes) — set by shell.js (.b-linktext) */
+html.b-legacy .b-linktext{color:var(--link)!important}
+html.b-legacy main :is(#_,.saek-anatomy-link){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html.b-legacy main :is(td,th){background-color:transparent!important}
+html.b-legacy main > section{background-color:var(--raise)!important}
+html.b-legacy .ekab-manual-link{color:var(--link)!important}
+html.b-legacy body>footer,html.b-legacy footer{background:transparent!important}
+html.b-legacy :is(#_,.ekab-manual-link){color:var(--link)!important}
+html.b-legacy :is(#_,.b-tabbar) a,html.b-legacy :is(#_,.b-tabbar) a span{color:var(--muted)!important}
+html.b-legacy :is(#_,.b-tabbar) a[aria-current="page"],html.b-legacy :is(#_,.b-tabbar) a[aria-current="page"] span{color:var(--link)!important}
+html.b-legacy main :is(#_,.saek-source-figure) h4{color:var(--ink)!important}
+html.b-legacy main :is(#_,.btn.secondary.full){background:var(--accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;min-height:44px}
