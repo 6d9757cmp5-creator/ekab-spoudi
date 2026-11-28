@@ -428,3 +428,79 @@ html.b-legacy :is(#_,main){background:transparent!important}
 html.b-legacy main :is(#_,.read-button):not([aria-pressed="true"]){background:var(--accent)!important;color:#fff!important}
 html.b-legacy main :is(#_,.read-button)[aria-pressed="true"]{background:var(--accent-soft)!important;color:var(--ink)!important}
 html.b-legacy main.study-map-main .map-list li{max-width:none!important}
+
+/* ---- EOPPEP catalogue: an open question reads like a lesson chapter (one column, 760px) -------------------- */
+html.b-reading.b-legacy main :is(#allQuestionsPanel,#topicsFold,.intro-note,.ekab-guide-reopen,#eoppepHomeSummary,.subtitle,.page-head,.pagehead,h1){display:none!important}
+html.b-reading.b-legacy main #homeView{display:block!important}
+html.b-reading.b-legacy main #catalogReader{max-width:760px!important;width:100%!important;margin:0 auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html.b-legacy main #catalogReaderContent{display:grid!important;grid-template-columns:1fr 1fr;gap:16px;padding:0!important;background:none!important;border:0!important}
+html.b-legacy main #catalogReaderContent>*{grid-column:1/-1;margin:0!important}
+html.b-legacy main #catalogReaderContent :is(.catalog-reader-navigation,.catalog-reader-footer){display:contents!important}
+/* order: caption, question, answer, important points, sources, mark read, prev/next, review, note */
+html.b-legacy main .catalog-reader-head{order:1;display:block!important}
+html.b-legacy main .catalog-reader-head>div{display:flex;flex-wrap:wrap;gap:4px 8px;color:var(--muted)!important;font-size:15px!important;font-weight:500}
+html.b-legacy main .catalog-reader-head>div *{background:none!important;border:0!important;padding:0!important;color:var(--muted)!important;font:inherit!important}
+html.b-legacy main #catalogReaderClose{display:none!important}
+html.b-legacy main #catalogReaderQuestion{order:2;font-size:clamp(24px,3vw,30px)!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.01em;color:var(--ink)!important}
+html.b-legacy main #catalogReaderContent>h4{display:none!important}
+html.b-legacy main #catalogReaderAnswer{order:3;padding:0!important;border:0!important;background:none!important;color:var(--ink)!important;font-size:17px!important;line-height:1.6!important}
+html.b-legacy main .catalog-ready-sos{order:4;padding:16px!important;border:0!important;border-radius:12px!important;background:var(--surface)!important;color:var(--ink)!important}
+html.b-legacy main .catalog-ready-sos>h4{font-size:0!important;margin:0 0 6px!important;color:var(--link)!important}
+html.b-legacy main .catalog-ready-sos>h4::before{content:"Σημαντικό";font-size:13px;font-weight:600}
+html.b-legacy main .catalog-ready-sos>p{display:none!important}
+html.b-legacy main .catalog-ready-sos li{color:var(--ink)!important}
+html.b-legacy main .catalog-reader-sources{order:5;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--raise)!important;padding:0 16px!important}
+html.b-legacy main .catalog-reader-sources>summary{min-height:52px;display:flex!important;align-items:center;color:var(--ink)!important;font-weight:500!important;background:none!important}
+html.b-legacy main #catalogReaderMarkRead{order:6;grid-column:1/-1;min-height:50px!important;font-size:16px!important}
+html.b-legacy main :is(#_,#catalogReaderMarkRead):not([aria-pressed="true"]){background:var(--accent)!important;color:#fff!important;border:0!important}
+html.b-legacy main :is(#_,#catalogReaderMarkRead)[aria-pressed="true"]{background:var(--accent-soft)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy main #catalogReaderPrevious{order:7;grid-column:1;justify-self:start}
+html.b-legacy main #catalogReaderNext{order:7;grid-column:2;justify-self:end}
+html.b-legacy main :is(#_,#catalogReaderNext){background:var(--accent)!important;color:#fff!important;border:0!important}
+html.b-legacy main :is(#_,#catalogReaderPrevious,#catalogReaderMarkReview){background:var(--accent-soft)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy main :is(#catalogReaderPrevious,#catalogReaderNext,#catalogReaderMarkReview){min-height:44px!important;border-radius:999px!important;padding:0 18px!important;font-weight:500!important;width:auto!important}
+html.b-legacy main #catalogReaderMarkReview{order:8;grid-column:1/-1;justify-self:start}
+html.b-legacy main #catalogReaderReviewState{order:9}
+html.b-legacy main #catalogReaderCaution{order:10;color:var(--muted)!important;font-size:13px!important;background:none!important;border:0!important;padding:0!important}
+/* the item being read slides when changing question/chapter */
+html.b-legacy :is(#catalogReaderContent,main.reader-main .reader-chapters){view-transition-name:b-page}
+::view-transition-group(b-page){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html:active-view-transition-type(forward)::view-transition-old(b-page){animation-name:b-out-left}
+html:active-view-transition-type(forward)::view-transition-new(b-page){animation-name:b-in-right}
+html:active-view-transition-type(backward)::view-transition-old(b-page){animation-name:b-out-right}
+html:active-view-transition-type(backward)::view-transition-new(b-page){animation-name:b-in-left}
+@keyframes b-out-left{to{transform:translateX(-24%);opacity:0}}
+@keyframes b-in-right{from{transform:translateX(24%);opacity:0}}
+@keyframes b-out-right{to{transform:translateX(24%);opacity:0}}
+@keyframes b-in-left{from{transform:translateX(-24%);opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(b-page),::view-transition-old(b-page),::view-transition-new(b-page){animation:none!important}}
+html.b-reading.b-legacy main :is(#_,#allQuestionsPanel,#topicsFold,.intro-note,.ekab-guide-reopen,#eoppepHomeSummary){display:none!important}
+/* question caption: "Ομάδα Α · Ερώτηση 1 / 105 · topic", quiet grey like the lesson caption */
+html.b-legacy main :is(#_,#catalogReaderNumber){display:inline!important;color:var(--muted)!important;font-size:15px!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;margin:0!important}
+html.b-legacy main :is(#_,#catalogReaderTopic){display:inline!important;background:none!important;border:0!important;padding:0!important;color:var(--muted)!important;font-size:15px!important;font-weight:400!important}
+html.b-legacy main :is(#_,#catalogReaderTopic)::before{content:"· ";}
+html.b-reading.b-legacy main #homeView :is(#_,#allQuestionsPanel,#topicsFold,.ekab-guide-reopen,.intro-note){display:none!important}
+/* list state: only the list of questions, one column; the empty reader/placeholder is not shown */
+html.b-legacy main :is(#_,#catalogReaderContent)[hidden]{display:none!important}
+html.b-legacy:not(.b-reading) main #homeView :is(#_,#catalogReader){display:none!important}
+html.b-legacy:not(.b-reading) main #homeView.catalog-open-desktop{display:block!important}
+html.b-legacy:not(.b-reading) main #homeView :is(#_,#allQuestionsPanel){display:block!important;max-width:760px;margin:0 auto 24px!important}
+html.b-legacy main #allQuestionsPanel>.body>p.small.muted:first-child{display:none!important}
+/* catalogue list: one card with hairline rows, full width */
+html.b-legacy main #allQuestionsList ol.all-questions-group{list-style:none;margin:0 0 16px!important;padding:0!important;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--raise)}
+html.b-legacy main #allQuestionsList ol.all-questions-group:empty{display:none}
+html.b-legacy main #allQuestionsList li{margin:0!important;max-width:none!important}
+html.b-legacy main #allQuestionsList li+li{border-top:1px solid var(--line)}
+html.b-legacy main :is(#_,.all-question-item){display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;text-align:left;font-size:16px!important;line-height:1.4}
+html.b-legacy main :is(#_,.all-question-item):hover{background:var(--accent-soft)!important}
+/* the app guide is the footer link; no floating "Πώς λειτουργεί η εφαρμογή" pill on study pages */
+html.b-legacy main :is(#_,.ekab-guide-reopen){display:none!important}
+/* EOPPEP catalogue page */
+html.b-catalog.b-legacy main :is(#_,#eoppepHomeSummary){display:none!important}
+html.b-catalog.b-legacy main .b-cat-head{max-width:760px;margin:0 auto 24px}
+html.b-catalog.b-legacy main .b-cat-head h1{margin:0 0 4px}
+html.b-catalog.b-legacy main .b-cat-head p{margin:0;color:var(--muted);font-size:16px}
+html.b-reading.b-legacy main .b-cat-head{display:none}
+html.b-catalog.b-legacy main :is(#_,#allQuestionsPanel)>summary{display:none!important}
+html.b-catalog.b-legacy main :is(#_,#allQuestionsPanel){border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+html.b-catalog.b-legacy main :is(#_,#allQuestionsPanel)>.body{padding:0!important;background:none!important;border:0!important}
