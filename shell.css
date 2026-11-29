@@ -819,3 +819,6 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 .b-btn:hover,.b-intro:hover{filter:brightness(1.06)}
 .b-btn:active,.b-intro:active,.b-sem-topics:active{transform:scale(.97)}
 .b-mat .b-mat-3d>span:last-child{color:var(--ink)!important;opacity:.78}
+/* nothing hides behind the floating bars: scrolling to an element keeps it clear of the top bar and the tab bar */
+html{scroll-padding-top:calc(var(--top,56px) + 12px)}
+@media (max-width:720px){html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
