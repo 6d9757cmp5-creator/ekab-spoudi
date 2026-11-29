@@ -791,3 +791,10 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 @keyframes b-scan2{0%,100%{top:14%}50%{top:82%}}
 @media (max-width:720px){.b-mat{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.b-mat .b-beat,.b-skel img,.b-skel::after{animation:none}}
+
+/* ---- Highlighter colours: SOS notes and each tool have their own soft tint (Apple system hues) -------------- */
+:root{--hl-sos:rgba(255,204,0,.16);--hl-sos-ink:#9a6700;--hl-3d:rgba(48,176,199,.14);--hl-3d-ink:#00788a;--hl-ecg:rgba(255,55,95,.12);--hl-ecg-ink:#c1173f;--hl-drug:rgba(175,82,222,.13);--hl-drug-ink:#8a35b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-sos:rgba(255,214,10,.14);--hl-sos-ink:#ffd60a;--hl-3d:rgba(100,210,255,.13);--hl-3d-ink:#64d2ff;--hl-ecg:rgba(255,69,58,.14);--hl-ecg-ink:#ff6961;--hl-drug:rgba(191,90,242,.15);--hl-drug-ink:#da8fff}}
+:root[data-theme="dark"]{--hl-sos:rgba(255,214,10,.14);--hl-sos-ink:#ffd60a;--hl-3d:rgba(100,210,255,.13);--hl-3d-ink:#64d2ff;--hl-ecg:rgba(255,69,58,.14);--hl-ecg-ink:#ff6961;--hl-drug:rgba(191,90,242,.15);--hl-drug-ink:#da8fff}
+/* Study › Υλικό: 3D card tinted */
+.b-mat .b-mat-3d{background:var(--hl-3d)!important}

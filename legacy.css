@@ -563,3 +563,25 @@ html.b-legacy [id^="drug-"]{scroll-margin-top:calc(var(--top,64px) + 16px)}
    only the grouped extras, callouts and cards keep their card surface */
 html.b-legacy main.reader-main :is(#_,section.reader-chapters,details.reader-fold,details.reader-fold>.body,.saek-lesson-heading,.reader-fold>summary){background:transparent!important;border:0!important;box-shadow:none!important}
 html.b-legacy main.reader-main :is(#_,section.reader-chapters){padding:0!important}
+/* ---- Highlighter colours inside lessons / questions ------------------------------------------------------ */
+html.b-legacy main :is(#_,.lesson-sos,.catalog-ready-sos){background:var(--hl-sos)!important;border:0!important;border-left:3px solid var(--hl-sos-ink)!important;border-radius:12px!important}
+html.b-legacy main .lesson-sos strong::before,html.b-legacy main :is(#_,.catalog-ready-sos)>h4{color:var(--hl-sos-ink)!important}
+html.b-legacy main.reader-main .reader-fold .lesson-sos strong{color:var(--hl-sos-ink)!important}
+html.b-legacy main :is(#_,.saek-anatomy-jump){background:var(--hl-3d)!important}
+html.b-legacy main :is(#_,.saek-anatomy-jump)>summary{color:var(--hl-3d-ink)!important}
+html.b-legacy main :is(#_,.saek-anatomy-link){background:transparent!important;color:var(--ink)!important;border-color:var(--hl-3d-ink)!important}
+html.b-legacy main :is(#_,.ecg-lesson-links){background:var(--hl-ecg)!important;border:0!important;border-left:3px solid var(--hl-ecg-ink)!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) .ecg-lesson-links-title{color:var(--hl-ecg-ink)!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) a{background:var(--raise)!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) a>:first-child::before{background:var(--hl-ecg-ink)!important}
+html.b-legacy main .b-drugs{background:var(--hl-drug)!important;border:0!important;border-left:3px solid var(--hl-drug-ink)!important}
+html.b-legacy main .b-drugs-title{color:var(--hl-drug-ink)!important}
+html.b-legacy main .b-drugs a{background:var(--raise)!important}
+/* tool cards sit after the text and pictures, before the grouped extras */
+html.b-legacy main.reader-main :is(#_,.b-drugs,.ecg-lesson-links){order:5!important}
+html.b-legacy main.reader-main :is(#_,.b-group){order:6!important}
+html.b-legacy main :is(#_,.b-drugs) a{display:inline-flex!important;align-items:center;min-height:36px;padding:0 14px!important;border-radius:999px!important;background:var(--raise)!important;color:var(--ink)!important;text-decoration:none!important;font-weight:500}
+html.b-legacy main :is(#_,.b-drugs-title){color:var(--hl-drug-ink)!important;font-weight:600}
+/* "Πρακτική σειρά" is a normal row of the grouped list */
+html.b-legacy main.reader-main .b-group>.lesson-process>summary *{color:inherit!important}
+html.b-legacy main :is(#_,.b-drugs){padding:16px!important;margin:0!important;border-radius:12px!important}
