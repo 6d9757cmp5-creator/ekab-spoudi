@@ -775,3 +775,19 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 .account-dialog .account-local-note{color:var(--muted)!important;font-size:14px!important;background:none!important;border:0!important;padding:0!important}
 /* search open on phones: only the search field and Ακύρωση */
 .b-top.b-searching .radio-launch{display:none!important}
+
+/* ---- Study tabs: "Υλικό" under each programme (one place for each piece of material) */
+.b-sub{margin:32px 0 12px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.b-mat{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.b-mat a{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;min-height:72px}
+.b-mat a>b{grid-column:2}.b-mat a>span:not(.b-mat-ic){grid-column:2}
+.b-mat-ic{grid-row:1/3;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--link)}
+.b-mat-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b-mat .b-beat{transform-origin:12px 13px;animation:b-beat 2.4s ease-in-out infinite}
+.b-skel{background:linear-gradient(180deg,#0b1a24,#14384d);overflow:hidden;position:relative}
+.b-skel img{width:70%;height:86%;object-fit:contain;filter:invert(1) brightness(1.4);animation:b-sway 4s ease-in-out infinite}
+.b-skel::after{content:"";position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,#4da3ff,transparent);animation:b-scan2 3s ease-in-out infinite}
+@keyframes b-sway{0%,100%{transform:perspective(200px) rotateY(-16deg)}50%{transform:perspective(200px) rotateY(16deg)}}
+@keyframes b-scan2{0%,100%{top:14%}50%{top:82%}}
+@media (max-width:720px){.b-mat{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.b-mat .b-beat,.b-skel img,.b-skel::after{animation:none}}

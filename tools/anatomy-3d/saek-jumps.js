@@ -120,7 +120,7 @@ for(const [chapterNumber,items] of Object.entries(rows)){
  const aside=document.createElement('details');aside.className='saek-anatomy-jump';
  aside.setAttribute('aria-label','Σχετική διαδραστική 3D ανατομία');
  const summary=document.createElement('summary');summary.className='saek-anatomy-jump-summary';
- summary.textContent='🧬 3D ανατομία ('+items.length+')';aside.append(summary);
+ summary.textContent='3D ανατομία ('+items.length+')';aside.append(summary);
  const buttons=document.createElement('div');buttons.className='saek-anatomy-jump-actions';
  for(const item of items)buttons.append(link(item,Number(chapterNumber)));
  aside.append(buttons);

@@ -357,6 +357,7 @@ function pagedReading(){
  const sets=[];
  if(/^saek-course-\d\d\.html$/.test(here))sets.push(['main.reader-main','#saekChapterPrev','#saekChapterNext']);
  if(here==='theory.html')sets.push(['#catalogReader','#catalogReaderPrevious','#catalogReaderNext']);
+ if(here==='seminar-prep.html')sets.push(['#seminarTheory','#seminarPrevUnit','#seminarNextUnit']);
  if(!sets.length)return;
  for(const [area,prev,next] of sets){
   // buttons pressed by the user also slide
@@ -388,8 +389,10 @@ function pagedReading(){
    if(home&&panel&&!home.querySelector('.b-cat-head')){
     const head=document.createElement('header');head.className='b-cat-head';
     head.innerHTML='<h1>Θεωρία ΕΟΠΠΕΠ</h1><p>314 ερωτήσεις με ενδεικτική απάντηση και βιβλιογραφία.</p>';
-    home.prepend(head);if(panel.parentNode!==home)head.after(panel);panel.open=true;
+    home.prepend(head);if(panel.parentNode!==home)head.after(panel);
    }
+   // the app opens the list itself; if a race leaves it closed, open it the app's way (renders the questions)
+   setTimeout(()=>{const p=document.getElementById('allQuestionsPanel');if(p&&!p.open)document.getElementById('allQuestionsToggle')?.click()},900);
    if(!/question=/.test(location.search))setTimeout(()=>scrollTo({top:0}),400);
   }
  }
@@ -401,4 +404,27 @@ function pagedReading(){
  const dock=()=>{const r=document.getElementById('radioLaunch'),t=document.querySelector('.b-top .b-tools');
   if(!r||!t)return false;if(r.parentNode!==t){t.insertBefore(r,t.querySelector('[data-theme-toggle]'));r.classList.add('b-icon')}return true};
  let n=0;const iv=setInterval(()=>{if(dock()||++n>60)clearInterval(iv)},250);
+}
+
+/* Seminar theory reads like a lesson: one column, caption "BLS/AED · Θέμα 3 από 12", a "Θέματα" button that
+   opens the list of topics, ‹ › at the bottom. */
+{
+ const setup=()=>{
+  if(relPath()!=='seminar-prep.html')return;
+  const theory=document.getElementById('seminarTheory'),units=document.getElementById('seminarUnits'),art=theory?.querySelector('.seminar-lesson');
+  if(!theory||!units||!art||theory.querySelector('.b-sem-head'))return;
+  const head=document.createElement('div');head.className='b-sem-head';
+  head.innerHTML='<span class="b-sem-cap"></span><button type="button" class="b-sem-topics" aria-expanded="false">Θέματα</button>';
+  theory.prepend(head);
+  const cap=head.querySelector('.b-sem-cap'),btn=head.querySelector('.b-sem-topics');
+  const toggle=on=>{theory.classList.toggle('b-topics-open',on);btn.setAttribute('aria-expanded',String(on))};
+  btn.addEventListener('click',()=>toggle(!theory.classList.contains('b-topics-open')));
+  units.addEventListener('click',e=>{if(e.target.closest('button'))toggle(false)});
+  document.addEventListener('click',e=>{if(!e.target.closest('.b-sem-head,#seminarUnits'))toggle(false)});
+  const sync=()=>{const all=[...units.querySelectorAll('.seminar-unit')],i=all.findIndex(x=>x.classList.contains('active'));
+   cap.textContent=`${document.getElementById('seminarCourseTitle')?.textContent||''} · Θέμα ${i+1} από ${all.length}`};
+  new MutationObserver(sync).observe(units,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});sync();
+ };
+ const t=setInterval(()=>{setup();if(document.querySelector('.b-sem-head')||relPath()!=='seminar-prep.html')clearInterval(t)},300);
+ setTimeout(()=>clearInterval(t),15000);
 }
