@@ -53,7 +53,7 @@ export const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg
 
 const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτη'],['practice.html','target','Εξάσκηση'],['tools.html','tools','Εργαλεία'],['progress-v6.html','chart','Εσύ']];
 // Pages that sit inside a section light up that section in the menu and the tab bar.
-const SECTION={'theory.html':'study.html','written_exam.html':'study.html','exam_focus.html':'study.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'tools.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
+const SECTION={'supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'tools.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
  'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'tools.html','contacts.html':'tools.html','pdf-library.html':'tools.html',
  'study-plan.html':'progress-v6.html'};
@@ -112,12 +112,12 @@ export function shell(current,opts={}){
   <kbd class="b-kbd" aria-hidden="true">Ctrl K</kbd><button class="b-search-cancel" type="button">Άκυρο</button><ul class="b-results" id="b-res" role="listbox" hidden></ul></div>
  <div class="b-tools"><button class="b-icon b-search-btn" type="button" aria-label="Αναζήτηση">${svg('search')}</button><button class="b-icon" type="button" data-theme-toggle></button><button class="b-icon b-account" type="button" data-account-open aria-label="Λογαριασμός και συγχρονισμός" title="Λογαριασμός">${svg('user')}</button></div>`;
  const side=document.createElement('nav');side.className='b-side';side.id='b-side';side.setAttribute('aria-label','Κύριο μενού');
- const sec=current||(here==='theory.html'&&/mode=exam/.test(location.search)?'practice.html':SECTION[here])||(/^saek-course-\d\d\.html$/.test(here)?'study.html':here);
+ const sec=current||((here==='theory.html'&&/mode=exam/.test(location.search))||(here==='seminar-prep.html'&&/section=practice/.test(location.search))?'practice.html':SECTION[here])||(/^saek-course-\d\d\.html$/.test(here)?'study.html':here);
  // The five section pages need no back button (the menu and tab bar are there).
  const hub=NAV.some(([h])=>h===here);
  document.documentElement.classList.toggle('b-hubpage',hub);
  // Inner pages: "‹ Parent" at the top left, as in iOS navigation bars.
- const PARENT={'saek-videos.html':['saek.html','ΣΑΕΚ'],'saek-images.html':['saek.html','ΣΑΕΚ'],'ui-tools/anatomy-3d/index.html':['tools.html','Εργαλεία'],'eoppep.html':['study.html','Μελέτη'],'theory.html':['eoppep.html','ΕΟΠΠΕΠ'],'practical_exam.html':['eoppep.html','ΕΟΠΠΕΠ'],'written_exam.html':['eoppep.html','ΕΟΠΠΕΠ'],'exam_focus.html':['eoppep.html','ΕΟΠΠΕΠ'],'study_map.html':['eoppep.html','ΕΟΠΠΕΠ']};
+ const PARENT={'saek-videos.html':['saek.html','ΣΑΕΚ'],'saek-images.html':['saek.html','ΣΑΕΚ'],'ui-tools/anatomy-3d/index.html':['tools.html','Εργαλεία'],'eoppep.html':['study.html','Μελέτη'],'theory.html':['eoppep.html','ΕΟΠΠΕΠ'],'practical_exam.html':['eoppep.html','ΕΟΠΠΕΠ'],'written_exam.html':['practice.html?type=eoppep','Εξάσκηση'],'exam_focus.html':['practice.html?type=eoppep','Εξάσκηση'],'supplementary_practice.html':['practice.html?type=eoppep','Εξάσκηση'],'mentor-oral.html':['practice.html?type=eoppep','Εξάσκηση'],'saek-exams.html':['practice.html?type=saek','Εξάσκηση'],'mentor-airway.html':['practice.html?type=skills','Εξάσκηση'],'mentor-vitals.html':['practice.html?type=skills','Εξάσκηση'],'mentor-auscultation.html':['practice.html?type=skills','Εξάσκηση'],'mentor-equipment.html':['practice.html?type=skills','Εξάσκηση'],'mentor-handover.html':['practice.html?type=skills','Εξάσκηση'],'study_map.html':['eoppep.html','ΕΟΠΠΕΠ']};
  let parent=PARENT[here]||(/^saek-course-\d\d\.html$/.test(here)?['saek.html','ΣΑΕΚ']:null)||(()=>{const s=SECTION[here]||current;const n=NAV.find(([h])=>h===s);return n?[n[0],n[2]]:null})();
  const item=([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}${label}</a>`;
  side.innerHTML=NAV.map(item).join('')+
@@ -129,9 +129,15 @@ export function shell(current,opts={}){
  tabs.innerHTML=NAV.map(([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}<span>${label}</span></a>`).join('');
  const backdrop=document.createElement('button');backdrop.type='button';backdrop.className='b-backdrop';backdrop.tabIndex=-1;backdrop.setAttribute('aria-label','Κλείσιμο μενού');
 
+ if(here==='theory.html'&&/mode=exam/.test(location.search))parent=['practice.html?type=eoppep','Εξάσκηση'];
  // The EOPPEP theory page without a mode is the catalogue (its counters and per-group bars are progress, shown in Εσύ).
  if(here==='theory.html'&&!/[?&](mode|view|question)=/.test(location.search)){location.replace(at('theory.html?view=catalog'+location.search.replace(/^\?/,'&')));return}
  // A seminar opened from Study returns to the Study seminars tab; the old in-page list is the same as that tab.
+ if(here==='seminar-prep.html'&&/[?&]section=practice/.test(location.search)){
+  if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash)){location.replace(at('practice.html?type=seminars'));return}
+  addEventListener('hashchange',()=>{if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash))location.replace(at('practice.html?type=seminars'))});
+  parent=['practice.html?type=seminars','Εξάσκηση'];
+ }
  if(here==='seminar-prep.html'&&!/[?&]section=practice/.test(location.search)){
   if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash)){location.replace(at('study.html?type=seminars'));return}
   addEventListener('hashchange',()=>{if(!/^#(bls|pbls|ils|phtls|als)$/.test(location.hash))location.replace(at('study.html?type=seminars'))});
@@ -146,7 +152,7 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
- if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-3',import.meta.url).href;n.defer=true;document.body.append(n)}
+ if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-5',import.meta.url).href;n.defer=true;document.body.append(n)}
 
  // Phone drawer
  const menu=top.querySelector('.b-menu'),phone=matchMedia('(max-width:720px)');
@@ -216,7 +222,7 @@ function features(){
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
  css('global-tools.css?v=27.1.129');css('quick-access.css?v=20261122-1');
  add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
- add('quick-access.js?v=20261129-3');    // pinned and rotating shortcuts in the side menu
+ add('quick-access.js?v=20261129-5');    // pinned and rotating shortcuts in the side menu
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read
@@ -471,4 +477,48 @@ function drugLinks(f,body,g){
   box.innerHTML='<p class="b-drugs-title">Φάρμακα στο κεφάλαιο</p><div>'+[...seen.values()].slice(0,6).map(([id,label])=>`<a href="${at('farmaka.html')}#drug-${id}">${label}</a>`).join('')+'</div>';
   body.insertBefore(box,g);
  });
+}
+
+/* Page clean-up for older practice pages (rules 2–3): explanation texts go behind a small "ℹ" next to the title,
+   warnings become one grey line at the end of the page, labels above titles and in-page back links go. */
+const CLEAN={
+ 'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exam-topline p','#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
+ 'mentor-oral.html':{title:'.oral-head h1',info:['.oral-head>p'],foot:['.disclaimer'],hide:['.oral-head>span']},
+ 'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
+ 'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
+ 'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},
+ 'exam_focus.html':{title:'main h1, main h2',info:['main .note'],foot:[]},
+ 'mentor-airway.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-vitals.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-auscultation.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-equipment.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-handover.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']}
+};
+function cleanPage(){
+ const cfg=CLEAN[relPath()];if(!cfg)return;
+ const main=document.querySelector('main');if(!main)return;
+ for(const s of cfg.hide||[])for(const e of main.querySelectorAll(s))e.hidden=true;
+ const title=main.querySelector(cfg.title);
+ const texts=[];for(const s of cfg.info||[])for(const e of main.querySelectorAll(s)){if(!e.dataset.bInfo&&e.textContent.trim()){e.dataset.bInfo='1';texts.push(e.innerHTML);e.hidden=true}}
+ if(title&&texts.length&&!title.querySelector('.b-info')){
+  const id='bInfo'+Math.random().toString(36).slice(2,7);
+  const btn=document.createElement('button');btn.type='button';btn.className='b-info';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>';btn.setAttribute('aria-label','Πώς λειτουργεί');btn.setAttribute('popovertarget',id);
+  const tip=document.createElement('div');tip.className='b-tip';tip.id=id;tip.setAttribute('popover','');tip.innerHTML='<ul>'+texts.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+  title.append(' ',btn);document.body.append(tip);
+ }
+ const notes=[];for(const s of cfg.foot||[])for(const e of main.querySelectorAll(s)){if(!e.dataset.bFoot&&e.textContent.trim()){e.dataset.bFoot='1';notes.push(e.textContent.trim().replace(/\s+/g,' '));e.hidden=true}}
+ if(notes.length){const p=document.createElement('p');p.className='b-foot';p.textContent=notes.join(' ');(main.querySelector(':scope>footer')||null)?main.querySelector(':scope>footer').before(p):main.append(p)}
+}
+{let n=0;const t=setInterval(()=>{cleanPage();if(++n>8)clearInterval(t)},400)}
+
+/* No emoji in the app's text (rule 9): older pages put emoji before labels; remove them as the page renders. */
+{
+ const EMO=/(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])(?:️|‍(?:\p{Extended_Pictographic}))*\s?/gu;
+ const strip=root=>{if(!document.documentElement.classList.contains('b-legacy'))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const p=n.parentElement;if(!p||p.closest('.b-info,script,style,textarea,input,.b-viewer'))continue;
+   if(EMO.test(n.textContent)){EMO.lastIndex=0;n.textContent=n.textContent.replace(EMO,'')}EMO.lastIndex=0}};
+ const run=()=>{const m=document.querySelector('main');if(m)strip(m)};
+ let t=0;const later=()=>{clearTimeout(t);t=setTimeout(run,120)};
+ addEventListener('DOMContentLoaded',()=>{run();const m=document.querySelector('main');if(m)new MutationObserver(later).observe(m,{childList:true,subtree:true,characterData:true})});
+ if(document.readyState!=='loading'){run();const m=document.querySelector('main');if(m)new MutationObserver(later).observe(m,{childList:true,subtree:true,characterData:true})}
 }

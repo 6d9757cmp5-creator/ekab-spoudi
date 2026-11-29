@@ -18,7 +18,7 @@
     ['additional-practice', 'supplementary_practice.html', 'Πρόσθετες ασκήσεις'],
     ['practical', 'practical_exam.html', 'Πρακτικό ΕΟΠΠΕΠ'],
     ['study-map', 'study_map.html', 'Εγχειρίδιο ανά μάθημα'],
-    ['skills', 'paramedic.html#skills', 'Εργαστήρια δεξιοτήτων'],
+    ['skills', 'practice.html?type=skills', 'Εργαστήρια δεξιοτήτων'],
     ['anatomy', 'ui-tools/anatomy-3d/index.html', '3D Ανατομία'],
     ['pharmacology', 'farmaka.html', 'Φαρμακολογία'],
     ['protocols', 'protocols.html', 'Θέματα επειγόντων'],
@@ -78,7 +78,8 @@
   close.addEventListener('click', () => dialog.close());
   const top = element('div', 'ekab-quick-top');
   // "ℹ" next to the title: how the free places are filled (details kept out of the dialog text)
-  const info = element('button', 'b-info', 'ℹ');
+  const info = element('button', 'b-info');
+  info.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>';
   info.type = 'button'; info.setAttribute('aria-label', 'Πώς λειτουργεί'); info.setAttribute('popovertarget', 'ekabQuickInfo');
   const tip = element('div', 'b-tip');
   tip.id = 'ekabQuickInfo'; tip.setAttribute('popover', '');
