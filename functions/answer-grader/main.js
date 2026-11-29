@@ -9,6 +9,7 @@ import { EXTRA_GRADING_REFERENCES } from './extra-grading-references.mjs';
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from './semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from './source-completeness.mjs';
 import { guardHighRiskFullCredit } from './safety-contrast-guard.mjs';
+import { keyPoints, decideVerdict } from './consistent-grading.mjs';
 const results = new Map();
 const pending = new Map();
 
@@ -29,7 +30,8 @@ const schema={
   safetyNote:{type:'string'},
   modelAnswer:{type:'string'},
   example:{type:'string'},
-  takeaway:{type:'string'}
+  takeaway:{type:'string'},
+  points:{type:'array',items:{type:'object',properties:{point:{type:'integer'},status:{type:'string',enum:['present','missing','wrong']}},required:['point','status']}}
  },
  required:['verdict','explanation','correctPoints','missingPoints','criticalError','safetyNote']
 };
@@ -174,14 +176,16 @@ function validateGrade(data){
 async function gradeAnswer(question,answer){
  const providers=freeProviders();
  const system=(question.clinicalScenario?scenarioSys:sys)+'\n'+SEMANTIC_GRADING_POLICY+'\nΕπέστρεψε αποκλειστικά JSON που τηρεί αυτό το schema: '+JSON.stringify(schema);
- const messages=[{role:'system',content:system},{role:'user',content:JSON.stringify({section:question.kind,question:question.question,reference:question.reference,case:question.context,essentialCriteria:question.criteria||null,studentAnswer:answer})}];
+ const points=keyPoints(question.reference,question.criteria);
+ const pointRule='\nΚΡΙΤΗΡΙΑ: στο πεδίο points γράψε για ΚΑΘΕ αριθμημένο keyPoint αν η απάντηση του μαθητή το καλύπτει με το νόημά του (present), το παραλείπει (missing) ή το αντικρούει (wrong). Το verdict υπολογίζεται από αυτά με σταθερό κανόνα, οπότε κρίνε κάθε σημείο ανεξάρτητα και με τον ίδιο τρόπο για όλους.';
+ const messages=[{role:'system',content:system+pointRule},{role:'user',content:JSON.stringify({keyPoints:points.map((p,i)=>({point:i+1,text:p})),section:question.kind,question:question.question,reference:question.reference,case:question.context,essentialCriteria:question.criteria||null,studentAnswer:answer})}];
  // Isolated per authenticated user; cache never contains the original student text.
  // This is a bounded, short-lived per-process cache, not a durable cross-instance guarantee.
  let failure='free_unavailable';
  let allLimitFailures=providers.length>0;
  for(const provider of providers){
   try{
-   const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(await requestFreeGrade(provider,messages)))));
+   const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(withFixedVerdict(await requestFreeGrade(provider,messages),points.length)))));
    // ERC 2025 BLS does not make a pulse check mandatory for this lay-rescuer reference.
    if(question.kind==='Ανεπίσημη άσκηση BLS/AED'&&!/σφυγμ|παλμ/i.test(question.reference+' '+question.context)&&
     /σφυγμ|παλμ/i.test(graded.missingPoints.join(' ')+' '+graded.explanation))throw new Error('unsupported_bls_pulse_requirement');
@@ -231,3 +235,6 @@ export default async function ({req,res}){
   return res.json({error:'Η αξιολόγηση δεν ολοκληρώθηκε λόγω προσωρινού τεχνικού προβλήματος. Η απάντηση έχει αποθηκευτεί και δεν έχει βαθμολογηθεί.',code:/^provider_http_\d{3}$/.test(err.message)?err.message:'free_unavailable'},503);
  }
 }
+
+// Same rule as the Worker grader: the verdict comes from the key-point judgements, not from the model.
+function withFixedVerdict(data,count){if(data&&typeof data==='object')data.verdict=decideVerdict(data.points,count,data.criticalError===true,data.verdict);return data}

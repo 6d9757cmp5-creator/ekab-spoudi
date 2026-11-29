@@ -92,7 +92,7 @@ function renderQuestion(){
    if(step.grade){btn.disabled=true;if(o.right)btn.classList.add('correct');else if(i===step.choice)btn.classList.add('wrong')}
    btn.addEventListener('click',()=>answerOption(i));box.append(btn)});}
  $('examDraft').value=step.draft||'';$('examDraft').disabled=Boolean(step.grade||step.revealed||requestPending);
- $('examCheckAI').hidden=Boolean(step.grade||step.revealed)||mcq;
+ $('examCheckAI').hidden=true;
  $('examCheckAI').disabled=requestPending||Boolean(step.revealed);
  $('examCheckAI').textContent=requestPending?'Γίνεται αξιολόγηση…':'Υποβολή αξιολόγησης';
  $('examReveal').hidden=Boolean(step.revealed)||Boolean(step.grade)||mcq;$('examReveal').disabled=requestPending;
@@ -167,11 +167,40 @@ function next(direction){
  if(nextIndex===a.steps.length&&!makeStep())return;
  a.index=nextIndex;save();renderQuestion();
 }
-function finalize(){
+// Written answers of the test are graded together when it ends (one request for the whole test).
+async function gradeWrittenAtEnd(){
+ const a=state.active,ai=window.EkabAIGrade;
+ for(const st of a.steps)if(st.form!=='mcq'&&!st.grade&&!st.revealed)st.draft=(st===current()?$('examDraft').value:st.draft||'').trim();
+ const todo=a.steps.filter(s=>s.form!=='mcq'&&!s.grade&&!s.revealed&&(s.draft||'').length>=3);
+ if(!todo.length||!ai?.evaluateBatch)return {queued:0};
+ requestPending=true;$('examFinish').disabled=true;$('examFinish').textContent='Αξιολόγηση απαντήσεων…';
+ try{
+  const results=await ai.evaluateBatch(todo.map(st=>({section:'saek',questionId:st.id,answer:st.draft})));
+  let busy=[];
+  results.forEach((r,i)=>{const st=todo[i];if(r&&r.ok&&['correct','partial','incorrect'].includes(r.verdict)){st.grade=r.verdict;st.method='service';st.revealed=true;st.feedback=r;E.recordGrade(state.history,st.id,r.verdict)}else if(r&&r.code==='all_ai_limits')busy.push(st)});
+  if(busy.length){ai.queue.add({id:a.id,section:'saek',items:busy.map(st=>({section:'saek',questionId:st.id,answer:st.draft}))});return {queued:busy.length}}
+  return {queued:0};
+ }catch(err){
+  ai.queue.add({id:a.id,section:'saek',items:todo.map(st=>({section:'saek',questionId:st.id,answer:st.draft}))});
+  return {queued:todo.length,reason:err.message};
+ }finally{requestPending=false;$('examFinish').disabled=false;$('examFinish').textContent='Ολοκλήρωση';}
+}
+// Answers left in the queue are graded as soon as an AI is free (on the next visit of this page).
+async function drainQueue(){
+ const ai=window.EkabAIGrade;if(!ai?.queue||!ai.evaluateBatch)return;
+ for(const job of ai.queue.all().filter(j=>j.section==='saek')){
+  try{const results=await ai.evaluateBatch(job.items);let all=true;
+   results.forEach((r,i)=>{if(r&&r.ok&&['correct','partial','incorrect'].includes(r.verdict)){E.recordGrade(state.history,job.items[i].questionId,r.verdict);const run=state.runs.find(x=>x.examId===job.id);if(run){run[r.verdict]=(run[r.verdict]||0)+1;run.answered=(run.answered||0)+1;run.pending=Math.max(0,(run.pending||0)-1)}}else all=false});
+   if(all){ai.queue.remove(job.id);save();updateSetup();const n=$('examStorageStatus');if(n)n.textContent='Αξιολογήθηκαν οι απαντήσεις που περίμεναν στην ουρά.'}
+  }catch{break}
+ }
+}
+async function finalize(){
  if(requestPending||!validSession())return;
+ const graded=await gradeWrittenAtEnd();
  const a=state.active,done=a.steps.filter(s=>s.grade);
- if(done.length<a.total&&!confirm('Έχεις αξιολογήσει '+done.length+' από '+a.total+' ερωτήσεις. Θέλεις να ολοκληρώσεις τώρα;'))return;
- const run={date:Date.now(),semester:a.semester,courseId:a.courseId,count:a.total,answered:done.length,correct:done.filter(s=>s.grade==='correct').length,partial:done.filter(s=>s.grade==='partial').length,incorrect:done.filter(s=>s.grade==='incorrect').length,items:a.steps.filter(s=>s.grade==='partial'||s.grade==='incorrect').map(s=>s.id).slice(0,30)};
+ if(done.length+(graded.queued||0)<a.total&&!confirm('Έχεις αξιολογήσει '+done.length+' από '+a.total+' ερωτήσεις. Θέλεις να ολοκληρώσεις τώρα;'))return;
+ const run={examId:a.id,pending:graded.queued||0,date:Date.now(),semester:a.semester,courseId:a.courseId,count:a.total,answered:done.length,correct:done.filter(s=>s.grade==='correct').length,partial:done.filter(s=>s.grade==='partial').length,incorrect:done.filter(s=>s.grade==='incorrect').length,items:a.steps.filter(s=>s.grade==='partial'||s.grade==='incorrect').map(s=>s.id).slice(0,30)};
  state.runs.push(run);state.runs=state.runs.slice(-30);
  state.active=null;save();window.dispatchEvent(new Event('ekab:progress-changed'));
  $('examResultsStats').replaceChildren();
@@ -181,6 +210,8 @@ function finalize(){
  if(!run.items.length){const p=document.createElement('p');p.textContent='Δεν σημειώθηκαν συγκεκριμένα θέματα για επανάληψη. Συνέχισε με νέα τυχαία εξέταση.';host.append(p)}
  else for(const id of run.items.slice(0,12)){const q=byId.get(id);if(!q)continue;const link=document.createElement('a');link.href=q.href;link.textContent=q.course+' · '+q.chapterTitle;host.append(link)}
  updateSetup();openView('examResults');
+ const note=$('examResultsNote')||(()=>{const p=document.createElement('p');p.id='examResultsNote';p.className='b-opt-help';$('examResultsStats').after(p);return p})();
+ note.textContent=graded.queued?(graded.reason==='login'?'Συνδέσου στον λογαριασμό σου για να αξιολογηθούν οι '+graded.queued+' απαντήσεις ανάπτυξης. Έμειναν σε αναμονή.':'Οι '+graded.queued+' απαντήσεις ανάπτυξης περιμένουν αξιολόγηση: θα γίνει αυτόματα μόλις ελευθερωθεί η υπηρεσία.'):'';
 }
 window.addEventListener('ekab:cloud-applied',()=>{
   try{
@@ -230,6 +261,7 @@ async function init(){
   if(course){$('examSemester').value=course.semester;coursesMenu();$('examCourse').value=course.courseId;}
   if(state.active&&!validSession()){state.active=null;save()}
   updateSetup();
+  setTimeout(drainQueue,1500);addEventListener('online',drainQueue);
  }catch(error){
   $('examPoolInfo').textContent='Η τράπεζα εξετάσεων δεν φορτώθηκε. Δοκίμασε ενημέρωση εφαρμογής ή έλεγχο σύνδεσης.';
   $('examStart').disabled=true;$('examResume').hidden=true;

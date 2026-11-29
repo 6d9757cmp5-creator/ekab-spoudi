@@ -40,7 +40,7 @@
  <h3 id="examQuestion" class="saek-exam-question"></h3>
  <div id="examOptions" class="exam-options" role="group" aria-label="Επιλογές απάντησης" hidden></div>
  <div id="examWritten"><label for="examDraft">Η απάντησή σου</label><textarea id="examDraft" rows="5" maxlength="3500" placeholder="Γράψε με δικά σου λόγια τι γνωρίζεις…"></textarea>
- <p class="saek-exam-note">Απάντησε πριν δεις τη λύση. Η αξιολόγηση εξετάζει το νόημα της απάντησης. Μετά την υποβολή δεν μπορείς να την αλλάξεις.</p>
+ <p class="saek-exam-note">Οι απαντήσεις ανάπτυξης αξιολογούνται όλες μαζί στο τέλος, όταν πατήσεις «Ολοκλήρωση». Αν δεις τη λύση πριν, η ερώτηση αξιολογείται από σένα.</p>
  <div class="saek-exam-actions"><button type="button" id="examReveal" class="btn">Δες τη λύση και αξιολόγησε μόνος σου</button><button type="button" id="examCheckAI" class="btn secondary">Αξιολόγηση με AI · με λογαριασμό</button></div>
  </div>
  <div id="examAIResult" class="ai-grading-result" role="status" aria-live="polite" hidden></div>
@@ -59,8 +59,8 @@
 <p id="examStorageStatus" class="saek-exam-note" role="status" aria-live="polite"></p>
 <footer>ΕΚΑΒ Σπουδή · Εξετάσεις ΣΑΕΚ · Ανεξάρτητο εκπαιδευτικό βοήθημα · Η πρόοδος αυτής της ενότητας αποθηκεύεται στην παρούσα συσκευή και δεν συγχρονίζεται αυτόματα.</footer>
 </main>
-<script src="ai-grading-config.js"></script><script src="ai-grading-client.js?v=27.1.176"></script>
-<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=types-20261129c"></script>
+<script src="ai-grading-config.js"></script><script src="ai-grading-client.js?v=20261129-batch"></script>
+<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=endgrade-20261129"></script>
 <script src="updates.js" defer></script>
 <script type="module" src="tools/atla-ai/nih3d-learning-surface.mjs"></script>
 <script type="module" src="study-addons.mjs"></script></body></html>

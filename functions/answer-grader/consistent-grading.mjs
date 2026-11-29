@@ -1,0 +1,57 @@
+// One grading rule for every AI model: the reference answer is split into a few key points, the model only
+// says for each point whether the student's answer covers it ("present"), leaves it out ("missing") or
+// contradicts it ("wrong"), and the verdict is computed here, the same way whichever model answered.
+// The same answer to the same question is remembered, so it always gets the same result.
+
+export const POINT_STATUS = ['present', 'missing', 'wrong'];
+
+// Key points of a reference: explicit criteria when the rubric has them, otherwise its sentences and
+// "·"/";" clauses (2–6 points, very short fragments merged into the previous one).
+export function keyPoints(reference, criteria) {
+  if (Array.isArray(criteria) && criteria.length) return criteria.map(String).map(s => s.trim()).filter(Boolean).slice(0, 6);
+  const parts = String(reference || '')
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[.;·!?])\s+|\n+/)
+    .map(s => s.replace(/^[-–•\d.)\s]+/, '').trim())
+    .filter(Boolean);
+  const out = [];
+  for (const p of parts) {
+    if (out.length && p.length < 25) out[out.length - 1] += ' ' + p;
+    else out.push(p);
+  }
+  if (out.length > 6) { const merged = out.slice(0, 5); merged.push(out.slice(5).join(' ')); return merged; }
+  return out.length ? out : [String(reference || '').trim()].filter(Boolean);
+}
+
+// Fixed rule: a clinically critical error is never credited; every key point covered and none wrong is
+// correct; at least half covered is partial; otherwise incorrect. A model that could not read the answer
+// keeps "uncertain" (no grade is invented).
+export function decideVerdict(points, count, criticalError, modelVerdict) {
+  if (modelVerdict === 'uncertain') return 'uncertain';
+  if (criticalError) return 'incorrect';
+  if (!Array.isArray(points) || !count) return modelVerdict;
+  const status = new Map();
+  for (const p of points) {
+    const i = Number(p?.point);
+    if (Number.isInteger(i) && i >= 1 && i <= count && POINT_STATUS.includes(p?.status)) status.set(i, p.status);
+  }
+  if (status.size < count) return modelVerdict; // incomplete judgement: keep the model's own verdict
+  const present = [...status.values()].filter(s => s === 'present').length;
+  const wrong = [...status.values()].some(s => s === 'wrong');
+  if (present === count && !wrong) return 'correct';
+  if (present / count >= 0.5) return 'partial';
+  return 'incorrect';
+}
+
+// Same answer → same key: lower case, no accents, no punctuation, single spaces.
+export function normaliseAnswer(answer) {
+  return String(answer || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+export async function cacheKey(section, id, answer) {
+  const data = new TextEncoder().encode(`${section}|${id}|${normaliseAnswer(answer)}`);
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return `https://grader.cache/v2/${hex}`;
+}

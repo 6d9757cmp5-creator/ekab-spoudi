@@ -27,6 +27,14 @@ jobs:
       - name: Grader tests
         working-directory: functions/answer-grader
         run: node test.mjs
+      - name: Shared grade memory (Workers KV)
+        # The same answer to the same question keeps the same grade for everyone. The KV namespace is created
+        # once and bound here; if the token cannot manage KV, the Worker still deploys and grades without memory.
+        working-directory: workers/answer-grader
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node bind-kv.mjs
       - name: Deploy
         uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65 # v3.14.1
         with:
