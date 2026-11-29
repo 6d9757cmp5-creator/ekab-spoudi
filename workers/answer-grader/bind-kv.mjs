@@ -4,7 +4,8 @@ import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const TITLE = 'ekab-grade-memory';
-const wrangler = args => execSync(`npx --yes wrangler@4.20.0 ${args}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+let lastError = '';
+const wrangler = args => { try { return execSync(`npx --yes wrangler@4.20.0 ${args}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { lastError = String(e.stderr || e.message).split('\n').find(l => /error|auth|permission|10000/i.test(l)) || ''; throw e; } };
 const find = () => {
   try { return (JSON.parse(wrangler('kv namespace list')).find(n => n.title === TITLE) || {}).id || ''; } catch { return ''; }
 };
@@ -12,7 +13,7 @@ const find = () => {
 let id = find();
 if (!id) { try { wrangler(`kv namespace create ${TITLE}`); } catch {} id = find(); }
 if (!id) {
-  console.log('::warning::KV namespace not available (token permission?). Grading works without shared memory.');
+  console.log('::warning::KV namespace not available. Grading works without shared memory. Reason: ' + lastError.replace(/[A-Za-z0-9_-]{30,}/g, '…').slice(0, 200));
   process.exit(0);
 }
 const file = new URL('./wrangler.jsonc', import.meta.url);
