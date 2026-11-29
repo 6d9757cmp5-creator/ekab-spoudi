@@ -243,7 +243,7 @@ function lessonReader(){
  const group=f=>{
   const body=f.querySelector('.body');if(!body)return;
   let g=body.querySelector(':scope>.b-group');if(!g){g=document.createElement('div');g.className='b-group';body.append(g)}
-  for(const sel of ['.saek-anatomy-jump','.lesson-more','.knowledge-check','.atlas-chapter-practice','.compact-sources'])
+  for(const sel of ['.saek-anatomy-jump','.lesson-process','.lesson-more','.knowledge-check','.atlas-chapter-practice','.compact-sources'])
    for(const d of body.querySelectorAll(sel))if(d.parentElement!==g)g.append(d);
   // one row per kind: the two explanation notes become one "Περισσότερη εξήγηση", the two recall exercises one "Αυτοέλεγχος"
   const merge=(sel,title)=>{const rows=[...g.querySelectorAll(':scope>'+sel)].filter(d=>d.tagName==='DETAILS');if(rows.length<1)return;
