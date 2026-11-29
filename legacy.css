@@ -558,3 +558,4 @@ html.b-legacy main :is(#_,.ecg-lesson-links){order:5;display:grid;gap:8px;margin
 html.b-legacy main :is(#_,.ecg-lesson-links) .ecg-lesson-links-title{margin:0 0 4px!important;color:var(--ink)!important;font-weight:600!important}
 html.b-legacy main :is(#_,.ecg-lesson-links) a{display:block;padding:10px 12px!important;text-decoration:none!important}
 html.b-legacy main :is(#_,.ecg-lesson-links) a small{display:block;margin-top:2px}
+html.b-legacy [id^="drug-"]{scroll-margin-top:calc(var(--top,64px) + 16px)}
