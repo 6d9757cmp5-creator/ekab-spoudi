@@ -549,3 +549,12 @@ html.b-legacy :is(#_,.saek-video-thumb){background:linear-gradient(160deg,#3a3a3
 /* seminar theory: no card behind the text (like lessons); "Θέματα" is a visible grey pill */
 html.b-legacy main.seminar-main :is(#_,#seminarCourse){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 html.b-legacy main.seminar-main :is(#_,.b-sem-topics){background:var(--accent-soft)!important;color:var(--ink)!important;padding:0 16px!important;min-height:36px!important;border-radius:999px!important}
+/* ECG practice links inside lessons: neutral cards with a beating heart (they lead to the ECG tool) */
+html.b-legacy main :is(#_,.ecg-lesson-links) a{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:12px!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) a small{color:var(--muted)!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) a>:first-child::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--link);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'/%3E%3C/svg%3E") center/contain no-repeat;animation:b-beat 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.b-legacy main .ecg-lesson-links a>:first-child::before{animation:none}}
+html.b-legacy main :is(#_,.ecg-lesson-links){order:5;display:grid;gap:8px;margin:0!important;padding:16px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--raise)!important;color:var(--ink)!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) .ecg-lesson-links-title{margin:0 0 4px!important;color:var(--ink)!important;font-weight:600!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) a{display:block;padding:10px 12px!important;text-decoration:none!important}
+html.b-legacy main :is(#_,.ecg-lesson-links) a small{display:block;margin-top:2px}

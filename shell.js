@@ -246,6 +246,8 @@ function lessonReader(){
   for(const sel of ['.saek-anatomy-jump','.lesson-more','.knowledge-check','.atlas-chapter-practice','.compact-sources'])
    for(const d of body.querySelectorAll(sel))if(d.parentElement!==g)g.append(d);
   g.hidden=!g.children.length;
+  // ECG practice links come right after the text, before the grouped extras (not under the buttons)
+  for(const e of f.querySelectorAll('.ecg-lesson-links'))if(e.nextElementSibling!==g)body.insertBefore(e,g);
  };
  const show=f=>{
   for(const o of folds)if(o!==f&&o.open){o.open=false;o.querySelector('.b-lesson-video video')?.pause()}
