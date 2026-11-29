@@ -71,7 +71,7 @@ export function initAccountUI() {
       <button class="btn compact secondary" type="button" data-atlas-recall-toggle>Παύση υπενθυμίσεων</button>
       <p class="small muted">Αυτόματες ερωτήσεις μόνο από διαβασμένη ύλη, χωρίς μόνιμο κουμπί στις σελίδες.</p>
     </div></details>
-    <p class="account-local-note">Η τοπική αποθήκευση παραμένει ενεργή. Ο συγχρονισμός ενεργοποιείται ξεχωριστά σε κάθε συσκευή και συνεχίζει όταν επιστρέψει το internet.</p>
+    <p class="account-local-note">Η πρόοδος μένει πάντα και στη συσκευή σου.</p>
     <p class="small muted" data-appwrite-status role="status" aria-live="polite"></p>
   </div>`;
   document.body.append(dialog);

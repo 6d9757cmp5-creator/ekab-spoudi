@@ -403,7 +403,7 @@
       if (serial === voiceSerial) {
         clearJoinTimer();
         joining = null;
-        status("Η σύνδεση δεν ξεκίνησε: " + error.message);
+        status(navigator.onLine ? "Ο ασύρματος δεν συνδέθηκε. Πάτα «Επανάληψη σύνδεσης»." : "Χωρίς internet. Ο ασύρματος θα συνδεθεί μόλις επιστρέψει.");
         $("channelVoiceConnect").hidden = false;
         $("channelVoiceSetup").open = true;
       }

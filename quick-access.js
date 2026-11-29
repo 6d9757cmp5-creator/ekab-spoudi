@@ -65,7 +65,7 @@
   dialog.setAttribute('aria-labelledby', 'ekabQuickTitle');
   const title = element('h2', null, 'Γρήγορη πρόσβαση');
   title.id = 'ekabQuickTitle';
-  const explanation = element('p', null, 'Διάλεξε έως 3 σταθερά αγαπημένα. Οι ελεύθερες θέσεις περνούν με σειρά από τις ενότητες της εφαρμογής και αλλάζουν κάθε δεύτερη επίσκεψη.');
+  const explanation = element('p', null, 'Διάλεξε έως 3 αγαπημένα.');
   const currentHeading = element('h3', null, 'Εμφανίζονται τώρα');
   const currentLinks = element('nav', 'ekab-quick-current');
   currentLinks.setAttribute('aria-label', 'Τρέχουσα γρήγορη πρόσβαση');
@@ -73,10 +73,20 @@
   const choices = element('div', 'ekab-quick-choices');
   const feedback = element('p', 'ekab-quick-feedback');
   feedback.setAttribute('role', 'status');
-  const close = element('button', 'ekab-quick-close', 'Κλείσιμο');
+  const close = element('button', 'ekab-quick-close', 'Τέλος');
   close.type = 'button';
   close.addEventListener('click', () => dialog.close());
-  dialog.append(title, explanation, currentHeading, currentLinks, pinsHeading, choices, feedback, close);
+  const top = element('div', 'ekab-quick-top');
+  // "ℹ" next to the title: how the free places are filled (details kept out of the dialog text)
+  const info = element('button', 'b-info', 'ℹ');
+  info.type = 'button'; info.setAttribute('aria-label', 'Πώς λειτουργεί'); info.setAttribute('popovertarget', 'ekabQuickInfo');
+  const tip = element('div', 'b-tip');
+  tip.id = 'ekabQuickInfo'; tip.setAttribute('popover', '');
+  tip.innerHTML = '<ul><li>Τα αγαπημένα μένουν πάντα στη λίστα.</li><li>Οι ελεύθερες θέσεις παίρνουν ενότητες της εφαρμογής με τη σειρά.</li><li>Αλλάζουν κάθε δεύτερη επίσκεψη.</li></ul>';
+  title.append(info);
+  top.append(title, close);
+  dialog.append(tip);
+  dialog.append(top, explanation, currentHeading, currentLinks, pinsHeading, choices, feedback);
   document.body.append(dialog);
 
   const makeLink = ([, href, label]) => {

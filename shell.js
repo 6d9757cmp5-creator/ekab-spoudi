@@ -146,7 +146,7 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
- if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-2',import.meta.url).href;n.defer=true;document.body.append(n)}
+ if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-3',import.meta.url).href;n.defer=true;document.body.append(n)}
 
  // Phone drawer
  const menu=top.querySelector('.b-menu'),phone=matchMedia('(max-width:720px)');
@@ -216,7 +216,7 @@ function features(){
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
  css('global-tools.css?v=27.1.129');css('quick-access.css?v=20261122-1');
  add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
- add('quick-access.js?v=20261129-2');    // pinned and rotating shortcuts in the side menu
+ add('quick-access.js?v=20261129-3');    // pinned and rotating shortcuts in the side menu
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read
