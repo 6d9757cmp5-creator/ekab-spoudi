@@ -103,7 +103,7 @@
       if (i === current.answer) { button.classList.add('correct'); button.textContent = 'Σωστή απάντηση: ' + current.options[i]; }
       else if (i === index) { button.classList.add('wrong'); button.textContent = 'Η επιλογή σου: ' + current.options[i]; }
     });
-    const feedback = $('feedback'); feedback.replaceChildren();
+    const feedback = $('feedback'); feedback.replaceChildren(); feedback.classList.toggle('correct', correct); feedback.classList.toggle('wrong', !correct);
     const result = document.createElement('strong'); result.textContent = correct ? 'Σωστό.' : 'Λάθος.';
     const explanation = document.createElement('p'); explanation.textContent = current.explanation;
     feedback.append(result, explanation);

@@ -798,3 +798,11 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 :root[data-theme="dark"]{--hl-sos:rgba(255,214,10,.14);--hl-sos-ink:#ffd60a;--hl-3d:rgba(100,210,255,.13);--hl-3d-ink:#64d2ff;--hl-ecg:rgba(255,69,58,.14);--hl-ecg-ink:#ff6961;--hl-drug:rgba(191,90,242,.15);--hl-drug-ink:#da8fff}
 /* Study › Υλικό: 3D card tinted */
 .b-mat .b-mat-3d{background:var(--hl-3d)!important}
+.b-mat .b-breath{transform-origin:12px 12px;animation:b-breathe2 3.6s ease-in-out infinite}
+.b-mat .b-pulse{stroke-dasharray:40;animation:b-trace 2.2s linear infinite}
+@keyframes b-breathe2{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
+@keyframes b-trace{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.b-mat .b-breath,.b-mat .b-pulse{animation:none}}
+.b-info{width:28px!important;height:28px!important;background:none!important;color:var(--link)!important;display:inline-grid!important;place-items:center}
+.b-info svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.b-info:hover{background:var(--accent-soft)!important}

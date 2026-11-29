@@ -510,7 +510,7 @@ html.b-catalog.b-legacy main :is(#_,#allQuestionsPanel)>.body{padding:0!importan
 
 /* ---- Seminar theory: one column like a lesson ------------------------------------------------- */
 html.b-legacy main.seminar-main :is(#_,.seminar-course-header){display:none!important}
-html.b-legacy main.seminar-main :is(#_,#seminarTheory){display:block!important;position:relative;max-width:760px;margin:0 auto}
+html.b-legacy main.seminar-main :is(#_,#seminarTheory):not([hidden]){display:block!important;position:relative;max-width:760px;margin:0 auto}
 html.b-legacy main.seminar-main .b-sem-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
 html.b-legacy main.seminar-main .b-sem-cap{color:var(--muted);font-size:15px;font-weight:500}
 html.b-legacy main.seminar-main .b-sem-topics{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
@@ -585,3 +585,47 @@ html.b-legacy main :is(#_,.b-drugs-title){color:var(--hl-drug-ink)!important;fon
 /* "Πρακτική σειρά" is a normal row of the grouped list */
 html.b-legacy main.reader-main .b-group>.lesson-process>summary *{color:inherit!important}
 html.b-legacy main :is(#_,.b-drugs){padding:16px!important;margin:0!important;border-radius:12px!important}
+
+/* ---- Practice pages ------------------------------------------------------------------------------------ */
+html.b-legacy main .b-foot{max-width:760px;margin:24px auto 0;color:var(--muted);font-size:13px;line-height:1.45}
+html.b-legacy [hidden]:is([data-b-info],[data-b-foot]){display:none!important}
+html.b-legacy main :is(#_,.saek-exams-head,.oral-head,.vs-hero){padding:0!important;margin:0 0 24px!important;border:0!important;background:none!important;box-shadow:none!important}
+html.b-legacy main :is(#_,.saek-exams-head,.oral-head,.vs-hero) *{background-color:transparent!important}
+html.b-legacy main :is(.saek-exams-head h2,.oral-head h1,.vs-hero h1,.supp-page-title,#setup>h2){font-size:clamp(28px,3.4vw,34px)!important;font-weight:700!important;letter-spacing:-.02em;color:var(--ink)!important;margin:0 0 4px!important}
+html.b-legacy main :is(.saek-exams-head p,.oral-head p,.vs-hero p){color:var(--muted)!important;font-size:16px!important}
+html.b-legacy main :is(#_,.saek-exam-estimate){background:var(--accent-soft)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy main :is(#_,#examView):has(#setup:not([hidden])) #goHome{display:none!important}
+html.b-legacy main :is(#_,#setup){border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+/* skills labs (vitals, airway, auscultation, equipment, handover): their own green palette → the three tones */
+html.b-legacy,html.b-legacy body{--paper:var(--raise)!important;--edge:var(--line)!important;--navy:var(--ink)!important;--teal:var(--link)!important;--text:var(--ink)!important}
+html.b-legacy main :is(#_,.b-info){width:24px!important;height:24px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--accent-soft)!important;color:var(--link)!important;font:600 13px/1 inherit!important;vertical-align:middle}
+html.b-legacy main :is(#_,.vs-session,.vs-task,.vs-step-nav,.hl-narrative,.oral-tag,.vs-badge,.vs-count,.vs-step-nav a,.vs-step-nav button){background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html.b-legacy main :is(#_,.vs-session,.vs-task,.hl-narrative,.vs-layout,.vs-content) li{background:var(--surface)!important;border-color:var(--line)!important}
+html.b-legacy main :is(#_,.vs-hero a,.vs-hero button){background:var(--accent-soft)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy main :is(#_,.vs-hero h1) :is(em,span,b){color:inherit!important}
+html.b-legacy main :is([class*="vs-"],[class*="hl-"],[class*="oral-"]):is([class*="label"],[class*="kicker"],[class*="eyebrow"],h3,h4,small){text-transform:none!important;letter-spacing:0!important}
+/* the vital-signs monitor keeps its dark device look (it is a simulated monitor) */
+html.b-legacy main :is(#_,.vs-monitor){background:#0b0f14!important}
+html.b-legacy main :is(#_,.vs-readout){background:#11161d!important}
+
+/* ---- Quiz feedback (rule 10): neutral options; only the answer that was checked shows soft green/red ---------- */
+html.b-legacy{--ok:rgba(52,199,89,.14);--ok-ink:#1d7a3a;--bad:rgba(255,59,48,.12);--bad-ink:#c4281c}
+@media (prefers-color-scheme:dark){html.b-legacy:not([data-theme="light"]){--ok:rgba(48,209,88,.16);--ok-ink:#5bd37d;--bad:rgba(255,69,58,.16);--bad-ink:#ff7a70}}
+html.b-legacy[data-theme="dark"]{--ok:rgba(48,209,88,.16);--ok-ink:#5bd37d;--bad:rgba(255,69,58,.16);--bad-ink:#ff7a70}
+html.b-legacy main :is(#_,.seminar-mcq-option,.supp-options>*,.supplementary-mixed-options>*,.option,.choice){background:var(--raise)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:12px!important}
+html.b-legacy main :is(#_,.seminar-mcq-option,.supp-options>*,.supplementary-mixed-options>*,.option,.choice):is(.is-correct,.correct){background:var(--ok)!important;border-color:var(--ok-ink)!important}
+html.b-legacy main :is(#_,.seminar-mcq-option,.supp-options>*,.supplementary-mixed-options>*,.option,.choice):is(.is-incorrect,.wrong){background:var(--bad)!important;border-color:var(--bad-ink)!important}
+html.b-legacy main :is(#_,.seminar-mcq-feedback,.supp-feedback,[class*="feedback"]):is(.is-correct,.correct,.ok){background:var(--ok)!important;border:0!important;border-left:3px solid var(--ok-ink)!important;color:var(--ink)!important}
+html.b-legacy main :is(#_,.seminar-mcq-feedback,.supp-feedback,[class*="feedback"]):is(.is-incorrect,.wrong,.bad){background:var(--bad)!important;border:0!important;border-left:3px solid var(--bad-ink)!important;color:var(--ink)!important}
+/* seminars in practice mode: the theory reader stays hidden */
+html.b-legacy main.seminar-main #seminarTheory[hidden]{display:none!important}
+html.b-legacy main :is(#_,.b-info){width:28px!important;height:28px!important;background:none!important;display:inline-grid!important;place-items:center}
+/* contrast fixes: oral exam mode label, monitor captions, ECG link inside the vitals lab */
+html.b-legacy main :is(#_,.oral-mode) :is(span,strong){color:var(--ink)!important}
+html.b-legacy main :is(#_,.vs-readout) small,html.b-legacy main :is(#_,.vs-readout) span>small{color:#aeaeb2!important;opacity:1!important}
+html.b-legacy main :is(#_,.vs-monitor) :is(small,span){color:#c7c7cc}
+html.b-legacy main a[href$="mentor-ecg.html"]:is(#_,.b-linktext){background:var(--accent-soft)!important;color:var(--ink)!important}
+html.b-legacy main :is(#_,.vs-readout) :is(small,span>small){color:#f2f2f7!important}
+/* seminar tests: show the seminar title above the test (the theory caption is hidden in practice mode) */
+html.b-legacy main.seminar-main:has(#seminarTheory[hidden]) :is(#_,.seminar-course-header){display:flex!important;margin:0 0 16px}
+html.b-legacy main.seminar-main #seminarCourseTitle{font-size:clamp(28px,3.4vw,34px)!important;font-weight:700!important}
