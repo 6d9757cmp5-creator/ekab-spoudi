@@ -559,3 +559,7 @@ html.b-legacy main :is(#_,.ecg-lesson-links) .ecg-lesson-links-title{margin:0 0 
 html.b-legacy main :is(#_,.ecg-lesson-links) a{display:block;padding:10px 12px!important;text-decoration:none!important}
 html.b-legacy main :is(#_,.ecg-lesson-links) a small{display:block;margin-top:2px}
 html.b-legacy [id^="drug-"]{scroll-margin-top:calc(var(--top,64px) + 16px)}
+/* reading pages look the same everywhere: text sits on the page background (no grey panel behind the chapter);
+   only the grouped extras, callouts and cards keep their card surface */
+html.b-legacy main.reader-main :is(#_,section.reader-chapters,details.reader-fold,details.reader-fold>.body,.saek-lesson-heading,.reader-fold>summary){background:transparent!important;border:0!important;box-shadow:none!important}
+html.b-legacy main.reader-main :is(#_,section.reader-chapters){padding:0!important}
