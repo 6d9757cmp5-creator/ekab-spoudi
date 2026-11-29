@@ -9,7 +9,7 @@ import { EXTRA_GRADING_REFERENCES } from './extra-grading-references.mjs';
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from './semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from './source-completeness.mjs';
 import { guardHighRiskFullCredit } from './safety-contrast-guard.mjs';
-import { keyPoints, decideVerdict } from './consistent-grading.mjs';
+import { keyPoints, decideVerdict, clampLevel, missingKeyPoints } from './consistent-grading.mjs';
 const results = new Map();
 const pending = new Map();
 
@@ -173,7 +173,7 @@ function validateGrade(data){
   safetyNote:cleanText(data.safetyNote,500)
  };
 }
-async function gradeAnswer(question,answer){
+async function gradeAnswer(question,answer,level=1){
  const providers=freeProviders();
  const system=(question.clinicalScenario?scenarioSys:sys)+'\n'+SEMANTIC_GRADING_POLICY+'\nΕπέστρεψε αποκλειστικά JSON που τηρεί αυτό το schema: '+JSON.stringify(schema);
  const points=keyPoints(question.reference,question.criteria);
@@ -185,7 +185,7 @@ async function gradeAnswer(question,answer){
  let allLimitFailures=providers.length>0;
  for(const provider of providers){
   try{
-   const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(withFixedVerdict(await requestFreeGrade(provider,messages),points.length)))));
+   const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(withFixedVerdict(await requestFreeGrade(provider,messages),points.length,level)))));
    // ERC 2025 BLS does not make a pulse check mandatory for this lay-rescuer reference.
    if(question.kind==='Ανεπίσημη άσκηση BLS/AED'&&!/σφυγμ|παλμ/i.test(question.reference+' '+question.context)&&
     /σφυγμ|παλμ/i.test(graded.missingPoints.join(' ')+' '+graded.explanation))throw new Error('unsupported_bls_pulse_requirement');
@@ -202,13 +202,13 @@ async function gradeAnswer(question,answer){
  if(allLimitFailures)throw new Error('all_ai_limits');
  throw new Error(failure);
 }
-async function cachedGrade(user,question,answer){
+async function cachedGrade(user,question,answer,level=1){
  const now=Date.now();
  for(const [key,entry] of results)if(entry.until<=now)results.delete(key);
- const key=createHash('sha256').update(JSON.stringify([user,question,answer,freeProviders().map(p=>[p.id,p.model]),'teaching-feedback-v2'])).digest('hex');
+ const key=createHash('sha256').update(JSON.stringify([user,question,answer,level,freeProviders().map(p=>[p.id,p.model]),'teaching-feedback-v2'])).digest('hex');
  if(results.has(key))return {...results.get(key).value};
  if(pending.has(key))return {...await pending.get(key)};
- const task=gradeAnswer(question,answer);pending.set(key,task);
+ const task=gradeAnswer(question,answer,level);pending.set(key,task);
  try{
   const value=await task;
   if(results.size>=200)results.delete(results.keys().next().value);
@@ -226,7 +226,7 @@ export default async function ({req,res}){
  if(limited(user))return res.json({error:STUDENT_LIMIT_MESSAGE,code:'student_ai_limit'},429);
  try{
   const ref=await findReference(input);
-  const result=await cachedGrade(user,ref,input.answer.trim());
+  const result=await cachedGrade(user,ref,input.answer.trim(),clampLevel(input.level));
   return res.json({...result,educational:true},200);
  }catch(err){
   if(/Μη έγκυρ|Άγνωστη|Δεν βρέθηκε|δεν είναι διαθέσιμο για αυτόματη/i.test(err.message))return reject(res,err.message,400);
@@ -237,4 +237,4 @@ export default async function ({req,res}){
 }
 
 // Same rule as the Worker grader: the verdict comes from the key-point judgements, not from the model.
-function withFixedVerdict(data,count){if(data&&typeof data==='object')data.verdict=decideVerdict(data.points,count,data.criticalError===true,data.verdict);return data}
+function withFixedVerdict(data,count,level){if(data&&typeof data==='object')data.verdict=decideVerdict(data.points,count,data.criticalError===true,data.verdict,level);return data}

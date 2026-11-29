@@ -16,7 +16,7 @@
     ['saek-practice', 'saek-exams.html', 'Εξετάσεις ΣΑΕΚ'],
     ['eoppep-practice', 'theory.html?mode=exam&section=practice', 'Εξάσκηση ΕΟΠΠΕΠ'],
     ['practical', 'practical_exam.html', 'Πρακτικό ΕΟΠΠΕΠ'],
-    ['study-map', 'study_map.html', 'Εγχειρίδιο ανά μάθημα'],
+    ['study-map', 'study_map.html', 'Εγχειρίδιο μαθημάτων ΣΑΕΚ'],
     ['skills', 'practice.html?type=skills', 'Εργαστήρια δεξιοτήτων'],
     ['anatomy', 'ui-tools/anatomy-3d/index.html', '3D Ανατομία'],
     ['pharmacology', 'farmaka.html', 'Φαρμακολογία'],

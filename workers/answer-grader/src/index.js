@@ -8,7 +8,7 @@ import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
 import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety-contrast-guard.mjs';
-import { keyPoints, decideVerdict, cacheKey } from '../../../functions/answer-grader/consistent-grading.mjs';
+import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
 const attempts=new Map();
 const MAX_USER_CHARS=3500;
@@ -168,7 +168,7 @@ function validateGrade(data){
   safetyNote:cleanText(data.safetyNote,500)
  };
 }
-async function gradeAnswer(question,answer,env){
+async function gradeAnswer(question,answer,env,level=1){
  // Workers AI first (free): the grading model, then the larger model ATLA also used; then the free
  // providers whose keys are configured (Groq, Gemini, OpenRouter), so a busy model does not stop grading.
  const providers=[...(env.AI?[{id:'cloudflare_binding',model:'@cf/google/gemma-4-26b-a4b-it'},
@@ -189,12 +189,13 @@ async function gradeAnswer(question,answer,env){
     : await requestFreeGrade(provider,messages);
    const content=raw?.choices?.[0]?.message?.content??raw?.response??raw;
    const parsed=typeof content==='string'?JSON.parse(content):content;
-   if(parsed&&typeof parsed==='object')parsed.verdict=decideVerdict(parsed.points,points.length,parsed.criticalError===true,parsed.verdict);
+   if(parsed&&typeof parsed==='object')parsed.verdict=decideVerdict(parsed.points,points.length,parsed.criticalError===true,parsed.verdict,level);
    const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(parsed))));
    // ERC 2025 BLS does not make a pulse check mandatory for this lay-rescuer reference.
    if(question.kind==='Ανεπίσημη άσκηση BLS/AED'&&!/σφυγμ|παλμ/i.test(question.reference+' '+question.context)&&
     /σφυγμ|παλμ/i.test(graded.missingPoints.join(' ')+' '+graded.explanation))throw new Error('unsupported_bls_pulse_requirement');
-   console.log('AI grading provider:',provider.id);return {...graded,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
+   const toPerfect=graded.verdict==='correct'?missingKeyPoints(parsed?.points,points).slice(0,3):[];
+   console.log('AI grading provider:',provider.id);return {...graded,level,toPerfect,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
   }catch(err){
    // Limits/credits (429/402) are distinct from bad configuration, network errors,
    // or invalid model output. Never tell the student all AIs are exhausted unless
@@ -213,11 +214,12 @@ async function gradeAnswer(question,answer,env){
 async function gradeCached(input,env){
  const ref=await findReference(input);
  const id=input.questionId||((input.courseId||'')+':'+(input.caseIndex??input.questionIndex??''));
- const key=await cacheKey(input.section,id,input.answer);
+ const level=clampLevel(input.level);
+ const key=await cacheKey(input.section,id+'|L'+level,input.answer);
  // Workers KV (env.GRADES) is shared by every request and works on workers.dev; the Cache API does not.
  const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
  if(kv){try{const hit=await kv.get(key,'json');if(hit)return {...hit,cached:true}}catch{}}
- const result=await gradeAnswer(ref,input.answer.trim(),env);
+ const result=await gradeAnswer(ref,input.answer.trim(),env,level);
  if(kv&&result.verdict!=='uncertain'){try{await kv.put(key,JSON.stringify(result),{expirationTtl:60*60*24*180})}catch{}}
  return result;
 }

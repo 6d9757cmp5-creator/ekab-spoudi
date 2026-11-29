@@ -23,24 +23,36 @@ export function keyPoints(reference, criteria) {
   return out.length ? out : [String(reference || '').trim()].filter(Boolean);
 }
 
-// Fixed rule: a clinically critical error is never credited; every key point covered and none wrong is
-// correct; at least half covered is partial; otherwise incorrect. A model that could not read the answer
-// keeps "uncertain" (no grade is invented).
-export function decideVerdict(points, count, criticalError, modelVerdict) {
-  if (modelVerdict === 'uncertain') return 'uncertain';
-  if (criticalError) return 'incorrect';
-  if (!Array.isArray(points) || !count) return modelVerdict;
+// Fixed rule, adaptive to the student's level (1 beginner → 3 advanced, from their own past grades):
+// a clinically critical error or a contradicted point is never "correct"; "correct" needs 60% / 80% / all of the
+// key points; "partial" needs 30% / 40% / 50%. A model that could not read the answer keeps "uncertain".
+export const LEVEL_RULES = { 1: { correct: 0.6, partial: 0.3 }, 2: { correct: 0.8, partial: 0.4 }, 3: { correct: 1, partial: 0.5 } };
+export function clampLevel(level) { const n = Math.round(Number(level)); return n >= 1 && n <= 3 ? n : 1; }
+function judgements(points, count) {
   const status = new Map();
-  for (const p of points) {
+  for (const p of Array.isArray(points) ? points : []) {
     const i = Number(p?.point);
     if (Number.isInteger(i) && i >= 1 && i <= count && POINT_STATUS.includes(p?.status)) status.set(i, p.status);
   }
+  return status;
+}
+export function decideVerdict(points, count, criticalError, modelVerdict, level = 3) {
+  if (modelVerdict === 'uncertain') return 'uncertain';
+  if (criticalError) return 'incorrect';
+  if (!count) return modelVerdict;
+  const status = judgements(points, count);
   if (status.size < count) return modelVerdict; // incomplete judgement: keep the model's own verdict
-  const present = [...status.values()].filter(s => s === 'present').length;
+  const rule = LEVEL_RULES[clampLevel(level)];
+  const present = [...status.values()].filter(s => s === 'present').length / count;
   const wrong = [...status.values()].some(s => s === 'wrong');
-  if (present === count && !wrong) return 'correct';
-  if (present / count >= 0.5) return 'partial';
+  if (!wrong && present >= rule.correct - 1e-9) return 'correct';
+  if (present >= rule.partial - 1e-9) return 'partial';
   return 'incorrect';
+}
+// Key points still missing, to tell a beginner what makes a "correct" answer complete.
+export function missingKeyPoints(points, keyPointTexts) {
+  const status = judgements(points, keyPointTexts.length);
+  return keyPointTexts.filter((_, i) => status.get(i + 1) !== 'present');
 }
 
 // Same answer → same key: lower case, no accents, no punctuation, single spaces.
