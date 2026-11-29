@@ -28,6 +28,12 @@ const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολό
 const STUDENT_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση! 📚 Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
 function available(){return /^[a-zA-Z0-9._-]{3,64}$/.test(window.EkabAIConfig?.functionId||'')||
  /^https:\/\/[a-z0-9-]+\.[a-z0-9.-]+\.workers\.dev\/?$/.test(window.EkabAIConfig?.workerUrl||'')}
+// Student level for adaptive grading (1 beginner → 3 advanced), from the last 40 AI grades on this device:
+// fewer than 10 grades or under 60% correct = 1; at least 10 and 60% = 2; at least 25 and 80% = 3.
+const GRADES='ekab.ai.grades.v1';
+function studentLevel(){try{const g=JSON.parse(localStorage.getItem(GRADES)||'[]');if(!Array.isArray(g)||g.length<10)return 1;
+ const score=g.reduce((n,v)=>n+(v==='correct'?1:v==='partial'?0.5:0),0)/g.length;return g.length>=25&&score>=0.8?3:score>=0.6?2:1}catch{return 1}}
+function rememberGrade(verdict){if(!['correct','partial','incorrect'].includes(verdict))return;try{const g=JSON.parse(localStorage.getItem(GRADES)||'[]');const a=Array.isArray(g)?g:[];a.push(verdict);localStorage.setItem(GRADES,JSON.stringify(a.slice(-40)))}catch{}}
 async function evaluate(input){
  if(!available())throw new Error('Η υπηρεσία αξιολόγησης δεν είναι διαθέσιμη αυτή τη στιγμή. Η απάντηση παραμένει χωρίς βαθμό.');
  if(navigator.onLine===false)throw new Error('Χρειάζεται σύνδεση στο διαδίκτυο για αξιολόγηση AI.');
@@ -45,7 +51,7 @@ async function evaluate(input){
   }catch{throw new Error('Συνδέσου στον λογαριασμό σου για ασφαλή αξιολόγηση AI.');}
   let response;
   try{response=await fetch(workerUrl,{method:'POST',headers:{'Content-Type':'application/json','X-Appwrite-JWT':jwt},
-   body:JSON.stringify({...input,answer}),cache:'no-store'});}
+   body:JSON.stringify({...input,answer,level:studentLevel()}),cache:'no-store'});}
   catch{throw new Error('Δεν ήταν δυνατή η σύνδεση με την υπηρεσία αξιολόγησης. Η απάντησή σου παραμένει στη συσκευή.');}
   let result;
   try{result=await response.json();}catch{throw new Error('Η υπηρεσία επέστρεψε μη αναγνωρίσιμη απάντηση.');}
@@ -56,6 +62,7 @@ async function evaluate(input){
    throw new Error(result.error||'Η αξιολόγηση δεν ολοκληρώθηκε. Η απάντηση παραμένει χωρίς βαθμολογία.');
   }
   if(result.criticalError&&result.verdict==='correct')result.verdict='uncertain';
+  rememberGrade(result.verdict);
   return withSource(input,{...result,studentAnswer:answer});
   }catch(error){
    // Keep the existing Appwrite grader available if the new Worker is temporarily unavailable.
@@ -93,6 +100,7 @@ function render(container,result){
  const title=document.createElement('strong');title.className='ai-grading-title';
  title.textContent='Αποτέλεσμα αξιολόγησης: '+(verdict==='uncertain'?'Χωρίς βαθμολογία':labels[verdict]);
  container.append(title);
+ if(verdict==='correct'&&Array.isArray(result.toPerfect)&&result.toPerfect.length){const p=document.createElement('p');p.className='ai-grading-perfect';p.textContent='Σωστή για το επίπεδό σου. Για πλήρη απάντηση πρόσθεσε: '+result.toPerfect.join(' · ');container.append(p)}
  const section=(heading,body,css='')=>{
   if(typeof body!=='string'||!body.trim())return;
   const block=document.createElement('section');block.className='ai-grading-section'+(css?' '+css:'');
@@ -154,13 +162,15 @@ async function evaluateBatch(items){
  let client;try{({client}=await import('./appwrite-client.js'));}catch{throw new Error('unavailable');}
  let jwt;try{const {Account}=await import('./vendor/appwrite-29.1.0/account.js');jwt=(await new Account(client).createJWT()).jwt;}
  catch{throw new Error('login');}
- const batch=items.map(x=>({...x,answer:String(x.answer||'').trim()}));
+ const level=studentLevel();
+ const batch=items.map(x=>({...x,answer:String(x.answer||'').trim(),level}));
  let response;try{response=await fetch(workerUrl,{method:'POST',headers:{'Content-Type':'application/json','X-Appwrite-JWT':jwt},body:JSON.stringify({batch}),cache:'no-store'});}
  catch{throw new Error('offline');}
  const data=await response.json().catch(()=>({}));
  if(response.status===401||response.status===403)throw new Error('login');
  if(response.status===429||data.code==='student_ai_limit'||data.code==='all_ai_limits')throw new Error('busy');
  if(!response.ok||!Array.isArray(data.results))throw new Error('failed');
+ for(const r of data.results)if(r&&r.ok)rememberGrade(r.verdict);
  return Promise.all(data.results.map((r,i)=>r&&r.ok?withSource(batch[i],{...r,studentAnswer:batch[i].answer}):r));
 }
 // Queue of answers waiting for grading (kept on this device until an AI is free).

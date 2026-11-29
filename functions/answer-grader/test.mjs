@@ -336,3 +336,13 @@ test('one grading rule for every model: verdict from key points, same answer sam
  assert.equal(decideVerdict(all,2,false,'uncertain'),'uncertain');
  assert.equal(normaliseAnswer('Η Κερκίδα, και η ωλένη!'),normaliseAnswer('η κερκιδα και  η ωλενη'));
 });
+
+test('grading is adaptive: lenient for beginners, complete answers required for advanced students',async()=>{
+ const {decideVerdict,missingKeyPoints}=await import('./consistent-grading.mjs');
+ const p=[{point:1,status:'present'},{point:2,status:'present'},{point:3,status:'present'},{point:4,status:'missing'},{point:5,status:'present'}];
+ assert.equal(decideVerdict(p,5,false,'partial',1),'correct');
+ assert.equal(decideVerdict(p,5,false,'partial',2),'correct');
+ assert.equal(decideVerdict(p,5,false,'correct',3),'partial');
+ assert.equal(decideVerdict([{point:1,status:'present'},{point:2,status:'wrong'}],2,false,'correct',1),'partial');
+ assert.deepEqual(missingKeyPoints(p,['α','β','γ','δ','ε']),['δ']);
+});
