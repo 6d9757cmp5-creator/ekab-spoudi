@@ -16,7 +16,11 @@ function coursesMenu(){
  select.value=courses.some(x=>x[0]===previous)?previous:'all';
  updateSetup();
 }
+const TYPE_HELP={mixed:'7 στις 10 πολλαπλής επιλογής και 3 ανάπτυξης. Κάθε ερώτηση εμφανίζεται μία φορά, σε μία μορφή.',mcq:'Διαλέγεις μία από 4 απαντήσεις και βλέπεις αμέσως αν είναι σωστή.',written:'Γράφεις την απάντηση με δικά σου λόγια και μετά τη συγκρίνεις με την ενδεικτική ή ζητάς αξιολόγηση με AI.'};
+const MODE_HELP={adaptive:'Η εφαρμογή διαλέγει δυσκολία από τις απαντήσεις σου: περισσότερες εκεί που δυσκολεύεσαι.','1':'Κυρίως βασικές ερωτήσεις: ορισμοί και βασικές έννοιες.','2':'Κυρίως μεσαίες: εφαρμογή της γνώσης σε απλές καταστάσεις.','3':'Κυρίως προχωρημένες: σύνθεση, προτεραιότητες και σενάρια.'};
+function helpTexts(){$('examTypeHelp').textContent=TYPE_HELP[$('examType').value]||'';$('examModeHelp').textContent=MODE_HELP[$('examMode').value]||''}
 function updateSetup(){
+ helpTexts();
  const qs=scope($('examSemester').value,$('examCourse').value),stats=E.getLevel(state.history,qs);
  const estimate=stats.total<8?'Εκτίμηση επιπέδου μετά από 8 αξιολογημένες απαντήσεις · απομένουν '+(8-stats.total):'Εκτίμηση: '+stats.label+' · '+Math.round(stats.ratio*100)+'% σε '+stats.total+' προσπάθειες';
  $('examLevel').textContent=estimate;
@@ -33,15 +37,35 @@ function makeStep(){
  const target=a.mode==='adaptive'?E.getLevel(state.history,qs).level:Number(a.mode);
  const q=E.choose(qs,used,state.history,target);
  if(!q)return false;
- a.steps.push({id:q.id,draft:'',grade:null,method:null,revealed:false,feedback:null,levelAtSelection:target});
+ const n=a.steps.length,type=a.type||'written';
+ if(type==='mixed'&&!Array.isArray(a.pattern)){const p=[];for(let i=0;i<a.total;i++)p.push(i%10<7?'mcq':'written');for(let i=p.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[p[i],p[k]]=[p[k],p[i]]}a.pattern=p}
+ const form=type==='mcq'?'mcq':type==='written'?'written':(a.pattern[n]||'mcq');
+ const useMcq=form==='mcq'&&hasMcq(q);
+ const step={id:q.id,draft:'',grade:null,method:null,revealed:false,feedback:null,levelAtSelection:target,form:useMcq?'mcq':'written'};
+ if(useMcq)step.options=mcqOptions(q);
+ a.steps.push(step);
  return true;
+}
+// Multiple choice: the correct answer plus three plausible wrong options on the SAME topic, written for each
+// question and checked against its chapter (saek-exams-mcq.json). A question without them is asked as written.
+let MCQ={};
+fetch('saek-exams-mcq.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{MCQ=d&&typeof d==='object'?d:{}}).catch(()=>{});
+const hasMcq=q=>Array.isArray(MCQ[q.id])&&MCQ[q.id].length===3;
+function mcqOptions(q){
+ const all=[{text:q.answer,right:true},...MCQ[q.id].map(text=>({text,right:false}))];
+ for(let i=all.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[all[i],all[k]]=[all[k],all[i]]}
+ return all;
+}
+function answerOption(i){
+ const step=current();if(!step||step.grade||requestPending)return;
+ step.choice=i;recordGrade(step.options[i]?.right?'correct':'incorrect','choice');
 }
 function start(){
  if(requestPending)return;
  const semester=$('examSemester').value,courseId=$('examCourse').value,available=scope(semester,courseId);
  if(!available.length)return;
  if(state.active&&state.active.steps?.length&&!confirm('Υπάρχει ανολοκλήρωτη εξέταση. Να αντικατασταθεί μόνο η τρέχουσα εξέταση; Η προηγούμενη ιστορία επιδόσεων διατηρείται.'))return;
- state.active={id:'exam-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),startedAt:Date.now(),semester,courseId,mode:$('examMode').value,total:Math.min(Number($('examCount').value),available.length),steps:[],index:0};
+ state.active={id:'exam-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),startedAt:Date.now(),semester,courseId,mode:$('examMode').value,type:$('examType').value,total:Math.min(Number($('examCount').value),available.length),steps:[],index:0};
  makeStep();save();openView('examLive');renderQuestion();
 }
 function validSession(){
@@ -61,12 +85,18 @@ function renderQuestion(){
  $('examScopeLabel').textContent=q.semester+'΄ εξάμηνο · '+q.course;
  $('examDifficultyLabel').textContent='Επίπεδο ερώτησης: '+E.levels[q.difficulty];
  $('examQuestion').textContent=q.question;
+ const mcq=step.form==='mcq'&&Array.isArray(step.options)&&typeof step.options[0]==='object';
+ $('examWritten').hidden=mcq;$('examOptions').hidden=!mcq;
+ if(mcq){const box=$('examOptions');box.replaceChildren();
+  step.options.forEach((o,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='exam-option';btn.textContent=o.text;
+   if(step.grade){btn.disabled=true;if(o.right)btn.classList.add('correct');else if(i===step.choice)btn.classList.add('wrong')}
+   btn.addEventListener('click',()=>answerOption(i));box.append(btn)});}
  $('examDraft').value=step.draft||'';$('examDraft').disabled=Boolean(step.grade||step.revealed||requestPending);
- $('examCheckAI').hidden=Boolean(step.grade||step.revealed);
+ $('examCheckAI').hidden=Boolean(step.grade||step.revealed)||mcq;
  $('examCheckAI').disabled=requestPending||Boolean(step.revealed);
  $('examCheckAI').textContent=requestPending?'Γίνεται αξιολόγηση…':'Υποβολή αξιολόγησης';
- $('examReveal').hidden=Boolean(step.revealed)||Boolean(step.grade);$('examReveal').disabled=requestPending;
- $('examReference').hidden=!step.revealed&&!step.grade;
+ $('examReveal').hidden=Boolean(step.revealed)||Boolean(step.grade)||mcq;$('examReveal').disabled=requestPending;
+ $('examReference').hidden=!step.revealed&&!step.grade;$('examReference').querySelector('strong').hidden=$('examReferenceText').hidden=mcq;
  $('examReferenceText').textContent=q.answer;
  $('examSourceLink').href=q.href;
  $('examManual').hidden=true;
@@ -166,6 +196,7 @@ function bind(){
  $('examCourse').addEventListener('change',updateSetup);
  $('examCount').addEventListener('change',updateSetup);
  $('examMode').addEventListener('change',updateSetup);
+ $('examType').addEventListener('change',updateSetup);
  $('examStart').addEventListener('click',start);
  $('examResume').addEventListener('click',()=>{if(!validSession()){state.active=null;save();updateSetup();return}openView('examLive');renderQuestion()});
  $('examLeave').addEventListener('click',()=>{if(requestPending)return;save();updateSetup();openView('examSetup')});
