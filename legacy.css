@@ -649,3 +649,18 @@ html.b-legacy.b-legacy.b-legacy body main :is(.btn,.read-button,.exam-option,.se
 html.b-legacy.b-legacy.b-legacy body main :is(.btn,.read-button):hover:not(:disabled){filter:brightness(1.06)}
 /* answer options keep their soft green/red after checking */
 html.b-legacy.b-legacy.b-legacy body main :is(.exam-option,.seminar-mcq-option,.supp-options>*):is(.correct,.wrong,.is-correct,.is-incorrect){background-image:none!important}
+/* SAEK test results: neutral figures; one row per question that opens its details */
+html.b-legacy main :is(#_,.saek-exams-stats) > *{background:var(--surface)!important;border:0!important;color:var(--ink)!important}
+html.b-legacy main :is(#_,#examWeakChapters) a{background:var(--surface)!important;border:0!important;color:var(--link)!important}
+html.b-legacy main .exam-review{display:grid;gap:8px;margin:8px 0 24px}
+html.b-legacy main .exam-review-item{border:1px solid var(--line);border-radius:12px;background:var(--raise);overflow:hidden}
+html.b-legacy main .exam-review-item>summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;cursor:pointer;list-style:none}
+html.b-legacy main .exam-review-item>summary::-webkit-details-marker{display:none}
+html.b-legacy main .exam-review-q{flex:1;min-width:0;color:var(--ink)}
+html.b-legacy main .exam-review-v{flex:none;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:13px;font-weight:600}
+html.b-legacy main .is-correct .exam-review-v{background:var(--ok);color:var(--ok-ink)}
+html.b-legacy main .is-partial .exam-review-v{background:var(--hl-sos);color:var(--hl-sos-ink)}
+html.b-legacy main .is-incorrect .exam-review-v{background:var(--bad);color:var(--bad-ink)}
+html.b-legacy main .exam-review-body{padding:0 16px 16px;display:grid;gap:8px}
+html.b-legacy main .exam-review-body p{margin:0;color:var(--ink)}
+html.b-legacy main .exam-review-body a{color:var(--link)!important}
