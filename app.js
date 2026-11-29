@@ -468,3 +468,45 @@ window.addEventListener('ekab:cloud-applied',()=>{state=saved();updateMetrics();
  for(const id of Object.keys(H)){const s=document.getElementById(id);if(!s)continue;const p=document.createElement('p');p.className='b-opt-help';p.setAttribute('aria-live','polite');s.after(p);
   const upd=()=>{p.textContent=H[id][s.value]||(id==='topic'?'Μόνο ερωτήσεις αυτής της θεματικής.':'')};s.addEventListener('change',()=>{upd();if(typeof updateMatches==='function')updateMatches()});upd()}
 })();
+
+// Practice test (section=practice): written answers are graded together at the end ("Ολοκλήρωση και αξιολόγηση"),
+// one request for the whole run; if every free AI is busy or the student is not signed in, they wait in the
+// device queue and are graded automatically later. The per-question AI button is not shown in this mode.
+(function(){
+ const route=new URLSearchParams(location.search);if(route.get('section')!=='practice'||route.get('mode')!=='exam')return;
+ const finish=$('#eoppepFinish'),note=$('#eoppepFinishNote'),ai=window.EkabAIGrade;
+ if(!finish)return;finish.hidden=false;const single=$('#eoppepGradeAI');if(single)single.hidden=true;
+ const style=document.createElement('style');style.textContent='#eoppepGradeAI{display:none!important}';document.head.append(style);
+ const apply=(id,verdict)=>{const q=bank.find(x=>x.id===id);if(!q)return;const s=st(q);scheduler.record(s,verdict==='correct'?'correct':verdict==='partial'?'assisted':'incorrect');lockedThisRun.add(id)};
+ const pending=()=>bank.filter(q=>!q.supplementary&&q.answerStatus==='reviewed_educational'&&!lockedThisRun.has(q.id)&&typeof st(q).draft==='string'&&st(q).draft.trim().length>=3&&pool.includes(q));
+ async function grade(items){
+  const out=[];for(let i=0;i<items.length;i+=12)out.push(...await ai.evaluateBatch(items.slice(i,i+12)));return out;
+ }
+ finish.onclick=async()=>{
+  if(!ai?.evaluateBatch||gradingPending)return;
+  const todo=pending();
+  if(!todo.length){note.textContent='Δεν υπάρχουν γραπτές απαντήσεις για αξιολόγηση σε αυτή την εξάσκηση.';return}
+  const items=todo.map(q=>({section:'eoppep',questionId:q.id,answer:st(q).draft.trim()}));
+  gradingPending=true;finish.disabled=true;finish.textContent='Αξιολόγηση '+items.length+' απαντήσεων…';
+  try{
+   const results=await grade(items);let ok=0,correct=0;const busy=[];
+   results.forEach((r,i)=>{if(r&&r.ok&&['correct','partial','incorrect'].includes(r.verdict)){apply(items[i].questionId,r.verdict);gradedFeedback.set(items[i].questionId,r);ok++;if(r.verdict==='correct')correct++}else if(r&&r.code==='all_ai_limits')busy.push(items[i])});
+   save();updateMetrics();
+   if(busy.length)ai.queue.add({id:'eoppep-'+Date.now(),section:'eoppep',items:busy});
+   note.textContent='Αξιολογήθηκαν '+ok+' απαντήσεις · σωστές '+correct+'.'+(busy.length?' Οι '+busy.length+' περιμένουν: θα αξιολογηθούν αυτόματα μόλις ελευθερωθεί η υπηρεσία.':'')+' Η αξιολόγηση κάθε ερώτησης φαίνεται όταν την ξανανοίξεις.';
+  }catch(err){
+   ai.queue.add({id:'eoppep-'+Date.now(),section:'eoppep',items});
+   note.textContent=(err.message==='login'?'Συνδέσου στον λογαριασμό σου: ':'')+'Οι '+items.length+' απαντήσεις περιμένουν και θα αξιολογηθούν αυτόματα αργότερα.';
+  }finally{gradingPending=false;finish.disabled=false;finish.textContent='Ολοκλήρωση και αξιολόγηση'}
+ };
+ async function drain(){
+  if(!ai?.queue)return;
+  for(const job of ai.queue.all().filter(j=>j.section==='eoppep')){
+   try{const results=await ai.evaluateBatch(job.items);let all=true;
+    results.forEach((r,i)=>{if(r&&r.ok&&['correct','partial','incorrect'].includes(r.verdict))apply(job.items[i].questionId,r.verdict);else all=false});
+    save();updateMetrics();if(all)ai.queue.remove(job.id);
+   }catch{break}
+  }
+ }
+ setTimeout(drain,2500);addEventListener('online',drain);
+})();
