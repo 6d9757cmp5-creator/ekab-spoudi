@@ -8,6 +8,7 @@ import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
 import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety-contrast-guard.mjs';
+import { keyPoints, decideVerdict, cacheKey } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
 const attempts=new Map();
 const MAX_USER_CHARS=3500;
@@ -25,7 +26,8 @@ const schema={
   safetyNote:{type:'string'},
   modelAnswer:{type:'string'},
   example:{type:'string'},
-  takeaway:{type:'string'}
+  takeaway:{type:'string'},
+  points:{type:'array',items:{type:'object',properties:{point:{type:'integer'},status:{type:'string',enum:['present','missing','wrong']}},required:['point','status']}}
  },
  required:['verdict','explanation','correctPoints','missingPoints','criticalError','safetyNote']
 };
@@ -172,7 +174,9 @@ async function gradeAnswer(question,answer,env){
  const providers=[...(env.AI?[{id:'cloudflare_binding',model:'@cf/google/gemma-4-26b-a4b-it'},
   {id:'cloudflare_binding',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'}]:[]),...freeProviders(env)];
  const system=(question.clinicalScenario?scenarioSys:sys)+'\n'+SEMANTIC_GRADING_POLICY+'\nΕπέστρεψε αποκλειστικά JSON που τηρεί αυτό το schema: '+JSON.stringify(schema);
- const messages=[{role:'system',content:system},{role:'user',content:JSON.stringify({section:question.kind,question:question.question,reference:question.reference,case:question.context,essentialCriteria:question.criteria||null,studentAnswer:answer})}];
+ const points=keyPoints(question.reference,question.criteria);
+ const pointRule='\nΚΡΙΤΗΡΙΑ: στο πεδίο points γράψε για ΚΑΘΕ αριθμημένο keyPoint αν η απάντηση του μαθητή το καλύπτει με το νόημά του (present), το παραλείπει (missing) ή το αντικρούει (wrong). Το verdict υπολογίζεται από αυτά με σταθερό κανόνα, οπότε κρίνε κάθε σημείο ανεξάρτητα και με τον ίδιο τρόπο για όλους.';
+ const messages=[{role:'system',content:system+pointRule},{role:'user',content:JSON.stringify({keyPoints:points.map((p,i)=>({point:i+1,text:p})),section:question.kind,question:question.question,reference:question.reference,case:question.context,essentialCriteria:question.criteria||null,studentAnswer:answer})}];
  // Isolated per authenticated user; cache never contains the original student text.
  // This is a bounded, short-lived per-process cache, not a durable cross-instance guarantee.
  let failure='free_unavailable';
@@ -184,7 +188,9 @@ async function gradeAnswer(question,answer,env){
        chat_template_kwargs:{enable_thinking:false}})
     : await requestFreeGrade(provider,messages);
    const content=raw?.choices?.[0]?.message?.content??raw?.response??raw;
-   const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(typeof content==='string'?JSON.parse(content):content))));
+   const parsed=typeof content==='string'?JSON.parse(content):content;
+   if(parsed&&typeof parsed==='object')parsed.verdict=decideVerdict(parsed.points,points.length,parsed.criticalError===true,parsed.verdict);
+   const graded=validateGrade(guardHighRiskFullCredit(question,answer,protectCompleteness(question,answer,cautiouslyCheckGrade(parsed))));
    // ERC 2025 BLS does not make a pulse check mandatory for this lay-rescuer reference.
    if(question.kind==='Ανεπίσημη άσκηση BLS/AED'&&!/σφυγμ|παλμ/i.test(question.reference+' '+question.context)&&
     /σφυγμ|παλμ/i.test(graded.missingPoints.join(' ')+' '+graded.explanation))throw new Error('unsupported_bls_pulse_requirement');
@@ -202,6 +208,19 @@ async function gradeAnswer(question,answer,env){
  throw new Error(failure);
 }
 
+// Shared memory of results (Workers KV): the same answer to the same question gets the same grade for
+// everyone, without another model call. Only the grade is stored, keyed by a hash (no student text).
+async function gradeCached(input,env){
+ const ref=await findReference(input);
+ const id=input.questionId||((input.courseId||'')+':'+(input.caseIndex??input.questionIndex??''));
+ const key=await cacheKey(input.section,id,input.answer);
+ // Workers KV (env.GRADES) is shared by every request and works on workers.dev; the Cache API does not.
+ const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
+ if(kv){try{const hit=await kv.get(key,'json');if(hit)return {...hit,cached:true}}catch{}}
+ const result=await gradeAnswer(ref,input.answer.trim(),env);
+ if(kv&&result.verdict!=='uncertain'){try{await kv.put(key,JSON.stringify(result),{expirationTtl:60*60*24*180})}catch{}}
+ return result;
+}
 const ALLOWED_ORIGIN='https://6d9757cmp5-creator.github.io';
 function reply(body,status=200,origin=''){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'};
@@ -240,8 +259,21 @@ export default {async fetch(request,env){
   return reply({error:'Γράψε απάντηση 3–3500 χαρακτήρων'},400,origin);
  if(limited(user))return reply({error:STUDENT_LIMIT_MESSAGE,code:'student_ai_limit'},429,origin);
  try{
-  const ref=await findReference(input);
-  const result=await gradeAnswer(ref,input.answer.trim(),env);
+  // A whole test is graded in one request (batch); each answer is looked up in the shared result memory first.
+  if(Array.isArray(input.batch)){
+   const items=input.batch.slice(0,12),results=[];
+   for(const item of items){
+    try{
+     if(!item||typeof item.answer!=='string'||item.answer.trim().length<3||item.answer.length>MAX_USER_CHARS)throw new Error('Μη έγκυρη απάντηση');
+     results.push({ok:true,...await gradeCached(item,env)});
+    }catch(e){
+     if(e.message==='all_ai_limits'){results.push({ok:false,code:'all_ai_limits'});for(let k=results.length;k<items.length;k++)results.push({ok:false,code:'all_ai_limits'});break}
+     results.push({ok:false,error:/Μη έγκυρ|Άγνωστη|Δεν βρέθηκε|δεν είναι διαθέσιμο/i.test(e.message)?e.message:'Η αξιολόγηση δεν ολοκληρώθηκε'});
+    }
+   }
+   return reply({results,educational:true},200,origin);
+  }
+  const result=await gradeCached(input,env);
   return reply({...result,educational:true},200,origin);
  }catch(err){
   if(/Μη έγκυρ|Άγνωστη|Δεν βρέθηκε|δεν είναι διαθέσιμο για αυτόματη/i.test(err.message))return reply({error:err.message},400,origin);

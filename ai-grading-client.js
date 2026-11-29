@@ -145,6 +145,31 @@ function render(container,result){
  caveat.textContent='Εκπαιδευτική αξιολόγηση, όχι επίσημη βαθμολογία ή πιστοποίηση.';
  container.append(caveat);
 }
-window.EkabAIGrade=Object.freeze({available,evaluate,render,labels});
+// A whole test in one request (end of test). Returns one result per item ({ok,verdict…} or {ok:false,code});
+// when every free AI is busy or the student is offline, the caller keeps the answers in the queue below.
+async function evaluateBatch(items){
+ if(!available())throw new Error('unavailable');
+ if(navigator.onLine===false)throw new Error('offline');
+ const workerUrl=window.EkabAIConfig.workerUrl;if(!workerUrl)throw new Error('unavailable');
+ let client;try{({client}=await import('./appwrite-client.js'));}catch{throw new Error('unavailable');}
+ let jwt;try{const {Account}=await import('./vendor/appwrite-29.1.0/account.js');jwt=(await new Account(client).createJWT()).jwt;}
+ catch{throw new Error('login');}
+ const batch=items.map(x=>({...x,answer:String(x.answer||'').trim()}));
+ let response;try{response=await fetch(workerUrl,{method:'POST',headers:{'Content-Type':'application/json','X-Appwrite-JWT':jwt},body:JSON.stringify({batch}),cache:'no-store'});}
+ catch{throw new Error('offline');}
+ const data=await response.json().catch(()=>({}));
+ if(response.status===401||response.status===403)throw new Error('login');
+ if(response.status===429||data.code==='student_ai_limit'||data.code==='all_ai_limits')throw new Error('busy');
+ if(!response.ok||!Array.isArray(data.results))throw new Error('failed');
+ return Promise.all(data.results.map((r,i)=>r&&r.ok?withSource(batch[i],{...r,studentAnswer:batch[i].answer}):r));
+}
+// Queue of answers waiting for grading (kept on this device until an AI is free).
+const QUEUE='ekab.ai.queue.v1';
+const queue={
+ all(){try{const q=JSON.parse(localStorage.getItem(QUEUE)||'[]');return Array.isArray(q)?q:[]}catch{return[]}},
+ add(job){const q=queue.all().filter(x=>x.id!==job.id);q.push({...job,queuedAt:Date.now()});try{localStorage.setItem(QUEUE,JSON.stringify(q.slice(-20)))}catch{}},
+ remove(id){try{localStorage.setItem(QUEUE,JSON.stringify(queue.all().filter(x=>x.id!==id)))}catch{}}
+};
+window.EkabAIGrade=Object.freeze({available,evaluate,evaluateBatch,queue,render,labels});
 })();
 

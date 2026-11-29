@@ -232,8 +232,8 @@ test('all optional written assessment surfaces invoke the same safe client',()=>
  const oral=readFileSync(new URL('../../mentor-oral.html',import.meta.url),'utf8');
  const script=readFileSync(new URL('../../old_type_written.js',import.meta.url),'utf8');
  const oralScript=readFileSync(new URL('../../mentor/app/oral.js',import.meta.url),'utf8');
- assert.match(html,/ai-grading-client\.js/);assert.match(html,/id="ai-grade"/);
- assert.match(oral,/ai-grading-client\.js/);assert.match(oral,/id="oral-grade-ai"/);
+ // The two old pages now forward to the unified EOPPEP test (written topics are B133–B143 of the 314).
+ assert.match(html,/theory\.html\?mode=exam/);assert.match(oral,/practice\.html\?type=eoppep/);
  assert.match(script,/section:'old_written'/);assert.match(oralScript,/section:'mentor_oral'/);
  assert.match(oralScript,/examBox\.checked/);
 });
@@ -322,4 +322,17 @@ test('nasal completeness guard never suppresses a model-reported critical clinic
  const result=protectCompleteness({id:'EOP-A-001'},'Η μυτη καθαριζει ζεσταινει και υγραινει',original);
  assert.equal(result,original);
  assert.equal(result.criticalError,true);
+});
+
+test('one grading rule for every model: verdict from key points, same answer same key',async()=>{
+ const {keyPoints,decideVerdict,normaliseAnswer}=await import('./consistent-grading.mjs');
+ assert.deepEqual(keyPoints('Α είναι το πρώτο σημείο. Β είναι το δεύτερο σημείο.'),['Α είναι το πρώτο σημείο.','Β είναι το δεύτερο σημείο.']);
+ const all=[{point:1,status:'present'},{point:2,status:'present'}];
+ assert.equal(decideVerdict(all,2,false,'partial'),'correct');
+ assert.equal(decideVerdict(all,2,true,'correct'),'incorrect');
+ assert.equal(decideVerdict([{point:1,status:'present'},{point:2,status:'missing'}],2,false,'correct'),'partial');
+ assert.equal(decideVerdict([{point:1,status:'wrong'},{point:2,status:'missing'}],2,false,'partial'),'incorrect');
+ assert.equal(decideVerdict([{point:1,status:'present'}],2,false,'partial'),'partial');
+ assert.equal(decideVerdict(all,2,false,'uncertain'),'uncertain');
+ assert.equal(normaliseAnswer('Η Κερκίδα, και η ωλένη!'),normaliseAnswer('η κερκιδα και  η ωλενη'));
 });
