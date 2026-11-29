@@ -12,18 +12,21 @@ const lab=id=>JSON.parse(readFileSync(new URL(`./labs/${id}.json`,import.meta.ur
 const engine=process.argv[3]==='webkit'?webkit:chromium;
 const browser=await engine.launch(engine===chromium?{args:['--autoplay-policy=no-user-gesture-required']}:{});
 
+// The phone layout has a floating tab bar at the bottom: bring each control to the middle of the screen first,
+// as a finger would, so headless WebKit on Linux never presses the bar instead of the control.
+const centre=async loc=>{await loc.evaluate(el=>el.scrollIntoView({block:'center'}));return loc};
 async function answer(sec,e){
  switch(e.type){
   case 'label':for(const [n,v] of Object.entries(e.answers))await sec.locator(`select[data-key="${n}"]`).selectOption(v);break;
   case 'identify':for(const [i,it] of e.items.entries())await sec.locator(`select[data-item="${i}"]`).selectOption(it.answer);break;
   case 'classify':for(const [i,it] of e.items.entries())await sec.locator(`select[data-item="${i}"]`).selectOption(it.answer);break;
-  case 'truefalse':for(const [i,it] of e.items.entries())await sec.locator(`input[name="${e.id}-${i}"][value="${it.answer}"]`).check();break;
+  case 'truefalse':for(const [i,it] of e.items.entries())await (await centre(sec.locator(`input[name="${e.id}-${i}"][value="${it.answer}"]`))).check();break;
   case 'numbers':for(const f of e.fields)await sec.locator(`input[data-field="${f.id}"]`).fill(String(f.answer));break;
-  case 'locate':for(const [i,it] of e.items.entries()){await sec.locator('.sl-locate-item').nth(i).click();await sec.locator(`.sl-point[data-point="${it.answer}"]`).click();}break;
+  case 'locate':for(const [i,it] of e.items.entries()){await (await centre(sec.locator('.sl-locate-item').nth(i))).click();await (await centre(sec.locator(`.sl-point[data-point="${it.answer}"]`))).click();}break;
   case 'order':
    for(const [i,s] of e.steps.entries()){
     for(;;){const ids=await sec.locator('.sl-order li').evaluateAll(l=>l.map(x=>x.dataset.id));const at=ids.indexOf(s.id);if(at<=i)break;
-     await sec.locator(`.sl-order li[data-id="${s.id}"] .sl-move`).first().click();}
+     await (await centre(sec.locator(`.sl-order li[data-id="${s.id}"] .sl-move`).first())).click();}
    }
  }
 }
@@ -48,6 +51,10 @@ try{
    for(const t of L.topics){
     await page.goto(`${base}/mentor-${id}.html?topic=${t.id}`,{waitUntil:'load',timeout:45000});
     await page.waitForSelector('body[data-ready]',{state:'attached',timeout:30000});
+    // The app shell keeps the page hidden until its styles are in; act only on the visible page.
+    await page.waitForFunction(()=>getComputedStyle(document.body).visibility!=='hidden',null,{timeout:15000});
+    // The app shell keeps the page hidden until its styles are in; act only on the visible page.
+    await page.waitForFunction(()=>getComputedStyle(document.body).visibility!=='hidden',null,{timeout:15000});
     assert.equal(await page.locator('#sl-title').textContent(),t.title);
     assert.equal(await page.locator('#sl-topic-nav button').count(),L.topics.length);
     for(const e of t.exercises){
