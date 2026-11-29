@@ -245,7 +245,17 @@ function lessonReader(){
   let g=body.querySelector(':scope>.b-group');if(!g){g=document.createElement('div');g.className='b-group';body.append(g)}
   for(const sel of ['.saek-anatomy-jump','.lesson-more','.knowledge-check','.atlas-chapter-practice','.compact-sources'])
    for(const d of body.querySelectorAll(sel))if(d.parentElement!==g)g.append(d);
+  // one row per kind: the two explanation notes become one "Περισσότερη εξήγηση", the two recall exercises one "Αυτοέλεγχος"
+  const merge=(sel,title)=>{const rows=[...g.querySelectorAll(':scope>'+sel)].filter(d=>d.tagName==='DETAILS');if(rows.length<1)return;
+   const first=rows[0],sum=first.querySelector(':scope>summary');if(sum&&!sum.dataset.bTitled){sum.dataset.bTitled='1';sum.textContent=title}
+   for(const r of rows.slice(1)){for(const c of [...r.children])if(c.tagName!=='SUMMARY')first.append(c);r.remove()}};
+  merge('.lesson-more','Περισσότερη εξήγηση');
+  const kc=g.querySelector(':scope>.knowledge-check'),pr=g.querySelector(':scope>.atlas-chapter-practice');
+  if(kc&&pr&&pr.tagName==='DETAILS'&&kc.tagName==='DETAILS'){for(const c of [...pr.children])if(c.tagName!=='SUMMARY')kc.append(c);pr.remove()}
+  if(kc){const s=kc.querySelector(':scope>summary');if(s&&!s.dataset.bTitled){s.dataset.bTitled='1';s.textContent='Αυτοέλεγχος'}}
+  else if(pr){const s=pr.querySelector(':scope>summary');if(s&&!s.dataset.bTitled){s.dataset.bTitled='1';s.textContent='Αυτοέλεγχος'}}
   g.hidden=!g.children.length;
+  drugLinks(f,body,g);
   // ECG practice links come right after the text, before the grouped extras (not under the buttons)
   for(const e of f.querySelectorAll('.ecg-lesson-links'))if(e.nextElementSibling!==g)body.insertBefore(e,g);
  };
@@ -429,4 +439,28 @@ function pagedReading(){
  };
  const t=setInterval(()=>{setup();if(document.querySelector('.b-sem-head')||relPath()!=='seminar-prep.html')clearInterval(t)},300);
  setTimeout(()=>clearInterval(t),15000);
+}
+
+/* Drugs named in a chapter: a small card with one button per drug that opens its card in Φαρμακολογία
+   (farmaka.html#drug-N). The catalogue is the pharmacology page's own data. */
+let pharma=null;
+const loadPharma=()=>window.EKAB_PHARMA?Promise.resolve(window.EKAB_PHARMA):pharma||=new Promise(ok=>{const n=document.createElement('script');n.src=at('tools/pharmacology/farmaka-catalog.js');n.onload=()=>ok(window.EKAB_PHARMA);n.onerror=()=>ok(null);document.head.append(n)});
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function drugLinks(f,body,g){
+ if(f.dataset.bDrugs)return;f.dataset.bDrugs='1';
+ // only lessons about patient care (anatomy/physiology mention oxygen or glucagon as body chemistry, not as drugs)
+ if(!/^saek-course-(05|10|12|14|16|17|18|19|20)\.html$/.test(relPath()))return;
+ loadPharma().then(P=>{
+  if(!P?.medicines)return;
+  const text=plain(body.textContent||'').replace(/[^a-zα-ω0-9]+/g,' ');const seen=new Map();
+  for(const m of P.medicines){
+   const base=String(m.name).split(' — ')[0].trim(),key=plain(base);if(seen.has(key))continue;
+   const stem=key.length>7?key.slice(0,key.length-2):key;
+   if(stem.length>=4&&(' '+text).includes(' '+stem))seen.set(key,[m.id,base]);
+  }
+  if(!seen.size)return;
+  const box=document.createElement('aside');box.className='b-drugs';
+  box.innerHTML='<p class="b-drugs-title">Φάρμακα στο κεφάλαιο</p><div>'+[...seen.values()].slice(0,6).map(([id,base])=>`<a href="${at('farmaka.html')}#drug-${id}">${base}</a>`).join('')+'</div>';
+  body.insertBefore(box,g);
+ });
 }

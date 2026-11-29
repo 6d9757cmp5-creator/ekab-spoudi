@@ -139,7 +139,7 @@
     if (!m) return;
     var card = document.getElementById('drug-' + m[1]);
     if (!card) { byId('drugSearch').value = ''; byId('categoryFilter').value = 'all'; byId('scopeFilter').value = 'all'; render(); card = document.getElementById('drug-' + m[1]); }
-    if (card) { card.open = true; card.scrollIntoView({ block: 'start' }); }
+    if (card) { card.open = true; card.scrollIntoView({ block: 'start' }); setTimeout(function () { card.scrollIntoView({ block: 'start' }); }, 500); }
   }
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
