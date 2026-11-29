@@ -15,7 +15,6 @@
     ['saek-videos', 'saek-videos.html', 'Βίντεο ΣΑΕΚ'],
     ['saek-practice', 'saek-exams.html', 'Εξετάσεις ΣΑΕΚ'],
     ['eoppep-practice', 'theory.html?mode=exam&section=practice', 'Εξάσκηση ΕΟΠΠΕΠ'],
-    ['additional-practice', 'supplementary_practice.html', 'Πρόσθετες ασκήσεις'],
     ['practical', 'practical_exam.html', 'Πρακτικό ΕΟΠΠΕΠ'],
     ['study-map', 'study_map.html', 'Εγχειρίδιο ανά μάθημα'],
     ['skills', 'practice.html?type=skills', 'Εργαστήρια δεξιοτήτων'],

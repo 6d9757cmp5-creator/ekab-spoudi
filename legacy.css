@@ -629,3 +629,12 @@ html.b-legacy main :is(#_,.vs-readout) :is(small,span>small){color:#f2f2f7!impor
 /* seminar tests: show the seminar title above the test (the theory caption is hidden in practice mode) */
 html.b-legacy main.seminar-main:has(#seminarTheory[hidden]) :is(#_,.seminar-course-header){display:flex!important;margin:0 0 16px}
 html.b-legacy main.seminar-main #seminarCourseTitle{font-size:clamp(28px,3.4vw,34px)!important;font-weight:700!important}
+/* SAEK test: multiple-choice options and the help line under each setting */
+html.b-legacy main .exam-options{display:grid;gap:8px;margin:12px 0}
+html.b-legacy main :is(#_,.exam-option){display:block;width:100%;min-height:48px;padding:12px 16px!important;text-align:left;background:var(--raise)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--ink)!important;font:400 16px/1.4 inherit!important;cursor:pointer}
+html.b-legacy main :is(#_,.exam-option):hover:not(:disabled){border-color:var(--link)!important}
+html.b-legacy main :is(#_,.exam-option).correct{background:var(--ok)!important;border-color:var(--ok-ink)!important}
+html.b-legacy main :is(#_,.exam-option).wrong{background:var(--bad)!important;border-color:var(--bad-ink)!important}
+html.b-legacy main :is(#_,.exam-option):disabled{opacity:1!important;cursor:default}
+html.b-legacy main .b-opt-help{margin:6px 0 0!important;color:var(--muted)!important;font-size:13px!important;line-height:1.4}
+html.b-legacy main :is(#_,.saek-exam-reference){background:var(--surface)!important;border:0!important;color:var(--ink)!important}

@@ -152,7 +152,7 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
- if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-5',import.meta.url).href;n.defer=true;document.body.append(n)}
+ if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-6',import.meta.url).href;n.defer=true;document.body.append(n)}
 
  // Phone drawer
  const menu=top.querySelector('.b-menu'),phone=matchMedia('(max-width:720px)');
@@ -222,7 +222,7 @@ function features(){
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
  css('global-tools.css?v=27.1.129');css('quick-access.css?v=20261122-1');
  add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
- add('quick-access.js?v=20261129-5');    // pinned and rotating shortcuts in the side menu
+ add('quick-access.js?v=20261129-6');    // pinned and rotating shortcuts in the side menu
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read
@@ -482,7 +482,7 @@ function drugLinks(f,body,g){
 /* Page clean-up for older practice pages (rules 2–3): explanation texts go behind a small "ℹ" next to the title,
    warnings become one grey line at the end of the page, labels above titles and in-page back links go. */
 const CLEAN={
- 'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exam-topline p','#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
+ 'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exam-topline p'],hide:['#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
  'mentor-oral.html':{title:'.oral-head h1',info:['.oral-head>p'],foot:['.disclaimer'],hide:['.oral-head>span']},
  'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},

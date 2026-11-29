@@ -25,7 +25,8 @@
  <div><label for="examSemester">Εξάμηνο</label><select id="examSemester"><option value="all">Όλα τα εξάμηνα</option><option value="Α">Α΄ εξάμηνο</option><option value="Β">Β΄ εξάμηνο</option><option value="Γ">Γ΄ εξάμηνο</option><option value="Δ">Δ΄ εξάμηνο</option></select></div>
  <div><label for="examCourse">Μάθημα</label><select id="examCourse"><option value="all">Όλα τα μαθήματα</option></select></div>
  <div><label for="examCount">Ερωτήσεις</label><select id="examCount"><option value="10">10 ερωτήσεις</option><option value="20" selected>20 ερωτήσεις</option><option value="30">30 ερωτήσεις</option></select></div>
- <div><label for="examMode">Δυσκολία</label><select id="examMode" aria-describedby="examDifficultyHelp"><option value="adaptive" selected>Προσαρμοστική · Αυτόματα</option><option value="1">Βασική εξάσκηση</option><option value="2">Μεσαία εξάσκηση</option><option value="3">Προχωρημένη εξάσκηση</option></select><p class="saek-exam-note" id="examDifficultyHelp">Αυτόματα: προσαρμόζει τις επόμενες ερωτήσεις στις απαντήσεις σου.<br>Βασική: κυρίως βασικές ερωτήσεις.<br>Μεσαία: κυρίως μεσαίες ερωτήσεις.<br>Προχωρημένη: κυρίως πιο απαιτητικές ερωτήσεις.</p></div>
+ <div><label for="examType">Τύπος ερωτήσεων</label><select id="examType"><option value="mixed" selected>Μεικτό</option><option value="mcq">Πολλαπλής επιλογής</option><option value="written">Ανάπτυξης</option></select><p class="b-opt-help" id="examTypeHelp" aria-live="polite"></p></div>
+ <div><label for="examMode">Δυσκολία</label><select id="examMode" aria-describedby="examDifficultyHelp"><option value="adaptive" selected>Προσαρμοστική · Αυτόματα</option><option value="1">Βασική εξάσκηση</option><option value="2">Μεσαία εξάσκηση</option><option value="3">Προχωρημένη εξάσκηση</option></select><p class="b-opt-help" id="examModeHelp" aria-live="polite"></p><p class="saek-exam-note" id="examDifficultyHelp">Αυτόματα: προσαρμόζει τις επόμενες ερωτήσεις στις απαντήσεις σου.<br>Βασική: κυρίως βασικές ερωτήσεις.<br>Μεσαία: κυρίως μεσαίες ερωτήσεις.<br>Προχωρημένη: κυρίως πιο απαιτητικές ερωτήσεις.</p></div>
  </div>
  <p id="examPoolInfo" class="saek-exam-note" role="status">Φόρτωση τράπεζας ερωτήσεων…</p>
  <div class="saek-exam-actions"><button type="button" id="examStart" class="btn" disabled>Δημιουργία τυχαίας εξέτασης</button><button type="button" id="examResume" class="btn secondary" hidden>Συνέχεια προηγούμενης</button></div>
@@ -37,9 +38,11 @@
  <div class="saek-exam-progress" aria-hidden="true"><span id="examProgressBar"></span></div>
  <div class="saek-exam-topic"><span id="examScopeLabel"></span><span id="examDifficultyLabel"></span></div>
  <h3 id="examQuestion" class="saek-exam-question"></h3>
- <label for="examDraft">Η απάντησή σου</label><textarea id="examDraft" rows="5" maxlength="3500" placeholder="Γράψε με δικά σου λόγια τι γνωρίζεις…"></textarea>
+ <div id="examOptions" class="exam-options" role="group" aria-label="Επιλογές απάντησης" hidden></div>
+ <div id="examWritten"><label for="examDraft">Η απάντησή σου</label><textarea id="examDraft" rows="5" maxlength="3500" placeholder="Γράψε με δικά σου λόγια τι γνωρίζεις…"></textarea>
  <p class="saek-exam-note">Απάντησε πριν δεις τη λύση. Η αξιολόγηση εξετάζει το νόημα της απάντησης. Μετά την υποβολή δεν μπορείς να την αλλάξεις.</p>
  <div class="saek-exam-actions"><button type="button" id="examReveal" class="btn">Δες τη λύση και αξιολόγησε μόνος σου</button><button type="button" id="examCheckAI" class="btn secondary">Αξιολόγηση με AI · με λογαριασμό</button></div>
+ </div>
  <div id="examAIResult" class="ai-grading-result" role="status" aria-live="polite" hidden></div>
  <div id="examReference" class="saek-exam-reference" hidden><strong>Ενδεικτική απάντηση</strong><p id="examReferenceText"></p><a id="examSourceLink" href="saek.html">Άνοιγμα σχετικού κεφαλαίου</a></div>
  <div id="examManual" class="saek-exam-manual" hidden><p>Αξιολόγησε τί θυμόσουν πριν δεις τη λύση:</p><div class="saek-exam-actions"><button type="button" class="btn compact" id="examMarkCorrect">Το ήξερα σωστά</button><button type="button" class="btn compact secondary" id="examMarkPartial">Μερικώς σωστό</button><button type="button" class="btn compact secondary" id="examMarkWrong">Χρειάζομαι επανάληψη</button></div></div>
@@ -57,7 +60,7 @@
 <footer>ΕΚΑΒ Σπουδή · Εξετάσεις ΣΑΕΚ · Ανεξάρτητο εκπαιδευτικό βοήθημα · Η πρόοδος αυτής της ενότητας αποθηκεύεται στην παρούσα συσκευή και δεν συγχρονίζεται αυτόματα.</footer>
 </main>
 <script src="ai-grading-config.js"></script><script src="ai-grading-client.js?v=27.1.176"></script>
-<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=level-sample-20261117"></script>
+<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=types-20261129c"></script>
 <script src="updates.js" defer></script>
 <script type="module" src="tools/atla-ai/nih3d-learning-surface.mjs"></script>
 <script type="module" src="study-addons.mjs"></script></body></html>
