@@ -806,3 +806,16 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 .b-info{width:28px!important;height:28px!important;background:none!important;color:var(--link)!important;display:inline-grid!important;place-items:center}
 .b-info svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .b-info:hover{background:var(--accent-soft)!important}
+
+/* ---- Liquid Glass buttons (every step): a light sheen on top, a bright upper edge, a soft lower shade;
+   secondary buttons are translucent glass over what is behind them, primary ones are blue glass. ---------- */
+:root{--lg-sheen:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 52%,rgba(255,255,255,0));--lg-btn:rgba(255,255,255,.62);--lg-btn-edge:rgba(255,255,255,.9);--lg-btn-line:rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg-sheen:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 52%,rgba(255,255,255,0));--lg-btn:rgba(120,120,128,.26);--lg-btn-edge:rgba(255,255,255,.22);--lg-btn-line:rgba(255,255,255,.1)}}
+:root[data-theme="dark"]{--lg-sheen:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 52%,rgba(255,255,255,0));--lg-btn:rgba(120,120,128,.26);--lg-btn-edge:rgba(255,255,255,.22);--lg-btn-line:rgba(255,255,255,.1)}
+.b-btn,.b-intro,.b-sem-topics,.ekab-quick-close,.ws-head .b-btn,.b-mat a .b-mat-ic,.b-seg button[aria-selected="true"]{background-image:var(--lg-sheen)!important;box-shadow:inset 0 1px 0 var(--lg-btn-edge),inset 0 -1px 1px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.08)!important}
+.b-btn:not(.ghost),.ekab-quick-close{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 1px rgba(0,0,0,.18),0 4px 14px rgba(0,113,227,.32)!important}
+.b-btn.ghost,.b-intro,.b-sem-topics{background-color:var(--lg-btn)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--lg-btn-line)!important}
+.b-btn,.b-intro,.b-sem-topics{transition:transform .15s ease-out,box-shadow .2s ease-out,filter .2s}
+.b-btn:hover,.b-intro:hover{filter:brightness(1.06)}
+.b-btn:active,.b-intro:active,.b-sem-topics:active{transform:scale(.97)}
+.b-mat .b-mat-3d>span:last-child{color:var(--ink)!important;opacity:.78}
