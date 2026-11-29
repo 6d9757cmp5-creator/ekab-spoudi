@@ -452,15 +452,23 @@ function drugLinks(f,body,g){
  if(!/^saek-course-(05|10|12|14|16|17|18|19|20)\.html$/.test(relPath()))return;
  loadPharma().then(P=>{
   if(!P?.medicines)return;
-  const text=plain(body.textContent||'').replace(/[^a-zα-ω0-9]+/g,' ');const seen=new Map();
-  for(const m of P.medicines){
-   const base=String(m.name).split(' — ')[0].trim(),key=plain(base);if(seen.has(key))continue;
-   const stem=key.length>7?key.slice(0,key.length-2):key;
-   if(stem.length>=4&&(' '+text).includes(' '+stem))seen.set(key,[m.id,base]);
+  const text=' '+plain(body.textContent||'').replace(/[^a-zα-ω0-9]+/g,' ');const has=w=>text.includes(' '+w);
+  const stemOf=w=>w.length>7?w.slice(0,w.length-2):w.length>5?w.slice(0,6):w;
+  // group the cards by drug: one drug can have several cards for different situations (e.g. adrenaline:
+  // cardiac arrest / anaphylaxis); the chapter's own words decide which one opens, never just the first card
+  const groups=new Map();for(const m of P.medicines){const [base,ctx='']=String(m.name).split(' — ');const k=plain(base.trim());if(!groups.has(k))groups.set(k,{base:base.trim(),cards:[]});groups.get(k).cards.push({id:m.id,ctx:ctx.trim()})}
+  const out=[];
+  for(const [k,{base,cards}] of groups){
+   const st=stemOf(k);if(st.length<4||!has(st))continue;
+   if(cards.length===1){out.push([cards[0].id,base]);continue}
+   const scored=cards.map(c=>({...c,score:plain(c.ctx).split(/[^a-zα-ω]+/).filter(w=>w.length>4).reduce((n,w)=>n+(has(stemOf(w))?1:0),0)}));
+   const best=Math.max(...scored.map(c=>c.score));
+   for(const c of scored.filter(c=>best===0||c.score===best))out.push([c.id,base+' · '+c.ctx]);
   }
+  const seen=new Map(out.map(x=>[x[0],x]));
   if(!seen.size)return;
   const box=document.createElement('aside');box.className='b-drugs';
-  box.innerHTML='<p class="b-drugs-title">Φάρμακα στο κεφάλαιο</p><div>'+[...seen.values()].slice(0,6).map(([id,base])=>`<a href="${at('farmaka.html')}#drug-${id}">${base}</a>`).join('')+'</div>';
+  box.innerHTML='<p class="b-drugs-title">Φάρμακα στο κεφάλαιο</p><div>'+[...seen.values()].slice(0,6).map(([id,label])=>`<a href="${at('farmaka.html')}#drug-${id}">${label}</a>`).join('')+'</div>';
   body.insertBefore(box,g);
  });
 }
