@@ -752,3 +752,26 @@ html body dialog.b-viewer .ekab-video-controls{display:none!important}
 .b-top .radio-launch>svg circle{fill:var(--ink)}
 .b-top .radio-launch::before{position:absolute!important;top:6px!important;right:6px!important;left:auto!important;margin:0!important;width:7px!important;height:7px!important}
 .radio-panel{top:calc(var(--top) + 8px)!important;bottom:auto!important;right:12px!important}
+
+/* ---- Sheets and dialogs (widgets, quick access, account): one look — card surface, glass header,
+   blue "Τέλος", grouped rows; nothing green from the old theme. --------------------------------------- */
+.ws-head{background:var(--lg-bg)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+dialog:is(.b-sheet,.ekab-quick-dialog,#accountDialog,.account-dialog-host)::backdrop{background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc(100vw - 32px));max-height:min(720px,calc(100dvh - 48px));padding:0 0 16px!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--raise)!important;color:var(--ink)!important;box-shadow:0 20px 60px rgba(0,0,0,.25)!important;overflow:auto}
+.ekab-quick-dialog .ekab-quick-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line);background:var(--lg-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.ekab-quick-dialog h2{display:flex;align-items:center;gap:8px;margin:0!important;font-size:17px!important;color:var(--ink)!important}
+.ekab-quick-dialog .ekab-quick-close{min-height:36px;padding:0 16px;border:0!important;border-radius:999px!important;background:var(--accent)!important;color:#fff!important;font:600 15px/1 inherit;cursor:pointer}
+.ekab-quick-dialog>p,html[data-theme="dark"] .ekab-quick-dialog p{margin:12px 20px 4px!important;color:var(--muted)!important;font-size:14px}
+.ekab-quick-dialog h3{margin:16px 20px 8px!important;font-size:13px!important;font-weight:600;color:var(--muted)!important;text-transform:none!important;letter-spacing:0!important}
+.ekab-quick-dialog :is(.ekab-quick-current,.ekab-quick-choices){margin:0 12px!important;border-radius:var(--radius-in);background:var(--surface)!important;overflow:hidden;border:0!important}
+.ekab-quick-dialog :is(.ekab-quick-current .ekab-quick-link,html[data-theme="dark"] .ekab-quick-current .ekab-quick-link,.ekab-quick-choices label){display:flex!important;align-items:center;gap:12px;min-height:48px;margin:0!important;padding:0 14px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;font-weight:400!important}
+.ekab-quick-dialog :is(.ekab-quick-current>:first-child,.ekab-quick-choices>:first-child){border-top:0!important}
+.ekab-quick-dialog .ekab-quick-choices input{accent-color:var(--accent);width:20px;height:20px}
+/* ℹ button and its small window */
+.b-info{width:24px;height:24px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--accent-soft);color:var(--link);font:600 13px/1 inherit;cursor:pointer;vertical-align:middle}
+.b-tip{max-width:min(320px,calc(100vw - 32px));margin:auto;padding:14px 16px;border:1px solid var(--lg-line);border-radius:14px;background:var(--lg-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--ink);box-shadow:inset 0 1px 0 var(--lg-edge),var(--lg-shadow);font-size:14px;line-height:1.45}
+.b-tip ul{margin:0;padding-left:18px}.b-tip li+li{margin-top:6px}
+/* account dialog: neutral rows, one blue action */
+.account-dialog .account-local-note{color:var(--muted)!important;font-size:14px!important;background:none!important;border:0!important;padding:0!important}
+/* search open on phones: only the search field and Ακύρωση */
+.b-top.b-searching .radio-launch{display:none!important}
