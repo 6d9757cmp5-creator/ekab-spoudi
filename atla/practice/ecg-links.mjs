@@ -33,7 +33,7 @@ export const EOPPEP_ECG=Object.freeze({
 
 function panel(doc,links,base){
  const box=doc.createElement('aside');box.className='ecg-lesson-links';box.setAttribute('aria-label','Εξάσκηση στο Εργαστήριο ΗΚΓ');
- const h=doc.createElement('p');h.className='ecg-lesson-links-title';h.textContent='〽️ Εξάσκηση στο Εργαστήριο ΗΚΓ';box.append(h);
+ const h=doc.createElement('p');h.className='ecg-lesson-links-title';h.textContent='Εξάσκηση στο Εργαστήριο ΗΚΓ';box.append(h);
  for(const link of links){
   const a=doc.createElement('a');a.href=new URL(link.href,base).href;
   const t=doc.createElement('strong');t.textContent=link.title;
