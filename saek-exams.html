@@ -29,7 +29,7 @@
  <div><label for="examMode">Δυσκολία</label><select id="examMode" aria-describedby="examDifficultyHelp"><option value="adaptive" selected>Προσαρμοστική · Αυτόματα</option><option value="1">Βασική εξάσκηση</option><option value="2">Μεσαία εξάσκηση</option><option value="3">Προχωρημένη εξάσκηση</option></select><p class="b-opt-help" id="examModeHelp" aria-live="polite"></p><p class="saek-exam-note" id="examDifficultyHelp">Αυτόματα: προσαρμόζει τις επόμενες ερωτήσεις στις απαντήσεις σου.<br>Βασική: κυρίως βασικές ερωτήσεις.<br>Μεσαία: κυρίως μεσαίες ερωτήσεις.<br>Προχωρημένη: κυρίως πιο απαιτητικές ερωτήσεις.</p></div>
  </div>
  <p id="examPoolInfo" class="saek-exam-note" role="status">Φόρτωση τράπεζας ερωτήσεων…</p>
- <div class="saek-exam-actions"><button type="button" id="examStart" class="btn" disabled>Δημιουργία τυχαίας εξέτασης</button><button type="button" id="examResume" class="btn secondary" hidden>Συνέχεια προηγούμενης</button></div>
+ <div class="saek-exam-actions"><button type="button" id="examStart" class="btn" disabled>Δημιουργία τυχαίας εξέτασης</button><button type="button" id="examResume" class="btn secondary" hidden>Συνέχεια προηγούμενης</button><button type="button" id="examLast" class="btn secondary" hidden>Δες το τελευταίο τεστ</button></div>
  <p class="saek-exam-note">Η δυσκολία είναι εκπαιδευτική εκτίμηση από το είδος ερώτησης και τις προηγούμενες επιδόσεις, όχι επίσημη βαθμονόμηση. Δεν υπολογίζεται πιθανότητα επιτυχίας σε επίσημες εξετάσεις.</p>
 </section>
 
@@ -53,6 +53,7 @@
 <section id="examResults" class="panel" hidden>
  <p class="eyebrow">Αποτέλεσμα εξάσκησης</p><h3>Η εξέτασή σου ολοκληρώθηκε</h3><div id="examResultsStats" class="saek-exams-stats"></div>
  <p class="saek-exam-note">Το αποτέλεσμα είναι εκπαιδευτικό και δεν αποτελεί επίσημη εξέταση ή πιστοποίηση.</p>
+ <h4>Οι ερωτήσεις σου</h4><p class="b-opt-help">Πάτα μια ερώτηση για να δεις την απάντησή σου, τη σωστή και την εξήγηση.</p><div id="examReview" class="exam-review"></div>
  <h4>Τι αξίζει να επαναλάβεις</h4><div id="examWeakChapters"></div>
  <button type="button" class="btn" id="examAgain">Νέα εξέταση</button>
 </section>
@@ -60,7 +61,7 @@
 <footer>ΕΚΑΒ Σπουδή · Εξετάσεις ΣΑΕΚ · Ανεξάρτητο εκπαιδευτικό βοήθημα · Η πρόοδος αυτής της ενότητας αποθηκεύεται στην παρούσα συσκευή και δεν συγχρονίζεται αυτόματα.</footer>
 </main>
 <script src="ai-grading-config.js"></script><script src="ai-grading-client.js?v=20261129-level"></script>
-<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=endgrade-20261129"></script>
+<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=review-20261129c"></script>
 <script src="updates.js" defer></script>
 <script type="module" src="tools/atla-ai/nih3d-learning-surface.mjs"></script>
 <script type="module" src="study-addons.mjs"></script></body></html>
