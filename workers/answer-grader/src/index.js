@@ -257,7 +257,7 @@ export default {async fetch(request,env){
  if(!env.AI&&!freeProviders(env).length)return reply({error:'Η υπηρεσία αξιολόγησης δεν είναι διαθέσιμη αυτή τη στιγμή. Η απάντηση παραμένει χωρίς βαθμό.'},503,origin);
  let input;
  try{input=await request.json();}catch{return reply({error:'Μη έγκυρη απάντηση'},400,origin);}
- if(!input||typeof input!=='object'||Array.isArray(input)||typeof input.answer!=='string'||input.answer.trim().length<3||input.answer.length>MAX_USER_CHARS)
+ if(!input||typeof input!=='object'||Array.isArray(input)||(!Array.isArray(input.batch)&&(typeof input.answer!=='string'||input.answer.trim().length<3||input.answer.length>MAX_USER_CHARS)))
   return reply({error:'Γράψε απάντηση 3–3500 χαρακτήρων'},400,origin);
  if(limited(user))return reply({error:STUDENT_LIMIT_MESSAGE,code:'student_ai_limit'},429,origin);
  try{
