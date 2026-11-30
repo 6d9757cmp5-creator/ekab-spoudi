@@ -841,8 +841,7 @@ html{scroll-padding-top:calc(var(--top,56px) + 12px)}
 /* ---- Grouped list (Study › Υλικό): an inset grouped list as in iOS Settings, on Liquid Glass.
    Rows are ordered by priority; each item has one coloured icon tile, a title, one plain line and a chevron
    (or an arrow for links that open outside the app). Rows rise in one after another when the tab opens. ---- */
-.b-lists{display:grid;gap:28px;margin-top:32px}
-@media (min-width:960px){.b-lists{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.b-lists:has(>:only-child){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.b-lists{display:grid;gap:28px;margin-top:32px;max-width:720px}
 .b-lgroup-h{margin:0 0 8px 16px;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
 .b-glist{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:var(--lg-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--lg-line);box-shadow:inset 0 1px 0 var(--lg-edge),var(--lg-shadow)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.b-glist{background:var(--raise)}}
@@ -852,7 +851,7 @@ html{scroll-padding-top:calc(var(--top,56px) + 12px)}
 .b-glist>a:active{background:rgba(118,118,128,.18)}
 .b-glist>a:focus-visible{box-shadow:inset 0 0 0 3px var(--focus);border-radius:0}
 .b-glist>a:nth-child(2){animation-delay:.04s}.b-glist>a:nth-child(3){animation-delay:.08s}.b-glist>a:nth-child(4){animation-delay:.12s}.b-glist>a:nth-child(5){animation-delay:.16s}
-.b-lgroup+.b-lgroup .b-glist>a{animation-delay:.1s}
+.b-glist>a:nth-child(6){animation-delay:.2s}.b-glist>a:nth-child(7){animation-delay:.24s}
 .b-li-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--ic,#8e8e93) var(--lg-sheen);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 1px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.12);color:#fff}
 .b-li-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .b-li-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}

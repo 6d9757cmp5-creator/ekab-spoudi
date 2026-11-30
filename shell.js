@@ -482,7 +482,7 @@ function drugLinks(f,body,g){
 /* Page clean-up for older practice pages (rules 2–3): explanation texts go behind a small "ℹ" next to the title,
    warnings become one grey line at the end of the page, labels above titles and in-page back links go. */
 const CLEAN={
- 'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exam-topline p'],hide:['#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
+ 'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exams-head>p:not(.eyebrow)','#examSetup .b-fnote'],hide:['#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
  'mentor-oral.html':{title:'.oral-head h1',info:['.oral-head>p'],foot:['.disclaimer'],hide:['.oral-head>span']},
  'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},

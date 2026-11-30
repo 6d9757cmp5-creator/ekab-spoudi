@@ -29,6 +29,19 @@
   // page code may restore a saved value without an event
   setTimeout(sync,0);window.addEventListener('load',sync,{once:true});setTimeout(sync,1200);
  }
- function run(){document.querySelectorAll('select[data-seg]').forEach(build)}
+ // Each setting's explanation sits behind an ⓘ beside its name (one shared glass tip), as on every page.
+ const INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+ let tip=null;
+ function rowInfo(row){
+  const help=row.querySelector(':scope>.b-opt-help'),label=row.querySelector(':scope>label');
+  if(!help||!label||row.dataset.infoReady)return;row.dataset.infoReady='1';row.classList.add('b-finfo-on');
+  if(!tip){tip=document.createElement('div');tip.className='b-tip';tip.id='bFormTip';tip.setAttribute('popover','');document.body.append(tip)}
+  const b=document.createElement('button');b.type='button';b.className='b-info b-finfo';b.innerHTML=INFO;
+  b.setAttribute('aria-label','Τι σημαίνει: '+label.textContent.trim());b.setAttribute('popovertarget','bFormTip');
+  b.addEventListener('click',()=>{tip.textContent=help.textContent.trim().replace(/\s+/g,' ')});
+  label.append(' ',b);
+ }
+ function run(){document.querySelectorAll('select[data-seg]').forEach(build);document.querySelectorAll('.b-frow').forEach(rowInfo)}
+ window.addEventListener('load',run);setTimeout(run,800);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
