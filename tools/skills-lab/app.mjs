@@ -214,7 +214,7 @@ const RENDER={
 function render(){
  const topic=getTopic(state.topic),i=LAB.topics.indexOf(topic);
  document.getElementById('sl-title').textContent=topic.title;
- document.getElementById('sl-eyebrow').textContent=`ΥΠΟΕΝΟΤΗΤΑ ${i+1}`;
+ document.getElementById('sl-eyebrow').textContent=`Υποενότητα ${i+1}`;
  document.getElementById('sl-index').textContent=`${i+1} / ${LAB.topics.length}`;
  document.getElementById('sl-goal').textContent=topic.goal;
  const box=document.getElementById('sl-exercise');box.replaceChildren();
@@ -240,7 +240,7 @@ function shell(){
  </aside>
  <div class="vs-content">
   <section class="vs-panel" aria-labelledby="sl-title">
-   <div class="vs-panel-heading"><div><p class="vs-eyebrow" id="sl-eyebrow">ΥΠΟΕΝΟΤΗΤΑ</p><h2 id="sl-title"></h2></div><span id="sl-index" class="vs-index"></span></div>
+   <div class="vs-panel-heading"><div><p class="vs-eyebrow" id="sl-eyebrow">Υποενότητα</p><h2 id="sl-title"></h2></div><span id="sl-index" class="vs-index"></span></div>
    <p id="sl-goal" class="vs-hint"></p><div id="sl-exercise"></div>
   </section>
   <section class="vs-panel vs-sources" aria-labelledby="sl-sources-heading"><details open><summary>Πηγές και αντίστοιχη ύλη</summary>
