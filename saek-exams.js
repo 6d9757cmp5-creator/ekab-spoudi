@@ -217,6 +217,17 @@ function reviewList(a){
   const link=document.createElement('a');link.href=q.href;link.textContent='Άνοιγμα κεφαλαίου: '+q.chapterTitle;body.append(link);
   d.append(body);host.append(d)});
 }
+// Results graded from another page (the bell's background grading) are applied here.
+function applyDone(){
+ let done={};try{done=JSON.parse(localStorage.getItem('ekab.ai.done.v1')||'{}')||{}}catch{}
+ let changed=false;
+ for(const [id,job] of Object.entries(done)){if(job.section!=='saek')continue;
+  job.results.forEach((r,i)=>{if(!r?.ok)return;const qid=job.items[i].questionId;E.recordGrade(state.history,qid,r.verdict);
+   const lr=state.lastReview?.id===id&&state.lastReview.steps.find(x=>x.id===qid);if(lr){lr.grade=r.verdict;lr.feedback=r;lr.method='service'}
+   const run=state.runs.find(x=>x.examId===id);if(run){run[r.verdict]=(run[r.verdict]||0)+1;run.answered=(run.answered||0)+1;run.pending=Math.max(0,(run.pending||0)-1)}});
+  delete done[id];changed=true}
+ if(changed){try{localStorage.setItem('ekab.ai.done.v1',JSON.stringify(done))}catch{}save();updateSetup()}
+}
 async function finalize(){
  if(requestPending||!validSession())return;
  const graded=await gradeWrittenAtEnd();
@@ -287,6 +298,8 @@ async function init(){
   if(state.active&&!validSession()){state.active=null;save()}
   updateSetup();
   setTimeout(drainQueue,1500);addEventListener('online',drainQueue);
+  applyDone();
+  if(new URLSearchParams(location.search).get('review')==='last'&&state.lastReview){reviewList(state.lastReview);$('examResultsStats').replaceChildren();openView('examResults')}
  }catch(error){
   $('examPoolInfo').textContent='Η τράπεζα εξετάσεων δεν φορτώθηκε. Δοκίμασε ενημέρωση εφαρμογής ή έλεγχο σύνδεσης.';
   $('examStart').disabled=true;$('examResume').hidden=true;

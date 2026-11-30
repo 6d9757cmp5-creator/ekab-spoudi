@@ -522,3 +522,67 @@ function cleanPage(){
  addEventListener('DOMContentLoaded',()=>{run();const m=document.querySelector('main');if(m)new MutationObserver(later).observe(m,{childList:true,subtree:true,characterData:true})});
  if(document.readyState!=='loading'){run();const m=document.querySelector('main');if(m)new MutationObserver(later).observe(m,{childList:true,subtree:true,characterData:true})}
 }
+
+/* Notifications: a bell next to search with the number of unread notices. Every part of the app adds notices
+   here (window.EkabBell.add); they share the store of the older notification centre (ekab.ui.notifications.v1).
+   Answers waiting for AI grading are graded from any page; when ready, a notice opens the results. */
+const NOTICES='ekab.ui.notifications.v1';
+const readNotices=()=>{try{const a=JSON.parse(localStorage.getItem(NOTICES)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id&&x.title):[]}catch{return[]}};
+const writeNotices=a=>{try{localStorage.setItem(NOTICES,JSON.stringify(a.slice(0,60)))}catch{}};
+window.EkabBell={
+ add({id,title,body='',href=''}){const a=readNotices().filter(x=>x.id!==id);a.unshift({id,kind:'review',title,body,href,at:Date.now(),read:false});writeNotices(a);paintBell()},
+ all:readNotices
+};
+const BELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+function paintBell(){
+ const b=document.querySelector('.b-top .b-bell');if(!b)return;
+ const n=readNotices().filter(x=>!x.read&&!x.resolved).length;
+ const badge=b.querySelector('.b-bell-n');badge.textContent=n>9?'9+':String(n);badge.hidden=!n;
+ b.setAttribute('aria-label',n?`Ειδοποιήσεις: ${n} νέες`:'Ειδοποιήσεις');
+}
+function openBell(){
+ let sheet=document.getElementById('b-bell-sheet');
+ if(!sheet){sheet=document.createElement('div');sheet.id='b-bell-sheet';sheet.className='b-tip b-bell-sheet';sheet.setAttribute('popover','');document.body.append(sheet)}
+ const list=readNotices();
+ const when=t=>{const d=new Date(t);return d.toLocaleDateString('el-GR',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'})};
+ sheet.innerHTML='<div class="b-bell-head"><b>Ειδοποιήσεις</b>'+(list.some(x=>!x.read)?'<button type="button" class="b-bell-all">Όλες διαβασμένες</button>':'')+'</div>'+
+  (list.length?'<ul>'+list.slice(0,20).map(x=>`<li class="${x.read?'':'is-new'}"><${x.href?`a href="${at(x.href)}"`:'span'} data-id="${String(x.id).replace(/"/g,'')}"><b></b><span></span><small>${when(x.at||Date.now())}</small></${x.href?'a':'span'}></li>`).join('')+'</ul>':'<p class="b-bell-empty">Δεν υπάρχουν ειδοποιήσεις.</p>');
+ // titles/bodies as text (no HTML from storage)
+ sheet.querySelectorAll('[data-id]').forEach((el,i)=>{el.querySelector('b').textContent=list[i].title;el.querySelector('span').textContent=list[i].body||''});
+ sheet.querySelector('.b-bell-all')?.addEventListener('click',()=>{writeNotices(readNotices().map(x=>({...x,read:true})));paintBell();openBell()});
+ sheet.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('click',()=>{writeNotices(readNotices().map(x=>x.id===el.dataset.id?{...x,read:true}:x));paintBell()}));
+ try{sheet.showPopover()}catch{}
+}
+function mountBell(){
+ const tools=document.querySelector('.b-top .b-tools');if(!tools||tools.querySelector('.b-bell'))return;
+ const b=document.createElement('button');b.type='button';b.className='b-icon b-bell';b.innerHTML=BELL+'<span class="b-bell-n" hidden></span>';
+ b.addEventListener('click',openBell);
+ tools.insertBefore(b,tools.querySelector('[data-theme-toggle]'));paintBell();
+}
+addEventListener('storage',e=>{if(e.key===NOTICES)paintBell()});
+// Grade answers that were waiting, from whichever page is open (one at a time across tabs).
+async function drainAIQueue(){
+ let q=[];try{q=JSON.parse(localStorage.getItem('ekab.ai.queue.v1')||'[]')}catch{}
+ if(!Array.isArray(q)||!q.length||navigator.onLine===false)return;
+ const lock=Number(localStorage.getItem('ekab.ai.drain.lock')||0);if(Date.now()-lock<60000)return;
+ try{localStorage.setItem('ekab.ai.drain.lock',String(Date.now()))}catch{}
+ const load=src=>new Promise((ok,no)=>{const n=document.createElement('script');n.src=at(src);n.onload=ok;n.onerror=no;document.head.append(n)});
+ try{if(!window.EkabAIConfig)await load('ai-grading-config.js?v=27.1.82');if(!window.EkabAIGrade)await load('ai-grading-client.js?v=20261130-bell')}catch{return}
+ const ai=window.EkabAIGrade;if(!ai?.evaluateBatch)return;
+ let done={};try{done=JSON.parse(localStorage.getItem('ekab.ai.done.v1')||'{}')||{}}catch{}
+ for(const job of ai.queue.all()){
+  try{
+   const results=await ai.evaluateBatch(job.items);
+   if(!results.every(r=>r&&r.ok))continue;
+   done[job.id]={section:job.section,items:job.items,results};ai.queue.remove(job.id);
+   try{localStorage.setItem('ekab.ai.done.v1',JSON.stringify(done))}catch{}
+   const correct=results.filter(r=>r.verdict==='correct').length;
+   window.EkabBell.add({id:'review:ai-'+job.id,title:'Η αξιολόγηση είναι έτοιμη',
+    body:`${job.section==='saek'?'Τεστ ΣΑΕΚ':'Εξάσκηση ΕΟΠΠΕΠ'}: ${results.length} απαντήσεις, σωστές ${correct}.`,
+    href:job.section==='saek'?'saek-exams.html?review=last':'theory.html?mode=exam&section=practice'});
+  }catch{break}
+ }
+ try{localStorage.removeItem('ekab.ai.drain.lock')}catch{}
+}
+{let n=0;const t=setInterval(()=>{mountBell();if(document.querySelector('.b-top .b-bell')||++n>40)clearInterval(t)},250)}
+setTimeout(drainAIQueue,3000);addEventListener('online',drainAIQueue);

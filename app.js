@@ -508,5 +508,9 @@ window.addEventListener('ekab:cloud-applied',()=>{state=saved();updateMetrics();
    }catch{break}
   }
  }
+ // results graded from another page (bell) are applied here
+ try{const done=JSON.parse(localStorage.getItem('ekab.ai.done.v1')||'{}')||{};let ch=false;
+  for(const [id,job] of Object.entries(done)){if(job.section!=='eoppep')continue;job.results.forEach((r,i)=>{if(r?.ok){apply(job.items[i].questionId,r.verdict);gradedFeedback.set(job.items[i].questionId,r)}});delete done[id];ch=true}
+  if(ch){localStorage.setItem('ekab.ai.done.v1',JSON.stringify(done));save();updateMetrics()}}catch{}
  setTimeout(drain,2500);addEventListener('online',drain);
 })();

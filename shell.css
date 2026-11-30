@@ -822,3 +822,18 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 /* nothing hides behind the floating bars: scrolling to an element keeps it clear of the top bar and the tab bar */
 html{scroll-padding-top:calc(var(--top,56px) + 12px)}
 @media (max-width:720px){html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+
+/* Notifications bell */
+.b-bell{position:relative}
+.b-bell svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b-bell-n{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ff3b30;color:#fff;font:700 10px/16px -apple-system,system-ui,sans-serif;text-align:center}
+.b-bell-n[hidden]{display:none}
+.b-bell-sheet{position:fixed;inset:calc(var(--top,56px) + 8px) 12px auto auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:12px}
+.b-bell-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
+.b-bell-all{border:0;background:none;color:var(--link);font:500 14px/1 inherit;cursor:pointer}
+.b-bell-sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.b-bell-sheet li>*{display:grid;gap:2px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+.b-bell-sheet li>a:hover{background:var(--accent-soft)}
+.b-bell-sheet li.is-new>*{background:var(--accent-soft)}
+.b-bell-sheet li b{font-weight:600}.b-bell-sheet li span{color:var(--muted);font-size:14px}.b-bell-sheet li small{color:var(--muted);font-size:12px}
+.b-bell-empty{margin:8px 4px;color:var(--muted)}
