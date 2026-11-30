@@ -11,10 +11,10 @@ function appendLink(parent,label,url,cls){
 }
 function renderCategories(){
  const nav=$('protocol-categories');nav.replaceChildren();
- const options=[{id:'all',label:'Όλα τα θέματα',icon:'▦'},...CATEGORIES];
+ const options=[{id:'all',label:'Όλα'},...CATEGORIES];
  for(const c of options){
   const btn=document.createElement('button');btn.type='button';btn.className='category';
-  btn.textContent=c.icon+'  '+c.label;btn.setAttribute('aria-pressed',String(current===c.id));
+  btn.textContent=c.label;btn.setAttribute('aria-pressed',String(current===c.id));
   btn.addEventListener('click',()=>{current=c.id;renderCategories();renderTopics();});
   nav.append(btn);
  }
@@ -30,10 +30,10 @@ function renderTopics(){
   const card=document.createElement('article');card.className='topic';
   const title=document.createElement('h3');title.textContent=t.name;
   const category=document.createElement('p');category.textContent=categoryFor(t.category);
-  const desc=document.createElement('p');desc.textContent='Εκπαιδευτική εστίαση: '+t.focus+'.';
+  const desc=document.createElement('p');desc.textContent=t.focus.charAt(0).toUpperCase()+t.focus.slice(1)+'.';
   const actions=document.createElement('div');actions.className='actions';
   const topic=encodeURIComponent(t.id);
-  if(MATERIAL[t.id])appendLink(actions,'Στην ύλη ΣΑΕΚ και ΕΟΠΠΕΠ ›','search.html?q='+encodeURIComponent(MATERIAL[t.id]),'btn');
+  if(MATERIAL[t.id])appendLink(actions,'Στην ύλη ›','search.html?q='+encodeURIComponent(MATERIAL[t.id]),'b-topic-link');
   card.append(title,category,desc,actions);list.append(card);
  }
 }
