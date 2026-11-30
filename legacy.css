@@ -793,3 +793,7 @@ html.b-legacy main :is(#_,.aed-official-poster-link){background:var(--lg-bg)!imp
 html.b-legacy main :is(#_,.aed-official-poster-link) :is(strong,small){color:var(--ink)!important}
 html.b-legacy main :is(#_,.aed-official-poster-link) small{color:var(--muted)!important}
 html.b-legacy main :is(#_,.aed-official-symbol){background:#ff3b30 var(--lg-sheen)!important;color:#fff!important;border-radius:12px!important}
+
+/* ---- Old page headers that the retired V6 shell used to hide: the new top bar replaces all of them. ------- */
+html.b-legacy :is(.top,.legacy-utilities,.legacy-utilities+header,.pm-header,.vs-topbar,.pm-skip,.vs-skip,.ekab-nav-back,a[data-ekab-back-spot],.ekab-appbar,.saek-gallery-header,body>header.header,body>header:has(>.head-inner),.v6-global-topbar,.v6-global-sidebar){display:none!important}
+html.b-legacy main :is(#_,.ph-hero) :is(h1,#mainTitle){color:var(--ink)!important;-webkit-text-fill-color:currentColor;background:none!important}
