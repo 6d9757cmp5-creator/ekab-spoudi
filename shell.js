@@ -70,6 +70,7 @@ const currentTheme=()=>document.documentElement.dataset.theme||(matchMedia('(pre
 export function legacy(current){
  document.documentElement.classList.add('b-legacy');
  shell(current,{legacy:true});
+ cleanPage(); // tidy (info into ⓘ, notes to the foot) before the page is shown, so nothing moves after
  lessonReader();
  courseIntros();
  pagedReading();
@@ -122,7 +123,6 @@ export function shell(current,opts={}){
  const item=([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}${label}</a>`;
  side.innerHTML=NAV.map(item).join('')+
   `<div class="b-side-sub"><a href="${at('study-plan.html')}"${here==='study-plan.html'?' aria-current="page"':''}>${svg('cal')}Ημερολόγιο εξετάσεων</a><button type="button" class="b-side-btn" data-account-open>${svg('user')}Λογαριασμός</button></div>`+
-  `<section class="ekab-quick-access" data-ekab-quick-access></section>`+
   '';
  // Phone: the five sections as a tab bar at the bottom, within reach of the thumb.
  const tabs=document.createElement('nav');tabs.className='b-tabbar';tabs.setAttribute('aria-label','Ενότητες');
@@ -152,7 +152,7 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
- if(!opts.legacy)features();else{const n=document.createElement('script');n.src=new URL('quick-access.js?v=20261129-7',import.meta.url).href;n.defer=true;document.body.append(n)}
+ if(!opts.legacy)features();
 
  // Phone drawer
  const menu=top.querySelector('.b-menu'),phone=matchMedia('(max-width:720px)');
@@ -220,9 +220,8 @@ export function shell(current,opts={}){
 function features(){
  const add=(src,module)=>{if(document.querySelector(`script[src^="${src.split('?')[0]}"],script[data-src="${src}"]`))return;const n=document.createElement('script');n.src=src;n.dataset.src=src;if(module)n.type='module';else n.defer=true;document.body.append(n)};
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
- css('global-tools.css?v=27.1.129');css('quick-access.css?v=20261122-1');
+ css('global-tools.css?v=27.1.129');
  add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
- add('quick-access.js?v=20261129-7');    // pinned and rotating shortcuts in the side menu
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read

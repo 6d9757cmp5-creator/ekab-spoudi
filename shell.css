@@ -932,3 +932,9 @@ a.b-stat:active{transform:scale(.97)}
 .b-month{grid-template-columns:repeat(7,22px);gap:5px}
 .b-day{width:22px;height:22px;aspect-ratio:auto;border-radius:6px}
 @media (max-width:720px){.b-now{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- Calm navigation: nothing animates in when a page opens (pages appear at once, in place). Motion is kept
+   only as the answer to a tap: opening a sheet, a menu, an answer, a viewer. ------------------------------- */
+.b-wrap>*,.b-reader>*,.w-list li,.w-num,.b-glist>a,.b-stat{animation:none!important}
+.b-hub:not([hidden]){animation:b-fade .18s ease-out}
+@keyframes b-fade{from{opacity:.4}to{opacity:1}}
