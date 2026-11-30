@@ -23,10 +23,10 @@ if(active){
   pick.source==='resume'?'Συνέχισε από το τελευταίο σου σημείο.':
   pick.source==='historical-errors'?'Υπάρχουν ερωτήσεις ΣΑΕΚ για επανάληψη.':'Προτεινόμενο επόμενο βήμα από την καταγεγραμμένη πρόοδό σου.';
  link.href=pick.href;
- link.textContent='Άνοιγμα →';
+ link.textContent='Συνέχεια';
 }else{
  title.textContent='Διάλεξε τι θέλεις να μελετήσεις';
  description.textContent='Δεν υπάρχει ακόμη καταγεγραμμένη πρόοδος ΣΑΕΚ ή ΕΟΠΠΕΠ σε αυτή τη συσκευή.';
  link.href='study.html';
- link.textContent='Άνοιγμα Μελέτης →';
+ link.textContent='Μελέτη';
 }
