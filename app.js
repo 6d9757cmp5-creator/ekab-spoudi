@@ -106,7 +106,7 @@ function updateMetrics(){
  }
  renderDueToday();
 }
-function updateMatches(){$('#matches').textContent=`${scoped().length} ερωτήσεις στα τρέχοντα φίλτρα.`}
+function updateMatches(){$('#matches').textContent=`${scoped().length} ερωτήσεις με αυτές τις επιλογές`}
 function shuffle(list){return list.map(q=>({q,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.q)}
 function makePool(){
  const all=scoped(),mode=$('#order').value;
@@ -463,7 +463,7 @@ window.addEventListener('ekab:cloud-applied',()=>{state=saved();updateMetrics();
 (function(){
  const H={qtype:{mixed:'Ερωτήσεις ανάπτυξης (οι 314 επίσημες) και πολλαπλής επιλογής (121), ανακατεμένες. Κάθε ερώτηση μία φορά.',written:'Οι 314 επίσημες ερωτήσεις: γράφεις απάντηση και τη συγκρίνεις ή ζητάς αξιολόγηση με AI.',mcq:'121 ερωτήσεις πολλαπλής επιλογής με εξήγηση μετά την απάντηση. Δεν μετρούν στην επίσημη πρόοδο.'},
   group:{all:'Και οι δύο ομάδες του επίσημου καταλόγου.',A:'Ομάδα Α: 105 γενικές ερωτήσεις.',B:'Ομάδα Β: 209 ειδικές ερωτήσεις.'},
-  order:{coverage:'Πρώτα όσες δεν έχεις δει, μετά επανάληψη.',number:'Με τη σειρά αρίθμησης του καταλόγου ΕΟΠΠΕΠ.',weak:'Πρώτα όσες έχεις σημειώσει για επανάληψη ή απάντησες λάθος.'},
+  order:{coverage:'Μετά ακολουθεί επανάληψη όσων έχεις ήδη δει.',number:'Από την πρώτη ερώτηση του επίσημου καταλόγου.',weak:'Όσες σημείωσες για επανάληψη ή απάντησες λάθος.'},
   topic:{all:'Όλες οι θεματικές. Οι θεματικές είναι ταξινόμηση της εφαρμογής, όχι επίσημες.'}};
  for(const id of Object.keys(H)){const s=document.getElementById(id);if(!s)continue;const p=document.createElement('p');p.className='b-opt-help';p.setAttribute('aria-live','polite');s.after(p);
   const upd=()=>{p.textContent=H[id][s.value]||(id==='topic'?'Μόνο ερωτήσεις αυτής της θεματικής.':'')};s.addEventListener('change',()=>{upd();if(typeof updateMatches==='function')updateMatches()});upd()}

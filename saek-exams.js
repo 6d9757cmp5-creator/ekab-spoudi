@@ -22,9 +22,9 @@ function helpTexts(){$('examTypeHelp').textContent=TYPE_HELP[$('examType').value
 function updateSetup(){
  helpTexts();
  const qs=scope($('examSemester').value,$('examCourse').value),stats=E.getLevel(state.history,qs);
- const estimate=stats.total<8?'Εκτίμηση επιπέδου μετά από 8 αξιολογημένες απαντήσεις · απομένουν '+(8-stats.total):'Εκτίμηση: '+stats.label+' · '+Math.round(stats.ratio*100)+'% σε '+stats.total+' προσπάθειες';
+ const estimate=stats.total<8?'Το επίπεδό σου εκτιμάται μετά από 8 απαντήσεις (απομένουν '+(8-stats.total)+').':'Το επίπεδό σου: '+stats.label+' · '+Math.round(stats.ratio*100)+'% σε '+stats.total+' απαντήσεις.';
  $('examLevel').textContent=estimate;
- $('examPoolInfo').textContent=qs.length+' διαθέσιμες ερωτήσεις από πραγματικά κεφάλαια ΣΑΕΚ'+(qs.length<Number($('examCount').value)?' · η εξέταση θα περιέχει '+qs.length+' ερωτήσεις':'')+'.';
+ $('examPoolInfo').textContent=qs.length+' ερωτήσεις διαθέσιμες'+(qs.length<Number($('examCount').value)?' · το τεστ θα έχει '+qs.length:'');
  $('examStart').disabled=qs.length===0||requestPending;
  const lastBtn=$('examLast');if(lastBtn)lastBtn.hidden=!state.lastReview?.steps?.length;
  $('examResume').hidden=!state.active||!Array.isArray(state.active.steps)||!state.active.steps.length;
