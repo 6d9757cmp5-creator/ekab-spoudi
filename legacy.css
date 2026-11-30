@@ -664,3 +664,8 @@ html.b-legacy main .is-incorrect .exam-review-v{background:var(--bad);color:var(
 html.b-legacy main .exam-review-body{padding:0 16px 16px;display:grid;gap:8px}
 html.b-legacy main .exam-review-body p{margin:0;color:var(--ink)}
 html.b-legacy main .exam-review-body a{color:var(--link)!important}
+/* EOPPEP test: the question type replaces the old bank setting */
+html.b-legacy main :is(#_,#practiceBankField){display:none!important}
+/* no all-caps labels anywhere in the content */
+html.b-legacy main :not(abbr):not(kbd){text-transform:none!important}
+html.b-legacy main :is(h3,h4,small,span,p,label,legend,div)[class]{letter-spacing:normal}
