@@ -860,3 +860,23 @@ html{scroll-padding-top:calc(var(--top,56px) + 12px)}
 .b-li-go{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
 @media (max-width:720px){.b-lists{margin-top:24px;gap:22px}.b-glist>a{min-height:60px}}
 @media (prefers-reduced-motion:reduce){.b-glist>a{animation:none}}
+
+/* ---- Tiles (Υλικό, Εργαλεία, Δεξιότητες): equal glass squares in a grid, as on the iPhone home screen, so a
+   section fits in one screen with little scrolling. Icon, title; the plain line is read by screen readers. ---- */
+.b-lists{max-width:none!important;gap:24px}
+.b-glist{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;overflow:visible;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}
+.b-glist>a{flex-direction:column;justify-content:center;gap:10px;aspect-ratio:1/1;min-height:0!important;padding:14px 10px!important;text-align:center;border-radius:20px;background:var(--lg-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--lg-line);box-shadow:inset 0 1px 0 var(--lg-edge),var(--lg-shadow);transition:transform .15s ease-out,filter .2s,background-color .15s}
+.b-glist>a+a::before{display:none}
+@media (hover:hover){.b-glist>a:hover{background:var(--lg-bg);filter:brightness(1.04);transform:translateY(-2px)}}
+.b-glist>a:active{transform:scale(.96);background:var(--lg-bg)}
+.b-glist>a:focus-visible{border-radius:20px;box-shadow:0 0 0 3px var(--focus)}
+.b-glist .b-li-ic{width:48px;height:48px;border-radius:13px}
+.b-glist .b-li-ic svg{width:26px;height:26px}
+.b-glist .b-li-t{flex:none;align-items:center}
+.b-glist .b-li-t b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-glist .b-li-t>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.b-glist .b-li-go{display:none}
+.b-glist>a[target=_blank] .b-li-go{display:block;position:absolute;top:10px;right:10px;width:14px;height:14px}
+.b-lgroup-h{margin-left:4px!important}
+@media (max-width:720px){.b-glist{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.b-glist>a{padding:10px 6px!important;gap:8px;border-radius:18px}.b-glist .b-li-ic{width:44px;height:44px;border-radius:12px}.b-glist .b-li-t b{font-size:13px}}
+@media (max-width:720px){.b-glist{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.b-glist>a{padding:8px 4px!important;gap:6px;border-radius:16px}.b-glist .b-li-ic{width:40px;height:40px;border-radius:11px}.b-glist .b-li-ic svg{width:22px;height:22px}.b-glist .b-li-t b{font-size:11.5px;line-height:1.2}.b-glist>a[target=_blank] .b-li-go{top:6px;right:6px;width:11px;height:11px}}
