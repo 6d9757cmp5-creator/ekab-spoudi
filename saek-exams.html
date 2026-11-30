@@ -20,17 +20,15 @@
 <section class="saek-exams-head"><p class="eyebrow">Κατάρτιση ΣΑΕΚ · Ξεχωριστή ενότητα</p><h2>Εξετάσεις ΣΑΕΚ</h2><p>Τυχαίες ερωτήσεις από τα 247 κεφάλαια. Η επόμενη ερώτηση επιλέγεται σύμφωνα με την πρόοδό σου και τις δυσκολίες σου.</p></section>
 
 <section id="examSetup" class="panel b-form" aria-label="Νέο τεστ">
- <section class="b-fgroup" aria-labelledby="fg-scope"><h2 class="b-lgroup-h" id="fg-scope">Ύλη</h2><div class="b-fcard">
+ <div class="b-fcard">
  <div class="b-frow"><label for="examSemester">Εξάμηνο</label><select id="examSemester" data-seg><option value="all" data-s="Όλα">Όλα τα εξάμηνα</option><option value="Α" data-s="Α΄">Α΄ εξάμηνο</option><option value="Β" data-s="Β΄">Β΄ εξάμηνο</option><option value="Γ" data-s="Γ΄">Γ΄ εξάμηνο</option><option value="Δ" data-s="Δ΄">Δ΄ εξάμηνο</option></select></div>
  <div class="b-frow"><label for="examCourse">Μάθημα</label><select id="examCourse"><option value="all">Όλα τα μαθήματα</option></select></div>
- </div></section>
- <section class="b-fgroup" aria-labelledby="fg-test"><h2 class="b-lgroup-h" id="fg-test">Τεστ</h2><div class="b-fcard">
  <div class="b-frow"><label for="examCount">Ερωτήσεις</label><select id="examCount" data-seg><option value="10" data-s="10">10 ερωτήσεις</option><option value="20" selected data-s="20">20 ερωτήσεις</option><option value="30" data-s="30">30 ερωτήσεις</option></select></div>
  <div class="b-frow"><label for="examType">Μορφή</label><select id="examType" data-seg><option value="mixed" selected data-s="Μεικτό">Μεικτό</option><option value="mcq" data-s="Πολλαπλής">Πολλαπλής επιλογής</option><option value="written" data-s="Ανάπτυξης">Ανάπτυξης</option></select><p class="b-opt-help" id="examTypeHelp" aria-live="polite"></p></div>
  <div class="b-frow"><label for="examMode">Δυσκολία</label><select id="examMode"><option value="adaptive" selected>Αυτόματη (προτείνεται)</option><option value="1">Βασική</option><option value="2">Μεσαία</option><option value="3">Προχωρημένη</option></select><p class="b-opt-help"><span id="examModeHelp" aria-live="polite"></span> <span id="examLevel" role="status" aria-live="polite"></span></p></div>
- </div></section>
+ </div>
  <div class="b-fstart"><p id="examPoolInfo" role="status">Φόρτωση ερωτήσεων…</p><div class="b-factions"><button type="button" id="examResume" class="btn secondary" hidden>Συνέχεια προηγούμενου</button><button type="button" id="examLast" class="btn secondary" hidden>Το τελευταίο τεστ</button><button type="button" id="examStart" class="btn" disabled>Ξεκίνα το τεστ</button></div></div>
- <p class="b-fnote">Η δυσκολία είναι εκπαιδευτική εκτίμηση από τις απαντήσεις σου, όχι επίσημη βαθμολόγηση.</p>
+ <p class="b-fnote" data-info>Η δυσκολία είναι εκπαιδευτική εκτίμηση από τις απαντήσεις σου, όχι επίσημη βαθμολόγηση.</p>
 </section>
 
 <section id="examLive" class="panel" hidden>
@@ -61,7 +59,7 @@
 <footer>ΕΚΑΒ Σπουδή · Εξετάσεις ΣΑΕΚ · Ανεξάρτητο εκπαιδευτικό βοήθημα · Η πρόοδος αυτής της ενότητας αποθηκεύεται στην παρούσα συσκευή και δεν συγχρονίζεται αυτόματα.</footer>
 </main>
 <script src="ai-grading-config.js"></script><script src="ai-grading-client.js?v=20261129-level"></script>
-<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=form-20261201"></script><script src="settings-form.js?v=2"></script>
+<script src="saek-exam-engine.js"></script><script src="saek-exams.js?v=form-20261201"></script><script src="settings-form.js?v=3"></script>
 <script src="updates.js" defer></script>
 <script type="module" src="tools/atla-ai/nih3d-learning-surface.mjs"></script>
 <script type="module" src="study-addons.mjs"></script></body></html>

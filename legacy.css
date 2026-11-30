@@ -727,3 +727,29 @@ html.b-legacy main :is(#_,.b-frow)>:is(.b-opt-help,p){align-self:start}
 html.b-legacy main :is(#_,.b-frow):not(:has(>.b-opt-help:not(:empty)))>label{grid-row:1/span 2;align-self:center}
 @media (max-width:720px){html.b-legacy main :is(#_,.b-frow)>label,html.b-legacy main :is(#_,.b-frow):not(:has(>.b-opt-help:not(:empty)))>label{grid-row:1;align-self:auto}}
 @media (max-width:420px){html.b-legacy main :is(#_,.b-fseg) button{padding:0 4px!important;font-size:13px!important}}
+/* ---- Settings form, pass 2: explanations behind ⓘ; menus and search in Liquid Glass; only the blue start
+   button stands out, other actions are plain links. ---------------------------------------------------- */
+html.b-legacy main :is(#_,.b-frow).b-finfo-on>.b-opt-help{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.b-legacy main :is(#_,.b-frow).b-finfo-on>label{grid-row:1/span 2;align-self:center;display:flex;align-items:center;gap:2px}
+html.b-legacy main :is(#_,.b-frow) .b-finfo{width:30px!important;height:30px!important;margin:-4px 0!important;padding:0!important;border:0!important;border-radius:50%!important;box-shadow:none!important;background:none!important;cursor:pointer}
+html.b-legacy main :is(#_,.b-frow) .b-finfo svg{width:19px;height:19px}
+@media (max-width:720px){html.b-legacy main :is(#_,.b-frow).b-finfo-on>label{grid-row:1}}
+/* glass menus */
+html.b-legacy main :is(#_,.b-form) select{background:var(--lg-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/16px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"),var(--lg-sheen)!important;background-repeat:no-repeat,no-repeat!important;background-position:right 10px center,0 0!important;background-size:16px,100% 100%!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--lg-btn-line)!important;box-shadow:inset 0 1px 0 var(--lg-btn-edge),inset 0 -1px 1px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.06)!important;transition:transform .15s ease-out,filter .2s}
+html.b-legacy main :is(#_,.b-form) select:hover{filter:brightness(1.05)}
+html.b-legacy main :is(#_,.b-form) select:active{transform:scale(.98)}
+html.b-legacy main :is(#_,.b-form) select:focus-visible{box-shadow:inset 0 1px 0 var(--lg-btn-edge),0 0 0 3px var(--focus)!important}
+html.b-legacy main :is(#_,.b-fseg){background:var(--lg-btn)!important;border:1px solid var(--lg-btn-line);box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+/* glass search */
+html.b-legacy main :is(#_,.b-fsearch) input{background:var(--lg-bg)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px 0 var(--lg-edge),var(--lg-shadow)!important}
+html.b-legacy main :is(#_,.b-fsearch) input:focus{box-shadow:inset 0 1px 0 var(--lg-edge),0 0 0 3px var(--focus)!important}
+/* bottom: the blue button stands out, the rest are links */
+html.b-legacy main :is(#_,.b-factions) .btn:is(.ghost,.secondary){min-height:44px!important;padding:0 8px!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--link)!important;font-weight:500!important}
+html.b-legacy main :is(#_,.b-factions) .btn:is(.ghost,.secondary):hover{text-decoration:underline;filter:none}
+html.b-legacy main :is(#_,.b-factions){align-items:center}
+html.b-legacy main :is(#_,.b-factions) .btn:not(.ghost):not(.secondary){order:9}
+@media (max-width:720px){html.b-legacy main :is(#_,.b-factions){flex-direction:column}html.b-legacy main :is(#_,.b-factions) .btn:not(.ghost):not(.secondary){order:-1}}
+html.b-legacy main :is(#_,.b-fsearch) svg{z-index:1}
+html.b-legacy main :is(#_,.b-fstart){margin-top:14px!important}
+html.b-legacy main :is(#resetFilters,#examResume,#examLast).btn{min-height:44px!important;padding:0 8px!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--link)!important;font-weight:500!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#setup,#examSetup) :is(#_,.b-factions) :is(#resetFilters,#examResume,#examLast).btn{background:none!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--link)!important}
