@@ -157,7 +157,7 @@ function systemVisible(s){if(s==='integumentary')return ui.system==='integumenta
 function validPart(p){return p&&partVisible(p)}
 function countMessage(){const p=atlas?.parts||[];return p.filter(partVisible).length+' δομές'}
 function loadingUI(show,title,sub){$('loading').hidden=!show;loading=show;if(show){$('loading').querySelector('strong').textContent=title||'Φόρτωση πραγματικής ανατομίας…';$('loading').querySelector('small').textContent=sub||'Λήψη τρισδιάστατων ανατομικών πλεγμάτων'}}
-function setControls(){document.querySelectorAll('[data-sex]').forEach(b=>{const ok=b.dataset.sex===ui.sex;b.classList.toggle('active',ok);b.setAttribute('aria-pressed',String(ok))});document.querySelectorAll('[data-mode]').forEach(b=>{const ok=b.dataset.mode===ui.mode;b.classList.toggle('active',ok);b.setAttribute('aria-pressed',String(ok))});$('systemFilter').value=ui.system;$('modelTag').textContent=(ui.sex==='male'?'ΑΝΔΡΙΚΟ':'ΓΥΝΑΙΚΕΙΟ')+' · '+(ui.system!=='all'?(sysNames[ui.system]||ui.system).toLocaleUpperCase('el'):(ui.mode==='skeleton'?'ΣΚΕΛΕΤΟΣ':ui.mode==='organs'?'ΟΡΓΑΝΑ':'ΣΥΝΔΥΑΣΜΟΣ'))}
+function setControls(){document.querySelectorAll('[data-sex]').forEach(b=>{const ok=b.dataset.sex===ui.sex;b.classList.toggle('active',ok);b.setAttribute('aria-pressed',String(ok))});document.querySelectorAll('[data-mode]').forEach(b=>{const ok=b.dataset.mode===ui.mode;b.classList.toggle('active',ok);b.setAttribute('aria-pressed',String(ok))});$('systemFilter').value=ui.system;$('modelTag').textContent=(ui.sex==='male'?'Ανδρικό':'Γυναικείο')+' · '+(ui.system!=='all'?(sysNames[ui.system]||ui.system).toLocaleUpperCase('el'):(ui.mode==='skeleton'?'Σκελετός':ui.mode==='organs'?'Όργανα':'Συνδυασμός'))}
 const TOPIC_LINKS={skeletal:2,muscular:9,connective:9,respiratory:3,digestive:12,cardiac:10,arterial:10,venous:10,nervous:8,brain:8,urinary:13,reproductive:13};
 const INTRO={skeletal:'Οστό που συμμετέχει στη στήριξη, στην προστασία ή στην κίνηση του σώματος.',cardiac:'Η καρδιά προωθεί το αίμα στην πνευμονική και στη συστηματική κυκλοφορία.',respiratory:'Δομή που συμμετέχει στη μεταφορά αέρα ή στην αναπνοή.',digestive:'Δομή που συμμετέχει στην πέψη, στην απορρόφηση ή στη μεταφορά τροφής.',nervous:'Δομή του συστήματος που μεταφέρει και επεξεργάζεται νευρικά σήματα.',urinary:'Δομή που συμμετέχει στη δημιουργία, στη μεταφορά ή στην αποβολή ούρων.',reproductive:'Δομή που ανήκει στο αναπαραγωγικό σύστημα.'};
 function describeSelected(){
@@ -166,7 +166,7 @@ function describeSelected(){
  const exploreButton=$('detailExplore');
  if(exploreButton){exploreButton.hidden=(!p&&!group)||ui.quiz;if(group){exploreButton.dataset.greek=group.name;exploreButton.dataset.english=ui.groupFocus;}}
  const banner=$('selectedBanner');banner.hidden=(!p&&!group)||ui.quiz;
- card.querySelector('.detail-label').textContent=group?'ΕΠΙΛΕΓΜΕΝΗ ΟΜΑΔΑ ΔΟΜΩΝ':'ΕΠΙΛΕΓΜΕΝΟ ΣΗΜΕΙΟ';
+ card.querySelector('.detail-label').textContent=group?'Επιλεγμένη ομάδα δομών':'Επιλεγμένο σημείο';
  if(group){
   $('selectedName').textContent=group.name;
   $('detailIcon').textContent=ui.mode==='skeleton'?'🦴':'◈';$('detailName').textContent=group.name;
