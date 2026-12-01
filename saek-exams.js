@@ -17,12 +17,12 @@ function coursesMenu(){
  updateSetup();
 }
 const TYPE_HELP={mixed:'7 στις 10 πολλαπλής επιλογής και 3 ανάπτυξης. Κάθε ερώτηση εμφανίζεται μία φορά, σε μία μορφή.',mcq:'Διαλέγεις μία από 4 απαντήσεις και βλέπεις αμέσως αν είναι σωστή.',written:'Γράφεις την απάντηση με δικά σου λόγια και μετά τη συγκρίνεις με την ενδεικτική ή ζητάς αξιολόγηση με AI.'};
-const MODE_HELP={adaptive:'Η εφαρμογή διαλέγει δυσκολία από τις απαντήσεις σου: περισσότερες εκεί που δυσκολεύεσαι.','1':'Κυρίως βασικές ερωτήσεις: ορισμοί και βασικές έννοιες.','2':'Κυρίως μεσαίες: εφαρμογή της γνώσης σε απλές καταστάσεις.','3':'Κυρίως προχωρημένες: σύνθεση, προτεραιότητες και σενάρια.'};
+const MODE_HELP={adaptive:'Εκτιμά την ικανότητά σου μετά από κάθε απάντηση και διαλέγει ερωτήσεις που βρίσκεις σωστά περίπου 7 στις 10, μαζί με όσες αρχίζεις να ξεχνάς.','1':'Κυρίως βασικές ερωτήσεις: ορισμοί και βασικές έννοιες.','2':'Κυρίως μεσαίες: εφαρμογή της γνώσης σε απλές καταστάσεις.','3':'Κυρίως προχωρημένες: σύνθεση, προτεραιότητες και σενάρια.'};
 function helpTexts(){$('examTypeHelp').textContent=TYPE_HELP[$('examType').value]||'';$('examModeHelp').textContent=MODE_HELP[$('examMode').value]||''}
 function updateSetup(){
  helpTexts();
  const qs=scope($('examSemester').value,$('examCourse').value),stats=E.getLevel(state.history,qs);
- const estimate=stats.total<8?'Το επίπεδό σου εκτιμάται μετά από 8 απαντήσεις (απομένουν '+(8-stats.total)+').':'Το επίπεδό σου: '+stats.label+' · '+Math.round(stats.ratio*100)+'% σε '+stats.total+' απαντήσεις.';
+ const estimate=stats.total<8?'Το επίπεδό σου εκτιμάται μετά από 8 απαντήσεις (απομένουν '+(8-stats.total)+').':'Το επίπεδό σου: '+stats.label+(stats.theta!==undefined?' · ικανότητα θ '+(stats.theta>=0?'+':'−')+Math.abs(stats.theta).toFixed(2)+' ± '+stats.se.toFixed(2)+' · αναμενόμενη επιτυχία '+Math.round(stats.expected*100)+'%':'')+' · '+stats.total+' απαντήσεις.';
  $('examLevel').textContent=estimate;
  $('examPoolInfo').textContent=qs.length+' ερωτήσεις διαθέσιμες'+(qs.length<Number($('examCount').value)?' · το τεστ θα έχει '+qs.length:'');
  $('examStart').disabled=qs.length===0||requestPending;
@@ -35,7 +35,7 @@ function openView(name){
 }
 function makeStep(){
  const a=state.active,qs=scope(a.semester,a.courseId),used=new Set(a.steps.map(s=>s.id));
- const target=a.mode==='adaptive'?E.getLevel(state.history,qs).level:Number(a.mode);
+ const target=a.mode==='adaptive'?null:Number(a.mode); // adaptive: the model chooses freely around the 70% target
  const q=E.choose(qs,used,state.history,target);
  if(!q)return false;
  const n=a.steps.length,type=a.type||'written';
@@ -84,7 +84,7 @@ function renderQuestion(){
  $('examProgressText').textContent='Ερώτηση '+(a.index+1)+' από '+a.total+' · '+graded+' αξιολογημένες';
  $('examProgressBar').style.width=(100*(a.index+1)/a.total)+'%';
  $('examScopeLabel').textContent=q.semester+'΄ εξάμηνο · '+q.course;
- $('examDifficultyLabel').textContent='Επίπεδο ερώτησης: '+E.levels[q.difficulty];
+ {const pc=E.chance?E.chance(q,state.history,scope(a.semester,a.courseId)):null;$('examDifficultyLabel').textContent='Επίπεδο ερώτησης: '+E.levels[q.difficulty]+(pc===null?'':' · εκτίμηση σωστής απάντησης '+Math.round(pc*100)+'%');}
  $('examQuestion').textContent=q.question;
  const mcq=step.form==='mcq'&&Array.isArray(step.options)&&typeof step.options[0]==='object';
  $('examWritten').hidden=mcq;$('examOptions').hidden=!mcq;

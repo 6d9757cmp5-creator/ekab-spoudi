@@ -111,6 +111,9 @@ function shuffle(list){return list.map(q=>({q,r:Math.random()})).sort((a,b)=>a.r
 function makePool(){
  const all=scoped(),mode=$('#order').value;
  if(mode==='number')return all;
+ // Smart order: the shared learning model (ability θ, Bayes posterior × memory) puts first the questions closest to
+ // ~70% chance of a correct answer, the ones being forgotten and new ones, balanced between the two groups.
+ if(mode==='smart'&&window.EkabLearningModel){const M=window.EkabLearningModel,items=M.eoppepItems(all.map(q=>q.id),state),byId=new Map(all.map(q=>[q.id,q])),ab=M.ability(M.eoppepItems(bank.map(q=>q.id),state));return M.orderAdaptive(items,{theta:ab.theta,se:ab.se}).map(it=>byId.get(it.id))}
  if(mode==='weak')return all.slice().sort((a,b)=>Number(needsReview(b))-Number(needsReview(a))||(st(b).weak*4-st(b).streak*2)-(st(a).weak*4-st(a).streak*2));
  const unseen=all.filter(q=>!st(q).seen),due=all.filter(q=>st(q).seen&&needsReview(q)),practicing=all.filter(q=>st(q).seen&&!isStudied(q)&&!needsReview(q)),learned=all.filter(q=>isStudied(q)&&!needsReview(q));
  return [...shuffle(unseen),...shuffle(due).sort((a,b)=>(st(b).weak||0)-(st(a).weak||0)),...shuffle(practicing),...shuffle(learned)];
@@ -375,7 +378,7 @@ if(allQuestionsPanel&&allQuestionsToggle){
 $('#openExam').onclick=showExam;$('#goHome').onclick=showHome;
 $('#begin').onclick=()=>{pool=makePool();if(!pool.length)return updateMatches();index=0;$('#setup').classList.add('hidden');$('#study').classList.remove('hidden');present()};
 $('#end').onclick=()=>{$('#study').classList.add('hidden');$('#setup').classList.remove('hidden');updateMatches()};
-$('#resetFilters').onclick=()=>{$('#group').value='all';$('#statusFilter').value='all';$('#topic').value='all';$('#order').value='coverage';$('#search').value='';updateMatches()};
+$('#resetFilters').onclick=()=>{$('#group').value='all';$('#statusFilter').value='all';$('#topic').value='all';$('#order').value='smart';$('#search').value='';updateMatches()};
 for(const el of ['#group','#topic','#order','#statusFilter','#search'])$(el).addEventListener('input',updateMatches);
 $('#draft').oninput=e=>{if(pool[index]){st(pool[index]).draft=e.target.value;save()}};
 $('#qstatus').onclick=()=>{if(pool[index])sourceModal(pool[index])};
@@ -463,7 +466,7 @@ window.addEventListener('ekab:cloud-applied',()=>{state=saved();updateMetrics();
 (function(){
  const H={qtype:{mixed:'Ερωτήσεις ανάπτυξης (οι 314 επίσημες) και πολλαπλής επιλογής (121), ανακατεμένες. Κάθε ερώτηση μία φορά.',written:'Οι 314 επίσημες ερωτήσεις: γράφεις απάντηση και τη συγκρίνεις ή ζητάς αξιολόγηση με AI.',mcq:'121 ερωτήσεις πολλαπλής επιλογής με εξήγηση μετά την απάντηση. Δεν μετρούν στην επίσημη πρόοδο.'},
   group:{all:'Και οι δύο ομάδες του επίσημου καταλόγου.',A:'Ομάδα Α: 105 γενικές ερωτήσεις.',B:'Ομάδα Β: 209 ειδικές ερωτήσεις.'},
-  order:{coverage:'Μετά ακολουθεί επανάληψη όσων έχεις ήδη δει.',number:'Από την πρώτη ερώτηση του επίσημου καταλόγου.',weak:'Όσες σημείωσες για επανάληψη ή απάντησες λάθος.'},
+  order:{smart:'Πρώτα όσες βρίσκεις σωστά περίπου 7 στις 10, όσες αρχίζεις να ξεχνάς και νέες, με βάση την ικανότητά σου.',coverage:'Μετά ακολουθεί επανάληψη όσων έχεις ήδη δει.',number:'Από την πρώτη ερώτηση του επίσημου καταλόγου.',weak:'Όσες σημείωσες για επανάληψη ή απάντησες λάθος.'},
   topic:{all:'Όλες οι θεματικές. Οι θεματικές είναι ταξινόμηση της εφαρμογής, όχι επίσημες.'}};
  for(const id of Object.keys(H)){const s=document.getElementById(id);if(!s)continue;const p=document.createElement('p');p.className='b-opt-help';p.setAttribute('aria-live','polite');s.after(p);
   const upd=()=>{p.textContent=H[id][s.value]||(id==='topic'?'Μόνο ερωτήσεις αυτής της θεματικής.':'')};s.addEventListener('change',()=>{upd();if(typeof updateMatches==='function')updateMatches()});upd()}
