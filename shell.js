@@ -53,9 +53,9 @@ export const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg
 
 const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτη'],['practice.html','target','Εξάσκηση'],['tools.html','tools','Εργαλεία'],['progress-v6.html','chart','Εσύ']];
 // Pages that sit inside a section light up that section in the menu and the tab bar.
-const SECTION={'supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'tools.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','mentor-ecg.html':'practice.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
+const SECTION={'supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'study.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','mentor-ecg.html':'practice.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
  'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
- 'farmaka.html':'tools.html','protocols.html':'tools.html','contacts.html':'tools.html',
+ 'farmaka.html':'tools.html','protocols.html':'study.html','contacts.html':'tools.html',
  'study-plan.html':'tools.html','repair.html':'tools.html'};
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
@@ -494,6 +494,8 @@ const CLEAN={
  'study_map.html':{title:'main section.map-head>h1',info:['main section.map-head>p'],foot:[]},
  'practical_exam.html':{title:'main section.practical-introduction>h1',info:['main section.practical-introduction>h1+p'],foot:[]},
  'search.html':{title:'main section.panel>h1',info:['main section.panel>h1+p.subtitle','main section.panel>h1+p.subtitle+p.small'],foot:[]},
+ 'manual.html':{title:'main>h1',info:['main>h1+p'],foot:[]},
+ 'mentor-media-credits.html':{title:'main h1',info:['main h1+p'],foot:[]},
  'protocols.html':{title:'header.hero h1',info:['header.hero>p','aside.note'],hide:['main>nav.nav','header.hero .eyebrow'],foot:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
  'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},
@@ -511,7 +513,7 @@ function markTitle(){
  const cfg=CLEAN[relPath()],vis=e=>e&&e.getClientRects().length&&!e.closest('[hidden],.hidden');
  const cur=[...main.querySelectorAll('.b-page-title')];if(cur.some(vis))return;cur.forEach(e=>e.classList.remove('b-page-title'));
  let t=[...main.querySelectorAll('.chapter-heading')].find(vis)||(cfg&&main.querySelector(cfg.title));
- if(!vis(t))t=[...main.querySelectorAll('h1,h2')].find(vis);
+ if(!vis(t))t=[...main.querySelectorAll('#catalogReaderQuestion,#seminarUnitTitle,h1,h2')].find(vis);
  const want=PAGE_TITLE[relPath()];
  if(want&&(!t||t.textContent.trim()!==want)){t=document.createElement('h1');t.textContent=want;main.prepend(t)}
  if(t)t.classList.add('b-page-title');
@@ -535,6 +537,7 @@ function cleanPage(){
 {let n=0;const t=setInterval(()=>{cleanPage();if(++n>8)clearInterval(t)},400)}
 // views that switch inside one page (catalogue ↔ practice ↔ question) keep exactly one visible title
 document.addEventListener('click',()=>setTimeout(markTitle,60),true);
+{let t=0;const mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(markTitle,80)});const go=()=>{const m=document.querySelector('main');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden','class'],childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',()=>setTimeout(markTitle,80))}
 
 /* No emoji in the app's text (rule 9): older pages put emoji before labels; remove them as the page renders. */
 {

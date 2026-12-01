@@ -94,6 +94,15 @@ function audit([scheme, phone]) {
     if (+s.opacity < 0.3) continue; const bg = bgOf(e); if (!bg) continue;
     const L1 = lum(rgb(s.color)), L2 = lum(bg), cr = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05); if (cr < 3 && e.getBoundingClientRect().width > 4) bad('H3', e.tagName.toLowerCase() + ' "' + t.slice(0, 24) + '" ' + cr.toFixed(1));
   }
+  // old V6 greens: any green-tinted large surface or green text/edge that is not a status mark
+  const SEMANTIC = '.monitor,.b-hist,.b-calib,.b-week,.b-month,.b-score,.b-ring,.b-labstep,.sl-ok,.sl-verdict,.ok,.correct,.is-correct,.b-wk,.b-day,.lb-icon,.ph-scope-dot,.b-stat-bar,.vs-monitor,.vs-wave,[class*="hl-"],.ecg,canvas,svg';
+  const greenish = c => { const [R, G, B] = rgb(c); return alpha(c) > 0.3 && G >= R && G >= B && G - Math.min(R, B) >= 5 && !(B > R + 20); };
+  for (const e of main.querySelectorAll('*')) {
+    if (!vis(e) || e.closest(SEMANTIC)) continue; const st = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (r.width >= 120 && r.height >= 30 && greenish(st.backgroundColor)) bad('H4', e);
+    else if (e.childElementCount === 0 && e.textContent.trim() && greenish(st.color) && rgb(st.color)[1] - Math.min(rgb(st.color)[0], rgb(st.color)[2]) >= 15) bad('H4', e);
+    else if (r.width >= 120 && greenish(st.borderLeftColor) && parseFloat(st.borderLeftWidth) >= 3) bad('H4', e);
+  }
   for (const e of main.querySelectorAll('*')) {
     if (!vis(e) || e.getBoundingClientRect().width < 60 || e.getBoundingClientRect().height < 24) continue;
     const c = getComputedStyle(e).backgroundColor; if (alpha(c) < 0.5) continue; const [R, G, B] = rgb(c);
@@ -108,7 +117,7 @@ let checks = 0, errors = 0;
 for (const scheme of ['light', 'dark']) for (const [name, vp, phone] of [['desktop', { width: 1366, height: 860 }, false], ['phone', { width: 390, height: 844 }, true]]) {
   const ctx = await browser.newContext({ viewport: vp, colorScheme: scheme }); const page = await ctx.newPage();
   for (const p of PAGES) {
-    await page.goto(base + '/' + p, { waitUntil: 'networkidle' }).catch(() => {}); await page.waitForTimeout(900);
+    await page.goto(base + '/' + p, { waitUntil: 'networkidle' }).catch(() => {}); await page.waitForTimeout(1400);
     const r = await page.evaluate(audit, [scheme, phone]).catch(e => ({ ERR: [String(e).slice(0, 80)] })); checks++;
     if (r.ERR) { console.log('ERR', p, r.ERR[0]); errors++; } for (const [k, list] of Object.entries(r)) { if (!totals[k]) continue; totals[k].fail += list.length; if (totals[k].examples.length < (process.env.MANY ? 60 : 6)) totals[k].examples.push(`${p} [${scheme}/${name}] ${list[0]}${list.length > 1 ? ` (+${list.length - 1})` : ''}`); }
   }

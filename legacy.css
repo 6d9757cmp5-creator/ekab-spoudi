@@ -1067,3 +1067,19 @@ html.b-legacy.b-legacy.b-legacy body main #vs-animation-toggle{background:rgba(2
  html.b-legacy.b-legacy.b-legacy body main #vs-workspace>#vs-exercise-panel{order:-1}}
 @media (max-width:720px){html.b-legacy.b-legacy.b-legacy body main .b-labnow{position:static!important}}
 html.b-legacy.b-legacy.b-legacy body main .hl-empty{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:var(--lg-btn);color:var(--ink)!important;font-size:14px}
+html.b-legacy.b-legacy.b-legacy body main .plan-forecast{margin:6px 0 10px!important;padding:10px 12px;border-radius:12px;background:var(--lg-btn);color:var(--ink)!important;font-size:15px}
+html.b-legacy.b-legacy.b-legacy body main .b-labstep.weak{background:rgba(255,149,0,.24)!important}
+
+/* ---- Old V6 greens left in shared styles (found by the checker): palette colours ---------------------------- */
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-index,.cq-group){background:var(--lg-btn)!important;color:var(--ink)!important;border:0!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.ph-tag){color:var(--muted)!important;background:var(--lg-btn)!important;border:0!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.comprehension-q,.cq-answer)>summary{color:var(--ink)!important}
+/* Ημερολόγιο εξετάσεων */
+html.b-legacy.b-legacy.b-legacy body main .plan-exam{border:1px solid transparent!important;border-left-width:1px!important;border-radius:18px!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body main .plan-date{color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main .plan-today{background:var(--lg-btn)!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.plan-form select,.plan-form input[type=date],.plan-courses fieldset){border-color:var(--line)!important}
+html.b-legacy.b-legacy.b-legacy body main .plan-week{color:var(--ink)!important}
+@media (max-width:900px){html.b-legacy.b-legacy.b-legacy body main #vs-workspace>.vs-step-nav{order:-4!important}
+ html.b-legacy.b-legacy.b-legacy body main #vs-workspace>.b-stepbar{order:-3!important}
+ html.b-legacy.b-legacy.b-legacy body main #vs-workspace>#vs-exercise-panel{order:-2!important}}

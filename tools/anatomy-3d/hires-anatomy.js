@@ -103,6 +103,7 @@ function configureLessonReturn(){
  link.textContent='← Επιστροφή στο μάθημα · Κεφάλαιο '+deep.chapter;
  link.hidden=false
 }
+function focusGroup(group){if(!atlas||!FOCUS_GROUPS[group])return false;const resolved=focusMembers(atlas.parts.filter(partVisible),group);if(!resolved.valid)return false;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(const p of resolved.items)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p.bounds[0][i]);hi[i]=Math.max(hi[i],p.bounds[1][i])}ui.selected=null;selectedPartIndex=-1;ui.groupFocus=group;describeSelected();list();updateScene();flyTo({bounds:[lo,hi]});return true}
 function focusRequestedStructure(){
  if(!requestedFocus||!atlas)return;
  if(FOCUS_GROUPS[requestedFocus]){
@@ -199,16 +200,23 @@ function list(){
   if(onlyGreek&&!n.el)return false;
   return !q||(n.label+' '+n.english+' '+p.id+' '+n.systemName).toLocaleLowerCase('el').includes(q)
  });
- filtered.sort((a,b)=>greekLabel(a.name).localeCompare(greekLabel(b.name),'el'));
+ const rank=p=>{if(!q)return 0;const l=anatomyName(p.name,p.system,sysNames).label.toLocaleLowerCase('el');return l===q?0:l.startsWith(q)?1:l.split(/\s+/).some(w=>w.startsWith(q))?2:3};
+ filtered.sort((a,b)=>rank(a)-rank(b)||greekLabel(a.name).length-greekLabel(b.name).length||greekLabel(a.name).localeCompare(greekLabel(b.name),'el'));
  const el=$('anatomyList');el.replaceChildren();
  const total=(atlas?.parts||[]).filter(validPart).length;
  $('itemCount').textContent=filtered.length+' από '+total+' δομές';
  if(!filtered.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=atlas?'Δεν υπάρχουν αντίστοιχες μεταφρασμένες δομές. Απενεργοποίησε το φίλτρο για τα πρωτότυπα ονόματα.':'Φόρτωση ανατομικών στοιχείων…';el.append(empty);return;}
  const doc=document.createDocumentFragment();
+ if(q&&atlas){const norm=t=>t.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,''),qq=norm(q);
+  for(const [key,g] of Object.entries(FOCUS_GROUPS).sort((x,y)=>(norm(y[1].name).includes(qq)?1:0)-(norm(x[1].name).includes(qq)?1:0))){if(!norm(g.name).includes(qq))continue;if(!focusMembers(atlas.parts.filter(partVisible),key).valid)continue;
+   const btn=document.createElement('button');btn.type='button';btn.className='group-item'+(ui.groupFocus===key?' active':'');
+   const icon=document.createElement('span');icon.className='item-icon';icon.textContent='◎';const text=document.createElement('span');text.className='item-text';
+   const name=document.createElement('span');name.className='item-name';name.textContent=g.name;const meta=document.createElement('span');meta.className='item-system';meta.textContent='Ολόκληρη ομάδα · επισήμανση και εστίαση';
+   text.append(name,meta);btn.append(icon,text);btn.addEventListener('click',()=>focusGroup(key));doc.append(btn)}}
  for(const p of filtered.slice(0,maxItems)){
   const n=anatomyName(p.name,p.system,sysNames);
   const btn=document.createElement('button');btn.type='button';btn.className=ui.selected===p.id?'active':'';
-  const icon=document.createElement('span');icon.className='item-icon';icon.textContent=p.system==='skeletal'?'🦴':p.system==='cardiac'?'❤️':'◈';
+  const icon=document.createElement('span');icon.className='item-icon';icon.textContent=(sysNames[p.system]||p.system||'·').charAt(0);
   const text=document.createElement('span');text.className='item-text';
   const name=document.createElement('span');name.className='item-name';name.textContent=n.label;
   const meta=document.createElement('span');meta.className='item-system';
@@ -232,7 +240,7 @@ function setSystem(system){
  setControls();describeSelected();list();updateScene();
 }
 function setTab(which){if(which==='explore'&&ui.quiz)resetQuiz();ui.tab=which;const isQuiz=which==='quiz';$('explorePanel').hidden=isQuiz;$('quizPanel').hidden=!isQuiz;$('exploreTab').setAttribute('aria-selected',String(!isQuiz));$('quizTab').setAttribute('aria-selected',String(isQuiz));list()}
-function choose(id){const p=partsById.get(id);if(!validPart(p))return;if(ui.quiz&&!ui.answered){answer(id);return}ui.groupFocus=null;ui.selected=id;selectedPartIndex=p._index;describeSelected();list();updateScene()}
+function choose(id){const p=partsById.get(id);if(!validPart(p))return;if(ui.quiz&&!ui.answered){answer(id);return}ui.groupFocus=null;ui.selected=id;selectedPartIndex=p._index;describeSelected();list();updateScene();flyTo(p)}
 function chooseSex(sex){if(ui.sex===sex)return;ui.groupFocus=null;ui.sex=sex;ui.system='all';ui.selected=null;ui.isolate=false;ui.quiz=false;ui.answered=false;resetQuiz();setControls();describeSelected();loadModel()}
 // The selection is always emphasized; surrounding structures are never isolated or hidden.
 function updateScene(){
@@ -246,7 +254,8 @@ function updateScene(){
   if(m.transparent!==transparent){m.transparent=transparent;m.needsUpdate=true}
   m.opacity=isSkin?ui.opacity:(ui.mode==='both'&&item.userData.system==='skeletal'?.62:1);
   m.depthWrite=!transparent;
-  if(m.userData.uniforms){const flags=FOCUS_FLAGS[ui.groupFocus]||{lo:0,hi:0};m.userData.uniforms.selected.value=selectedPartIndex;m.userData.uniforms.groupLow.value=flags.lo;m.userData.uniforms.groupHigh.value=flags.hi;}
+  const focusOn=!!(part||ui.groupFocus);if(focusOn&&!m.transparent){m.transparent=true;m.needsUpdate=true}if(!focusOn&&!transparent&&m.transparent){m.transparent=false;m.needsUpdate=true}m.depthWrite=!transparent&&!focusOn;
+  if(m.userData.uniforms){m.userData.uniforms.focus.value=focusOn?1:0;const flags=FOCUS_FLAGS[ui.groupFocus]||{lo:0,hi:0};m.userData.uniforms.selected.value=selectedPartIndex;m.userData.uniforms.groupLow.value=flags.lo;m.userData.uniforms.groupHigh.value=flags.hi;}
  }
  updateHotspot();requestPaint();
 }
@@ -317,7 +326,7 @@ function answer(id){
  ui.selected=ui.target;selectedPartIndex=correct._index;
  describeSelected();updateScene();
 }
-function initUI(){document.querySelectorAll('[data-sex]').forEach(b=>b.addEventListener('click',()=>chooseSex(b.dataset.sex)));document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$('systemFilter').addEventListener('change',e=>setSystem(e.target.value));$('anatomySearch').addEventListener('input',list);$('greekOnly').addEventListener('change',list);$('exploreTab').addEventListener('click',()=>setTab('explore'));$('quizTab').addEventListener('click',()=>setTab('quiz'));$('outline').addEventListener('input',e=>{ui.opacity=+e.target.value/100;$('outlineValue').value=e.target.value+'%';updateScene()});$('isolateBtn').addEventListener('click',()=>{const p=partsById.get(ui.selected);if(p)focusPart(p)});$('clearSelection').addEventListener('click',()=>{ui.selected=null;ui.groupFocus=null;selectedPartIndex=-1;describeSelected();list();updateScene()});$('quizStart').addEventListener('click',()=>{ui.score=0;ui.attempts=0;$('quizAttempts').textContent='0';$('quizScore').textContent='0';nextQuiz()});$('quizNext').addEventListener('click',nextQuiz);$('quizSee3D').addEventListener('click',()=>document.getElementById('anatomyViewport').scrollIntoView({behavior:'smooth',block:'center'}));$('quizBackToAnswers').addEventListener('click',()=>document.getElementById('quizOptions').scrollIntoView({behavior:'smooth',block:'center'}));$('quizStop').addEventListener('click',resetQuiz);$('zoomIn').addEventListener('click',()=>{orbit.r=Math.max(.12,orbit.r*.75);cameraMove()});$('zoomOut').addEventListener('click',()=>{orbit.r=Math.min(40,orbit.r*1.35);cameraMove()});$('resetView').addEventListener('click',resetCamera);$('frontView').addEventListener('click',()=>{orbit.az=0;orbit.polar=Math.PI/2;cameraMove()});$('backView').addEventListener('click',()=>{orbit.az=Math.PI;orbit.polar=Math.PI/2;cameraMove()});$('sideView')?.addEventListener('click',()=>{orbit.az=Math.PI/2;orbit.polar=Math.PI/2;cameraMove()});$('retryBtn').addEventListener('click',loadModel);
+function initUI(){document.querySelectorAll('[data-sex]').forEach(b=>b.addEventListener('click',()=>chooseSex(b.dataset.sex)));document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$('systemFilter').addEventListener('change',e=>setSystem(e.target.value));$('anatomySearch').addEventListener('input',list);$('greekOnly').addEventListener('change',list);$('exploreTab').addEventListener('click',()=>setTab('explore'));$('quizTab').addEventListener('click',()=>setTab('quiz'));$('outline').addEventListener('input',e=>{ui.opacity=+e.target.value/100;$('outlineValue').value=e.target.value+'%';updateScene()});$('isolateBtn').addEventListener('click',()=>{const p=partsById.get(ui.selected);if(p)focusPart(p)});$('clearSelection').addEventListener('click',()=>clearSelection());$('quizStart').addEventListener('click',()=>{ui.score=0;ui.attempts=0;$('quizAttempts').textContent='0';$('quizScore').textContent='0';nextQuiz()});$('quizNext').addEventListener('click',nextQuiz);$('quizSee3D').addEventListener('click',()=>document.getElementById('anatomyViewport').scrollIntoView({behavior:'smooth',block:'center'}));$('quizBackToAnswers').addEventListener('click',()=>document.getElementById('quizOptions').scrollIntoView({behavior:'smooth',block:'center'}));$('quizStop').addEventListener('click',resetQuiz);$('zoomIn').addEventListener('click',()=>{orbit.r=Math.max(.12,orbit.r*.75);cameraMove()});$('zoomOut').addEventListener('click',()=>{orbit.r=Math.min(40,orbit.r*1.35);cameraMove()});$('resetView').addEventListener('click',resetCamera);$('frontView').addEventListener('click',()=>{orbit.az=0;orbit.polar=Math.PI/2;cameraMove()});$('backView').addEventListener('click',()=>{orbit.az=Math.PI;orbit.polar=Math.PI/2;cameraMove()});$('sideView')?.addEventListener('click',()=>{orbit.az=Math.PI/2;orbit.polar=Math.PI/2;cameraMove()});$('retryBtn').addEventListener('click',loadModel);
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();$('anatomySearch').focus()}if(e.target===$('anatomyViewport')){const keys={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]};const v=keys[e.key];if(v){e.preventDefault();orbit.az+=v[0];orbit.polar=Math.min(Math.PI-.05,Math.max(.05,orbit.polar+v[1]));cameraMove()}}});
 resetQuiz();setControls();describeSelected();list();configureLessonReturn()}
 function fitDistance(){const m=$('renderMount'),w=m?.clientWidth||1,h=m?.clientHeight||1,t=Math.tan(18*Math.PI/180),asp=w/h;return Math.max(1.04*1.8/(2*t),1.04*0.7/(2*t*asp))}
@@ -329,6 +338,8 @@ let dirty=true;
 function requestPaint(){dirty=true}
 function animate(){anim=requestAnimationFrame(animate);if(dirty&&renderer&&scene&&!document.hidden){renderer.render(scene,camera);dirty=false;updateHotspot()}}
 function updateHotspot(){const h=$('hotspot');if(!THREE||!ui.selected||!atlas||!camera){h.hidden=true;return}const p=partsById.get(ui.selected);if(!p?.bounds){h.hidden=true;return}const a=p.bounds[0],b=p.bounds[1],center=new THREE.Vector3((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2).project(camera);if(center.z<-1||center.z>1){h.hidden=true;return}const rect=$('renderMount').getBoundingClientRect();h.hidden=false;h.textContent=greekLabel(p.name);h.style.left=Math.min(rect.width-55,Math.max(55,(center.x+1)/2*rect.width))+'px';h.style.top=Math.min(rect.height-35,Math.max(45,(1-center.y)/2*rect.height))+'px'}
+function flyTo(p){if(!p?.bounds||!camera)return;const a=p.bounds[0],b=p.bounds[1],w=Math.max(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const r1=Math.max(.45,Math.min(3.2,w*2.4+.35)),y1=(a[1]+b[1])/2,r0=orbit.r,y0=orbit.y,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:420;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);orbit.r=r0+(r1-r0)*e;orbit.y=y0+(y1-y0)*e;cameraMove();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function clearSelection(){ui.selected=null;ui.groupFocus=null;selectedPartIndex=-1;describeSelected();list();updateScene();resetCamera()}
 function focusPart(p){const a=p.bounds[0],b=p.bounds[1];const w=Math.max(b[0]-a[0],b[1]-a[1],b[2]-a[2]);orbit.y=(a[1]+b[1])/2;orbit.r=Math.max(.75,Math.min(3.7,w*2.6+.65));cameraMove()}
 function pointerControls(){const c=renderer.domElement;const pointers=orbit.active;c.style.touchAction='none';c.addEventListener('pointerdown',e=>{document.getElementById('viewHint')?.classList.add('used');c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);orbit.lastX=e.clientX;orbit.lastY=e.clientY;orbit.moved=false;orbit.pinch=0});c.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const v=[...pointers.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]),my=(v[0][1]+v[1][1])/2;if(orbit.pinch)orbit.r=Math.max(.35,Math.min(8,orbit.r*orbit.pinch/d));if(orbit.midY!=null)orbit.y=Math.max(-.1,Math.min(1.9,orbit.y+(my-orbit.midY)*orbit.r*.0012));orbit.pinch=d;orbit.midY=my;orbit.moved=true;cameraMove();return}const pan=e.shiftKey||(e.buttons&6);if(pan){const dy=e.clientY-orbit.lastY;orbit.lastX=e.clientX;orbit.lastY=e.clientY;orbit.y=Math.max(-.1,Math.min(1.9,orbit.y+dy*orbit.r*.0012));orbit.moved=true;cameraMove();return}const dx=e.clientX-orbit.lastX,dy=e.clientY-orbit.lastY;orbit.lastX=e.clientX;orbit.lastY=e.clientY;if(Math.abs(dx)+Math.abs(dy)>2)orbit.moved=true;orbit.az-=dx*.007;orbit.polar=Math.min(Math.PI-.04,Math.max(.04,orbit.polar-dy*.006));cameraMove()});c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('dblclick',e=>focusAt(e));c.addEventListener('pointerup',e=>{if(!orbit.moved&&pointers.size===1&&e.pointerType!=='mouse'){const now=performance.now();if(now-(orbit.lastTap||0)<320){orbit.lastTap=0;focusAt(e);pointers.delete(e.pointerId);return}orbit.lastTap=now}if(!orbit.moved&&pointers.size===1)raypick(e);pointers.delete(e.pointerId);orbit.pinch=0;orbit.midY=null});c.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);orbit.pinch=0});c.addEventListener('wheel',e=>{e.preventDefault();orbit.r=Math.max(.35,Math.min(8,orbit.r*Math.exp(e.deltaY*.0012)));cameraMove()},{passive:false})}
 function focusAt(e){if(!THREE||!camera)return;const rect=renderer.domElement.getBoundingClientRect();const m=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const hit=ray.intersectObjects(allMeshes.filter(x=>x.visible),false)[0];const y=hit?hit.point.y:orbit.y;const r0=orbit.r,y0=orbit.y,r1=Math.max(.45,orbit.r*.5),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:320;const step=t=>{const k=Math.min(1,(t-t0)/dur),e2=1-Math.pow(1-k,3);orbit.r=r0+(r1-r0)*e2;orbit.y=y0+(y-y0)*e2;cameraMove();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
@@ -338,18 +349,19 @@ function freeModel(){for(const mesh of meshChunks){scene.remove(mesh);mesh.geome
 // Orange high-contrast selection in the same shader: no hiding other meshes.
 function newMaterial(system){
  const m=new THREE.MeshStandardMaterial({color:colors[system]||0xa9b4bc,roughness:.6,metalness:.02,side:THREE.DoubleSide,transparent:system==='integumentary',opacity:system==='integumentary'?.14:1});
- const uniforms={selected:{value:-1},groupLow:{value:0},groupHigh:{value:0}};
+ const uniforms={selected:{value:-1},groupLow:{value:0},groupHigh:{value:0},focus:{value:0}};
  m.userData.uniforms=uniforms;
  m.onBeforeCompile=shader=>{
   shader.uniforms.anatomySelected=uniforms.selected;
   shader.uniforms.anatomyGroupLow=uniforms.groupLow;
   shader.uniforms.anatomyGroupHigh=uniforms.groupHigh;
+  shader.uniforms.anatomyFocus=uniforms.focus;
   shader.vertexShader='attribute float partIndex; attribute float anatomyGroupLowAttr; attribute float anatomyGroupHighAttr; varying float anatomyPartIndex; varying float anatomyGroupLowV; varying float anatomyGroupHighV;\n'+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nanatomyPartIndex=partIndex;\nanatomyGroupLowV=anatomyGroupLowAttr;\nanatomyGroupHighV=anatomyGroupHighAttr;');
-  shader.fragmentShader='varying float anatomyPartIndex; varying float anatomyGroupLowV; varying float anatomyGroupHighV; uniform float anatomySelected; uniform float anatomyGroupLow; uniform float anatomyGroupHigh;\n'+shader.fragmentShader;
+  shader.fragmentShader='varying float anatomyPartIndex; varying float anatomyGroupLowV; varying float anatomyGroupHighV; uniform float anatomySelected; uniform float anatomyGroupLow; uniform float anatomyGroupHigh; uniform float anatomyFocus;\n'+shader.fragmentShader;
   const selected='abs(anatomyPartIndex-anatomySelected)<0.5 || (anatomyGroupLow>0.5 && mod(floor(anatomyGroupLowV/anatomyGroupLow),2.0)>0.5) || (anatomyGroupHigh>0.5 && mod(floor(anatomyGroupHighV/anatomyGroupHigh),2.0)>0.5)';
-  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif('+selected+') diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.0,0.60,0.17),0.88);');
-  shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif('+selected+') totalEmissiveRadiance += vec3(0.32,0.15,0.025);');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif('+selected+') diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.0,0.55,0.10),0.92); else if(anatomyFocus>0.5){ float g=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(g),0.85)*0.42; diffuseColor.a*=0.35; }');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif('+selected+') totalEmissiveRadiance += vec3(0.55,0.24,0.03);');
  };
  materials.push(m);return m;
 }

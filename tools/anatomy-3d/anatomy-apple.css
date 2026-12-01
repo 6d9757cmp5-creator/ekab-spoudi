@@ -95,3 +95,5 @@ html.b-legacy.b-legacy.b-legacy body .camera-tools button:hover{background:rgba(
 html.b-legacy.b-legacy.b-legacy body #viewHint{bottom:60px!important}
 html.b-legacy.b-legacy.b-legacy body #main #viewHint{color:#fff!important}
 html.b-legacy.b-legacy.b-legacy body #main #viewHint{background:rgba(0,0,0,.74)!important}
+html.b-legacy.b-legacy.b-legacy body #main .chapter-return{display:inline-flex;align-items:center;min-height:40px;margin:0 0 12px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:var(--lg-btn)!important;color:var(--link)!important;font-weight:500!important;box-shadow:none!important;text-decoration:none}
+html.b-legacy.b-legacy.b-legacy body #main .chapter-return[hidden]{display:none!important}
