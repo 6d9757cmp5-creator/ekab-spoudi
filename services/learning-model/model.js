@@ -16,8 +16,8 @@
  * 5. Exam forecast — an exam of n questions drawn from the pool: the score X is a sum of Bernoulli(qᵢ).
  *    For a given θ: μ = n·q̄, σ² = n·q̄(1 − q̄); P(X ≥ T) ≈ 1 − Φ((T − ½ − μ)/σ) (normal approximation with
  *    continuity correction). The uncertainty of θ is integrated with 5-point Gauss–Hermite quadrature.
- * 6. Adaptive choice — next question weight combines: closeness to the desirable-difficulty target q* = 0.7,
- *    Fisher information q(1 − q), fading memory (1 − R), new material, balance across courses, recent repeats.
+ * 6. Adaptive choice — w = 0.35·e^(−((q − 0.7)/τ)²) + 0.20·4q(1 − q) + 0.25·(1 − R or ½ if new) + 0.20·(1 − p̂),
+ *    squared (temperature ½), × balance across courses × ⅓ if answered within a day. τ widens while θ is uncertain.
  */
 (function(root){
  'use strict';
@@ -84,10 +84,11 @@
    const st=itemState(c,theta,now),q=st.q;
    const fit=Math.exp(-Math.pow((q-target)/width,2));
    const info=4*q*(1-q);
-   const memory=st.seen?(1-st.R):0.6;
+   const fresh=st.seen?(1-st.R):0.5;      // fading memory, or new material
+   const repair=st.seen?(1-st.p):0;        // questions answered wrongly come back
    const recent=c.lastAt&&now-c.lastAt<DAY?0.35:1;
    const balance=1/(1+(usedCourseCounts[c.courseId]||0)*0.35);
-   return Math.max(1e-4,(0.45*fit+0.25*info+0.30*memory)*recent*balance);
+   return Math.max(1e-4,(0.35*fit+0.20*info+0.25*fresh+0.20*repair)*recent*balance);
   });
   // sharpen (temperature ½) so the best fits are preferred but the exam still varies
   const w2=weights.map(w=>w*w),total=w2.reduce((a,b)=>a+b,0);
