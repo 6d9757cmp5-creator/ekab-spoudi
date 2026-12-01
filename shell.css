@@ -1091,3 +1091,14 @@ html .b-course-bars a{background:none!important}
 /* primary buttons: plain system blue, no glow */
 html :is(.b-btn:not(.ghost)){box-shadow:none!important}
 .b-ring-fg,.b-ring-fg.mid,.b-ring-fg.lo{filter:none}
+
+/* ---- Side menu in the same material as the top bar (user: the header glass is the one to keep) ------------
+   One look on every page: translucent with blur, hairline edge; the current section is a soft blue pill with a
+   blue icon (as in macOS/iPadOS sidebars); other items calm, a light hover. --------------------------------- */
+html .b-side{background:var(--g-fill)!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+html .b-side :is(a,.b-side-btn){color:var(--ink)!important;font-weight:500!important;background:none!important;border-radius:10px!important;transition:background-color .15s ease-out}
+html .b-side :is(a,.b-side-btn) svg{stroke:var(--muted)!important}
+@media (hover:hover){html .b-side :is(a,.b-side-btn):hover{background:rgba(118,118,128,.14)!important}}
+html .b-side a[aria-current="page"]{background:rgba(0,113,227,.16)!important;color:var(--ink)!important;font-weight:600!important}
+html .b-side a[aria-current="page"] svg{stroke:var(--accent)!important}
+html .b-side .b-side-sub{border-top:1px solid var(--line)!important}
