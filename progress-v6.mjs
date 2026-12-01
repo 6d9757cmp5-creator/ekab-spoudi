@@ -140,3 +140,114 @@ window.addEventListener('storage', e => { if (!e.key || e.key.startsWith('ekab')
 window.addEventListener('ekab:cloud-applied', again);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
 setInterval(() => { if (!document.hidden) render(); }, 60000); // greeting, today and countdown stay current
+
+/* ---- Models: success odds, ability, memory, trend, projection, courses (services/learning-model/model.js) ---- */
+const M = window.EkabLearningModel;
+const PASS_KEY = 'ekab.you.pass.v1';
+let saekBank = null;
+const passRatio = () => { const v = Number(localStorage.getItem(PASS_KEY)); return [0.5, 0.6, 0.7].includes(v) ? v : 0.5; };
+const pctTxt = x => Math.round(x * 100) + '%';
+const eopIds = [...Array.from({ length: 105 }, (_, i) => 'EOP-A-' + String(i + 1).padStart(3, '0')), ...Array.from({ length: 209 }, (_, i) => 'EOP-B-' + String(i + 1).padStart(3, '0'))];
+const MIN_EVIDENCE = 6; // answers before the odds are shown
+
+function ring(el, value) { const C = 2 * Math.PI * 52; el.style.strokeDasharray = C; el.style.strokeDashoffset = C * (1 - value); el.classList.toggle('lo', value < 0.5); el.classList.toggle('mid', value >= 0.5 && value < 0.75); }
+
+function showOdds(key, items) {
+  const ab = M.ability(items), f = M.forecast(items, ab, { n: 20, passRatio: passRatio() });
+  const answered = items.reduce((a, i) => a + (i.n > 0 ? 1 : 0), 0), attempts = items.reduce((a, i) => a + i.n, 0);
+  const card = $('odds' + key);
+  if (!f || attempts < MIN_EVIDENCE) {
+    $('pass' + key).textContent = '—'; $('ring' + key).style.strokeDashoffset = 2 * Math.PI * 52;
+    $('exp' + key).textContent = `Απάντησε ${MIN_EVIDENCE - attempts > 0 ? MIN_EVIDENCE - attempts : MIN_EVIDENCE} ακόμη ερωτήσεις για εκτίμηση.`;
+    for (const k of ['theta', 'cov', 'mast', 'mem']) $(k + key).textContent = '—';
+    card.classList.add('empty'); return { ab, f: null };
+  }
+  card.classList.remove('empty');
+  $('pass' + key).textContent = pctTxt(f.pPass);
+  ring($('ring' + key), f.pPass);
+  $('exp' + key).textContent = `Αναμενόμενη βαθμολογία ${pctTxt(f.expected)} (${pctTxt(f.lo)}–${pctTxt(f.hi)}) · βάση ${f.threshold}/${f.n}`;
+  $('theta' + key).textContent = (ab.theta >= 0 ? '+' : '−') + Math.abs(ab.theta).toFixed(2) + ' ± ' + ab.se.toFixed(2);
+  $('cov' + key).textContent = pctTxt(f.seen / f.total) + ` · ${f.seen}/${f.total}`;
+  $('mast' + key).textContent = pctTxt(f.mastered / f.total) + ` · ${f.mastered}`;
+  $('mem' + key).textContent = f.seen ? pctTxt(f.memory) + (f.fading ? ` · ${f.fading} σβήνουν` : '') : '—';
+  $('barCov' + key).style.width = (f.seen / f.total * 100) + '%';
+  $('barMast' + key).style.width = (f.mastered / f.total * 100) + '%';
+  return { ab, f };
+}
+
+function dayKeyOf(t) { return dayKey(new Date(t)); }
+function trend(saekRuns, eopRecords) {
+  const per = {}; const add = (k, s, n) => { (per[k] ||= { s: 0, n: 0 }); per[k].s += s; per[k].n += n; };
+  for (const r of saekRuns || []) if (r && r.date && r.answered) add(dayKeyOf(r.date), (+r.correct || 0) + 0.5 * (+r.partial || 0), (+r.correct || 0) + (+r.partial || 0) + (+r.incorrect || 0));
+  const S = { correct: 1, assisted: 0.5, incorrect: 0 };
+  for (const rec of Object.values(eopRecords || {})) for (const e of (rec?.reviewHistory || [])) if (e && S[e.result] !== undefined) add(e.localDay || dayKeyOf(Date.parse(e.at)), S[e.result], 1);
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(per[dayKey(d)] || { s: 0, n: 0 }); }
+  const sum = a => a.reduce((x, d) => ({ s: x.s + d.s, n: x.n + d.n }), { s: 0, n: 0 });
+  return { days, last: sum(days.slice(7)), prev: sum(days.slice(0, 7)) };
+}
+
+function spark(svg, days) {
+  const pts = days.map((d, i) => [i / 13 * 140, d.n ? 38 - (d.s / d.n) * 34 : null]);
+  const seg = pts.filter(p => p[1] !== null);
+  svg.innerHTML = '<line x1="0" y1="21" x2="140" y2="21" class="b-spark-mid"/>' + (seg.length > 1 ? `<polyline points="${seg.map(p => p.join(',')).join(' ')}"/>` : '') + seg.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.2"/>`).join('');
+}
+
+async function renderModel() {
+  if (!M) return;
+  for (const b of document.querySelectorAll('[data-pass]')) b.setAttribute('aria-checked', String(Number(b.dataset.pass) === passRatio()));
+  if (!saekBank) { try { saekBank = (await (await fetch('saek-exams-bank.json')).json()).items || []; } catch { saekBank = []; } }
+  const saekStore = json('ekab.saek.exams.v1', {}) || {}, eopStore = json('ekab-eoppep-official-v15', {}) || {};
+  const readSet = new Set(); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = /^ekab\.saek\.read\.v1\.(\d\d)\.(\d+)$/.exec(k || ''); if (m && localStorage.getItem(k) === '1') readSet.add(m[1] + '.' + m[2]); } } catch {}
+  const sItems = M.saekItems(saekBank, saekStore.history || {}, readSet), eItems = M.eoppepItems(eopIds, eopStore);
+  const S = saekBank.length ? showOdds('Saek', sItems) : { f: null }, E = showOdds('Eop', eItems);
+
+  /* memory across both */
+  const seen = [...(S.f?.states || []), ...(E.f?.states || [])].filter(x => x.seen);
+  if (seen.length) {
+    const avg = seen.reduce((a, x) => a + x.R, 0) / seen.length;
+    $('youMemPct').textContent = pctTxt(avg);
+    const buckets = [0, 0, 0, 0]; for (const x of seen) buckets[x.R < 0.5 ? 0 : x.R < 0.7 ? 1 : x.R < 0.9 ? 2 : 3]++;
+    const max = Math.max(...buckets, 1);
+    $('youMemHist').innerHTML = buckets.map((b, i) => `<i class="h${i}" style="--h:${(b / max * 100).toFixed(0)}%" title="${['<50%', '50–70%', '70–90%', '≥90%'][i]}: ${b}"></i>`).join('');
+    const fading = buckets[0] + buckets[1];
+    $('youMemLegend').textContent = fading ? `${fading} ${fading === 1 ? 'ερώτηση θέλει' : 'ερωτήσεις θέλουν'} επανάληψη σύντομα` : 'Όλα κρατιούνται καλά στη μνήμη';
+  } else { $('youMemPct').textContent = '—'; $('youMemHist').innerHTML = ''; $('youMemLegend').textContent = 'Μετά τις πρώτες απαντήσεις'; }
+
+  /* trend */
+  const t = trend(saekStore.runs, eopStore);
+  if (t.last.n || t.prev.n) {
+    $('youTrendPct').textContent = t.last.n ? pctTxt(t.last.s / t.last.n) : '—';
+    const diff = t.last.n && t.prev.n ? Math.round((t.last.s / t.last.n - t.prev.s / t.prev.n) * 100) : null;
+    $('youTrendSub').textContent = diff === null ? `σωστές τις τελευταίες 7 ημέρες · ${t.last.n} απαντήσεις` : `${diff >= 0 ? '+' : '−'}${Math.abs(diff)} μονάδες από την προηγούμενη εβδομάδα`;
+    $('youTrend').classList.toggle('up', diff > 0); $('youTrend').classList.toggle('down', diff < 0);
+  } else { $('youTrendPct').textContent = '—'; $('youTrendSub').textContent = 'Μετά από μερικές ημέρες εξάσκησης'; }
+  spark($('youSpark'), t.days);
+
+  /* projection to the exam: coverage grows at the observed pace (distinct questions per study day × study days left) */
+  const exams = parseExams(localStorage.getItem('ekab.study.exams.v1')), next = nextExam(exams, Object.keys(EXAM_TYPES));
+  const total = sItems.length + eItems.length, seenNow = sItems.filter(i => i.n).length + eItems.filter(i => i.n).length;
+  const studyDays = (json('ekab.study.days.v1', []) || []).length;
+  if (next && total) {
+    const left = daysUntil(next.date), recent = (json('ekab.study.days.v1', []) || []).filter(d => (Date.now() - Date.parse(d + 'T12:00:00')) / M.DAY <= 28).length;
+    const pace = studyDays ? seenNow / studyDays : 0, activeShare = recent / 28;
+    const projected = Math.min(1, (seenNow + pace * activeShare * left) / total);
+    $('youProjPct').textContent = pctTxt(projected);
+    $('youProjSub').textContent = `προβλεπόμενη κάλυψη ύλης σε ${left} ${left === 1 ? 'ημέρα' : 'ημέρες'} · σήμερα ${pctTxt(seenNow / total)}`;
+    $('youProjBar').style.setProperty('--pct', (projected * 100) + '%');
+  } else { $('youProjPct').textContent = total ? pctTxt(seenNow / total) : '—'; $('youProjSub').textContent = next ? '' : 'κάλυψη σήμερα · βάλε ημερομηνία στο Ημερολόγιο για πρόβλεψη'; $('youProjBar').style.setProperty('--pct', (total ? seenNow / total * 100 : 0) + '%'); }
+
+  /* courses: expected success now per SAEK course, weakest first */
+  if (S.ab && sItems.length) {
+    const by = {}; for (const it of sItems) { const st = M.itemState(it, S.ab.theta); (by[it.courseId] ||= { name: it.course, q: 0, n: 0, seen: 0 }); by[it.courseId].q += st.q; by[it.courseId].n++; if (st.seen) by[it.courseId].seen++; }
+    const rows = Object.entries(by).map(([id, v]) => ({ id, name: v.name, q: v.q / v.n, cov: v.seen / v.n })).sort((a, b) => a.q - b.q);
+    const li = r => `<li><a href="saek-course-${r.id}.html"><span>${r.name}</span><b>${pctTxt(r.q)}</b><i style="--pct:${(r.q * 100).toFixed(0)}%"></i><small>κάλυψη ${pctTxt(r.cov)}</small></a></li>`;
+    $('youCourseBars').innerHTML = rows.slice(0, 5).map(li).join('');
+    $('youCourseAll').innerHTML = rows.slice(5).map(li).join('');
+  }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-pass]'); if (!b) return; try { localStorage.setItem(PASS_KEY, b.dataset.pass); } catch {} renderModel(); });
+renderModel();
+const _again2 = () => { clearTimeout(window.__youModelT); window.__youModelT = setTimeout(renderModel, 150); };
+window.addEventListener('storage', e => { if (!e.key || e.key.startsWith('ekab')) _again2(); });
+window.addEventListener('ekab:cloud-applied', _again2);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) _again2(); });
