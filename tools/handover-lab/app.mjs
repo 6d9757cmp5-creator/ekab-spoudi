@@ -159,7 +159,7 @@ const RENDER={
 function render(){
  const topic=getTopic(state.topic),c=getCase(state.case),i=TOPICS.indexOf(topic);
  document.getElementById('hl-title').textContent=topic.title;
- document.getElementById('hl-eyebrow').textContent=`Υποενότητα ${i+1} · ${c.title.toUpperCase()}`;
+ document.getElementById('hl-eyebrow').textContent=`Υποενότητα ${i+1} · ${c.title}`;
  document.getElementById('hl-index').textContent=`${i+1} / ${TOPICS.length}`;
  document.getElementById('hl-goal').textContent=topic.goal;
  const box=document.getElementById('hl-exercise');box.replaceChildren();RENDER[topic.id](c,box);
