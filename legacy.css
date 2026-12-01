@@ -797,3 +797,68 @@ html.b-legacy main :is(#_,.aed-official-symbol){background:#ff3b30 var(--lg-shee
 /* ---- Old page headers that the retired V6 shell used to hide: the new top bar replaces all of them. ------- */
 html.b-legacy :is(.top,.legacy-utilities,.legacy-utilities+header,.pm-header,.vs-topbar,.pm-skip,.vs-skip,.ekab-nav-back,a[data-ekab-back-spot],.ekab-appbar,.saek-gallery-header,body>header.header,body>header:has(>.head-inner),.v6-global-topbar,.v6-global-sidebar){display:none!important}
 html.b-legacy main :is(#_,.ph-hero) :is(h1,#mainTitle){color:var(--ink)!important;-webkit-text-fill-color:currentColor;background:none!important}
+
+/* ==== (older pages) Liquid Glass material, made visible on a plain black / grey background ================================
+   With nothing colourful behind it, glass shows through light, not blur: a bright rim that catches light at
+   the top-left and fades down the sides, a soft specular sheen at the top, an inner glow, and depth below.
+   One material for every glass surface (tiles, cards, bars, controls, sheets); blue glass for primary
+   buttons. Pressing pushes the glass in. ------------------------------------------------------------------ */
+:root{
+ --g-fill:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+ --g-rim:linear-gradient(155deg,rgba(255,255,255,1),rgba(255,255,255,.55) 30%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.10));
+ --g-spec:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);
+ --g-depth:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.09);
+ --g-depth-hover:inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.07),0 16px 36px rgba(0,0,0,.13);
+ --g-blue:linear-gradient(180deg,#3d9bff,#0071e3 55%,#0062c9);
+ --g-blue-rim:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.25) 35%,rgba(0,40,100,.35));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --g-fill:linear-gradient(180deg,rgba(255,255,255,.115),rgba(255,255,255,.045));
+ --g-rim:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 30%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.14));
+ --g-spec:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 55%);
+ --g-depth:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.5),0 12px 32px rgba(0,0,0,.55);
+ --g-depth-hover:inset 0 1px 0 rgba(255,255,255,.26),0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.65);}}
+:root[data-theme="dark"]{
+ --g-fill:linear-gradient(180deg,rgba(255,255,255,.115),rgba(255,255,255,.045));
+ --g-rim:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 30%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.14));
+ --g-spec:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 55%);
+ --g-depth:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.5),0 12px 32px rgba(0,0,0,.55);
+ --g-depth-hover:inset 0 1px 0 rgba(255,255,255,.26),0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.65)}
+/* the glass surfaces */
+html.b-legacy.b-legacy.b-legacy body :is(.b-glist>a,.b-stat,.b-feature,.b-fcard,.b-tip,.b-results,.b-bell-sheet,.b-sheet,.b-continue,.b-course-row,
+ main #protocol-list article.topic,main .contact-grid .contact-call,main .aed-official-poster-link,.b-fsearch input,main #protocol-search){
+ border:1px solid transparent!important;
+ background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;
+ -webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+ box-shadow:var(--g-depth)!important}
+/* bars: lighter rim, no heavy depth (they float over content) */
+html.b-legacy.b-legacy.b-legacy body :is(.b-top){background:var(--g-fill)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 -1px 0 var(--line),0 1px 0 rgba(255,255,255,.04)!important;border:0!important}
+html.b-legacy.b-legacy.b-legacy body :is(.b-tabbar){border:1px solid transparent!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:var(--g-depth)!important}
+/* the selected thumb of a segmented control: a raised piece of glass */
+html.b-legacy.b-legacy.b-legacy body :is(.b-seg [aria-selected=true],main .b-fseg button[aria-checked=true],main .b-map-seg [aria-selected=true]){
+ border:1px solid transparent!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+/* glass controls: menus and secondary buttons */
+html.b-legacy.b-legacy.b-legacy body :is(.b-btn.ghost,.b-intro,.b-sem-topics,main #protocol-categories button.category:not([aria-pressed=true]),.b-glist .b-li-ic){
+ border:1px solid transparent!important;background-color:transparent!important;
+ background-image:var(--g-spec),var(--g-fill),var(--g-rim)!important;background-origin:padding-box,padding-box,border-box!important;background-clip:padding-box,padding-box,border-box!important;
+ box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body main .b-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"),var(--g-spec),var(--g-fill),var(--g-rim)!important;background-repeat:no-repeat!important;background-position:right 10px center,0 0,0 0,0 0!important;background-size:16px,100% 100%,100% 100%,100% 100%!important;background-origin:padding-box,padding-box,padding-box,border-box!important;background-clip:padding-box,padding-box,padding-box,border-box!important}
+/* blue glass: primary buttons */
+html.b-legacy.b-legacy.b-legacy body :is(.b-btn:not(.ghost),main .b-factions .btn:not(.ghost):not(.secondary),main #protocol-categories button.category[aria-pressed=true],main .btn:not(.ghost):not(.secondary):not(.compact):not([class*="link"])){
+ border:1px solid transparent!important;color:#fff!important;
+ background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,30,90,.35),0 2px 4px rgba(0,60,140,.25),0 8px 22px rgba(0,113,227,.38)!important}
+/* touch: hover lifts the light, pressing pushes the glass in */
+@media (hover:hover){html.b-legacy.b-legacy.b-legacy body :is(.b-glist>a,a.b-stat,.b-feature,main #protocol-list article.topic,main .contact-grid .contact-call):hover{box-shadow:var(--g-depth-hover)!important;transform:translateY(-2px)}}
+html.b-legacy.b-legacy.b-legacy body :is(.b-glist>a,a.b-stat,.b-feature,.b-btn,main .btn,main .contact-grid .contact-call,main .b-fseg button,.b-seg [role=tab]):active{transform:scale(.97)!important;filter:brightness(.96)}
+html.b-legacy.b-legacy.b-legacy body :is(.b-glist>a,a.b-stat,.b-feature,.b-btn,main .btn,main .contact-grid .contact-call){transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease-out,filter .2s}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.b-legacy.b-legacy.b-legacy body :is(.b-top,.b-tabbar){background:var(--raise)!important}}
+/* icons: monochrome glyph on a piece of glass; colour only where it carries meaning (--ic) */
+html.b-legacy.b-legacy.b-legacy body .b-glist .b-li-ic{color:var(--ic,var(--ink))!important}
+/* segmented controls: the track is recessed, the chosen segment is the raised glass */
+html.b-legacy.b-legacy.b-legacy body :is(.b-seg,main .b-fseg,main .b-map-seg){border:0!important;background:rgba(118,118,128,.16)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),inset 0 0 0 .5px rgba(0,0,0,.06)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* menus: one clean glass pill with its chevron */
+html.b-legacy.b-legacy.b-legacy body main .b-form select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/16px padding-box,var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#examSetup,#setup,#_) :is(.b-fseg,.b-map-seg){border:0!important;background:rgba(118,118,128,.16)!important;background-image:none!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18),inset 0 0 0 .5px rgba(0,0,0,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#examSetup,#setup,#_) .b-fseg button:not([aria-checked=true]){background:none!important;box-shadow:none!important;border-color:transparent!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#examSetup,#setup,#_) select{-webkit-appearance:none!important;appearance:none!important;border:1px solid transparent!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/16px padding-box,var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
