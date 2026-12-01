@@ -11,20 +11,20 @@ void import(new URL('tools/atla-ai/nih3d-learning-surface.mjs',location.href).hr
 // No clinical protocol/condition is encoded by the link.
 const R={
 '10':{
- 1:[['Καρδιακές δομές','organs','cardiac','heart']],
+ 1:[['Καρδιά','organs','cardiac','heart']],
  2:[['Εγκεφαλικές δομές','organs','nervous','brain']],
- 3:[['Πνευμονικές δομές','organs','respiratory','lungs']],
- 7:[['Καρδιακές δομές','organs','cardiac','heart']],
- 8:[['Καρδιακές δομές','organs','cardiac','heart']],
- 9:[['Πνευμονικές δομές','organs','respiratory','lungs']],
- 10:[['Πνευμονικές δομές','organs','respiratory','lungs']],
+ 3:[['Πνεύμονες','organs','respiratory','lungs']],
+ 7:[['Καρδιά','organs','cardiac','heart']],
+ 8:[['Καρδιά','organs','cardiac','heart']],
+ 9:[['Πνεύμονες','organs','respiratory','lungs']],
+ 10:[['Πνεύμονες','organs','respiratory','lungs']],
  16:[['Κοιλιακές δομές','organs','all','abdomen']],
  17:[['Νεφροί','organs','urinary','kidneys']]
 },
 '14':{
  3:[['Θωρακικός κλωβός','skeleton','skeletal','thorax'],['Οστά κρανίου','skeleton','skeletal','skull']],
  4:[['Μηριαία οστά','skeleton','skeletal','femora']],
- 7:[['Πλευρές','skeleton','skeletal','ribs'],['Πνευμονικές δομές','organs','respiratory','lungs']],
+ 7:[['Πλευρές','skeleton','skeletal','ribs'],['Πνεύμονες','organs','respiratory','lungs']],
  8:[['Οστά πυέλου','skeleton','skeletal','pelvis'],['Κοιλιακές δομές','organs','all','abdomen']],
  9:[['Οστά κρανίου','skeleton','skeletal','skull'],['Εγκεφαλικές δομές','organs','nervous','brain']],
  10:[['Σπονδυλική στήλη','skeleton','skeletal','spine']],
@@ -33,9 +33,9 @@ const R={
 '17':{
  2:[['Αεραγωγοί','organs','respiratory','airways']],
  8:[['Τραχεία','organs','respiratory','trachea']],
- 9:[['Καρδιακές δομές','organs','cardiac','heart']],
- 10:[['Πνευμονικές δομές','organs','respiratory','lungs']],
- 11:[['Καρδιακές δομές','organs','cardiac','heart']],
+ 9:[['Καρδιά','organs','cardiac','heart']],
+ 10:[['Πνεύμονες','organs','respiratory','lungs']],
+ 11:[['Καρδιά','organs','cardiac','heart']],
  12:[['Εγκεφαλικές δομές','organs','nervous','brain']]
 },
 '18':{
@@ -43,32 +43,32 @@ const R={
  5:[['Αρτηρίες','organs','all','arteries']],
  6:[['Μηριαία οστά','skeleton','skeletal','femora']],
  8:[['Σπονδυλική στήλη','skeleton','skeletal','spine']],
- 9:[['Πλευρές','skeleton','skeletal','ribs'],['Πνευμονικές δομές','organs','respiratory','lungs']],
+ 9:[['Πλευρές','skeleton','skeletal','ribs'],['Πνεύμονες','organs','respiratory','lungs']],
  10:[['Οστά πυέλου','skeleton','skeletal','pelvis'],['Κοιλιακές δομές','organs','all','abdomen']]
 },
 '01':{
  1:[['Σκελετός — ανατομικός προσανατολισμός','skeleton','skeletal']],
  2:[['Οστά σώματος','skeleton','skeletal']],
- 3:[['Πνευμονικές δομές','organs','respiratory','lungs'],['Θωρακικός κλωβός','skeleton','skeletal','thorax']],
+ 3:[['Πνεύμονες','organs','respiratory','lungs'],['Θωρακικός κλωβός','skeleton','skeletal','thorax']],
  4:[['Ηπατικές δομές','organs','digestive','liver'],['Στομάχι','organs','digestive','stomach']],
- 5:[['Εγκεφαλικές δομές','organs','nervous','brain'],['Καρδιακές δομές','organs','cardiac','heart']],
+ 5:[['Εγκεφαλικές δομές','organs','nervous','brain'],['Καρδιά','organs','cardiac','heart']],
  7:[['Σπονδυλική στήλη','skeleton','skeletal','spine'],['Νωτιαίος μυελός','organs','nervous','cord']],
  8:[['Οστά κρανίου','skeleton','skeletal','skull'],['Εγκεφαλικές δομές','organs','nervous','brain']],
  9:[['Μυϊκό σύστημα','both','muscular'],['Σκελετός — ανατομική αναφορά','skeleton','skeletal']],
- 10:[['Καρδιακές δομές','organs','cardiac','heart'],['Αορτή','organs','all','aorta']],
+ 10:[['Καρδιά','organs','cardiac','heart'],['Αορτή','organs','all','aorta']],
  11:[['Αεραγωγοί','organs','respiratory','airways']],
  12:[['Στομάχι','organs','digestive','stomach'],['Ηπατικές δομές','organs','digestive','liver']],
  13:[['Νεφροί','organs','urinary','kidneys'],['Μήτρα — γυναικείο','organs','reproductive','uterus','female']],
  14:[['Κοιλιακές δομές','organs','all','abdomen']]
 },
 '02':{
- 2:[['Πνευμονικές δομές','organs','respiratory','lungs']],
- 3:[['Καρδιακές δομές','organs','cardiac','heart'],['Αορτή','organs','all','aorta']],
+ 2:[['Πνεύμονες','organs','respiratory','lungs']],
+ 3:[['Καρδιά','organs','cardiac','heart'],['Αορτή','organs','all','aorta']],
  4:[['Νευρικό σύστημα','organs','nervous','nervous']],
  6:[['Νωτιαίος μυελός','organs','nervous','cord']],
- 7:[['Καρδιακές δομές','organs','cardiac','heart']],
+ 7:[['Καρδιά','organs','cardiac','heart']],
  8:[['Αρτηρίες','organs','all','arteries']],
- 9:[['Πνευμονικές δομές','organs','respiratory','lungs']],
+ 9:[['Πνεύμονες','organs','respiratory','lungs']],
  11:[['Νεφροί','organs','urinary','kidneys']],
  12:[['Πεπτικό σύστημα','organs','digestive','digestive']],
  13:[['Πάγκρεας — ανατομική αναφορά','organs','digestive','pancreas']]

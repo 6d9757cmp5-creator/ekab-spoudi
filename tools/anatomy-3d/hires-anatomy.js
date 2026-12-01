@@ -3,7 +3,7 @@
    anatomically fitted/transformed male-derived bones and other systems (not native female scans).
    Data CC BY 4.0, code original. No reads/writes to student progress or accounts. */
 import { anatomicalGreek, anatomyName, eligibleQuizName } from './greek-names.js';
-import {FOCUS_GROUPS,FOCUS_FLAGS,focusMasks,focusMembers} from './focus-groups.mjs';
+import {FOCUS_GROUPS,FOCUS_FLAGS,focusMasks,focusMembers,matchesFocusGroup} from './focus-groups.mjs';
 const threeURL='https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 const PROVIDERS={
   male:{
@@ -193,7 +193,7 @@ function describeSelected(){
  if(chapter){lesson.href='../../saek-course-01.html#lesson-'+chapter;lesson.textContent='Μελέτη σχετικού κεφαλαίου ΣΑΕΚ ↗';}
 }
 function list(){
- const q=$('anatomySearch').value.trim().toLocaleLowerCase('el'),onlyGreek=$('greekOnly')?.checked!==false;
+ const q=$('anatomySearch').value.trim().toLocaleLowerCase('el');if(q!==ui.lastQ){ui.lastQ=q;ui.showAllParts=false}const _q=q,onlyGreek=$('greekOnly')?.checked!==false;
  const filtered=(atlas?.parts||[]).filter(p=>{
   if(!validPart(p))return false;
   const n=anatomyName(p.name,p.system,sysNames);
@@ -213,7 +213,10 @@ function list(){
    const icon=document.createElement('span');icon.className='item-icon';icon.textContent='◎';const text=document.createElement('span');text.className='item-text';
    const name=document.createElement('span');name.className='item-name';name.textContent=g.name;const meta=document.createElement('span');meta.className='item-system';meta.textContent='Ολόκληρη ομάδα · επισήμανση και εστίαση';
    text.append(name,meta);btn.append(icon,text);btn.addEventListener('click',()=>focusGroup(key));doc.append(btn)}}
- for(const p of filtered.slice(0,maxItems)){
+ let shown=filtered;
+ const organHit=q&&Object.values(FOCUS_GROUPS).some(g=>g.name.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q.normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
+ if(organHit&&!ui.showAllParts){const main=filtered.filter(p=>rank(p)<=1).slice(0,8);if(filtered.length>main.length){shown=main;const more=document.createElement('button');more.type='button';more.className='more-parts';more.textContent='Λεπτομερείς δομές ('+filtered.length+')';more.addEventListener('click',()=>{ui.showAllParts=true;list()});queueMicrotask(()=>el.append(more))}}
+ for(const p of shown.slice(0,maxItems)){
   const n=anatomyName(p.name,p.system,sysNames);
   const btn=document.createElement('button');btn.type='button';btn.className=ui.selected===p.id?'active':'';
   const icon=document.createElement('span');icon.className='item-icon';icon.textContent=(sysNames[p.system]||p.system||'·').charAt(0);
@@ -343,8 +346,10 @@ function clearSelection(){ui.selected=null;ui.groupFocus=null;selectedPartIndex=
 function focusPart(p){const a=p.bounds[0],b=p.bounds[1];const w=Math.max(b[0]-a[0],b[1]-a[1],b[2]-a[2]);orbit.y=(a[1]+b[1])/2;orbit.r=Math.max(.75,Math.min(3.7,w*2.6+.65));cameraMove()}
 function pointerControls(){const c=renderer.domElement;const pointers=orbit.active;c.style.touchAction='none';c.addEventListener('pointerdown',e=>{document.getElementById('viewHint')?.classList.add('used');c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);orbit.lastX=e.clientX;orbit.lastY=e.clientY;orbit.moved=false;orbit.pinch=0});c.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const v=[...pointers.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]),my=(v[0][1]+v[1][1])/2;if(orbit.pinch)orbit.r=Math.max(.35,Math.min(8,orbit.r*orbit.pinch/d));if(orbit.midY!=null)orbit.y=Math.max(-.1,Math.min(1.9,orbit.y+(my-orbit.midY)*orbit.r*.0012));orbit.pinch=d;orbit.midY=my;orbit.moved=true;cameraMove();return}const pan=e.shiftKey||(e.buttons&6);if(pan){const dy=e.clientY-orbit.lastY;orbit.lastX=e.clientX;orbit.lastY=e.clientY;orbit.y=Math.max(-.1,Math.min(1.9,orbit.y+dy*orbit.r*.0012));orbit.moved=true;cameraMove();return}const dx=e.clientX-orbit.lastX,dy=e.clientY-orbit.lastY;orbit.lastX=e.clientX;orbit.lastY=e.clientY;if(Math.abs(dx)+Math.abs(dy)>2)orbit.moved=true;orbit.az-=dx*.007;orbit.polar=Math.min(Math.PI-.04,Math.max(.04,orbit.polar-dy*.006));cameraMove()});c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('dblclick',e=>focusAt(e));c.addEventListener('pointerup',e=>{if(!orbit.moved&&pointers.size===1&&e.pointerType!=='mouse'){const now=performance.now();if(now-(orbit.lastTap||0)<320){orbit.lastTap=0;focusAt(e);pointers.delete(e.pointerId);return}orbit.lastTap=now}if(!orbit.moved&&pointers.size===1)raypick(e);pointers.delete(e.pointerId);orbit.pinch=0;orbit.midY=null});c.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);orbit.pinch=0});c.addEventListener('wheel',e=>{e.preventDefault();orbit.r=Math.max(.35,Math.min(8,orbit.r*Math.exp(e.deltaY*.0012)));cameraMove()},{passive:false})}
 function focusAt(e){if(!THREE||!camera)return;const rect=renderer.domElement.getBoundingClientRect();const m=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const hit=ray.intersectObjects(allMeshes.filter(x=>x.visible),false)[0];const y=hit?hit.point.y:orbit.y;const r0=orbit.r,y0=orbit.y,r1=Math.max(.45,orbit.r*.5),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:320;const step=t=>{const k=Math.min(1,(t-t0)/dur),e2=1-Math.pow(1-k,3);orbit.r=r0+(r1-r0)*e2;orbit.y=y0+(y-y0)*e2;cameraMove();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const ORGANS=['heart','lungs','liver','stomach','kidneys','brain','pancreas','trachea','uterus','cord','aorta','femora','humeri','skull','pelvis','ribs','spine'];
+function organOf(p){return ORGANS.find(k=>FOCUS_GROUPS[k]&&matchesFocusGroup(p,k))||null}
 function raypick(e){if(!THREE||!camera)return;const rect=renderer.domElement.getBoundingClientRect();const m=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);
-for(const hit of ray.intersectObjects(allMeshes.filter(x=>x.visible&&x.userData.system!=='integumentary'),false)){if(!hit.face)continue;const i=hit.object.geometry.getAttribute('partIndex').getX(hit.face.a);const part=atlas.parts[Math.round(i)];if(part&&partVisible(part)){choose(part.id);break}}}
+for(const hit of ray.intersectObjects(allMeshes.filter(x=>x.visible&&x.userData.system!=='integumentary'),false)){if(!hit.face)continue;const i=hit.object.geometry.getAttribute('partIndex').getX(hit.face.a);const part=atlas.parts[Math.round(i)];if(part&&partVisible(part)){{const org=organOf(part);if(org&&ui.groupFocus!==org&&!ui.quiz&&focusGroup(org))break;choose(part.id);break}}}}
 function freeModel(){for(const mesh of meshChunks){scene.remove(mesh);mesh.geometry.dispose()}for(const m of materials)m.dispose();meshChunks=[];materials=[];allMeshes=[];atlas=null;partsById.clear();selectedPartIndex=-1;ui.selected=null;ui.isolate=false;describeSelected();list();$('hotspot').hidden=true;requestPaint()}
 // Orange high-contrast selection in the same shader: no hiding other meshes.
 function newMaterial(system){
