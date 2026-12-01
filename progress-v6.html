@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="shell.css?v=45">
+<link rel="stylesheet" href="shell.css?v=47">
 </head>
 <body>
 <main class="b-main" id="main">
@@ -19,6 +19,40 @@
 
   <div class="b-feature b-next"><span class="b-feature-text"><span class="b-next-l">Επόμενο βήμα</span><b id="nextTitle">Ετοιμάζεται…</b><span id="nextDescription"></span></span><a class="b-btn" id="nextLink" href="study.html">Συνέχεια</a></div>
 
+
+  <div class="b-odds-head"><h2 class="b-lgroup-h b-you-h">Πιθανότητα επιτυχίας <button type="button" class="b-info" popovertarget="oddsInfo" aria-label="Πώς υπολογίζεται"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></h2>
+   <div class="b-pass" role="radiogroup" aria-label="Βάση επιτυχίας"><span>Βάση</span><button type="button" role="radio" data-pass="0.5">50%</button><button type="button" role="radio" data-pass="0.6">60%</button><button type="button" role="radio" data-pass="0.7">70%</button></div></div>
+  <div class="b-tip" id="oddsInfo" popover><ul>
+   <li><b>Ικανότητα θ</b> (μοντέλο Rasch): P(σωστή) = 1 / (1 + e<sup>−(θ − b)</sup>), b = δυσκολία ερώτησης. Το θ εκτιμάται από όλες τις απαντήσεις σου (Newton–Raphson, εκ των προτέρων N(0,1)), με τυπικό σφάλμα.</li>
+   <li><b>Κάθε ερώτηση</b> (Bayes): p = (σωστές + 2·P) / (προσπάθειες + 2) — οι δικές σου απαντήσεις μαζί με την πρόβλεψη από το θ.</li>
+   <li><b>Μνήμη τώρα</b> (καμπύλη λήθης): R = 0,9<sup>t/S</sup>· η σταθερότητα S μεγαλώνει ×2,5 με κάθε σωστή ανάκληση. Πιθανότητα τώρα = p · R.</li>
+   <li><b>Ύλη που δεν έχεις απαντήσει</b>: προβλέπεται από το θ με «ποινή μη-μελέτης» δ: σ(θ − b − δ), δ = 0,4 αν το κεφάλαιο/η ερώτηση έχει διαβαστεί, 1,5 αν δεν έχει ανοιχτεί.</li>
+   <li><b>Πιθανότητα επιτυχίας</b>: εξέταση 20 τυχαίων ερωτήσεων· ο βαθμός είναι άθροισμα Bernoulli, P(βαθμός ≥ βάση) ≈ 1 − Φ((T − ½ − μ)/σ), με ολοκλήρωση στην αβεβαιότητα του θ (Gauss–Hermite).</li>
+   <li><b>Κατακτημένη</b>: p ≥ 80% και μνήμη ≥ 80%. Το διάστημα της αναμενόμενης βαθμολογίας είναι ±1 τυπικό σφάλμα του θ.</li>
+   <li>Εκπαιδευτική εκτίμηση από τις απαντήσεις σου σε αυτή τη συσκευή — όχι επίσημη βαθμολογία ή εγγύηση αποτελέσματος. Τη βάση της εξέτασής σου τη διαλέγεις πάνω δεξιά.</li></ul></div>
+  <div class="b-odds-grid"><article class="b-stat b-odds" id="oddsSaek"><div class="b-odds-top"><span class="b-stat-l">Εξετάσεις ΣΑΕΚ</span></div>
+     <div class="b-odds-main"><svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="b-ring-bg" cx="60" cy="60" r="52"/><circle class="b-ring-fg" id="ringSaek" cx="60" cy="60" r="52"/></svg>
+      <div class="b-odds-num"><strong id="passSaek">—</strong><span>πιθανότητα επιτυχίας</span></div></div>
+     <p class="b-odds-line" id="expSaek">Χρειάζονται λίγες απαντήσεις για εκτίμηση.</p>
+     <dl class="b-odds-kv">
+      <div><dt>Ικανότητα θ</dt><dd id="thetaSaek">—</dd></div>
+      <div><dt>Κάλυψη ύλης</dt><dd id="covSaek">—</dd></div>
+      <div><dt>Κατακτημένες</dt><dd id="mastSaek">—</dd></div>
+      <div><dt>Μνήμη τώρα</dt><dd id="memSaek">—</dd></div>
+     </dl>
+     <span class="b-odds-bars"><i id="barCovSaek" title="Κάλυψη"></i><i id="barMastSaek" title="Κατακτημένες"></i></span>
+    </article><article class="b-stat b-odds" id="oddsEop"><div class="b-odds-top"><span class="b-stat-l">Πιστοποίηση ΕΟΠΠΕΠ · θεωρία</span></div>
+     <div class="b-odds-main"><svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="b-ring-bg" cx="60" cy="60" r="52"/><circle class="b-ring-fg" id="ringEop" cx="60" cy="60" r="52"/></svg>
+      <div class="b-odds-num"><strong id="passEop">—</strong><span>πιθανότητα επιτυχίας</span></div></div>
+     <p class="b-odds-line" id="expEop">Χρειάζονται λίγες απαντήσεις για εκτίμηση.</p>
+     <dl class="b-odds-kv">
+      <div><dt>Ικανότητα θ</dt><dd id="thetaEop">—</dd></div>
+      <div><dt>Κάλυψη ύλης</dt><dd id="covEop">—</dd></div>
+      <div><dt>Κατακτημένες</dt><dd id="mastEop">—</dd></div>
+      <div><dt>Μνήμη τώρα</dt><dd id="memEop">—</dd></div>
+     </dl>
+     <span class="b-odds-bars"><i id="barCovEop" title="Κάλυψη"></i><i id="barMastEop" title="Κατακτημένες"></i></span>
+    </article></div>
   <div class="b-now">
    <article class="b-stat b-now-streak"><span class="b-stat-l">Σερί μελέτης</span><strong id="youStreak">0</strong><span class="b-stat-s" id="youStreakSub">ημέρες στη σειρά</span><span class="b-week" id="youWeek" aria-label="Αυτή την εβδομάδα"></span></article>
    <a class="b-stat b-now-exam" id="youExam" href="study-plan.html"><span class="b-stat-l">Εξέταση</span><strong id="youExamN">—</strong><span class="b-stat-s" id="youExamSub">Βάλε ημερομηνία εξέτασης</span></a>
@@ -35,6 +69,10 @@
 
   <h2 class="b-lgroup-h b-you-h">Λεπτομέρειες</h2>
   <div class="b-details">
+   <article class="b-stat" id="youMemory"><span class="b-stat-l">Μνήμη</span><strong id="youMemPct">—</strong><span class="b-stat-s" id="youMemSub">μέση ανάκληση σήμερα</span><span class="b-hist" id="youMemHist" aria-hidden="true"></span><span class="b-stat-s" id="youMemLegend"></span></article>
+   <article class="b-stat" id="youTrend"><span class="b-stat-l">Τάση 14 ημερών</span><strong id="youTrendPct">—</strong><span class="b-stat-s" id="youTrendSub">σωστές απαντήσεις</span><svg class="b-spark" id="youSpark" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+   <article class="b-stat" id="youProjection"><span class="b-stat-l">Ως την εξέταση</span><strong id="youProjPct">—</strong><span class="b-stat-s" id="youProjSub">Βάλε ημερομηνία στο Ημερολόγιο</span><span class="b-stat-bar"><i id="youProjBar" style="--pct:0%"></i></span></article>
+   <article class="b-stat b-courses" id="youCourses"><span class="b-stat-l">Μαθήματα ΣΑΕΚ · από το πιο αδύναμο</span><ol class="b-course-bars" id="youCourseBars"></ol><details class="b-more"><summary>Όλα τα μαθήματα</summary><ol class="b-course-bars" id="youCourseAll"></ol></details></article>
    <article class="b-stat b-month-card"><span class="b-stat-l">Τελευταίες 4 εβδομάδες</span><span class="b-month" id="youMonth" aria-hidden="true"></span><span class="b-stat-s" id="youMonthSub"></span></article>
    <a class="b-stat" id="youLast" href="saek-exams.html" hidden><span class="b-stat-l">Τελευταίο τεστ ΣΑΕΚ</span><span class="b-stat-s" id="youLastSub"></span><span class="b-score" id="youLastBar"></span><span class="b-stat-s" id="youLastLegend"></span></a>
    <article class="b-stat" id="youRepeat" hidden><span class="b-stat-l">Για επανάληψη</span><a class="b-rep" id="youRepeatSaekRow" href="saek-exams.html"><strong id="youRepeatSaek">0</strong><span>ερωτήσεις ΣΑΕΚ με λάθη</span></a><a class="b-rep" id="youRepeatEopRow" href="theory.html?mode=exam&amp;section=practice"><strong id="youRepeatEop">0</strong><span>ερωτήσεις ΕΟΠΠΕΠ θέλουν επανάληψη</span></a></article>
@@ -46,11 +84,12 @@
  </div>
 </main>
 <script src="study-scheduler.js"></script>
+<script src="services/learning-model/model.js?v=2"></script>
 <script type="module">
 import {shell} from './shell.js?v=56';
 shell();
 document.querySelector('[data-account-open]').addEventListener('click',e=>e.preventDefault());
 </script>
-<script type="module" src="progress-v6.mjs?v=20261201-2"></script>
+<script type="module" src="progress-v6.mjs?v=20261201-3"></script>
 </body>
 </html>
