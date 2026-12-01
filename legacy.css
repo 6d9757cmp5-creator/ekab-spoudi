@@ -1061,3 +1061,9 @@ html.b-legacy.b-legacy.b-legacy body main #sl-exercise>section.sl-ex>h3{display:
 html.b-legacy.b-legacy.b-legacy body main .b-labnav .b-btn.ghost{background:var(--lg-btn)!important;color:var(--ink)!important;box-shadow:none!important}
 html.b-legacy.b-legacy.b-legacy body main .b-labnav .b-btn:not(.ghost){background:var(--accent)!important;color:#fff!important}
 html.b-legacy.b-legacy.b-legacy body main #vs-animation-toggle{background:rgba(255,255,255,.16)!important;color:#fff!important}
+/* phone: the exercise comes before the monitor in the vitals lab; the guide line does not stick over the work */
+@media (max-width:900px){html.b-legacy.b-legacy.b-legacy body main #vs-workspace{display:flex!important;flex-direction:column}
+ html.b-legacy.b-legacy.b-legacy body main #vs-workspace>.vs-step-nav{order:-2}
+ html.b-legacy.b-legacy.b-legacy body main #vs-workspace>#vs-exercise-panel{order:-1}}
+@media (max-width:720px){html.b-legacy.b-legacy.b-legacy body main .b-labnow{position:static!important}}
+html.b-legacy.b-legacy.b-legacy body main .hl-empty{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:var(--lg-btn);color:var(--ink)!important;font-size:14px}
