@@ -485,6 +485,7 @@ const CLEAN={
  'mentor-oral.html':{title:'.oral-head h1',info:['.oral-head>p'],foot:['.disclaimer'],hide:['.oral-head>span']},
  'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
  'mentor-library.html':{title:'main.sources-wrap>h1',info:['main.sources-wrap>h2+p','main.sources-wrap>p.muted.small'],foot:[]},
+ 'ui-tools/anatomy-3d/index.html':{title:'#main>h1.an-title',info:['#base-anatomy .intro-copy>p','.inspector .translation-help','.inspector details.controls-help>p','#base-anatomy details.notice>p','section.reference>div:first-child>p','section.reference .reference-links','#models .unified-library-heading>p'],hide:['section.reference','#base-anatomy details.notice','.inspector details.controls-help','#models .unified-library-heading>h2'],foot:[]},
  'protocols.html':{title:'header.hero h1',info:['header.hero>p','aside.note'],hide:['main>nav.nav','header.hero .eyebrow'],foot:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
  'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},

@@ -1,0 +1,81 @@
+/* ΕΚΑΒ Σπουδή — 3D Ανατομία in the app's Apple look (Liquid Glass on black/grey).
+   The anatomy engine keeps its own variables; here they take the app's colours, panels become glass, choices
+   become segmented controls, labels are in sentence case, and only one ⓘ (by the title) holds the help and the
+   sources. The 3D stage follows the theme: soft light grey by day, near black by night. */
+html.b-legacy{--surface:transparent;--surface2:transparent;--text:var(--ink);--teal:var(--hl-3d-ink);--cyan:var(--link);--gold:var(--muted)}
+html.b-legacy.b-legacy.b-legacy body :is(.topbar,.page-footer>span:first-child){display:none!important}
+html.b-legacy.b-legacy.b-legacy body a.skip:not(:focus){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.b-legacy.b-legacy.b-legacy body #main{max-width:1180px;margin:0 auto;padding-top:0!important;color:var(--ink)}
+html.b-legacy.b-legacy.b-legacy body #main *{text-transform:none!important;letter-spacing:normal!important}
+/* title row */
+html.b-legacy.b-legacy.b-legacy body #base-anatomy section.intro{display:block!important;padding:0!important;margin:0 0 16px!important;background:none!important;border:0!important;min-height:0!important}
+html.b-legacy.b-legacy.b-legacy body #base-anatomy :is(.intro-stat,.intro-copy>.eyebrow){display:none!important}
+html.b-legacy.b-legacy.b-legacy body #base-anatomy section.intro h1{margin:0!important;font-size:clamp(28px,3.4vw,34px)!important;font-weight:700!important;color:var(--ink)!important;letter-spacing:-.02em!important}
+/* tabs: one segmented control */
+html.b-legacy.b-legacy.b-legacy body .one-anatomy-tabs{display:inline-flex!important;gap:2px!important;padding:3px!important;margin:0 0 16px!important;border:0!important;border-radius:12px!important;background:rgba(118,118,128,.16)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important}
+html.b-legacy.b-legacy.b-legacy body .one-anatomy-tabs button{min-height:36px!important;padding:0 16px!important;border:1px solid transparent!important;border-radius:9px!important;background:none!important;color:var(--ink)!important;font:500 15px/1 inherit!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body .one-anatomy-tabs button[aria-selected=true]{font-weight:600!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+/* panels: glass */
+html.b-legacy.b-legacy.b-legacy body :is(.viewer-column,.inspector,#models .source-panel){border:1px solid transparent!important;border-radius:22px!important;color:var(--ink)!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+html.b-legacy.b-legacy.b-legacy body :is(.controls-top,.viewer-footer,.inspector-head,.list-header){background:none!important;border-color:var(--line)!important}
+html.b-legacy.b-legacy.b-legacy body :is(.inspector h2,.inspector-head h2,#models h2,#models h3,#models strong){color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body #main :is(p,label,legend,small,.view-hint,.list-header,#itemCount,.source-note,.source-filter-help,#source-count,#source-status){color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body #main :is(label,legend){font-size:14px!important;font-weight:600!important}
+/* choices: segmented controls (track recessed, chosen = raised glass) */
+html.b-legacy.b-legacy.b-legacy body :is(.mode-switch,.sex-switch){display:flex!important;flex-wrap:wrap;align-items:center;gap:2px!important;padding:3px!important;border:0!important;border-radius:12px!important;background:rgba(118,118,128,.16)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important;margin:0!important;min-width:0}
+html.b-legacy.b-legacy.b-legacy body :is(.mode-switch,.sex-switch)>legend{float:left;width:100%;margin:0 0 6px 4px!important;padding:0!important}
+html.b-legacy.b-legacy.b-legacy body :is(.mode-switch,.sex-switch) button{flex:1 1 0;min-height:36px!important;padding:0 12px!important;border:1px solid transparent!important;border-radius:9px!important;background:none!important;color:var(--ink)!important;font:500 14px/1 inherit!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body :is(.mode-switch,.sex-switch) button:is(.active,[aria-pressed=true]){font-weight:600!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body .controls-top{display:flex!important;flex-wrap:wrap;gap:16px!important;align-items:end;padding:16px!important}
+html.b-legacy.b-legacy.b-legacy body .mode-switch{flex:3 1 280px}
+html.b-legacy.b-legacy.b-legacy body .sex-switch{flex:2 1 200px}
+/* the 3D stage */
+html.b-legacy.b-legacy.b-legacy body :is(.viewport-wrap,.viewport,#models #source-stage){border:0!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body :is(.viewport,#models #source-canvas){border-radius:18px!important;background:radial-gradient(120% 90% at 50% 30%,#ffffff,#e6e6eb 70%)!important}
+:root[data-theme="dark"] html.b-legacy body :is(.viewport,#models #source-canvas){background:radial-gradient(120% 90% at 50% 30%,#2c2c2e,#000 75%)!important}
+@media (prefers-color-scheme:dark){html.b-legacy:not([data-theme="light"]).b-legacy.b-legacy body :is(.viewport,#models #source-canvas){background:radial-gradient(120% 90% at 50% 30%,#2c2c2e,#000 75%)!important}}
+html.b-legacy[data-theme="dark"].b-legacy.b-legacy body :is(.viewport,#models #source-canvas){background:radial-gradient(120% 90% at 50% 30%,#2c2c2e,#000 75%)!important}
+html.b-legacy.b-legacy.b-legacy body :is(.live-dot,.view-guide){display:none!important}
+html.b-legacy.b-legacy.b-legacy body .viewport-head #modelTag{font-size:13px!important;font-weight:600!important;color:var(--muted)!important}
+/* camera buttons: round glass */
+html.b-legacy.b-legacy.b-legacy body :is(.camera-tools button,.source-preview-controls button,#models .source-tools button){min-height:40px!important;min-width:40px;padding:0 14px!important;border:1px solid transparent!important;border-radius:999px!important;color:var(--ink)!important;font:500 14px/1 inherit!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+/* menus, search, sliders */
+html.b-legacy.b-legacy.b-legacy body #main :is(select,input[type=search],input[type=text],#anatomySearch,#source-query){-webkit-appearance:none;appearance:none;min-height:42px!important;border:1px solid transparent!important;border-radius:12px!important;color:var(--ink)!important;font-size:15px!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body #main select{padding:0 34px 0 12px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/16px padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important}
+html.b-legacy.b-legacy.b-legacy body #main input[type=range]{accent-color:var(--accent)}
+html.b-legacy.b-legacy.b-legacy body .search-wrap{background:none!important;border:0!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body .search-wrap kbd{display:none!important}
+html.b-legacy.b-legacy.b-legacy body .greek-only-control{background:none!important;border:0!important;box-shadow:none!important;padding:6px 2px!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body .greek-only-control input{accent-color:var(--accent)}
+/* primary actions: blue glass; secondary: glass */
+html.b-legacy.b-legacy.b-legacy body :is(#isolateBtn,#models #source-load){min-height:44px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,113,227,.32)!important}
+html.b-legacy.b-legacy.b-legacy body #isolateBtn:disabled{opacity:.45!important;box-shadow:none!important}
+/* inspector tabs and list */
+html.b-legacy.b-legacy.b-legacy body .inspector-tabs{display:flex!important;gap:2px!important;padding:3px!important;margin:8px 0!important;border:0!important;border-radius:12px!important;background:rgba(118,118,128,.16)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important}
+html.b-legacy.b-legacy.b-legacy body .inspector-tabs button{flex:1;min-height:36px!important;border:1px solid transparent!important;border-radius:9px!important;background:none!important;color:var(--ink)!important;font:500 14px/1 inherit!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body .inspector-tabs button[aria-selected=true]{font-weight:600!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body .anatomy-list>*{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;margin:0!important}
+html.b-legacy.b-legacy.b-legacy body .anatomy-list>*:hover{background:rgba(118,118,128,.1)!important}
+html.b-legacy.b-legacy.b-legacy body .anatomy-list>* :is(strong,b,h3,h4){color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body :is(.detail-card,.quiz-card,#models .source-study-card){border:1px solid transparent!important;border-radius:16px!important;color:var(--ink)!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body #main details>summary{color:var(--ink)!important;font-weight:600}
+html.b-legacy.b-legacy.b-legacy body .page-footer{border:0!important;color:var(--muted)!important;font-size:12px!important;max-width:1180px;margin:16px auto!important}
+/* one title above the tabs (both tabs share it) */
+html.b-legacy.b-legacy.b-legacy body #main>h1.an-title{margin:0 0 12px!important;font-size:clamp(28px,3.4vw,34px)!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body #base-anatomy section.intro{display:none!important}
+/* what was moved into the ⓘ stays hidden, whatever the page's own display rules say */
+html.b-legacy.b-legacy.b-legacy body #main :is(section.reference,details.notice,details.controls-help,.unified-library-heading>h2,.translation-help)[hidden]{display:none!important}
+/* stage: no dark band; caption plain */
+html.b-legacy.b-legacy.b-legacy body :is(.viewport-wrap,.viewer-column .viewport-wrap){background:none!important;padding:0 16px!important}
+html.b-legacy.b-legacy.b-legacy body .viewport-head,html.b-legacy.b-legacy.b-legacy body .viewport-head *{text-shadow:none!important;background:none!important}
+/* the first-time download prompt and errors sit on the stage, in glass */
+html.b-legacy.b-legacy.b-legacy body #errorBox{background:transparent!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body #errorBox :is(h2,h3,strong,b){color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body #errorBox :is(button,.atlas-download-go){min-height:44px!important;padding:0 20px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,113,227,.32)!important}
+/* list marks: a neutral glass chip (colour only where the system colour is set by the engine) */
+html.b-legacy.b-legacy.b-legacy body .item-icon{background:rgba(118,118,128,.18)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body .item-system{color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body #loading{background:transparent!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ink)!important;border-radius:18px}
+html.b-legacy.b-legacy.b-legacy body #loading :is(p,span,small){color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body #loading :is(h2,h3,strong,b){color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body #loading .atlas-download-go{min-height:44px!important;padding:0 20px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,113,227,.32)!important}
