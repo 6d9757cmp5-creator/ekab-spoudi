@@ -876,3 +876,49 @@ html.b-legacy.b-legacy.b-legacy body main.ecg-wrap #ecg-practice #ecg-practice-f
 html.b-legacy.b-legacy.b-legacy body main.ecg-wrap #ecg-practice #ecg-practice-feedback:empty{display:none}
 html.b-legacy.b-legacy.b-legacy body main.ecg-wrap #ecg-practice :is(p.muted,.small){color:var(--muted)!important}
 html.b-legacy.b-legacy.b-legacy body main.ecg-wrap section#ecg-practice>p.muted.small,html.b-legacy.b-legacy.b-legacy body main.ecg-wrap section#ecg-practice>p.muted.small *{color:var(--muted)!important;opacity:1!important;-webkit-text-fill-color:currentColor}
+
+/* ---- Φάρμακα: closed drug cards in an even glass grid (2 / 3 / 4 columns); an opened card spans the whole row
+   so it reads as one column. Βιβλιογραφία: compact source cards in a grid. ------------------------------- */
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:10px!important;align-items:start}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card{margin:0!important;border:1px solid transparent!important;border-radius:16px!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card>summary{min-height:64px;padding:12px 14px!important;display:flex;align-items:center}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card-name{font-size:15px!important;font-weight:600!important;line-height:1.25}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card-en{font-size:12.5px!important;color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card[open]{grid-column:1/-1}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-section{margin:20px 4px 8px!important}
+@media (max-width:560px){html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card>summary{min-height:72px;padding:10px 12px!important}html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card-name{font-size:14px!important}}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:0!important;list-style:none}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list)>.source-card{margin:0!important;padding:14px 16px!important;border:1px solid transparent!important;border-radius:16px!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important;display:flex;flex-direction:column;gap:2px}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list)>.source-card h2{font-size:16px!important;margin:0 0 2px!important;line-height:1.25}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list)>.source-card p{margin:0!important;font-size:13px!important;line-height:1.35;color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list)>.source-card details{margin:4px 0 0!important;font-size:13px}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list)>.source-card>a{margin-top:6px;font-size:14px;font-weight:500}
+/* the scope mark is a small dot (its meaning is in its label / title), the English name plain text */
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-scope-dot{display:inline-block!important;width:9px!important;height:9px!important;min-width:0!important;padding:0!important;margin:6px 0 0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;overflow:hidden;vertical-align:middle;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-scope-dot::before,html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-scope-dot::after{content:none!important;display:none!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card-en{background:none!important;padding:0!important;border:0!important}
+/* sources at the end: compact grid */
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sourceList){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sourceList)>article{margin:0!important;padding:10px 12px!important;border-radius:12px!important;background:rgba(118,118,128,.1)!important;border:0!important;display:flex;flex-direction:column;gap:2px;font-size:14px}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sourceList)>article small{color:var(--muted)!important;font-size:12.5px}
+/* Βιβλιογραφία: status lines short */
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#sources-list)>.source-card p:not(:first-of-type){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card>summary>span{display:flex;flex-direction:column;gap:2px;min-width:0;padding-right:14px}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card-name{display:block!important;line-height:1.25!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-tag{align-self:flex-start;display:inline-block!important;margin:4px 0 0!important;padding:1px 8px!important;border-radius:999px!important;font-size:11px!important;font-weight:600!important;line-height:1.5!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-scope-dot{position:absolute;top:12px;right:12px;margin:0!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card>summary{position:relative}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card :is(.ph-card-name,.ph-card-en,summary>span){background:none!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-grid{align-items:stretch!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card:not([open])>summary{height:100%}
+html.b-legacy.b-legacy.b-legacy body main :is(#_,#drugResults) .ph-card[open]{align-self:start}
+
+/* ---- Βιβλιογραφία: start-here line as a glass row, glass search, compact counts ---------------------------- */
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap .sources-start{margin:8px 0 20px!important;padding:12px 16px!important;border:1px solid transparent!important;border-radius:16px!important;color:var(--ink)!important;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap .sources-start *{color:inherit}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap .sources-start a{color:var(--link)!important}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap .sources-filters{padding:0!important;margin:8px 0!important;background:none!important;border:0!important;box-shadow:none!important;display:block!important}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap .sources-filters label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap #source-search{width:100%;min-height:44px!important;padding:0 14px 0 42px!important;border-radius:12px!important;border:1px solid transparent!important;color:var(--ink)!important;font-size:16px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center/18px padding-box,var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap :is(#sources-visible,#library-status,#source-counts){font-size:14px!important;color:var(--muted)!important;margin:6px 4px!important;font-weight:400!important}
+html.b-legacy.b-legacy.b-legacy body main.sources-wrap #library-status:empty{display:none}
