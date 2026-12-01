@@ -1002,3 +1002,18 @@ html.b-legacy.b-legacy.b-legacy body .b-top{background:var(--lg-bg)!important;-w
 html.b-legacy.b-legacy.b-legacy body .b-side{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right:1px solid var(--lg-line)!important}
 html.b-legacy.b-legacy.b-legacy body .b-side a[aria-current="page"]{background:rgba(0,113,227,.12)!important}
 html.b-legacy.b-legacy.b-legacy body .b-tabbar{background:var(--lg-bg)!important}
+
+/* ---- One page title, one size; section headings smaller; no small labels above titles (PAGE_ANATOMY Δ2) ---- */
+html.b-legacy.b-legacy.b-legacy body main .b-page-title{font-size:clamp(28px,3.4vw,34px)!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--ink)!important;margin-top:0!important}
+html.b-legacy.b-legacy.b-legacy body main :is(h1,h2):not(.b-page-title):not(.ecg-visually-hidden){font-size:clamp(18px,2vw,20px)!important;line-height:1.25!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-eyebrow,#sl-eyebrow,#hl-eyebrow){display:none!important}
+
+/* ---- Contrast fixes (PAGE_ANATOMY Η3): old fixed colours replaced by the palette ------------------------------ */
+html.b-legacy.b-legacy.b-legacy body main :is(.sl-sound-info,.act-lookup strong,.act-lookup .law-muted,.search-wrap>span){color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.ecg-count,time){color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body main .aed-compact-status{color:#ff453a!important}
+html.b-legacy.b-legacy.b-legacy:not([data-theme="dark"]) body main .aed-compact-status{color:#c9302c!important}
+html.b-legacy.b-legacy.b-legacy body main .course-icon{color:var(--ink)!important;background:rgba(118,118,128,.16)!important}
+html main .act-disclaimer,html main .act-disclaimer *{color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main .act-disclaimer,html.b-legacy.b-legacy.b-legacy body main .act-disclaimer *{color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main h2.reader-title:not(.b-page-title){font-size:15px!important;font-weight:500!important;color:var(--muted)!important}
