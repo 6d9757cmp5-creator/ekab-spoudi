@@ -13,7 +13,7 @@ label{font-weight:600!important;font-size:14px!important;color:var(--ink)!import
 html :is(input,select),html.embedded-ecg :is(input,select){-webkit-appearance:none;appearance:none;min-height:40px;padding:0 34px 0 12px!important;border-radius:10px!important;border:1px solid var(--lg-line)!important;color:var(--ink)!important;font-size:15px!important;background:var(--lg-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/16px!important;box-shadow:inset 0 1px 0 var(--lg-btn-edge),0 2px 8px rgba(0,0,0,.06)!important}
 html input[type=file]{padding:8px 12px!important;background-image:none!important}
 html :is(input,select,button):focus-visible{outline:none!important;box-shadow:0 0 0 3px var(--focus)!important}
-html button,html.embedded-ecg button:not(#fullscreen-monitor){min-height:44px;padding:0 18px!important;border-radius:12px!important;border:0!important;font:500 15px/1 inherit!important;color:#fff!important;background:var(--accent) var(--lg-sheen)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 1px rgba(0,0,0,.18),0 4px 14px rgba(0,113,227,.3)!important;transition:transform .15s ease-out,filter .2s;cursor:pointer}
+html button,html.embedded-ecg button:not(#fullscreen-monitor){min-height:44px;padding:0 18px!important;border-radius:12px!important;border:0!important;font:500 15px/1 inherit!important;color:#fff!important;background:var(--accent) var(--lg-sheen)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 1px rgba(0,0,0,.18)!important;transition:transform .15s ease-out,filter .2s;cursor:pointer}
 html button:hover:not(:disabled){filter:brightness(1.06)}
 html button:active:not(:disabled){transform:scale(.97)}
 html button:disabled{opacity:.45!important;box-shadow:none!important}
@@ -24,3 +24,5 @@ html #fullscreen-monitor{min-height:32px!important;padding:0 12px!important;bord
 details>summary{cursor:pointer;font-weight:600;color:var(--ink)}
 html[data-theme="light"] #paper{background:#fff}
 html.embedded-ecg button#pause-monitor,html button#pause-monitor{color:var(--ink)!important;background:var(--lg-btn) var(--lg-sheen)!important;border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px 0 var(--lg-btn-edge),0 2px 8px rgba(0,0,0,.08)!important}
+:root,html[data-theme="dark"]{--lg-sheen:linear-gradient(transparent,transparent);--lg-btn-edge:transparent;--lg-edge:transparent}
+html button,html.embedded-ecg button:not(#fullscreen-monitor){box-shadow:none!important}

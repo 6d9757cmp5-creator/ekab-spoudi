@@ -48,7 +48,7 @@ html.b-legacy.b-legacy.b-legacy body .search-wrap kbd{display:none!important}
 html.b-legacy.b-legacy.b-legacy body .greek-only-control{background:none!important;border:0!important;box-shadow:none!important;padding:6px 2px!important;color:var(--ink)!important}
 html.b-legacy.b-legacy.b-legacy body .greek-only-control input{accent-color:var(--accent)}
 /* primary actions: blue glass; secondary: glass */
-html.b-legacy.b-legacy.b-legacy body :is(#isolateBtn,#models #source-load){min-height:44px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,113,227,.32)!important}
+html.b-legacy.b-legacy.b-legacy body :is(#isolateBtn,#models #source-load){min-height:44px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important}
 html.b-legacy.b-legacy.b-legacy body #isolateBtn:disabled{opacity:.45!important;box-shadow:none!important}
 /* inspector tabs and list */
 html.b-legacy.b-legacy.b-legacy body .inspector-tabs{display:flex!important;gap:2px!important;padding:3px!important;margin:8px 0!important;border:0!important;border-radius:12px!important;background:rgba(118,118,128,.16)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important}
@@ -71,11 +71,11 @@ html.b-legacy.b-legacy.b-legacy body .viewport-head,html.b-legacy.b-legacy.b-leg
 /* the first-time download prompt and errors sit on the stage, in glass */
 html.b-legacy.b-legacy.b-legacy body #errorBox{background:transparent!important;color:var(--ink)!important}
 html.b-legacy.b-legacy.b-legacy body #errorBox :is(h2,h3,strong,b){color:var(--ink)!important}
-html.b-legacy.b-legacy.b-legacy body #errorBox :is(button,.atlas-download-go){min-height:44px!important;padding:0 20px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,113,227,.32)!important}
+html.b-legacy.b-legacy.b-legacy body #errorBox :is(button,.atlas-download-go){min-height:44px!important;padding:0 20px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important}
 /* list marks: a neutral glass chip (colour only where the system colour is set by the engine) */
 html.b-legacy.b-legacy.b-legacy body .item-icon{background:rgba(118,118,128,.18)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important;color:var(--ink)!important}
 html.b-legacy.b-legacy.b-legacy body .item-system{color:var(--muted)!important}
 html.b-legacy.b-legacy.b-legacy body #loading{background:transparent!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ink)!important;border-radius:18px}
 html.b-legacy.b-legacy.b-legacy body #loading :is(p,span,small){color:var(--muted)!important}
 html.b-legacy.b-legacy.b-legacy body #loading :is(h2,h3,strong,b){color:var(--ink)!important}
-html.b-legacy.b-legacy.b-legacy body #loading .atlas-download-go{min-height:44px!important;padding:0 20px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.45),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,113,227,.32)!important}
+html.b-legacy.b-legacy.b-legacy body #loading .atlas-download-go{min-height:44px!important;padding:0 20px!important;border:1px solid transparent!important;border-radius:12px!important;color:#fff!important;background:var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important}
