@@ -491,6 +491,8 @@ const CLEAN={
  'pdf-library.html':{title:'main section.panel>h2',info:['main section.panel>h2+p.small'],foot:[]},
  'eclass.html':{title:'main section.panel>h2',info:['main section.panel>h2+p.small','main section.panel>.eclass-toolbar+p','main section.panel>.eclass-toolbar~p.small'],foot:[]},
  'repair.html':{title:'main>h1',info:['main>h1+p','main>h1+p+p'],foot:[]},
+ 'study_map.html':{title:'main section.map-head>h1',info:['main section.map-head>p'],foot:[]},
+ 'practical_exam.html':{title:'main section.practical-introduction>h1',info:['main section.practical-introduction>h1+p'],foot:[]},
  'protocols.html':{title:'header.hero h1',info:['header.hero>p','aside.note'],hide:['main>nav.nav','header.hero .eyebrow'],foot:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
  'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},

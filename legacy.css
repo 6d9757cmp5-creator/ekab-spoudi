@@ -929,3 +929,16 @@ html.b-legacy.b-legacy.b-legacy body main :is(#sl-topic-nav,#hl-topic-nav,#vs-to
 html.b-legacy.b-legacy.b-legacy body main :is(#sl-topic-nav,#hl-topic-nav,#vs-topic-nav)>:is(button,a):is([aria-current=true],[aria-current=step],[aria-current=page],[aria-selected=true]){color:#fff!important;background:radial-gradient(120% 80% at 30% 0%,rgba(255,255,255,.4),rgba(255,255,255,0) 50%) padding-box,var(--g-blue) padding-box,var(--g-blue-rim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(0,113,227,.3)!important}
 @media (max-width:560px){html.b-legacy.b-legacy.b-legacy body main :is(#sl-topic-nav,#hl-topic-nav,#vs-topic-nav){grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.b-legacy.b-legacy.b-legacy body main :is(#sl-topic-nav,#hl-topic-nav,#vs-topic-nav)>:is(button,a){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;max-width:none!important;width:auto!important}
+/* Επιδιόρθωση: status line in glass, readable in both themes */
+html.b-legacy.b-legacy.b-legacy body main #status.status{min-height:44px;display:flex;align-items:center;padding:10px 14px!important;border:1px solid transparent!important;border-radius:12px!important;color:var(--ink)!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body main #status.status:empty{display:none}
+/* long single words (Ηλεκτροκαρδιογράφημα) break inside the topic chips instead of being cut */
+html.b-legacy.b-legacy.b-legacy body main :is(#sl-topic-nav,#hl-topic-nav,#vs-topic-nav)>:is(button,a){overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:420px){html.b-legacy.b-legacy.b-legacy body main :is(#sl-topic-nav,#hl-topic-nav,#vs-topic-nav)>:is(button,a){font-size:13px!important}}
+html.b-legacy.b-legacy.b-legacy body main :is(h1,h2,h3){color:var(--ink)}
+html.b-legacy.b-legacy.b-legacy body main.practical-main .practical-introduction h1{color:var(--ink)!important}
+/* surfaces that had a fixed white background (unreadable in the dark theme): glass in both themes */
+html.b-legacy.b-legacy.b-legacy body main :is(details.law-item,.vs-panel>details,.vs-panel details,#ecg-caption,.ecg-status){color:var(--ink)!important;border:1px solid transparent!important;border-radius:14px!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(details.law-item,.vs-panel details) :is(h2,h3,summary,span,p,li,strong){color:inherit}
+html.b-legacy.b-legacy.b-legacy body main :is(details.law-item,.vs-panel details) :is(p,li){color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main .ecg-status:empty{display:none}

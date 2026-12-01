@@ -157,7 +157,7 @@ function showOdds(key, items) {
   const answered = items.reduce((a, i) => a + (i.n > 0 ? 1 : 0), 0), attempts = items.reduce((a, i) => a + i.n, 0);
   const card = $('odds' + key);
   if (!f || attempts < MIN_EVIDENCE) {
-    $('pass' + key).textContent = '—'; $('ring' + key).style.strokeDashoffset = 2 * Math.PI * 52;
+    $('pass' + key).textContent = '—'; { const C = 2 * Math.PI * 52, r = $('ring' + key); r.style.strokeDasharray = C; r.style.strokeDashoffset = C; }
     $('exp' + key).textContent = `Απάντησε ${MIN_EVIDENCE - attempts > 0 ? MIN_EVIDENCE - attempts : MIN_EVIDENCE} ακόμη ερωτήσεις για εκτίμηση.`;
     for (const k of ['theta', 'cov', 'mast', 'mem']) $(k + key).textContent = '—';
     card.classList.add('empty'); return { ab, f: null };
