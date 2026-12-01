@@ -91,7 +91,7 @@
       a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       p.append(a); referenceBody.append(p);
       if (m.source === 'EMA') {
-        referenceBody.append(el('p', 'ph-small', 'ΠΡΟΣ ΚΛΙΝΙΚΟ ΕΛΕΓΧΟ: Η παραπομπή στον EMA είναι γενική και δεν επαληθεύει ειδική ένδειξη ή δόση. Συμβουλεύσου την ΠΧΠ του συγκεκριμένου φαρμάκου.'));
+        referenceBody.append(el('p', 'ph-small', 'Προς κλινικό έλεγχο: Η παραπομπή στον EMA είναι γενική και δεν επαληθεύει ειδική ένδειξη ή δόση. Συμβουλεύσου την ΠΧΠ του συγκεκριμένου φαρμάκου.'));
       } else {
         referenceBody.append(el('p', 'ph-small', 'Η πηγή αφορά την κλινική ενότητα· έλεγξε την αντιστοιχία με την ισχύουσα έκδοση/το τοπικό πρωτόκολλο.'));
       }
