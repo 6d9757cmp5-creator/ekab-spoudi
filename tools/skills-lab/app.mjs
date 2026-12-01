@@ -31,6 +31,8 @@ function check(box,e,answers){
 /** Δείχνει «Σωστά x από y», τη γραμμή κάθε στοιχείου με αιτιολόγηση και τη γενική εξήγηση της άσκησης. */
 function showResult(box,e,r,labelOf){
  box.replaceChildren();score(r);
+ // Each check is remembered on this device (ekab.labs.v1): the guide opens first what is weakest or not done.
+ try{const k='ekab.labs.v1',all=JSON.parse(localStorage.getItem(k)||'{}');const id=location.pathname.split('/').pop()+'#'+e.id,o=all[id]||{n:0,best:0};all[id]={n:o.n+1,last:r.total?r.correct/r.total:0,best:Math.max(o.best,r.total?r.correct/r.total:0),at:Date.now()};localStorage.setItem(k,JSON.stringify(all));window.dispatchEvent(new Event('ekab:labs'))}catch(_){}
  const v=$('p','sl-verdict '+(r.correct===r.total?'sl-ok':'sl-partial'),`Σωστά ${r.correct} από ${r.total}.`);v.setAttribute('role','status');box.append(v);
  const ul=$('ul','sl-rows');
  r.rows.forEach((row,i)=>{

@@ -55,6 +55,14 @@ function examCard(exam){
  stats.append(el('strong','',done.size+'/'+items.length),' μελετημένα · ',el('strong','',plan.perDay),' νέα την ημέρα · επανάληψη κάθε ',el('strong','',gap.use+(gap.use===1?' ημέρα':' ημέρες')),
   ' (εύρος '+gap.min+'–'+gap.max+')'+(plan.finalDays?' · τελευταίες '+plan.finalDays+' ημέρες μόνο επανάληψη':''));
  card.append(stats);
+ // Forecast from the learning model: chance of passing on the exam date at your pace, and the pace for 80%.
+ const M=window.EkabLearningModel;
+ if(M&&(exam.type==='eoppep-theory'||exam.type==='saek')){
+  const f=el('p','plan-forecast');card.append(f);
+  forecastFor(exam,M).then(r=>{if(!r){f.textContent='Η πρόβλεψη επιτυχίας ξεκινά μετά τις πρώτες απαντήσεις σε τεστ.';return}
+   f.replaceChildren(el('strong','',Math.round(r.keep*100)+'%'),' πιθανότητα επιτυχίας την ημέρα της εξέτασης με τον ρυθμό σου · ',
+    r.need===0?'με επαναλήψεις αρκεί για 80%.':r.reachable?el('strong','',r.need+' νέες ερωτήσεις/ημέρα'):'το 80% δεν φτάνεται — δώσε προτεραιότητα στα αδύναμα.',r.need>0&&r.reachable?' για 80%.':'')}).catch(()=>{f.remove()});
+ }
  const today=plan.days[0],practical=exam.type==='eoppep-practical';
  const box=el('section','plan-today');box.append(el('h3','',today.final?'Σήμερα · τελική επανάληψη':'Σήμερα'));
  if(today.add.length){box.append(el('p','plan-label','Νέα μελέτη ('+today.add.length+')'));box.append(linkList(today.add,practical?18:12,practical))}
@@ -67,6 +75,18 @@ function examCard(exam){
  for(const d of plan.days.slice(1,15)){const tr=el('tr');tr.append(el('th','',DAY_NAME.format(plus(d.index))),el('td','',d.final?'Τελική επανάληψη: '+d.review.length:'Νέα: '+d.add.length+' · Επανάληψη: '+d.review.length));tb.append(tr)}
  table.append(tb);week.append(table);card.append(week);
  return card;
+}
+let saekBank=null;
+async function forecastFor(exam,M){
+ const examAt=Date.parse(exam.date+'T09:00:00');let items;
+ if(exam.type==='eoppep-theory'){let st={};try{st=JSON.parse(read(EOPPEP_KEY,'{}'))||{}}catch{}items=M.eoppepItems(bank.map(q=>q.id),st)}
+ else{if(!saekBank)saekBank=(await (await fetch('saek-exams-bank.json')).json()).items||[];let h={};try{h=JSON.parse(read('ekab.saek.exams.v1','{}')).history||{}}catch{}
+  items=M.saekItems(saekBank.filter(q=>!exam.courses.length||exam.courses.includes(q.courseId)),h)}
+ if(!items.length||items.reduce((a,i)=>a+i.n,0)<6)return null;
+ const ab=M.ability(items),days=JSON.parse(read('ekab.study.days.v1','[]')||'[]')||[],seen=items.filter(i=>i.n).length;
+ const recent=days.filter(d=>(Date.now()-Date.parse(d+'T12:00:00'))/M.DAY<=28).length,pace=days.length?seen/days.length*(recent/28):0;
+ const keep=M.forecastExam(items,ab,{examAt,pace}).keep.pPass,rp=M.requiredPace(items,ab,{examAt,target:.8});
+ return {keep,need:rp.pace,reachable:rp.reachable};
 }
 function render(){
  const list=$('plan-list');list.replaceChildren();
