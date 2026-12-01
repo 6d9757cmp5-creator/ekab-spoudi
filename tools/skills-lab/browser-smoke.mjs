@@ -59,13 +59,15 @@ try{
     assert.equal(await page.locator('#sl-topic-nav button').count(),L.topics.length);
     for(const e of t.exercises){
      const sec=page.locator(`.sl-ex[data-exercise="${e.id}"]`);
+     // the lab guide shows one exercise at a time: open this one through it (as a student would)
+     await page.waitForFunction(()=>window.EkabLabGuide,null,{timeout:10000}).catch(()=>{});await page.evaluate(id=>window.EkabLabGuide?.show(id),e.id);assert.equal(await sec.isVisible(),true,`${id}/${e.id} shown by the guide`);
      await answer(sec,e);
      const wide=await overflow(page);assert.equal(wide,'',`${width}px ${id}/${e.id}: no horizontal overflow before checking`);
      await press(sec.locator('.sl-check'));
      assert.match(await verdict(sec),/^Σωστά (\d+) από \1\./,`${width}px ${id}/${e.id} full marks`);
     }
     assert.equal(await overflow(page),'',`${width}px ${id}/${t.id}: no horizontal overflow`);
-    for(const img of await page.locator('.sl-figure img').all()){await img.scrollIntoViewIfNeeded();assert.ok(await img.evaluate(i=>i.complete&&i.naturalWidth>0),`${id}/${t.id} image loads`);}
+    for(const img of await page.locator('.sl-figure img').all()){await page.evaluate(id=>window.EkabLabGuide?.show(id),await img.evaluate(i=>i.closest('.sl-ex')?.dataset.exercise||''));await img.scrollIntoViewIfNeeded();assert.ok(await img.evaluate(i=>i.complete&&i.naturalWidth>0),`${id}/${t.id} image loads`);}
     assert.ok((await page.locator('#sl-source-list a').count())>=2,`${id}/${t.id} sources listed`);
    }
    assert.equal(await page.locator('.sl-credit,#sl-credits').count(),0,id+': no credits inside the lab');
@@ -79,16 +81,17 @@ try{
   // A wrong answer is reported with the right one.
   await page.goto(`${base}/mentor-airway.html?topic=oxygen`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
   const tf=page.locator('.sl-ex[data-exercise="o2-safety"]');
+  await page.waitForFunction(()=>window.EkabLabGuide,null,{timeout:10000}).catch(()=>{});await page.evaluate(id=>window.EkabLabGuide?.show(id),'o2-safety');
   await tf.locator('input[name="o2-safety-2"][value="true"]').check();await press(tf.locator('.sl-check'));
   assert.match(await verdict(tf),/^Σωστά 0 από 6\./);
   assert.match(await tf.locator('.sl-rows').textContent(),/καύση/);
 
   // Sound: graph computed from the file, saturation measured, audio plays and the marker moves.
   await page.goto(`${base}/mentor-auscultation.html?topic=technical`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
-  const first=page.locator('.sl-sound:has(audio[data-file$="noisy-1.wav"])');await first.scrollIntoViewIfNeeded();
+  const first=page.locator('.sl-sound:has(audio[data-file$="noisy-1.wav"])');await page.waitForFunction(()=>window.EkabLabGuide,null,{timeout:10000}).catch(()=>{});await page.evaluate(id=>window.EkabLabGuide?.show(id),await first.evaluate(e=>e.closest('.sl-ex')?.dataset.exercise||''));await first.scrollIntoViewIfNeeded();
   await first.locator('.sl-sound-info[data-clipped]').waitFor({state:'attached',timeout:20000});
   assert.ok(Number(await first.locator('.sl-sound-info').getAttribute('data-clipped'))>0.001,'noisy recording shows saturation');
-  const clean=page.locator('.sl-sound:has(audio[data-file$="heart-4.wav"])');await clean.scrollIntoViewIfNeeded();
+  const clean=page.locator('.sl-sound:has(audio[data-file$="heart-4.wav"])');await page.waitForFunction(()=>window.EkabLabGuide,null,{timeout:10000}).catch(()=>{});await page.evaluate(id=>window.EkabLabGuide?.show(id),await clean.evaluate(e=>e.closest('.sl-ex')?.dataset.exercise||''));await clean.scrollIntoViewIfNeeded();
   await clean.locator('.sl-sound-info[data-clipped]').waitFor({state:'attached',timeout:20000});
   assert.ok(Number(await clean.locator('.sl-sound-info').getAttribute('data-clipped'))<0.001,'clean recording is not saturated');
   assert.match(await clean.locator('.sl-sound-info').textContent(),/κορεσμός: όχι/);

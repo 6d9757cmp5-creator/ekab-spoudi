@@ -1017,3 +1017,44 @@ html.b-legacy.b-legacy.b-legacy body main .course-icon{color:var(--ink)!importan
 html main .act-disclaimer,html main .act-disclaimer *{color:var(--muted)!important}
 html.b-legacy.b-legacy.b-legacy body main .act-disclaimer,html.b-legacy.b-legacy.b-legacy body main .act-disclaimer *{color:var(--muted)!important}
 html.b-legacy.b-legacy.b-legacy body main h2.reader-title:not(.b-page-title){font-size:15px!important;font-weight:500!important;color:var(--muted)!important}
+
+/* ---- Skills labs follow the page rules + lab guide (tools/lab-guide.mjs) ---------------------------------- */
+/* one navigation only: the cross-lab chips under the title and the old 'Επιστροφή' link go (Εξάσκηση has them) */
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-hero-links,a[href^="paramedic.html"]){display:none!important}
+html.b-legacy.b-legacy.b-legacy body main p:has(>a[href^="paramedic.html"]:only-child){display:none!important}
+/* cards: the page's solid card; no grey panels inside */
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-panel,.vs-aside,.sl-card,.hl-card){border:1px solid transparent!important;border-radius:18px!important;color:var(--ink)!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-session,.sl-statements li,.sl-tf,.vs-step-nav){background:none!important;border:0!important;box-shadow:none!important}
+/* buttons: primary = system blue, secondary = control grey */
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-primary,.sl-check,#vs-check,#hl-check){background:var(--accent)!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:44px!important;padding:0 20px!important;box-shadow:none!important;font-weight:600!important}
+html.b-legacy.b-legacy.b-legacy body main :is(#vs-reset,#hl-reset,#sl-reset,.vs-toolbar button,.sl-move,#vs-animation-toggle){background:var(--lg-btn)!important;color:var(--ink)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+/* vitals: the three steps as one segmented control */
+html.b-legacy.b-legacy.b-legacy body main .vs-step-nav{display:flex!important;gap:2px!important;padding:3px!important;border-radius:12px!important;background:var(--lg-btn)!important;margin-bottom:12px!important}
+html.b-legacy.b-legacy.b-legacy body main .vs-step-nav button{flex:1;min-height:40px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--ink)!important;font-weight:500!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .vs-step-nav button:is([aria-selected=true],[aria-current=true],[aria-current=step],.active){background:var(--seg-on)!important;font-weight:600!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+/* the 'Τι κάνεις εδώ' card */
+html.b-legacy.b-legacy.b-legacy body main .b-labintro{margin:4px 0 20px!important;padding:16px 18px!important;border:1px solid transparent!important;border-radius:18px!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-head h2{margin:0!important;font-size:17px!important;font-weight:600!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-toggle{min-height:36px;padding:0 6px;border:0;background:none!important;color:var(--link)!important;font:500 14px/1 inherit;cursor:pointer;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-goal{margin:8px 0 10px!important;color:var(--ink)!important;font-size:16px!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-steps{margin:0 0 14px!important;padding:0!important;list-style:none;counter-reset:s;display:grid;gap:8px}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro-steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:13px;font-weight:700}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro.collapsed .b-labintro-body{display:none}
+html.b-legacy.b-legacy.b-legacy body main .b-labintro.collapsed{padding:8px 18px!important}
+/* one exercise at a time */
+html.b-legacy.b-legacy.b-legacy body main .b-labnow{position:sticky;top:calc(var(--top,56px) + 8px);z-index:5;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--lg-bg);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--lg-line);display:grid;gap:8px}
+html.b-legacy.b-legacy.b-legacy body main .b-labnow-line{margin:0!important;font-size:13px!important;color:var(--muted)!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labnow-k{font-weight:700;color:var(--ink)}
+html.b-legacy.b-legacy.b-legacy body main .b-labsteps{display:flex;gap:6px;flex-wrap:wrap}
+html.b-legacy.b-legacy.b-legacy body main .b-labstep{min-width:36px;min-height:36px!important;padding:0 10px;border:0!important;border-radius:999px!important;background:var(--lg-btn)!important;color:var(--ink)!important;font:600 14px/1 inherit!important;cursor:pointer;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labstep.done{background:rgba(52,199,89,.22)!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labstep.on{background:var(--accent)!important;color:#fff!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labnow-do{margin:0!important;font-size:15px!important;color:var(--ink)!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+html.b-legacy.b-legacy.b-legacy body main .b-labnav-prev{min-height:44px;border:0;background:none!important;color:var(--link)!important;font:500 15px/1 inherit;cursor:pointer;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labnav-prev:disabled{opacity:.35;cursor:default}
+html.b-legacy.b-legacy.b-legacy body main .b-labnav-end{color:var(--muted);font-size:15px}
+html.b-legacy.b-legacy.b-legacy body main #sl-exercise>section.sl-ex[hidden]{display:none!important}
+html.b-legacy.b-legacy.b-legacy body main #sl-exercise>section.sl-ex>h3{display:none}
