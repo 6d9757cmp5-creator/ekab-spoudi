@@ -28,7 +28,14 @@ function narrativeList(c){
  for(const n of c.narrative){const li=$('li');li.append($('time','',n.t),document.createTextNode(' '+n.text));ol.append(li);}
  return ol;
 }
-function checkButton(label,onClick){const b=$('button','vs-primary hl-check',label);b.type='button';b.addEventListener('click',onClick);return b;}
+function checkButton(label,onClick){const b=$('button','vs-primary hl-check',label);b.type='button';b.addEventListener('click',()=>{
+  // nothing filled in: ask for an answer first instead of giving the solution away
+  const box=b.parentElement,fields=[...box.querySelectorAll('input:not([type=radio]):not([type=checkbox]),select,textarea')];
+  const radios=[...box.querySelectorAll('input[type=radio],input[type=checkbox]')];
+  const empty=(fields.length||radios.length)&&fields.every(f=>!String(f.value||'').trim())&&!radios.some(r=>r.checked);
+  let note=box.querySelector(':scope>.hl-empty');
+  if(empty){if(!note){note=$('p','hl-empty','Συμπλήρωσε πρώτα τουλάχιστον ένα στοιχείο και πάτησε ξανά «'+label+'».');note.setAttribute('role','status');b.after(note)}return}
+  note?.remove();onClick();});return b;}
 function resultBox(){const d=$('div','hl-result');d.setAttribute('aria-live','polite');return d;}
 
 /** Λίστα με κουμπιά ↑/↓ για ασκήσεις σειράς. Επιστρέφει συνάρτηση που δίνει την τρέχουσα σειρά. */
