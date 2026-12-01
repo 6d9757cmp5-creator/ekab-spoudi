@@ -73,6 +73,7 @@ jobs:
           node tools/handover-lab/browser-smoke.mjs http://127.0.0.1:8799
           node tools/skills-lab/browser-smoke.mjs http://127.0.0.1:8799
           node tools/ci/page-smoke.mjs http://127.0.0.1:8799
+          node tools/ci/visual-rules.mjs http://127.0.0.1:8799
 
   safari:
     name: Skills labs on the Safari engine (WebKit)

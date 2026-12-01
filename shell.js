@@ -493,6 +493,7 @@ const CLEAN={
  'repair.html':{title:'main>h1',info:['main>h1+p','main>h1+p+p'],foot:[]},
  'study_map.html':{title:'main section.map-head>h1',info:['main section.map-head>p'],foot:[]},
  'practical_exam.html':{title:'main section.practical-introduction>h1',info:['main section.practical-introduction>h1+p'],foot:[]},
+ 'search.html':{title:'main section.panel>h1',info:['main section.panel>h1+p.subtitle','main section.panel>h1+p.subtitle+p.small'],foot:[]},
  'protocols.html':{title:'header.hero h1',info:['header.hero>p','aside.note'],hide:['main>nav.nav','header.hero .eyebrow'],foot:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
  'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},
@@ -503,7 +504,20 @@ const CLEAN={
  'mentor-equipment.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
  'mentor-handover.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']}
 };
+/* One page title: the CLEAN title, the lesson's chapter heading, or the first heading; pages without one get it. */
+const PAGE_TITLE={'contacts.html':'Επαφές και απινιδωτές'};
+function markTitle(){
+ const main=document.querySelector('main');if(!main)return;
+ const cfg=CLEAN[relPath()],vis=e=>e&&e.getClientRects().length&&!e.closest('[hidden],.hidden');
+ const cur=[...main.querySelectorAll('.b-page-title')];if(cur.some(vis))return;cur.forEach(e=>e.classList.remove('b-page-title'));
+ let t=[...main.querySelectorAll('.chapter-heading')].find(vis)||(cfg&&main.querySelector(cfg.title));
+ if(!vis(t))t=[...main.querySelectorAll('h1,h2')].find(vis);
+ const want=PAGE_TITLE[relPath()];
+ if(want&&(!t||t.textContent.trim()!==want)){t=document.createElement('h1');t.textContent=want;main.prepend(t)}
+ if(t)t.classList.add('b-page-title');
+}
 function cleanPage(){
+ markTitle();
  const cfg=CLEAN[relPath()];if(!cfg)return;
  const main=document.querySelector('main');if(!main)return;
  for(const s of cfg.hide||[])for(const e of main.querySelectorAll(s))e.hidden=true;
@@ -519,6 +533,8 @@ function cleanPage(){
  if(notes.length){const p=document.createElement('p');p.className='b-foot';p.textContent=notes.join(' ');(main.querySelector(':scope>footer')||null)?main.querySelector(':scope>footer').before(p):main.append(p)}
 }
 {let n=0;const t=setInterval(()=>{cleanPage();if(++n>8)clearInterval(t)},400)}
+// views that switch inside one page (catalogue ↔ practice ↔ question) keep exactly one visible title
+document.addEventListener('click',()=>setTimeout(markTitle,60),true);
 
 /* No emoji in the app's text (rule 9): older pages put emoji before labels; remove them as the page renders. */
 {
