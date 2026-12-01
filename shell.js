@@ -495,11 +495,11 @@ const CLEAN={
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
  'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},
  'exam_focus.html':{title:'main h1, main h2',info:['main .note'],foot:[]},
- 'mentor-airway.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
- 'mentor-vitals.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
- 'mentor-auscultation.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
- 'mentor-equipment.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
- 'mentor-handover.html':{title:'.vs-hero h1',foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']}
+ 'mentor-airway.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-vitals.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-auscultation.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-equipment.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']},
+ 'mentor-handover.html':{title:'.vs-hero h1',info:['.vs-hero h1+p:not(.vs-eyebrow)'],foot:['.vs-safety'],hide:['.vs-footer','.vs-hero .vs-kicker,.vs-hero [class*="eyebrow"]']}
 };
 function cleanPage(){
  const cfg=CLEAN[relPath()];if(!cfg)return;
