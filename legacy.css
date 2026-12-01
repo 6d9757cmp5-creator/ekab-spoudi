@@ -1058,3 +1058,6 @@ html.b-legacy.b-legacy.b-legacy body main .b-labnav-prev:disabled{opacity:.35;cu
 html.b-legacy.b-legacy.b-legacy body main .b-labnav-end{color:var(--muted);font-size:15px}
 html.b-legacy.b-legacy.b-legacy body main #sl-exercise>section.sl-ex[hidden]{display:none!important}
 html.b-legacy.b-legacy.b-legacy body main #sl-exercise>section.sl-ex>h3{display:none}
+html.b-legacy.b-legacy.b-legacy body main .b-labnav .b-btn.ghost{background:var(--lg-btn)!important;color:var(--ink)!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labnav .b-btn:not(.ghost){background:var(--accent)!important;color:#fff!important}
+html.b-legacy.b-legacy.b-legacy body main #vs-animation-toggle{background:rgba(255,255,255,.16)!important;color:#fff!important}
