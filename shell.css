@@ -1055,3 +1055,12 @@ html .b-info::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 /* labels on glass keep their contrast where the sheen is brightest (top-left) */
 html :is(.b-stat-l,.b-next-l,.b-lgroup-h){color:var(--ink)!important;opacity:.72}
 html .b-course-bars a{background:none!important}
+.b-need{color:var(--ink)!important;font-weight:500;margin-top:4px}
+#youProjection.lo strong{color:#ff9500}
+.b-calib{display:flex;align-items:flex-end;gap:10px;height:48px;margin:8px 0 2px}
+.b-calib span{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.b-calib i{flex:1;height:var(--h);min-height:2px;border-radius:4px 4px 2px 2px}
+.b-calib i.p{background:rgba(118,118,128,.35)}.b-calib i.a{background:var(--accent)}
+#youAccuracy.good strong{color:#34c759}
+@media (min-width:1100px){.b-details{grid-template-columns:repeat(4,minmax(0,1fr))}.b-details>.b-month-card,.b-details>#youLast,.b-details>#youRepeat{grid-column:span 1}}
+@media (min-width:721px) and (max-width:1099px){.b-details{grid-template-columns:repeat(2,minmax(0,1fr))}}

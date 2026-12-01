@@ -223,22 +223,42 @@ async function renderModel() {
   } else { $('youTrendPct').textContent = '—'; $('youTrendSub').textContent = 'Μετά από μερικές ημέρες εξάσκησης'; }
   spark($('youSpark'), t.days);
 
-  /* projection to the exam: coverage grows at the observed pace (distinct questions per study day × study days left) */
+  /* exam day: forecast on the exam date if you keep your pace vs. if you stop now, and the pace needed for 80% */
   const exams = parseExams(localStorage.getItem('ekab.study.exams.v1')), next = nextExam(exams, Object.keys(EXAM_TYPES));
   const total = sItems.length + eItems.length, seenNow = sItems.filter(i => i.n).length + eItems.filter(i => i.n).length;
-  const studyDays = (json('ekab.study.days.v1', []) || []).length;
-  if (next && total) {
-    const left = daysUntil(next.date), recent = (json('ekab.study.days.v1', []) || []).filter(d => (Date.now() - Date.parse(d + 'T12:00:00')) / M.DAY <= 28).length;
-    const pace = studyDays ? seenNow / studyDays : 0, activeShare = recent / 28;
-    const projected = Math.min(1, (seenNow + pace * activeShare * left) / total);
-    $('youProjPct').textContent = pctTxt(projected);
-    $('youProjSub').textContent = `προβλεπόμενη κάλυψη ύλης σε ${left} ${left === 1 ? 'ημέρα' : 'ημέρες'} · σήμερα ${pctTxt(seenNow / total)}`;
-    $('youProjBar').style.setProperty('--pct', (projected * 100) + '%');
-  } else { $('youProjPct').textContent = total ? pctTxt(seenNow / total) : '—'; $('youProjSub').textContent = next ? '' : 'κάλυψη σήμερα · βάλε ημερομηνία στο Ημερολόγιο για πρόβλεψη'; $('youProjBar').style.setProperty('--pct', (total ? seenNow / total * 100 : 0) + '%'); }
+  const days = json('ekab.study.days.v1', []) || [], recent = days.filter(d => (Date.now() - Date.parse(d + 'T12:00:00')) / M.DAY <= 28).length;
+  const pool = next ? (next.type === 'saek' ? { items: sItems, ab: S.ab, name: 'ΣΑΕΚ' } : next.type === 'eoppep-theory' ? { items: eItems, ab: E.ab, name: 'ΕΟΠΠΕΠ' } : null) : null;
+  if (next && pool && pool.ab && pool.items.some(i => i.n)) {
+    const examAt = Date.parse(next.date + 'T09:00:00'), left = daysUntil(next.date), seenPool = pool.items.filter(i => i.n).length;
+    const pace = days.length ? (seenPool / days.length) * (recent / 28) : 0; // new questions per calendar day, at your recent rhythm
+    const fe = M.forecastExam(pool.items, pool.ab, { examAt, pace, passRatio: passRatio() });
+    const rp = M.requiredPace(pool.items, pool.ab, { examAt, passRatio: passRatio(), target: 0.8 });
+    $('youProjPct').textContent = pctTxt(fe.keep.pPass);
+    $('youProjSub').textContent = `πιθανότητα επιτυχίας ${pool.name} σε ${left} ${left === 1 ? 'ημέρα' : 'ημέρες'} με τον ρυθμό σου (${pace.toFixed(1)} νέες/ημέρα) · ${pctTxt(fe.stop.pPass)} αν σταματήσεις τώρα`;
+    $('youProjNeed').textContent = rp.pace === 0 ? 'Με επαναλήψεις αρκεί για 80%.' : rp.reachable ? `Για 80%: ${rp.pace} νέες ερωτήσεις την ημέρα, με επανάληψη όσων σβήνουν.` : 'Το 80% δεν φτάνεται ως την εξέταση· δώσε προτεραιότητα στις αδύναμες ενότητες.';
+    $('youProjBar').style.setProperty('--pct', (fe.keep.pPass * 100) + '%');
+    $('youProjection').classList.toggle('lo', fe.keep.pPass < 0.5);
+  } else {
+    $('youProjPct').textContent = total ? pctTxt(seenNow / total) : '—';
+    $('youProjSub').textContent = next ? 'κάλυψη ύλης σήμερα · η πρόβλεψη ξεκινά μετά τις πρώτες απαντήσεις' : 'κάλυψη ύλης σήμερα · βάλε ημερομηνία στο Ημερολόγιο για πρόβλεψη';
+    $('youProjNeed').textContent = '';
+    $('youProjBar').style.setProperty('--pct', (total ? seenNow / total * 100 : 0) + '%');
+  }
+
+  /* self-check of the model: each EOPPEP answer predicted only from earlier ones */
+  const timeline = M.eoppepTimeline(eopStore), bt = M.backtest(timeline);
+  if (bt.n >= 25 && bt.brier !== null) {
+    const sk = Math.round(bt.skill * 100);
+    $('youAccPct').textContent = sk > 0 ? '+' + sk + '%' : sk < 0 ? '−' + Math.abs(sk) + '%' : '0%';
+    $('youAccSub').textContent = (sk >= 3 ? 'πιο ακριβείς προβλέψεις από έναν απλό μέσο όρο' : sk > -3 ? 'ίσες με έναν απλό μέσο όρο — οι απαντήσεις σου δεν δείχνουν ακόμη μοτίβο' : 'λιγότερο ακριβείς από έναν απλό μέσο όρο — οι εκτιμήσεις να διαβάζονται με επιφύλαξη') + ` · Brier ${bt.brier.toFixed(3)} σε ${bt.n} απαντήσεις`;
+    $('youAccuracy').classList.toggle('good', sk >= 3);
+    $('youAccBins').innerHTML = bt.calibration.map(c => `<span title="πρόβλεψη ${pctTxt(c.pred)} · έγινε ${pctTxt(c.actual)} (${c.n})"><i class="p" style="--h:${(c.pred * 100).toFixed(0)}%"></i><i class="a" style="--h:${(c.actual * 100).toFixed(0)}%"></i></span>`).join('');
+    $('youAccLegend').textContent = 'γκρι: πρόβλεψη · μπλε: τι έγινε';
+  } else { $('youAccPct').textContent = '—'; $('youAccSub').textContent = `Ο έλεγχος ακρίβειας ξεκινά μετά από 30 απαντήσεις ΕΟΠΠΕΠ (τώρα ${timeline.length})`; $('youAccBins').innerHTML = ''; $('youAccLegend').textContent = ''; }
 
   /* courses: expected success now per SAEK course, weakest first */
   if (S.ab && sItems.length) {
-    const by = {}; for (const it of sItems) { const st = M.itemState(it, S.ab.theta); (by[it.courseId] ||= { name: it.course, q: 0, n: 0, seen: 0 }); by[it.courseId].q += st.q; by[it.courseId].n++; if (st.seen) by[it.courseId].seen++; }
+    const by = {}; for (const it of sItems) { const st = M.itemState(it, M.thetaFor(it, S.ab)); (by[it.courseId] ||= { name: it.course, q: 0, n: 0, seen: 0 }); by[it.courseId].q += st.q; by[it.courseId].n++; if (st.seen) by[it.courseId].seen++; }
     const rows = Object.entries(by).map(([id, v]) => ({ id, name: v.name, q: v.q / v.n, cov: v.seen / v.n })).sort((a, b) => a.q - b.q);
     const li = r => `<li><a href="saek-course-${r.id}.html"><span>${r.name}</span><b>${pctTxt(r.q)}</b><i style="--pct:${(r.q * 100).toFixed(0)}%"></i><small>κάλυψη ${pctTxt(r.cov)}</small></a></li>`;
     $('youCourseBars').innerHTML = rows.slice(0, 5).map(li).join('');

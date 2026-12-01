@@ -36,7 +36,7 @@
    const items=model.saekItems(questions,history,readSet()),ab=model.ability(items);
    // Require evidence before a level other than "basic" is inferred.
    const level=total>=8?model.levelOf(ab.theta):1;
-   const expected=items.length?items.reduce((a,it)=>a+model.itemState(it,ab.theta).q,0)/items.length:0;
+   const expected=items.length?items.reduce((a,it)=>a+model.itemState(it,model.thetaFor(it,ab)).q,0)/items.length:0;
    return {level,label:levels[level],total,distinct,ratio,theta:ab.theta,se:ab.se,expected};
   }
   const level=total>=20&&distinct>=12&&ratio>=0.8?3:total>=8&&distinct>=6&&ratio>=0.57?2:1;
@@ -46,7 +46,7 @@
  function chance(question,history,questions){
   const model=M();if(!model)return null;
   const items=model.saekItems(questions,history,readSet()),ab=model.ability(items);
-  const it=items.find(x=>x.id===question.id);return it?model.itemState(it,ab.theta).q:null;
+  const it=items.find(x=>x.id===question.id);return it?model.itemState(it,model.thetaFor(it,ab)).q:null;
  }
  /** level: a number (1–3) keeps the exam at that level; null/'adaptive' lets the model choose freely. */
  function choose(questions,usedIds,history,level,random=Math.random){
@@ -58,7 +58,7 @@
   if(model){
    const items=model.saekItems(questions,history,readSet()),byId=new Map(items.map(i=>[i.id,i])),ab=model.ability(items);
    const fixed=Number(level)>=1&&Number(level)<=3?Number(level):null;
-   const pick=model.chooseAdaptive(candidates.map(q=>byId.get(q.id)),{theta:ab.theta,se:ab.se,usedCourseCounts:counts,levelFilter:fixed,random});
+   const pick=model.chooseAdaptive(candidates.map(q=>byId.get(q.id)),{theta:ab.theta,se:ab.se,ability:ab,usedCourseCounts:counts,levelFilter:fixed,random});
    return pick?candidates.find(q=>q.id===pick.id)||null:null;
   }
   const lv=Number(level)||1;

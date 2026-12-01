@@ -113,7 +113,7 @@ function makePool(){
  if(mode==='number')return all;
  // Smart order: the shared learning model (ability θ, Bayes posterior × memory) puts first the questions closest to
  // ~70% chance of a correct answer, the ones being forgotten and new ones, balanced between the two groups.
- if(mode==='smart'&&window.EkabLearningModel){const M=window.EkabLearningModel,items=M.eoppepItems(all.map(q=>q.id),state),byId=new Map(all.map(q=>[q.id,q])),ab=M.ability(M.eoppepItems(bank.map(q=>q.id),state));return M.orderAdaptive(items,{theta:ab.theta,se:ab.se}).map(it=>byId.get(it.id))}
+ if(mode==='smart'&&window.EkabLearningModel){const M=window.EkabLearningModel,items=M.eoppepItems(all.map(q=>q.id),state),byId=new Map(all.map(q=>[q.id,q])),ab=M.ability(M.eoppepItems(bank.map(q=>q.id),state));return M.orderAdaptive(items,{theta:ab.theta,se:ab.se,ability:ab}).map(it=>byId.get(it.id))}
  if(mode==='weak')return all.slice().sort((a,b)=>Number(needsReview(b))-Number(needsReview(a))||(st(b).weak*4-st(b).streak*2)-(st(a).weak*4-st(a).streak*2));
  const unseen=all.filter(q=>!st(q).seen),due=all.filter(q=>st(q).seen&&needsReview(q)),practicing=all.filter(q=>st(q).seen&&!isStudied(q)&&!needsReview(q)),learned=all.filter(q=>isStudied(q)&&!needsReview(q));
  return [...shuffle(unseen),...shuffle(due).sort((a,b)=>(st(b).weak||0)-(st(a).weak||0)),...shuffle(practicing),...shuffle(learned)];
