@@ -513,7 +513,7 @@ a.w:active{transform:scale(.98)}
 .b-side-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:var(--radius-in);background:none;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
 .b-side-btn:hover{background:var(--raise)}
 .b-side-btn svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.b-kbd{position:absolute;right:10px;top:9px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;font:500 12px/1.4 inherit;color:var(--muted);pointer-events:none}
+.b-kbd{position:absolute;right:10px;top:9px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--muted);pointer-events:none}
 .b-search input:focus~.b-kbd,.b-search input:not(:placeholder-shown)~.b-kbd{display:none}
 @media (max-width:720px){.b-kbd{display:none}}
 .b-res-foot{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
@@ -542,7 +542,7 @@ a.w:active{transform:scale(.98)}
 #accountDialog .small,#accountDialog .muted{color:var(--muted);font-size:13px}
 #accountDialog .dialog-close{width:44px;height:44px;border:0;border-radius:var(--radius-in);background:none;color:var(--muted);font-size:24px;cursor:pointer}
 #accountDialog .dialog-close:hover{background:rgba(118,118,128,.12);color:var(--ink)}
-#accountDialog .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:0;border-radius:var(--radius-in);background:var(--accent);color:#fff;font:500 15px/1.2 inherit;cursor:pointer;text-decoration:none}
+#accountDialog .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:0;border-radius:var(--radius-in);background:var(--accent);color:#fff;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
 #accountDialog .btn.secondary,#accountDialog .btn.ghost{background:rgba(118,118,128,.12);color:var(--ink)}
 #accountDialog .btn.compact{min-height:40px;padding:8px 14px;font-size:14px}
 #accountDialog .btn.full{width:100%}
@@ -698,7 +698,7 @@ html body dialog.b-viewer .bv-caption a{color:#4da3ff!important;text-decoration:
 html body dialog.b-viewer .ekab-video-controls{display:none!important}
 
 /* "▶ Εισαγωγή" button (secondary, as on the home page) */
-.b-intro{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border:0;border-radius:var(--radius-in);background:rgba(118,118,128,.12);color:var(--ink);font:500 15px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:transform .15s ease-out}
+.b-intro{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border:0;border-radius:var(--radius-in);background:rgba(118,118,128,.12);color:var(--ink);font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .15s ease-out}
 .b-intro:active{transform:scale(.98)}
 .b-intro svg{width:14px;height:14px;fill:currentColor}
 .b-course-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);background:var(--raise)}
@@ -760,7 +760,7 @@ dialog:is(.b-sheet,.ekab-quick-dialog,#accountDialog,.account-dialog-host)::back
 html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc(100vw - 32px));max-height:min(720px,calc(100dvh - 48px));padding:0 0 16px!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--raise)!important;color:var(--ink)!important;box-shadow:0 20px 60px rgba(0,0,0,.25)!important;overflow:auto}
 .ekab-quick-dialog .ekab-quick-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line);background:var(--lg-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 .ekab-quick-dialog h2{display:flex;align-items:center;gap:8px;margin:0!important;font-size:17px!important;color:var(--ink)!important}
-.ekab-quick-dialog .ekab-quick-close{min-height:36px;padding:0 16px;border:0!important;border-radius:999px!important;background:var(--accent)!important;color:#fff!important;font:600 15px/1 inherit;cursor:pointer}
+.ekab-quick-dialog .ekab-quick-close{min-height:36px;padding:0 16px;border:0!important;border-radius:999px!important;background:var(--accent)!important;color:#fff!important;font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer}
 .ekab-quick-dialog>p,html[data-theme="dark"] .ekab-quick-dialog p{margin:12px 20px 4px!important;color:var(--muted)!important;font-size:14px}
 .ekab-quick-dialog h3{margin:16px 20px 8px!important;font-size:13px!important;font-weight:600;color:var(--muted)!important;text-transform:none!important;letter-spacing:0!important}
 .ekab-quick-dialog :is(.ekab-quick-current,.ekab-quick-choices){margin:0 12px!important;border-radius:var(--radius-in);background:var(--surface)!important;overflow:hidden;border:0!important}
@@ -768,7 +768,7 @@ html .ekab-quick-dialog,html[data-theme] .ekab-quick-dialog{width:min(480px,calc
 .ekab-quick-dialog :is(.ekab-quick-current>:first-child,.ekab-quick-choices>:first-child){border-top:0!important}
 .ekab-quick-dialog .ekab-quick-choices input{accent-color:var(--accent);width:20px;height:20px}
 /* ℹ button and its small window */
-.b-info{width:24px;height:24px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--accent-soft);color:var(--link);font:600 13px/1 inherit;cursor:pointer;vertical-align:middle}
+.b-info{width:24px;height:24px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--accent-soft);color:var(--link);font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer;vertical-align:middle}
 .b-tip{max-width:min(320px,calc(100vw - 32px));margin:auto;padding:14px 16px;border:1px solid var(--lg-line);border-radius:14px;background:var(--lg-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--ink);box-shadow:inset 0 1px 0 var(--lg-edge),var(--lg-shadow);font-size:14px;line-height:1.45}
 .b-tip ul{margin:0;padding-left:18px}.b-tip li+li{margin-top:6px}
 /* account dialog: neutral rows, one blue action */
@@ -830,7 +830,7 @@ html{scroll-padding-top:calc(var(--top,56px) + 12px)}
 .b-bell-n[hidden]{display:none}
 .b-bell-sheet{position:fixed;inset:calc(var(--top,56px) + 8px) 12px auto auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:12px}
 .b-bell-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
-.b-bell-all{border:0;background:none;color:var(--link);font:500 14px/1 inherit;cursor:pointer}
+.b-bell-all{border:0;background:none;color:var(--link);font:500 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer}
 .b-bell-sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .b-bell-sheet li>*{display:grid;gap:2px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
 .b-bell-sheet li>a:hover{background:var(--accent-soft)}
@@ -1010,7 +1010,7 @@ html .b-info::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .b-odds-head .b-you-h{margin:0 0 6px 4px!important;display:flex;align-items:center;gap:2px}
 .b-pass{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:11px;background:rgba(118,118,128,.16);box-shadow:inset 0 1px 3px rgba(0,0,0,.18);margin-bottom:6px}
 .b-pass>span{font-size:13px;color:var(--muted);padding:0 8px 0 6px}
-.b-pass button{min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:500 13px/1 inherit;cursor:pointer}
+.b-pass button{min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:500 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;cursor:pointer}
 .b-pass button[aria-checked=true]{font-weight:600;background:var(--g-spec) padding-box,var(--g-fill) padding-box,var(--g-rim) border-box;box-shadow:var(--g-depth)}
 .b-odds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .b-odds{gap:10px!important;padding:18px!important}
