@@ -484,6 +484,7 @@ const CLEAN={
  'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exams-head>p:not(.eyebrow)','#examSetup .b-fnote'],hide:['#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
  'mentor-oral.html':{title:'.oral-head h1',info:['.oral-head>p'],foot:['.disclaimer'],hide:['.oral-head>span']},
  'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
+ 'mentor-library.html':{title:'main.sources-wrap>h1',info:['main.sources-wrap>h2+p','main.sources-wrap>p.muted.small'],foot:[]},
  'protocols.html':{title:'header.hero h1',info:['header.hero>p','aside.note'],hide:['main>nav.nav','header.hero .eyebrow'],foot:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
  'written_exam.html':{title:'main h1, main h2',info:['main .tag'],foot:[]},
