@@ -162,7 +162,7 @@ function renderCountTask(topic,root){
  path.setAttribute('d',stripPath(item.beats));svg.append(path);task.append(svg);
  const row=create('div','vs-task-row');const inp=create('input');
  inp.type='number';inp.min='0';inp.max='300';inp.step='1';inp.id='vs-count-answer';inp.placeholder='/min';inp.setAttribute('aria-label','Υπολόγισε συχνότητα ανά λεπτό');
- const check=create('button','','Έλεγχος υπολογισμού');check.type='button';
+ const check=create('button','vs-primary','Έλεγχος υπολογισμού');check.type='button';
  const next=create('button','','Άλλη λωρίδα');next.type='button';
  const status=create('p','vs-task-status');status.setAttribute('role','status');status.hidden=true;
  check.addEventListener('click',()=>{
@@ -192,7 +192,7 @@ function renderBPTask(root){
   const label=create('label');const input=create('input');input.type='checkbox';
   label.append(input,create('span','',labelText));task.append(label);checks.push(input);
  }
- const button=create('button','','Έλεγχος επιλογών');const status=create('p','vs-task-status');
+ const button=create('button','vs-primary','Έλεγχος επιλογών');const status=create('p','vs-task-status');
  status.hidden=true;status.setAttribute('role','status');button.type='button';
  button.addEventListener('click',()=>{
   const wrong=rows.flatMap((r,i)=>r[1]!==checks[i].checked?[i+1]:[]);
