@@ -31,7 +31,8 @@ function intro() {
   const go = el('button', 'b-btn b-labintro-go', 'Ξεκίνα'); go.type = 'button'; body.append(go);
   card.append(head, body);
   (title.closest('header') || title).after(card);
-  let collapsed = false; try { collapsed = localStorage.getItem(INTRO_KEY) === 'hidden'; } catch {}
+  // Closed until the student asks for it («Πώς δουλεύει»); «Απόκρυψη» closes it again and the choice is remembered.
+  let collapsed = true; try { collapsed = localStorage.getItem(INTRO_KEY) !== 'shown'; } catch {}
   const set = c => { card.classList.toggle('collapsed', c); toggle.textContent = c ? 'Πώς δουλεύει' : 'Απόκρυψη'; try { localStorage.setItem(INTRO_KEY, c ? 'hidden' : 'shown'); } catch {} };
   set(collapsed);
   toggle.addEventListener('click', () => set(!card.classList.contains('collapsed')));

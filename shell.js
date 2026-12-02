@@ -497,7 +497,7 @@ const CLEAN={
  'study_map.html':{title:'main section.map-head>h1',info:['main section.map-head>p'],foot:[]},
  'practical_exam.html':{title:'main section.practical-introduction>h1',info:['main section.practical-introduction>h1+p'],foot:[]},
  'search.html':{title:'main section.panel>h1',info:['main section.panel>h1+p.subtitle','main section.panel>h1+p.subtitle+p.small'],foot:[]},
- 'manual.html':{title:'main>h1',info:['main>h1+p'],foot:[]},
+ 'manual.html':{title:'main section.man-page>h1',info:['main p.man-info'],foot:[]},
  'mentor-media-credits.html':{title:'main h1',info:['main h1+p'],foot:[]},
  'protocols.html':{title:'header.hero h1',info:['header.hero>p','aside.note'],hide:['main>nav.nav','header.hero .eyebrow'],foot:[]},
  'theory.html':{title:'#setup h2',info:['#setup>p.small.muted'],foot:[]},
