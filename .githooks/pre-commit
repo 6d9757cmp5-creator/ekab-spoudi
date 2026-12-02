@@ -1,4 +1,8 @@
 #!/bin/sh
 # Opt-in: git config core.hooksPath .githooks
 # Staged content is checked before it can be committed locally.
-node tools/ci/repository-hygiene.mjs --staged --report-dir .git/hygiene-precommit
+# `git rev-parse --git-path` is used because inside a worktree .git is a file,
+# not a directory, and writing to .git/<name> there fails with ENOTDIR.
+set -e
+report_dir=$(git rev-parse --git-path hygiene-precommit)
+exec node tools/ci/repository-hygiene.mjs --staged --report-dir "$report_dir"
