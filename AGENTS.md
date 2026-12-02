@@ -56,6 +56,7 @@
 ```bash
 node tools/ci/root-guard.mjs
 node tools/ci/site-checks.mjs
+node --test tools/ci/repository-hygiene.test.mjs && node tools/ci/repository-hygiene.mjs
 node --test tools/atla-ai/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs   services/study-plan/plan.test.mjs services/learning-model/model.test.mjs   tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs   tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs
 node tools/atla-ai/build-worker-corpus.mjs && node --test workers/mentor-chat/worker.test.mjs
 node tools/anatomy-3d/test-greek-names.mjs
@@ -66,6 +67,16 @@ node ui-tools/anatomy-3d/test-greek-names.mjs
 άνοιγμα κάθε σελίδας σε πλάτος κινητού και υπολογιστή, και τα εργαστήρια δεξιοτήτων στη μηχανή
 του Safari. Η εφαρμογή ελέγχεται πάντα σε κινητό **και** υπολογιστή, σε σκούρο **και** ανοιχτό
 θέμα, με screenshots και όχι με υπόθεση.
+
+Ο φράχτης απορρήτου (`tools/ci/repository-hygiene.mjs`) ψάχνει αποτυπώματα κλειδιών, διευθύνσεις
+email και τηλέφωνα. Τρέχει στο GitHub από το `.github/workflows/repository-hygiene.yml`, και
+τοπικά πριν από κάθε commit με `git config core.hooksPath .githooks` — μία φορά ανά υπολογιστή.
+Δείχνει αρχείο και γραμμή, **ποτέ** την πραγματική τιμή. Δεν αρκεί μόνος: χρειάζεται και
+η προστασία ώθησης του GitHub, που είναι ενεργή. Τεκμηρίωση: [docs/REPOSITORY-HYGIENE.md](docs/REPOSITORY-HYGIENE.md).
+
+Ένα εύρημα του φράχτη είναι ένδειξη για ανθρώπινη κρίση, όχι απόδειξη: στο σημερινό main τα 10
+ευρήματα είναι όλα ψευδώς θετικά — διευθύνσεις του ΠΟΥ μέσα σε εγχειρίδιο και κομμάτια
+`sha256` που μοιάζουν με ελληνικά κινητά.
 
 ## 4. Εκπαιδευτικός και επιστημονικός έλεγχος
 
