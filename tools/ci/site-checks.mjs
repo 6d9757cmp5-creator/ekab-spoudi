@@ -15,7 +15,7 @@ const problems=[];
 const fail=(kind,where,what)=>problems.push(kind+' · '+where+' · '+what);
 
 // Folders that are not part of the site or are third-party/archived.
-const SKIP=new Set(['.git','node_modules','vendor','third_party','audit-results','docs','functions','workers','services','scripts']);
+const SKIP=new Set(['.git','.claude','node_modules','vendor','third_party','audit-results','docs','functions','workers','services','scripts']);
 const SKIP_PATHS=['tools/atla-ai/knowledge-base/full-books/complete','tools/anatomy-3d/resources','tools/atla-ai/resources/nih3d-'];
 function walk(dir,out=[]){
  for(const name of readdirSync(dir)){
