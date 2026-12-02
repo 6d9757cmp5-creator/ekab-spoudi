@@ -12,7 +12,7 @@
       ['saek-exams.html', 'practical_exam.html', 'supplementary_practice.html'].includes(file);
     document.body.dataset.learningSection = practice ? 'practice' : 'study';
     const main = document.querySelector('main, .main'); if (!main) return;
-    const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = 'learning-hubs.css?v=20261118-1'; document.head.append(style);
+    const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = 'styles/learning-hubs.css?v=20261118-1'; document.head.append(style);
     const nav = document.createElement('nav'); nav.className = 'learning-context'; nav.setAttribute('aria-label', 'Μελέτη και εξάσκηση');
     const title = document.createElement('strong'); title.textContent = (practice ? 'Εξάσκηση' : 'Μελέτη') + ' · ' + (saek ? 'ΣΑΕΚ' : seminar ? 'Σεμινάρια' : 'ΕΟΠΠΕΠ');
     nav.append(title);

@@ -107,7 +107,7 @@ export function shell(current,opts={}){
  const here=relPath();
  const top=document.createElement('header');top.className='b-top';
  top.innerHTML=`<button class="b-icon b-menu" type="button" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="b-side">${svg('menu')}</button>
- <a class="b-brand" href="${at('index.html')}" aria-label="ΕΚΑΒ Σπουδή, αρχική"><img src="${at('icon.svg')}" alt=""><span>ΕΚΑΒ Σπουδή</span></a>
+ <a class="b-brand" href="${at('index.html')}" aria-label="ΕΚΑΒ Σπουδή, αρχική"><img src="${at('media/icon.svg')}" alt=""><span>ΕΚΑΒ Σπουδή</span></a>
  <div class="b-search" role="search">${svg('search')}<label class="sr-only" for="b-q">Αναζήτηση σε όλη την εφαρμογή</label>
   <input id="b-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Αναζήτηση σε όλη την εφαρμογή" autocomplete="off" aria-controls="b-res" aria-expanded="false">
   <kbd class="b-kbd" aria-hidden="true">Ctrl K</kbd><button class="b-search-cancel" type="button">Άκυρο</button><ul class="b-results" id="b-res" role="listbox" hidden></ul></div>
@@ -220,7 +220,7 @@ export function shell(current,opts={}){
 function features(){
  const add=(src,module)=>{if(document.querySelector(`script[src^="${src.split('?')[0]}"],script[data-src="${src}"]`))return;const n=document.createElement('script');n.src=src;n.dataset.src=src;if(module)n.type='module';else n.defer=true;document.body.append(n)};
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
- css('global-tools.css?v=27.1.129');
+ css('styles/global-tools.css?v=27.1.129');
  add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history

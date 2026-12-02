@@ -38,7 +38,7 @@ function loadReadySos(questionId){
 function saved(){try{return JSON.parse(localStorage.getItem(STORAGE))||{}}catch{return{}}}
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify(Object.fromEntries(Object.entries(state).filter(([id])=>!additionalIds.has(id)))));window.dispatchEvent(new Event('ekab:progress-changed'))}catch(e){console.warn('Αποτυχία αποθήκευσης',e)}}
 function st(q){return state[q.id]||(state[q.id]={seen:0,weak:0,selfCorrect:0,selfAttempts:0,streak:0,draft:''})}
-function qSourceLink(q){return `eoppep-source.pdf#page=${Number(q.page)||1}`}
+function qSourceLink(q){return `media/eoppep-source.pdf#page=${Number(q.page)||1}`}
 function addLink(parent,href,label){if(typeof href!=='string'||!/^https:\/\//i.test(href)&&!/^eoppep-source\.pdf(?:#page=\d+)?$/.test(href))return null;const a=document.createElement('a');a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);return a}
 const groupLetter=g=>({A:'Α',B:'Β'})[g]||g;
 function hasDocumentedReview(q){return Boolean(q.sourceChecked||q.reviewAudit20261026||q.reviewAudit20261026Followup||q.finalAudit20261026||q.webResearch20261026)}

@@ -3,7 +3,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 /* Pages in the new shell skip the old V6 shell and side menu entirely (no second shell, no flash). */
 (function(){const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';window.__ekabNewShell=/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search)\.html$/.test(file)})();
 (function(){if(window.__ekabNewShell)return;document.documentElement.dataset.sidebarBeta='true';const script=document.createElement('script');script.src=ekabAt('sidebar-beta.js?v=20261127-5');document.head.appendChild(script)})();
-(function(){if(document.querySelector('[data-ekab-theme-system]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href=ekabAt('theme-system.css?v=20261127-7');link.dataset.ekabThemeSystem='';document.head.appendChild(link)})();
+(function(){if(document.querySelector('[data-ekab-theme-system]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href=ekabAt('styles/theme-system.css?v=20261127-7');link.dataset.ekabThemeSystem='';document.head.appendChild(link)})();
 (function(){var value=null;try{value=localStorage.getItem('ekab.theme.v1')}catch(e){}if(value!=='dark'&&value!=='light'){try{var item=document.cookie.split(';').map(function(part){return part.trim()}).find(function(part){return part.indexOf('ekab.theme.v1=')===0});value=item?item.slice(14):null}catch(e){value=null}}document.documentElement.dataset.theme=value==='light'?'light':'dark'})();;
 
 /* Apply V6's shared palette after page-specific styles so every section stays visually consistent. */
@@ -13,7 +13,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
   if(document.querySelector('link[data-ekab-v6-subsections]'))return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href=new URL('v6-subsections.css?v=27.1.208',base).href;
+  link.href=new URL('styles/v6-subsections.css?v=27.1.208',base).href;
   link.dataset.ekabV6Subsections='';
   document.head.appendChild(link);
  };
@@ -32,7 +32,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 
 /* Shared on desktop, phone and tablet: chapter suggestions and starter medical book. */
 (function(){
- const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=ekabAt('global-tools.css?v=27.1.129');document.head.appendChild(sheet);
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=ekabAt('styles/global-tools.css?v=27.1.129');document.head.appendChild(sheet);
  const script=document.createElement('script');script.src=ekabAt('global-tools.js?v=27.1.129');script.async=true;document.head.appendChild(script);
 })();
 
@@ -48,7 +48,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
    Presentation only; no grade or learning-state mutations. */
 (function(){
  const sheet=document.createElement('link');
- sheet.rel='stylesheet';sheet.href=ekabAt('experience-v4.css?v=20261101');
+ sheet.rel='stylesheet';sheet.href=ekabAt('styles/experience-v4.css?v=20261101');
  document.head.appendChild(sheet);
  const module=document.createElement('script');
  module.type='module';module.src=ekabAt('experience-v4.mjs?v=20261101');
@@ -79,7 +79,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
   window.__ekabV6Reveal=()=>root.classList.remove('v6-booting');
   setTimeout(window.__ekabV6Reveal,6000);
   // Start fetching the shell files now instead of one after another.
-  for(const [href,as] of [['v6-shell.css?v=40.1.178','style'],['v6-subsections.css?v=27.1.208','style'],['v6-shell.js?v=50.1.175','script']]){
+  for(const [href,as] of [['styles/v6-shell.css?v=40.1.178','style'],['styles/v6-subsections.css?v=27.1.208','style'],['v6-shell.js?v=50.1.175','script']]){
    const l=document.createElement('link');l.rel='preload';l.as=as;l.href=url(href);document.head.appendChild(l);
   }
  }
@@ -104,4 +104,4 @@ let active=0,last=Date.now();const tick=()=>{const now=Date.now();if(document.vi
 }catch(_){}})();
 
 /* Pages already moved to the new shell: top bar, side menu, tab bar and look from shell.js, everything else unchanged. */
-(function(){if(window.__ekabLegacyShell)return;window.__ekabLegacyShell=1;const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';if(!/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search)\.html$/.test(file))return;document.documentElement.classList.add('b-legacy');const ready=[];for(const f of ['shell.css?v=57','legacy.css?v=133']){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f,base).href;ready.push(new Promise(r=>{l.onload=l.onerror=r}));document.head.append(l)}const wait=document.createElement('style');wait.textContent='html.b-legacy body{visibility:hidden}';document.head.append(wait);const shown=()=>wait.remove();setTimeout(shown,3000);const go=()=>{ready.push(import(new URL('shell.js?v=64',base).href).then(m=>m.legacy()).catch(()=>document.documentElement.classList.remove('b-legacy')));Promise.all(ready).finally(()=>requestAnimationFrame(shown))};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go()})();
+(function(){if(window.__ekabLegacyShell)return;window.__ekabLegacyShell=1;const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';if(!/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search)\.html$/.test(file))return;document.documentElement.classList.add('b-legacy');const ready=[];for(const f of ['styles/shell.css?v=57','styles/legacy.css?v=133']){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f,base).href;ready.push(new Promise(r=>{l.onload=l.onerror=r}));document.head.append(l)}const wait=document.createElement('style');wait.textContent='html.b-legacy body{visibility:hidden}';document.head.append(wait);const shown=()=>wait.remove();setTimeout(shown,3000);const go=()=>{ready.push(import(new URL('shell.js?v=64',base).href).then(m=>m.legacy()).catch(()=>document.documentElement.classList.remove('b-legacy')));Promise.all(ready).finally(()=>requestAnimationFrame(shown))};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go()})();

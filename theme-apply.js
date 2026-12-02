@@ -3,7 +3,7 @@
 /* Applies the theme chosen on the site (key ekab.theme.v1) on pages that do not load theme-init.js, before they paint. */
 (function(){var value=null;try{value=localStorage.getItem('ekab.theme.v1')}catch(e){}if(value!=='dark'&&value!=='light'){try{var item=document.cookie.split(';').map(function(part){return part.trim()}).find(function(part){return part.indexOf('ekab.theme.v1=')===0});value=item?item.slice(14):null}catch(e){value=null}}document.documentElement.dataset.theme=value==='light'?'light':'dark'})();;
 
-(function(){const base=document.currentScript?.src||location.href;if(document.querySelector('[data-ekab-theme-system]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('theme-system.css?v=20261127-7',base).href;link.dataset.ekabThemeSystem='';document.head.appendChild(link)})();
+(function(){const base=document.currentScript?.src||location.href;if(document.querySelector('[data-ekab-theme-system]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('styles/theme-system.css?v=20261127-7',base).href;link.dataset.ekabThemeSystem='';document.head.appendChild(link)})();
 
 /* Side navigation drawer (same as pages that load theme-init.js). */
 (function(){if(window.__ekabNewShell||document.querySelector('script[src*="sidebar-beta.js"]'))return;document.documentElement.dataset.sidebarBeta='true';const s=document.createElement('script');s.src=new URL('sidebar-beta.js?v=20261127-5',document.currentScript?.src||location.href).href;document.head.appendChild(s)})();
@@ -15,7 +15,7 @@
   if(document.querySelector('link[data-ekab-v6-subsections]'))return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href=new URL('v6-subsections.css?v=27.1.208',base).href;
+  link.href=new URL('styles/v6-subsections.css?v=27.1.208',base).href;
   link.dataset.ekabV6Subsections='';
   document.head.appendChild(link);
  };
@@ -41,7 +41,7 @@
   window.__ekabV6Reveal=()=>root.classList.remove('v6-booting');
   setTimeout(window.__ekabV6Reveal,6000);
   // Start fetching the shell files now instead of one after another.
-  for(const [href,as] of [['v6-shell.css?v=40.1.177','style'],['v6-subsections.css?v=27.1.208','style'],['v6-shell.js?v=50.1.208','script']]){
+  for(const [href,as] of [['styles/v6-shell.css?v=40.1.177','style'],['styles/v6-subsections.css?v=27.1.208','style'],['v6-shell.js?v=50.1.208','script']]){
    const l=document.createElement('link');l.rel='preload';l.as=as;l.href=url(href);document.head.appendChild(l);
   }
  }
@@ -52,4 +52,4 @@
 (function(){if(document.querySelector('script[src*="shift-presence.js"]'))return;const s=document.createElement('script');s.src=new URL('shift-presence.js?v=20261127-8',document.currentScript?.src||location.href).href;s.defer=true;document.head.appendChild(s)})();
 
 /* Pages already moved to the new shell: top bar, side menu, tab bar and look from shell.js, everything else unchanged. */
-(function(){if(window.__ekabLegacyShell)return;window.__ekabLegacyShell=1;const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';if(!/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search)\.html$/.test(file))return;document.documentElement.classList.add('b-legacy');const ready=[];for(const f of ['shell.css?v=57','legacy.css?v=133']){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f,base).href;ready.push(new Promise(r=>{l.onload=l.onerror=r}));document.head.append(l)}const wait=document.createElement('style');wait.textContent='html.b-legacy body{visibility:hidden}';document.head.append(wait);const shown=()=>wait.remove();setTimeout(shown,3000);const go=()=>{ready.push(import(new URL('shell.js?v=64',base).href).then(m=>m.legacy()).catch(()=>document.documentElement.classList.remove('b-legacy')));Promise.all(ready).finally(()=>requestAnimationFrame(shown))};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go()})();
+(function(){if(window.__ekabLegacyShell)return;window.__ekabLegacyShell=1;const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';if(!/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search)\.html$/.test(file))return;document.documentElement.classList.add('b-legacy');const ready=[];for(const f of ['styles/shell.css?v=57','styles/legacy.css?v=133']){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f,base).href;ready.push(new Promise(r=>{l.onload=l.onerror=r}));document.head.append(l)}const wait=document.createElement('style');wait.textContent='html.b-legacy body{visibility:hidden}';document.head.append(wait);const shown=()=>wait.remove();setTimeout(shown,3000);const go=()=>{ready.push(import(new URL('shell.js?v=64',base).href).then(m=>m.legacy()).catch(()=>document.documentElement.classList.remove('b-legacy')));Promise.all(ready).finally(()=>requestAnimationFrame(shown))};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go()})();
