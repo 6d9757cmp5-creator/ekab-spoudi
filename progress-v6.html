@@ -21,7 +21,7 @@
 
 
   <div class="b-odds-head"><h2 class="b-lgroup-h b-you-h">Πιθανότητα επιτυχίας <button type="button" class="b-info" popovertarget="oddsInfo" aria-label="Πώς υπολογίζεται"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></h2>
-   <div class="b-pass" role="radiogroup" aria-label="Βάση επιτυχίας"><span>Βάση</span><button type="button" role="radio" data-pass="0.5">50%</button><button type="button" role="radio" data-pass="0.6">60%</button><button type="button" role="radio" data-pass="0.7">70%</button></div></div>
+   <div class="b-pass" role="radiogroup" aria-label="Βάση επιτυχίας"><span>Βάση</span><button type="button" role="radio" aria-checked="false" data-pass="0.5">50%</button><button type="button" role="radio" aria-checked="false" data-pass="0.6">60%</button><button type="button" role="radio" aria-checked="false" data-pass="0.7">70%</button></div></div>
   <div class="b-tip" id="oddsInfo" popover><ul>
    <li><b>Ικανότητα θ</b> (μοντέλο Rasch): P(σωστή) = 1 / (1 + e<sup>−(θ − b)</sup>), b = δυσκολία ερώτησης. Το θ εκτιμάται από όλες τις απαντήσεις σου (Newton–Raphson, εκ των προτέρων N(0,1)), με τυπικό σφάλμα.</li>
    <li><b>Κάθε ερώτηση</b> (Bayes): p = (σωστές + 2·P) / (προσπάθειες + 2) — οι δικές σου απαντήσεις μαζί με την πρόβλεψη από το θ.</li>

@@ -47,7 +47,7 @@ jobs:
           java-version: '21'
       - name: Validate every published page
         run: |
-          npm install --no-save --no-audit --no-fund vnu-jar@24.10.17
+          npm install --no-save --no-audit --no-fund vnu-jar@26.11.28
           # radio-widget.html is an HTML fragment injected into index.html, not a standalone page.
           pages=$(ls *.html | grep -Ev '^(pr6-images-preview|radio-widget)\.html$')
           # ::details-content is valid CSS that this validator release does not know yet.
