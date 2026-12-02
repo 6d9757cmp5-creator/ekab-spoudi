@@ -76,7 +76,7 @@ export function topicSources(topic){return SOURCES.filter(s=>s.topic===topic)}
 
 /** Ελληνικό κείμενο χωρίς τόνους, πεζά, ενιαίο σίγμα: για σύγκριση απαντήσεων. */
 export const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLocaleLowerCase('el').replace(/ς/g,'σ').replace(/\s+/g,' ').trim();
-const timeOf=s=>{const m=String(s??'').trim().match(/^([01]?\d|2[0-3])[:.](\d{2})$/);return m?m[1].padStart(2,'0')+':'+m[2]:null;};
+const timeOf=s=>{const m=String(s??'').trim().match(/^([01]?\d|2[0-3])[:.]?([0-5]\d)$/);return m?m[1].padStart(2,'0')+':'+m[2]:null;};
 
 /** Λήψη στοιχείων: κάθε πεδίο σωστό ή λάθος, με τη σωστή τιμή για ανατροφοδότηση. */
 export function gradeCapture(caseId,answers){
