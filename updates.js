@@ -6,7 +6,7 @@ const CHECK_INTERVAL_MS=60000;let lastNotice='';
 
 /* Shared tools load across public pages without duplicating headers or altering saved progress. */
 if(!document.querySelector('link[data-ekab-global-tools]')){
- const style=document.createElement('link');style.rel='stylesheet';style.href='global-tools.css?v=27.1.130';style.dataset.ekabGlobalTools='';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href='styles/global-tools.css?v=27.1.130';style.dataset.ekabGlobalTools='';document.head.append(style);
 }
 if(!document.querySelector('script[data-ekab-global-tools]')){
  const script=document.createElement('script');script.src='global-tools.js?v=27.1.130';script.dataset.ekabGlobalTools='';document.head.append(script);
@@ -14,7 +14,7 @@ if(!document.querySelector('script[data-ekab-global-tools]')){
 
 /* Independent floating notebook: private notes and SOS only, never global search. */
 if(!document.querySelector('script[data-ekab-notes-panel]')){
- const css=document.createElement('link');css.rel='stylesheet';css.href='notes-panel.css?v=27.1.177';css.dataset.ekabNotesPanel='css';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='styles/notes-panel.css?v=27.1.177';css.dataset.ekabNotesPanel='css';document.head.append(css);
  const script=document.createElement('script');script.type='module';script.src='notes-panel.js?v=27.1.128';
  script.dataset.ekabNotesPanel='js';document.head.append(script);
 }
@@ -108,7 +108,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
   if(document.querySelector('script[src*="saek-course-series.js"]'))return;
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';
-  stylesheet.href=new URL('./saek-course-series.css?v=27.1.90',document.baseURI).href;
+  stylesheet.href=new URL('./styles/saek-course-series.css?v=27.1.90',document.baseURI).href;
   stylesheet.dataset.saekSeriesAuto='css';
   document.head.append(stylesheet);
 
@@ -130,7 +130,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 
 /* Shared back button, mobile edge swipe and replacement user guide. */
 if(!document.querySelector('script[data-ekab-navigation]')){
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./navigation.css?v=4',document.currentScript?.src||document.baseURI).href;document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./styles/navigation.css?v=4',document.currentScript?.src||document.baseURI).href;document.head.append(css);
  const script=document.createElement('script');script.src=new URL('./navigation.js?v=5',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
 }
 

@@ -129,7 +129,7 @@ html.b-legacy main.saek-hub .hub-semester-tabs button strong{color:var(--ink)!im
 html.b-legacy body main.saek-hub .hub-semester-tabs button[data-semester-tab][aria-pressed="true"]{background:var(--raise)!important;background-color:var(--raise)!important;color:var(--ink)!important;border-color:transparent!important}
 html.b-legacy body main.saek-hub .hub-semester-tabs button[data-semester-tab]:not([aria-pressed="true"]){background:transparent!important}
 html.b-legacy body main.saek-hub .hub-course-count[aria-pressed="true"]{background:var(--accent)!important;color:var(--accent-ink)!important}
-/* v6-subsections.css lists #imageRetryButton inside :is(), which gives its button rule ID weight; :is(#_) matches the same weight here */
+/* styles/v6-subsections.css lists #imageRetryButton inside :is(), which gives its button rule ID weight; :is(#_) matches the same weight here */
 html.b-legacy body main.saek-hub .hub-semester-tabs button:is(#_,[data-semester-tab])[aria-pressed="true"]{background:var(--raise)!important;color:var(--ink)!important;border-color:transparent!important}
 html.b-legacy body main.saek-hub .hub-course-count:is(#_,#saekAllCoursesToggle)[aria-pressed="true"]{background:var(--accent)!important;color:var(--accent-ink)!important}
 /* SAEK material: compact rows instead of tall image cards */
