@@ -482,6 +482,7 @@ function drugLinks(f,body,g){
    warnings become one grey line at the end of the page, labels above titles and in-page back links go. */
 const CLEAN={
  'saek-exams.html':{title:'.saek-exams-head h2',info:['.saek-exams-head>p:not(.eyebrow)','#examSetup .b-fnote'],hide:['#examDifficultyHelp'],foot:['.saek-exam-actions ~ p.saek-exam-note:not(#examStorageStatus)']},
+ 'mentor-ecg.html':{title:'.ecg-head h1',info:['.ecg-head>p.ecg-training-note'],foot:[],hide:[]},
  'mentor-oral.html':{title:'.oral-head h1',info:['.oral-head>p'],foot:['.disclaimer'],hide:['.oral-head>span']},
  'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
  'mentor-library.html':{title:'main.sources-wrap>h1',info:['main.sources-wrap>h2+p','main.sources-wrap>p.muted.small'],foot:[]},
