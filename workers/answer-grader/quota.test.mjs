@@ -27,6 +27,10 @@ kvStore.set('quota:sub1:'+day,'50');
 r=await call();assert.notEqual(r.status,402);
 account={$id:'free2',email:'y@example.com',emailVerification:true,labels:[]};
 r=await call();assert.notEqual(r.status,402);assert.equal(kvStore.get('quota:free2:'+day),'1');
+account={$id:'free3',email:'z@example.com',emailVerification:true,labels:[]};
+const items=Array.from({length:10},()=>({section:'eoppep',questionId:'EOP-A-001',answer:'Καθαρίζει τον αέρα.'}));
+r=await worker.fetch(new Request('https://w.test/',{method:'POST',headers:{Origin:ORIGIN,'X-Appwrite-JWT':'jwt','Content-Type':'application/json'},body:JSON.stringify({batch:items})}),env);
+assert.notEqual(r.status,402);assert.equal(kvStore.get('quota:free3:'+day),'2','a 10-answer exam costs 2 units');
 console.log('quota tests ok');
 
 // «Αναφορά λάθους» route: no token → 503; with a token → one GitHub issue, mentions neutralised; 6th report a day → 429.

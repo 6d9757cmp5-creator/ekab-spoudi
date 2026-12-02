@@ -1,0 +1,70 @@
+/* Exam simulation — Apple palette v3 (docs/DESIGN_RULES.md): solid cards, blue only for actions. */
+.sim-page{max-width:760px;margin:0 auto;padding:0 16px}
+.sim-card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:4px 16px;margin:0 0 12px}
+.sim-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-top:1px solid rgba(0,0,0,.06);font-size:15px}
+.sim-row:first-child{border-top:0}
+.sim-row b{font-weight:600;text-align:right}
+.sim-seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:rgba(118,118,128,.12)}
+.sim-seg button{min-width:44px;min-height:40px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;color:#1d1d1f;cursor:pointer}
+.sim-seg button[aria-checked="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sim-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.sim-actions button{min-height:44px;padding:0 20px;border:0;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;transition:transform .1s}
+.sim-actions button:active{transform:scale(.97)}
+.sim-actions button:disabled{opacity:.4;cursor:default;transform:none}
+.sim-1{background:#0071e3;color:#fff}
+.sim-2{background:rgba(118,118,128,.12);color:#1d1d1f}
+.sim-top{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px;color:#6e6e73}
+.sim-time{font-variant-numeric:tabular-nums;font-weight:600;color:#1d1d1f}
+.sim-q{padding:16px}
+.sim-qt{margin:0 0 12px;font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f}
+.sim-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#simA{box-sizing:border-box;width:100%;min-height:200px;padding:12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;color:#1d1d1f;font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.sim-nums{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sim-nums button{width:44px;height:44px;border:1px solid rgba(0,0,0,.06);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:#1d1d1f;cursor:pointer}
+.sim-nums button.done{background:rgba(118,118,128,.12)}
+.sim-nums button[aria-current="true"]{border:2px solid #0071e3;color:#0071e3;font-weight:600}
+.sim-wait{margin:16px 0;color:#6e6e73}
+.sim-score{display:flex;align-items:baseline;gap:16px;padding:16px;font-size:17px;color:#1d1d1f}
+.sim-grade{font-size:44px;line-height:1;font-weight:700}
+.sim-grade small{font-size:20px;font-weight:600;color:#6e6e73}
+.sim-review{list-style:none;margin:0;padding:0}
+.sim-review>li{padding:16px;max-width:none!important}
+.sim-lbl{margin:0 0 4px;font-size:14px;color:#6e6e73}
+.sim-ans{margin:0 0 12px;white-space:pre-wrap;line-height:1.5;color:#1d1d1f}
+.sim-ref summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#0071e3}
+.sim-ref p{margin:0 0 8px;line-height:1.5;color:#1d1d1f}
+:root[data-theme="dark"] :is(.sim-card,.sim-nums button,#simA){background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none;color:#f5f5f7}
+:root[data-theme="dark"] .sim-row{border-color:rgba(255,255,255,.06)}
+:root[data-theme="dark"] :is(.sim-qt,.sim-ans,.sim-time,.sim-score,.sim-ref p,.sim-seg button,.sim-2){color:#f5f5f7}
+:root[data-theme="dark"] :is(.sim-top,.sim-lbl,.sim-wait,.sim-grade small){color:#98989d}
+:root[data-theme="dark"] :is(.sim-2,.sim-seg,.sim-nums button.done){background:rgba(118,118,128,.24)}
+:root[data-theme="dark"] .sim-seg button[aria-checked="true"]{background:#636366}
+:root[data-theme="dark"] .sim-1{background:#0a84ff}
+:root[data-theme="dark"] .sim-nums button[aria-current="true"]{border-color:#0a84ff;color:#0a84ff}
+:root[data-theme="dark"] .sim-ref summary{color:#0a84ff}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) :is(.sim-card,.sim-nums button,#simA){background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none;color:#f5f5f7}
+ :root:not([data-theme="light"]) .sim-row{border-color:rgba(255,255,255,.06)}
+ :root:not([data-theme="light"]) :is(.sim-qt,.sim-ans,.sim-time,.sim-score,.sim-ref p,.sim-seg button,.sim-2){color:#f5f5f7}
+ :root:not([data-theme="light"]) :is(.sim-top,.sim-lbl,.sim-wait,.sim-grade small){color:#98989d}
+ :root:not([data-theme="light"]) :is(.sim-2,.sim-seg,.sim-nums button.done){background:rgba(118,118,128,.24)}
+ :root:not([data-theme="light"]) .sim-seg button[aria-checked="true"]{background:#636366}
+ :root:not([data-theme="light"]) .sim-1{background:#0a84ff}
+ :root:not([data-theme="light"]) .sim-nums button[aria-current="true"]{border-color:#0a84ff;color:#0a84ff}
+ :root:not([data-theme="light"]) .sim-ref summary{color:#0a84ff}
+}
+/* Legacy page styles paint buttons and sections; these win over them. */
+html.b-legacy .sim-seg button{background:none!important;border:0!important;box-shadow:none!important}
+html.b-legacy .sim-seg button[aria-checked="true"]{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+:root[data-theme="dark"] .sim-seg button[aria-checked="true"]{background:#636366!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sim-seg button[aria-checked="true"]{background:#636366!important}}
+html.b-legacy main>section.sim-page{background:none!important;border:0!important;box-shadow:none!important;padding:0 16px!important}
+html.b-legacy .sim-actions button.sim-1{background:#0071e3!important;color:#fff!important;box-shadow:none!important}
+html.b-legacy .sim-actions button.sim-2{background:rgba(118,118,128,.12)!important;color:#1d1d1f!important;box-shadow:none!important}
+:root[data-theme="dark"] .sim-actions button.sim-1{background:#0a84ff!important}
+:root[data-theme="dark"] .sim-actions button.sim-2{background:rgba(118,118,128,.24)!important;color:#f5f5f7!important}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .sim-actions button.sim-1{background:#0a84ff!important}
+ :root:not([data-theme="light"]) .sim-actions button.sim-2{background:rgba(118,118,128,.24)!important;color:#f5f5f7!important}
+}
+@media (prefers-reduced-motion:reduce){.sim-actions button{transition:none}}

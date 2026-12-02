@@ -285,7 +285,8 @@ export default {async fetch(request,env){
  if(!input||typeof input!=='object'||Array.isArray(input)||(!Array.isArray(input.batch)&&(typeof input.answer!=='string'||input.answer.trim().length<3||input.answer.length>MAX_USER_CHARS)))
   return reply({error:'Γράψε απάντηση 3–3500 χαρακτήρων'},400,origin);
  if(user.plan!=='owner'&&limited(user.id))return reply({error:STUDENT_LIMIT_MESSAGE,code:'student_ai_limit'},429,origin);
- const quota=await useFreeQuota(user,Array.isArray(input.batch)?Math.min(input.batch.length,12):1,env);
+ // A batch (a whole exam) costs one unit per 5 answers, so a free account can still grade a 10-topic exam.
+ const quota=await useFreeQuota(user,Array.isArray(input.batch)?Math.max(1,Math.ceil(Math.min(input.batch.length,12)/5)):1,env);
  if(!quota.ok)return reply({error:SUBSCRIBE_MESSAGE,code:'subscription_required',used:quota.used,limit:quota.limit},402,origin);
  try{
   // A whole test is graded in one request (batch); each answer is looked up in the shared result memory first.
