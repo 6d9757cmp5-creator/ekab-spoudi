@@ -1030,7 +1030,7 @@ html.b-legacy.b-legacy.b-legacy body main :is(.vs-primary,.sl-check,#vs-check,#h
 html.b-legacy.b-legacy.b-legacy body main :is(#vs-reset,#hl-reset,#sl-reset,.vs-toolbar button,.sl-move,#vs-animation-toggle){background:var(--lg-btn)!important;color:var(--ink)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
 /* vitals: the three steps as one segmented control */
 html.b-legacy.b-legacy.b-legacy body main .vs-step-nav{display:flex!important;gap:2px!important;padding:3px!important;border-radius:12px!important;background:var(--lg-btn)!important;margin-bottom:12px!important}
-html.b-legacy.b-legacy.b-legacy body main .vs-step-nav button{flex:1;min-height:40px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--ink)!important;font-weight:500!important;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .vs-step-nav button{flex:1;min-height:44px!important;border:0!important;border-radius:9px!important;background:none!important;color:var(--ink)!important;font-weight:500!important;box-shadow:none!important}
 html.b-legacy.b-legacy.b-legacy body main .vs-step-nav button:is([aria-selected=true],[aria-current=true],[aria-current=step],.active){background:var(--seg-on)!important;font-weight:600!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 /* the 'Τι κάνεις εδώ' card */
 html.b-legacy.b-legacy.b-legacy body main .b-labintro{margin:4px 0 20px!important;padding:16px 18px!important;border:1px solid transparent!important;border-radius:18px!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important;color:var(--ink)!important}
@@ -1048,7 +1048,7 @@ html.b-legacy.b-legacy.b-legacy body main .b-labnow{position:sticky;top:calc(var
 html.b-legacy.b-legacy.b-legacy body main .b-labnow-line{margin:0!important;font-size:13px!important;color:var(--muted)!important}
 html.b-legacy.b-legacy.b-legacy body main .b-labnow-k{font-weight:700;color:var(--ink)}
 html.b-legacy.b-legacy.b-legacy body main .b-labsteps{display:flex;gap:6px;flex-wrap:wrap}
-html.b-legacy.b-legacy.b-legacy body main .b-labstep{min-width:36px;min-height:36px!important;padding:0 10px;border:0!important;border-radius:999px!important;background:var(--lg-btn)!important;color:var(--ink)!important;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
+html.b-legacy.b-legacy.b-legacy body main .b-labstep{min-width:44px;min-height:44px!important;padding:0 10px;border:0!important;border-radius:999px!important;background:var(--lg-btn)!important;color:var(--ink)!important;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
 html.b-legacy.b-legacy.b-legacy body main .b-labstep.done{background:rgba(52,199,89,.22)!important}
 html.b-legacy.b-legacy.b-legacy body main .b-labstep.on{background:var(--accent)!important;color:#fff!important}
 html.b-legacy.b-legacy.b-legacy body main .b-labnow-do{margin:0!important;font-size:15px!important;color:var(--ink)!important}
