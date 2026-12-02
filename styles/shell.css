@@ -1169,3 +1169,13 @@ html .b-report-sheet .b-report-send{background:#0071e3;color:#fff!important}
 .b-report-send:disabled{opacity:.5}
 :root[data-theme="dark"] .b-report-sheet .b-report-send{background:#0a84ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-report-sheet .b-report-send{background:#0a84ff}}
+
+/* Statistics consent: one grey line at the bottom, above the phone tab bar */
+.b-consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:14px;color:#1d1d1f}
+.b-consent p{flex:1 1 260px;margin:0;color:#6e6e73}
+.b-consent div{display:flex;gap:8px;margin-left:auto}
+html .b-consent button,html.b-legacy .b-consent button{min-height:44px;padding:0 18px;border:0!important;border-radius:999px!important;font:inherit;cursor:pointer;background:rgba(118,118,128,.12)!important;color:#1d1d1f!important;box-shadow:none!important}
+html .b-consent [data-yes],html.b-legacy .b-consent [data-yes]{background:#0071e3!important;color:#fff!important}
+@media (max-width:720px){.b-consent{bottom:calc(96px + env(safe-area-inset-bottom))}}
+:root[data-theme="dark"] .b-consent{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none;color:#f5f5f7}:root[data-theme="dark"] .b-consent p{color:#98989d}:root[data-theme="dark"] .b-consent button{background:rgba(118,118,128,.24)!important;color:#f5f5f7!important}:root[data-theme="dark"] .b-consent [data-yes]{background:#0a84ff!important;color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-consent{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none;color:#f5f5f7}:root:not([data-theme="light"]) .b-consent p{color:#98989d}:root:not([data-theme="light"]) .b-consent button{background:rgba(118,118,128,.24)!important;color:#f5f5f7!important}:root:not([data-theme="light"]) .b-consent [data-yes]{background:#0a84ff!important;color:#fff!important}}
