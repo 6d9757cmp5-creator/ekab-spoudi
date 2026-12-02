@@ -100,3 +100,5 @@ html.b-legacy.b-legacy.b-legacy body #main .chapter-return[hidden]{display:none!
 /* camera pills: 44px touch targets, one row that fits a phone */
 html.b-legacy.b-legacy.b-legacy body #main .camera-tools button{min-height:44px!important;min-width:44px!important}
 @media (max-width:520px){html.b-legacy.b-legacy.b-legacy body .camera-tools{display:flex!important;gap:1px!important}html.b-legacy.b-legacy.b-legacy body #main .camera-tools button{flex:0 0 auto!important;width:auto!important;padding:0 7px!important;font-size:13px!important;height:44px!important}}
+/* One body, fixed 4% outline: the model and outline controls stay in the page for lesson links but are not shown. */
+html.b-legacy.b-legacy.b-legacy body :is(.sex-switch,.opacity-control)[hidden]{display:none!important}

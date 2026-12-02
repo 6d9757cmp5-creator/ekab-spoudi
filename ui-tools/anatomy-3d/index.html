@@ -9,13 +9,13 @@
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../tools/anatomy-3d/anatomy.css?v=greek-quiz-20261029">
 <link rel="stylesheet" href="../../tools/anatomy-3d/anatomy-responsive.css?v=responsive-20261029-1">
-<script type="module" src="../../tools/anatomy-3d/hires-anatomy.js?v=organ5-20261202"></script>
+<script type="module" src="../../tools/anatomy-3d/hires-anatomy.js?v=organ6-20261202"></script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="../../tools/anatomy-3d/unified-workspace.css?v=1">
 <script type="module" src="../../tools/anatomy-3d/unified-workspace.mjs?v=1"></script>
 <link rel="stylesheet" href="../../navigation.css?v=4"><script src="../../navigation.js?v=4" defer data-ekab-navigation data-ekab-back-only></script>
-<link rel="stylesheet" href="../../tools/anatomy-3d/anatomy-v6.css?v=2"><script src="../../theme-init.js"></script><style id="preview-compact-layout">main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head){padding-block:clamp(.75rem,2vw,1.1rem);margin-block:.65rem;min-height:0}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) h1{font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.2;margin-block:0 .3rem}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) p{margin-block:.3rem 0;max-width:72ch}.ecg-head{background:none;border:0;padding-inline:0}.ecg-training-note{color:#c1ccc3;font-size:.88rem;margin:.35rem 0}.ecg-panel#ecg-monitor-training{margin-top:.6rem;padding:clamp(.5rem,2vw,.85rem)}</style><script defer src="../../arrow-navigation.js"></script><link rel="stylesheet" href="../../spoudi-theme.css"><link rel="stylesheet" href="../../tools/anatomy-3d/anatomy-apple.css?v=13"></head>
+<link rel="stylesheet" href="../../tools/anatomy-3d/anatomy-v6.css?v=2"><script src="../../theme-init.js"></script><style id="preview-compact-layout">main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head){padding-block:clamp(.75rem,2vw,1.1rem);margin-block:.65rem;min-height:0}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) h1{font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.2;margin-block:0 .3rem}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) p{margin-block:.3rem 0;max-width:72ch}.ecg-head{background:none;border:0;padding-inline:0}.ecg-training-note{color:#c1ccc3;font-size:.88rem;margin:.35rem 0}.ecg-panel#ecg-monitor-training{margin-top:.6rem;padding:clamp(.5rem,2vw,.85rem)}</style><script defer src="../../arrow-navigation.js"></script><link rel="stylesheet" href="../../spoudi-theme.css"><link rel="stylesheet" href="../../tools/anatomy-3d/anatomy-apple.css?v=14"></head>
 <body><nav class="style-preview-nav" aria-label="Κύριες ενότητες"><strong class="preview-brand"><span>✚</span> ΕΚΑΒ Σπουδή</strong><svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="beta-nav-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></symbol><symbol id="beta-nav-book" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22zM3 5.5v14A2.5 2.5 0 0 1 5.5 17H20M8 7h8M8 10h7"/></symbol><symbol id="beta-nav-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol><symbol id="beta-nav-tools" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></symbol><symbol id="beta-nav-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M7 15l4-4 3 2 6-7M16 6h4v4"/></symbol></svg><a href="../../index.html#/home"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-home"></use></svg>Αρχική</a><a href="../../study.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-book"></use></svg>Μελέτη</a><a href="../../practice.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-target"></use></svg>Εξάσκηση</a><a href="../../tools.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-tools"></use></svg>Εργαλεία</a><a href="../../progress-v6.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-chart"></use></svg>Πρόοδος</a></nav>
 <a href="#main" class="skip">Μετάβαση στο περιεχόμενο</a>
 <div class="shell">
@@ -47,7 +47,7 @@
             <button type="button" data-mode="organs" aria-pressed="false">🫀 Όργανα</button>
             <button type="button" data-mode="both" class="active" aria-pressed="true">◈ Συνδυασμός</button>
           </fieldset>
-          <fieldset class="sex-switch" aria-label="Επιλογή ανατομικού μοντέλου">
+          <fieldset class="sex-switch" aria-label="Επιλογή ανατομικού μοντέλου" hidden>
             <legend>Μοντέλο</legend>
             <button type="button" data-sex="male" class="active" aria-pressed="true">Ανδρικό</button>
             <button type="button" data-sex="female" aria-pressed="false">Γυναικείο</button>
@@ -85,7 +85,7 @@
             <option value="urinary">Ουροποιητικό</option>
             <option value="reproductive">Αναπαραγωγικό</option><option value="lymphatic">Λεμφικό</option><option value="endocrine">Ενδοκρινικό</option><option value="integumentary">Δέρμα</option><option value="sensory">Αισθητήρια όργανα</option><option value="connective">Συνδετικός ιστός</option><option value="pregnancy">Κύηση (ξεχωριστή αναφορά)</option>
           </select></div>
-          <div class="opacity-control"><label for="outline">Περίγραμμα σώματος</label> <input id="outline" type="range" min="0" max="65" value="14" step="1"><output id="outlineValue" for="outline">14%</output></div>
+          <div class="opacity-control" hidden><label for="outline">Περίγραμμα σώματος</label> <input id="outline" type="range" min="0" max="65" value="4" step="1"><output id="outlineValue" for="outline">4%</output></div>
           <button type="button" id="isolateBtn" disabled title="Εστίαση στην επιλεγμένη δομή">⌖ Εστίαση στο σημείο</button>
         </div>
         <details class="notice"><summary>Πηγές και περιορισμοί των 3D μοντέλων</summary><p><strong>Ανατομικά πλέγματα από ερευνητικές πηγές.</strong> Ανδρικό: BodyParts3D. Γυναικείο: πραγματικά γυναικεία όργανα HuBMAP με συμπληρωματικό σκελετό, μυς και αγγεία προσαρμοσμένα από ανδρικά δεδομένα BodyParts3D. Δεν αποτελεί ενιαία σάρωση γυναίκας, διαγνωστικό εργαλείο ή πλήρη κάλυψη της ανατομικής ποικιλομορφίας. Απαιτεί σύνδεση για την πρώτη φόρτωση.</p></details>
