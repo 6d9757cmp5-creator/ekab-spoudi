@@ -1143,3 +1143,16 @@ html main .course-icon{color:var(--ink)!important;background:rgba(118,118,128,.1
 .b-nextbest[hidden]{display:none}
 .b-nextbest-gain{color:var(--muted);font-size:14px}.b-nextbest-gain b{color:#34c759;font-size:16px}
 .b-nextbest:hover{background:rgba(0,113,227,.14)}
+
+/* Subscription offer (AI free limit) and Apple sign-in placeholder */
+.b-sub-text{margin:16px 20px;font-size:15px;line-height:1.5;color:var(--ink)}
+.b-sub-actions{display:flex;justify-content:flex-end;gap:8px;margin:0 20px 20px}
+.b-sub-actions>*{min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;transition:transform .1s}
+.b-sub-actions>*:active{transform:scale(.97)}
+.b-sub-later{background:rgba(118,118,128,.12);color:var(--ink)}
+html .b-sub-sheet a.b-sub-go,html.b-legacy .b-sub-sheet a.b-sub-go{background:#0071e3;color:#fff!important}
+:root[data-theme="dark"] .b-sub-later{background:rgba(118,118,128,.24)}:root[data-theme="dark"] .b-sub-sheet a.b-sub-go{background:#0a84ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-sub-later{background:rgba(118,118,128,.24)}:root:not([data-theme="light"]) .b-sub-sheet a.b-sub-go{background:#0a84ff}}
+#accountDialog .apple-signin{opacity:1;color:var(--muted);cursor:default}
+#accountDialog .soon-tag{margin-left:6px;font-size:13px;color:var(--muted);font-weight:400}
+@media (prefers-reduced-motion:reduce){.b-sub-actions>*{transition:none}}

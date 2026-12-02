@@ -13,8 +13,13 @@ const verdicts=new Set(['correct','partial','incorrect','uncertain']);
 const attempts=new Map();
 const MAX_USER_CHARS=3500;
 const LIMIT=15, WINDOW_MS=20*60*1000;
-const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση! 📚 Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
-const STUDENT_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση! 📚 Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
+// Free plan: a small number of AI gradings per day. The creator (verified email, stored only as a SHA-256 hash)
+// and accounts carrying the Appwrite label "subscriber" (labels are set server-side only) have no daily cap.
+const FREE_DAILY=5;
+const OWNER_EMAIL_SHA256=new Set(['c7231b90947e8abde68b912643bf6ddc7bca817c7eaeb70b06367754b41d69e9']);
+const SUBSCRIBE_MESSAGE='Τελείωσαν οι δωρεάν αξιολογήσεις AI για σήμερα. Γίνε συνδρομητής για απεριόριστη αξιολόγηση ή συνέχισε αύριο.';
+const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
+const STUDENT_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
 const schema={
  type:'object',additionalProperties:false,
  properties:{
@@ -240,7 +245,26 @@ async function authenticate(jwt,env){
  });
  if(!response.ok)return null;
  const data=await response.json();
- return typeof data.$id==='string'&&data.$id.length>0?data.$id:null;
+ if(typeof data.$id!=='string'||!data.$id.length)return null;
+ let plan='free';
+ if(Array.isArray(data.labels)&&data.labels.includes('subscriber'))plan='subscriber';
+ if(data.emailVerification===true&&typeof data.email==='string'&&OWNER_EMAIL_SHA256.has(await sha256(data.email.trim().toLowerCase())))plan='owner';
+ return {id:data.$id,plan};
+}
+async function sha256(text){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+// Daily free quota in Workers KV (one small counter per user per day; no answer text stored).
+async function useFreeQuota(user,count,env){
+ if(user.plan!=='free')return {ok:true,unlimited:true};
+ const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
+ if(!kv)return {ok:true,used:0,limit:FREE_DAILY};
+ const key='quota:'+user.id+':'+new Date().toISOString().slice(0,10);
+ let used=0;try{used=Number(await kv.get(key))||0}catch{}
+ if(used+count>FREE_DAILY)return {ok:false,used,limit:FREE_DAILY};
+ try{await kv.put(key,String(used+count),{expirationTtl:60*60*48})}catch{}
+ return {ok:true,used:used+count,limit:FREE_DAILY};
 }
 export default {async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
@@ -259,7 +283,9 @@ export default {async fetch(request,env){
  try{input=await request.json();}catch{return reply({error:'Μη έγκυρη απάντηση'},400,origin);}
  if(!input||typeof input!=='object'||Array.isArray(input)||(!Array.isArray(input.batch)&&(typeof input.answer!=='string'||input.answer.trim().length<3||input.answer.length>MAX_USER_CHARS)))
   return reply({error:'Γράψε απάντηση 3–3500 χαρακτήρων'},400,origin);
- if(limited(user))return reply({error:STUDENT_LIMIT_MESSAGE,code:'student_ai_limit'},429,origin);
+ if(user.plan!=='owner'&&limited(user.id))return reply({error:STUDENT_LIMIT_MESSAGE,code:'student_ai_limit'},429,origin);
+ const quota=await useFreeQuota(user,Array.isArray(input.batch)?Math.min(input.batch.length,12):1,env);
+ if(!quota.ok)return reply({error:SUBSCRIBE_MESSAGE,code:'subscription_required',used:quota.used,limit:quota.limit},402,origin);
  try{
   // A whole test is graded in one request (batch); each answer is looked up in the shared result memory first.
   if(Array.isArray(input.batch)){
@@ -273,10 +299,10 @@ export default {async fetch(request,env){
      results.push({ok:false,error:/Μη έγκυρ|Άγνωστη|Δεν βρέθηκε|δεν είναι διαθέσιμο/i.test(e.message)?e.message:'Η αξιολόγηση δεν ολοκληρώθηκε'});
     }
    }
-   return reply({results,educational:true},200,origin);
+   return reply({results,educational:true,plan:user.plan},200,origin);
   }
   const result=await gradeCached(input,env);
-  return reply({...result,educational:true},200,origin);
+  return reply({...result,educational:true,plan:user.plan},200,origin);
  }catch(err){
   if(/Μη έγκυρ|Άγνωστη|Δεν βρέθηκε|δεν είναι διαθέσιμο για αυτόματη/i.test(err.message))return reply({error:err.message},400,origin);
   if(err.message==='all_ai_limits')return reply({error:AI_LIMIT_MESSAGE,code:'all_ai_limits'},503,origin);

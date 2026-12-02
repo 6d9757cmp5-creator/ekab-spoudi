@@ -377,6 +377,7 @@ html.b-legacy .b-linktext{color:var(--link)!important}
 html.b-legacy main :is(#_,.saek-anatomy-link){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html.b-legacy main :is(td,th){background-color:transparent!important}
 html.b-legacy main > section{background-color:var(--raise)!important}
+html.b-legacy main > section.sub-page{background:none!important;border:0!important;box-shadow:none!important;padding:0 16px!important}
 html.b-legacy .ekab-manual-link{color:var(--link)!important}
 html.b-legacy body>footer,html.b-legacy footer{background:transparent!important}
 html.b-legacy :is(#_,.ekab-manual-link){color:var(--link)!important}

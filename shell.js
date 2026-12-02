@@ -56,7 +56,7 @@ const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτ
 const SECTION={'supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'study.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','mentor-ecg.html':'practice.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
  'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'study.html','contacts.html':'tools.html',
- 'study-plan.html':'tools.html','repair.html':'tools.html'};
+ 'study-plan.html':'tools.html','repair.html':'tools.html','subscription.html':'progress-v6.html'};
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
 
@@ -487,6 +487,7 @@ const CLEAN={
  'supplementary_practice.html':{title:'.supp-page-title',info:['.supp-context','#home>p.small.muted:not(#selection-summary)'],hide:[]},
  'mentor-library.html':{title:'main.sources-wrap>h1',info:['main.sources-wrap>h2+p','main.sources-wrap>p.muted.small'],foot:[]},
  'ui-tools/anatomy-3d/index.html':{title:'#main>h1.an-title',info:['#base-anatomy .intro-copy>p','.inspector .translation-help','.inspector details.controls-help>p','#base-anatomy details.notice>p','section.reference>div:first-child>p','section.reference .reference-links','#models .unified-library-heading>p'],hide:['section.reference','#base-anatomy details.notice','.inspector details.controls-help','#models .unified-library-heading>h2'],foot:[]},
+ 'subscription.html':{title:'main section.sub-page>h1',info:['main p.sub-info'],foot:[]},
  'study-plan.html':{title:'main section.panel>h1',info:['main section.panel>h1+p','main section.plan-method'],foot:[]},
  'profession-law.html':{title:'main .law-hero>h2',info:['main .law-hero>p.law-muted'],foot:[]},
  'pdf-library.html':{title:'main section.panel>h2',info:['main section.panel>h2+p.small'],foot:[]},
@@ -596,7 +597,7 @@ async function drainAIQueue(){
  const lock=Number(localStorage.getItem('ekab.ai.drain.lock')||0);if(Date.now()-lock<60000)return;
  try{localStorage.setItem('ekab.ai.drain.lock',String(Date.now()))}catch{}
  const load=src=>new Promise((ok,no)=>{const n=document.createElement('script');n.src=at(src);n.onload=ok;n.onerror=no;document.head.append(n)});
- try{if(!window.EkabAIConfig)await load('ai-grading-config.js?v=27.1.82');if(!window.EkabAIGrade)await load('ai-grading-client.js?v=20261130-bell')}catch{return}
+ try{if(!window.EkabAIConfig)await load('ai-grading-config.js?v=27.1.82');if(!window.EkabAIGrade)await load('ai-grading-client.js?v=20261202-sub')}catch{return}
  const ai=window.EkabAIGrade;if(!ai?.evaluateBatch)return;
  let done={};try{done=JSON.parse(localStorage.getItem('ekab.ai.done.v1')||'{}')||{}}catch{}
  for(const job of ai.queue.all()){
@@ -615,3 +616,13 @@ async function drainAIQueue(){
 }
 {let n=0;const t=setInterval(()=>{mountBell();if(document.querySelector('.b-top .b-bell')||++n>40)clearInterval(t)},250)}
 setTimeout(drainAIQueue,3000);addEventListener('online',drainAIQueue);
+
+// Free AI gradings for today are used up: offer the subscription once per page (its only home: subscription.html).
+addEventListener('ekab:subscription-required',()=>{
+ if(document.getElementById('subSheet'))return document.getElementById('subSheet').showModal?.();
+ const d=document.createElement('dialog');d.id='subSheet';d.className='b-sheet b-sub-sheet';d.setAttribute('aria-labelledby','subSheetT');
+ d.innerHTML=`<div class="ws-head"><h2 id="subSheetT">Τέλος δωρεάν αξιολογήσεων</h2></div>
+ <p class="b-sub-text">Τελείωσαν οι δωρεάν αξιολογήσεις AI για σήμερα. Οι απαντήσεις σου έμειναν αποθηκευμένες και θα αξιολογηθούν αύριο.</p>
+ <div class="b-sub-actions"><button type="button" class="b-sub-later">Όχι τώρα</button><a class="b-sub-go" href="${at('subscription.html')}">Γίνε συνδρομητής</a></div>`;
+ d.querySelector('.b-sub-later').onclick=()=>d.close();document.body.append(d);d.showModal?.();
+});

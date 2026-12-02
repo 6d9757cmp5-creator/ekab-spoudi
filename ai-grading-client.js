@@ -24,8 +24,11 @@ async function studySource(section,id){
 const withSource=async(input,result)=>({...result,studySource:await studySource(input?.section,input?.questionId).catch(()=>null)});
 const labels={correct:'Σωστή',partial:'Μερικώς σωστή',incorrect:'Χρειάζεται διόρθωση',uncertain:'Απαιτεί επανέλεγχο'};
 const allowed=new Set(Object.keys(labels));
-const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση! 📚 Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
-const STUDENT_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση! 📚 Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
+const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
+const SUBSCRIBE_MESSAGE='Τελείωσαν οι δωρεάν αξιολογήσεις AI για σήμερα. Γίνε συνδρομητής για απεριόριστη αξιολόγηση ή συνέχισε αύριο.';
+// Tells the page shell to offer the subscription (one place: subscription.html).
+function subscriptionNeeded(){try{window.dispatchEvent(new CustomEvent('ekab:subscription-required'))}catch{}return new Error(SUBSCRIBE_MESSAGE)}
+const STUDENT_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
 function available(){return /^[a-zA-Z0-9._-]{3,64}$/.test(window.EkabAIConfig?.functionId||'')||
  /^https:\/\/[a-z0-9-]+\.[a-z0-9.-]+\.workers\.dev\/?$/.test(window.EkabAIConfig?.workerUrl||'')}
 // Student level for adaptive grading (1 beginner → 3 advanced), from the last 40 AI grades on this device:
@@ -57,6 +60,7 @@ async function evaluate(input){
   try{result=await response.json();}catch{throw new Error('Η υπηρεσία επέστρεψε μη αναγνωρίσιμη απάντηση.');}
   if(!response.ok||!allowed.has(result.verdict)){
    if(result.code==='all_ai_limits')throw new Error(AI_LIMIT_MESSAGE);
+   if(result.code==='subscription_required'||response.status===402)throw subscriptionNeeded();
    if(result.code==='student_ai_limit'||response.status===429)throw new Error(STUDENT_LIMIT_MESSAGE);
    if(response.status===401||response.status===403)throw new Error('Συνδέσου στον λογαριασμό σου για ασφαλή αξιολόγηση AI.');
    throw new Error(result.error||'Η αξιολόγηση δεν ολοκληρώθηκε. Η απάντηση παραμένει χωρίς βαθμολογία.');
@@ -66,7 +70,7 @@ async function evaluate(input){
   return withSource(input,{...result,studentAnswer:answer});
   }catch(error){
    // Keep the existing Appwrite grader available if the new Worker is temporarily unavailable.
-   if(error.message==='Συνδέσου στον λογαριασμό σου για ασφαλή αξιολόγηση AI.'||error.message===STUDENT_LIMIT_MESSAGE)throw error;
+   if(error.message==='Συνδέσου στον λογαριασμό σου για ασφαλή αξιολόγηση AI.'||error.message===STUDENT_LIMIT_MESSAGE||error.message===SUBSCRIBE_MESSAGE)throw error;
   }
  }
  const functionId=window.EkabAIConfig.functionId;
@@ -168,6 +172,7 @@ async function evaluateBatch(items){
  catch{throw new Error('offline');}
  const data=await response.json().catch(()=>({}));
  if(response.status===401||response.status===403)throw new Error('login');
+if(response.status===402||data.code==='subscription_required'){subscriptionNeeded();throw new Error('subscription')}
  if(response.status===429||data.code==='student_ai_limit'||data.code==='all_ai_limits')throw new Error('busy');
  if(!response.ok||!Array.isArray(data.results))throw new Error('failed');
  for(const r of data.results)if(r&&r.ok)rememberGrade(r.verdict);
