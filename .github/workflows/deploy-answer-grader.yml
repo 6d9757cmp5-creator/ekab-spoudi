@@ -27,6 +27,9 @@ jobs:
       - name: Grader tests
         working-directory: functions/answer-grader
         run: node test.mjs
+      - name: Free daily AI limit tests
+        working-directory: workers/answer-grader
+        run: node quota.test.mjs
       - name: Shared grade memory (Workers KV)
         # The same answer to the same question keeps the same grade for everyone. The KV namespace is created
         # once and bound here; if the token cannot manage KV, the Worker still deploys and grades without memory.

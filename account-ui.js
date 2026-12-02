@@ -49,6 +49,8 @@ export function initAccountUI() {
     <div class="account-dialog-heading"><h2 id="accountTitle">Ο λογαριασμός σου</h2><button class="dialog-close" type="button" aria-label="Κλείσιμο λογαριασμού">×</button></div>
     <p data-account-message></p>
     <button class="btn google-signin full" type="button" data-google-login><span class="google-mark" aria-hidden="true">G</span>Συνέχεια με Google</button>
+    <button class="btn secondary full apple-signin" type="button" disabled aria-describedby="appleSoon">Συνέχεια με Apple <span id="appleSoon" class="soon-tag">Σύντομα</span></button>
+    <a class="btn secondary full" href="subscription.html">Συνδρομή</a>
     <button class="btn secondary full" type="button" data-account-logout hidden>Αποσύνδεση</button>
     <section class="cloud-controls" data-cloud-controls hidden><h3>Συγχρονισμός συσκευών</h3>
       <p data-cloud-status role="status" aria-live="polite">Έλεγχος συγχρονισμού…</p>
