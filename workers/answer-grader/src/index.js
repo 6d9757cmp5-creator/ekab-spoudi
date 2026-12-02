@@ -16,7 +16,10 @@ const LIMIT=15, WINDOW_MS=20*60*1000;
 // Free plan: a small number of AI gradings per day. The creator (verified email, stored only as a SHA-256 hash)
 // and accounts carrying the Appwrite label "subscriber" (labels are set server-side only) have no daily cap.
 const FREE_DAILY=5;
-const OWNER_EMAIL_SHA256=new Set(['c7231b90947e8abde68b912643bf6ddc7bca817c7eaeb70b06367754b41d69e9']);
+const OWNER_EMAIL_SHA256_DEFAULT='c7231b90947e8abde68b912643bf6ddc7bca817c7eaeb70b06367754b41d69e9';
+// The creator is recognised by the SHA-256 of the verified email, never by the address itself.
+// env.OWNER_EMAIL_SHA256 (comma separated) overrides it, so tests need no real address.
+const ownerHashes=env=>new Set(String(env&&env.OWNER_EMAIL_SHA256||OWNER_EMAIL_SHA256_DEFAULT).split(',').map(h=>h.trim().toLowerCase()).filter(Boolean));
 const SUBSCRIBE_MESSAGE='Τελείωσαν οι δωρεάν αξιολογήσεις AI για σήμερα. Γίνε συνδρομητής για απεριόριστη αξιολόγηση ή συνέχισε αύριο.';
 const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
 const STUDENT_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
@@ -248,7 +251,7 @@ async function authenticate(jwt,env){
  if(typeof data.$id!=='string'||!data.$id.length)return null;
  let plan='free';
  if(Array.isArray(data.labels)&&data.labels.includes('subscriber'))plan='subscriber';
- if(data.emailVerification===true&&typeof data.email==='string'&&OWNER_EMAIL_SHA256.has(await sha256(data.email.trim().toLowerCase())))plan='owner';
+ if(data.emailVerification===true&&typeof data.email==='string'&&ownerHashes(env).has(await sha256(data.email.trim().toLowerCase())))plan='owner';
  return {id:data.$id,plan};
 }
 async function sha256(text){
