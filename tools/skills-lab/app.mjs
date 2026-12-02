@@ -88,20 +88,20 @@ function selectOf(options,placeholder,label){
 
 /** Λίστα με κουμπιά ↑/↓ για ασκήσεις σειράς. */
 function orderList(steps,start,label){
- const ol=$('ol','sl-order');ol.setAttribute('aria-label',label);const order=start.map(i=>steps[i]);
+ const ol=$('ol','sl-order');ol.setAttribute('aria-label',label);const order=start.map(i=>steps[i]);let moved=false;
  const draw=()=>{
   ol.replaceChildren();
   order.forEach((it,i)=>{
    const li=$('li');li.dataset.id=it.id;li.append($('span','',it.text));
    for(const [d,sym,txt] of [[-1,'↑','πάνω'],[1,'↓','κάτω']]){
     const b=$('button','sl-move',sym);b.type='button';b.disabled=i+d<0||i+d>=order.length;b.setAttribute('aria-label',`Μετακίνηση ${txt}: ${it.text}`);
-    b.addEventListener('click',()=>{[order[i+d],order[i]]=[order[i],order[i+d]];draw();ol.children[i+d]?.querySelectorAll('.sl-move')[d<0?0:1]?.focus();});
+    b.addEventListener('click',()=>{[order[i+d],order[i]]=[order[i],order[i+d]];moved=true;draw();ol.children[i+d]?.querySelectorAll('.sl-move')[d<0?0:1]?.focus();});
     li.append(b);
    }
    ol.append(li);
   });
  };
- draw();return {el:ol,ids:()=>order.map(x=>x.id)};
+ draw();return {el:ol,ids:()=>order.map(x=>x.id),moved:()=>moved};
 }
 
 /** Σχηματικός θώρακας (όχι ανατομική εικόνα): περίγραμμα, κλείδες, στέρνο, πλευρές ή σπονδυλική στήλη και ωμοπλάτες. */
@@ -140,7 +140,7 @@ const RENDER={
   }),out);
  },
  identify(e,box){
-  const grid=$('div','sl-cards');const sels=[];
+  const grid=$('div','sl-cards'+(e.items.every(it=>it.media&&!it.media.endsWith('.wav'))?' sl-pics':''));const sels=[];
   e.items.forEach((it,i)=>{
    const card=$('div','sl-card');const label=`Απόσπασμα ${i+1}`;
    card.append($('p','sl-card-title',it.media?.endsWith('.wav')?label:`Εικόνα ${i+1}`));
@@ -169,7 +169,8 @@ const RENDER={
  },
  order(e,box){
   const list=orderList(e.steps,e.start,e.prompt);const out=resultBox();
-  box.append(list.el,checkButton('Έλεγχος σειράς',()=>{
+  box.append(list.el,checkButton('Έλεγχος',()=>{
+   if(!list.moved()){out.replaceChildren($('p','sl-empty','Βάλε πρώτα τα βήματα σε σειρά με τα ↑ και ↓ και πάτησε ξανά «Έλεγχος».'));return;}
    const r=check(out,e,list.ids());if(!r)return;
    showResult(out,e,r,(row,i)=>`Θέση ${i+1}: ${e.steps.find(s=>s.id===list.ids()[i]).text}`);
   }),out);

@@ -75,3 +75,7 @@ html[data-theme="dark"] .sl-sound-info,html[data-theme="dark"] .sl-why{color:#b9
 html[data-theme="dark"] .sl-sound canvas{background:#102014;border-color:#2d4935}
 html[data-theme="dark"] .sl-ex{border-top-color:#2b4632}
 html[data-theme="dark"] .sl-input-bad{background:#3a2412!important;border-color:#f59e0b!important;color:#fde7c8!important}
+/* Picture questions: two per row on a phone, so the student sees more and scrolls less. */
+.sl-cards.sl-pics{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media (max-width:520px){.sl-cards.sl-pics{grid-template-columns:1fr 1fr;gap:8px}.sl-cards.sl-pics .sl-card{padding:8px}.sl-cards.sl-pics .sl-card-title{margin:0 0 4px}}
+@media (max-width:520px){.sl-cards.sl-pics img{width:100%;height:130px;object-fit:contain}}

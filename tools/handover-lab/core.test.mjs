@@ -40,7 +40,8 @@ test('every synthetic case is internally consistent: narrative, answers, stateme
  }
 });
 
-test('capture: times accept 9.40 or 09:40; unknown must be recorded as unknown',()=>{
+test('capture: times accept 9.40, 09:40 or 0940 (phone number pad); unknown must be recorded as unknown',()=>{
+ assert.equal(gradeCapture('fall',{onset:'0940',call:'946',arrival:'1001',age:'67',head:'Άγνωστο'}).correct,5);
  const ok=gradeCapture('fall',{onset:'9.40',call:'09:46',arrival:'10:01',age:'67',head:'Άγνωστο'});
  assert.equal(ok.correct,ok.total);
  const r=gradeCapture('fall',{onset:'09:46',call:'09:46',arrival:'10:01',age:'67',head:'Όχι'});

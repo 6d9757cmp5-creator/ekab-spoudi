@@ -20,7 +20,7 @@ html button:disabled{opacity:.45!important;box-shadow:none!important}
 html #pause-monitor,html.embedded-ecg #pause-monitor{color:var(--ink)!important;background:var(--lg-btn) var(--lg-sheen)!important;border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px 0 var(--lg-btn-edge),0 2px 8px rgba(0,0,0,.06)!important}
 /* the device itself: dark, one clean edge */
 html .monitor{border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;box-shadow:0 14px 34px rgba(0,0,0,.28)!important;background:#05100d!important}
-html #fullscreen-monitor{min-height:32px!important;padding:0 12px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important;color:#d8f5e6!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;font-size:13px!important}
+html #fullscreen-monitor{min-height:44px!important;padding:0 12px!important;border-radius:999px!important;background:rgba(255,255,255,.1)!important;color:#d8f5e6!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;font-size:13px!important}
 details>summary{cursor:pointer;font-weight:600;color:var(--ink)}
 html[data-theme="light"] #paper{background:#fff}
 html.embedded-ecg button#pause-monitor,html button#pause-monitor{color:var(--ink)!important;background:var(--lg-btn) var(--lg-sheen)!important;border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px 0 var(--lg-btn-edge),0 2px 8px rgba(0,0,0,.08)!important}

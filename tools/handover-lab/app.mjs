@@ -64,16 +64,16 @@ function choiceGroup(name,options,legend){
 
 const RENDER={
  capture(c,box){
-  box.append($('p','vs-hint','Διάβασε την αφήγηση και συμπλήρωσε τα στοιχεία όπως θα τα κατέγραφες. Ώρες ως ΩΩ:ΛΛ.'),narrativeList(c));
+  box.append($('p','vs-hint','Διάβασε την αφήγηση και συμπλήρωσε τα στοιχεία όπως θα τα κατέγραφες. Ώρες όπως 09:40 (ή 0940).'),narrativeList(c));
   const form=$('div','hl-fields');const inputs={};
   for(const f of c.capture){
    const l=$('label','',f.label);let input;
    if(f.kind==='choice'){input=$('select');input.append(new Option('— επίλεξε —',''));for(const o of f.options)input.append(new Option(o,o));}
-   else{input=$('input');input.inputMode=f.kind==='time'?'text':'numeric';input.placeholder=f.kind==='time'?'ΩΩ:ΛΛ':'';input.autocomplete='off';}
+   else{input=$('input');input.inputMode='numeric';input.placeholder=f.kind==='time'?'π.χ. 09:40':'';input.autocomplete='off';}
    input.dataset.field=f.id;inputs[f.id]=input;l.append(input);form.append(l);
   }
   const out=resultBox();
-  box.append(form,checkButton('Έλεγχος καταγραφής',()=>{
+  box.append(form,checkButton('Έλεγχος',()=>{
    const r=gradeCapture(c.id,Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,i.value])));
    out.replaceChildren();verdict(out,r);score(r);
    const ul=$('ul','hl-rows');for(const row of r.rows)ul.append($('li',row.ok?'hl-ok':'hl-bad',mark(row.ok)+row.label+(row.ok?'':' → σωστό: '+row.expected)+(row.why?' · '+row.why:'')));
@@ -136,7 +136,7 @@ const RENDER={
   });
   table.append(thead,tbody);wrap.append(table);
   const trend=choiceGroup('hl-trend-'+c.id,c.trend.options,c.trend.question);const out=resultBox();
-  box.append(wrap,trend.el,checkButton('Έλεγχος καταγραφής',()=>{
+  box.append(wrap,trend.el,checkButton('Έλεγχος',()=>{
    const r=gradeRecord(c.id,cells.map(row=>Object.fromEntries(Object.entries(row).map(([k,i])=>[k,i.value]))),trend.value());
    out.replaceChildren();
    const total={correct:r.correct+(r.trendOk?1:0),total:r.total+1};verdict(out,total);score(total);
