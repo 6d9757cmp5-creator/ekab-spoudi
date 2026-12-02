@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor', 'third_party', 'dist', 'build', 'coverage', 'audit-results', 'automation-reports']);
+const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'vendor', 'third_party', 'dist', 'build', 'coverage', 'audit-results', 'automation-reports']);
 const TEXT_EXT = new Set(['.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.json', '.jsonc', '.md', '.html', '.css', '.yml', '.yaml', '.toml', '.properties', '.py', '.sh', '.ps1', '.txt']);
 const SOURCE_EXT = new Set(['.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx']);
 const MAX_FILE_BYTES = 1_000_000;
