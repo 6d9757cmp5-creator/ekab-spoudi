@@ -30,7 +30,7 @@ function init(){
  if(!home&&!document.querySelector('[data-ekab-back]')&&(spot||!document.querySelector('header.top .nav'))){const b=make('button','ekab-nav-back','← Πίσω');b.type='button';b.dataset.ekabBack='';const fallback=spot?.getAttribute('href');b.addEventListener('click',()=>back(fallback));if(spot){b.classList.add('inline');spot.before(b);spot.style.display='none'}else root().prepend(b)}
  // A page that already has its own back button keeps only that one.
  if(spot&&spot.style.display!=='none'&&document.querySelector('[data-ekab-back]'))spot.style.display='none';
- if(!backOnly&&!home&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='manual.html';(document.querySelector('footer')||root()).append(' ',a)}
+ if(!backOnly&&!home&&!/manual\.html$/.test(location.pathname)&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='manual.html';(document.querySelector('footer')||root()).append(' ',a)}
  // Anonymous statistics: asks once, loads only after a yes (services/analytics).
  if(!backOnly)import(new URL('services/analytics/analytics.mjs?v=1',site).href).then(m=>m.startAnalytics()).catch(()=>{});
  // «Αναφορά λάθους» on every inner page: one place to report a mistake in a lesson or question.
