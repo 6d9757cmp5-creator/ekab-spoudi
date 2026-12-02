@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Nothing new at the root of the repository
+        run: node tools/ci/root-guard.mjs
       - name: Syntax, JSON, service worker list and local links
         run: node tools/ci/site-checks.mjs
       - name: Unit tests
