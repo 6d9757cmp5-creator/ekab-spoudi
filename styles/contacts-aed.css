@@ -23,6 +23,10 @@
 .aed-nearby-map .leaflet-popup-content{max-width:min(250px,calc(100vw - 104px));overflow-wrap:anywhere}
 .aed-nearby-map .leaflet-popup-content p{margin:5px 0}
 .aed-nearby-map .leaflet-control-attribution{font-size:9px;line-height:1.2}
+/* Leaflet paints the attribution for a light map. In the dark theme its link fell to 2.6:1,
+   under the 3:1 the appearance rules require, so both tones are set here explicitly. */
+html[data-theme="dark"] .aed-nearby-map .leaflet-control-attribution{background:#1c1c1e;color:#98989d}
+html[data-theme="dark"] .aed-nearby-map .leaflet-control-attribution a{color:#0a84ff}
 .aed-minimal-panel .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
 @media(max-width:520px){
  .aed-minimal-panel{padding:15px}
