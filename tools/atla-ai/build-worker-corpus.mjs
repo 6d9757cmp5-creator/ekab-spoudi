@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Builds the ATLA Worker's copy of the published Greek study material (workers/mentor-chat/corpus.json).
- * The Worker accepts a passage from the browser only if its text appears word for word in this copy,
- * so answers stay grounded in the app's own material. The deploy workflow runs this before every
- * deployment, so new chapters, answers or books reach ATLA automatically.
- * Usage: node tools/atla-ai/build-worker-corpus.mjs (writes workers/mentor-chat/corpus.json)
+ * Builds one copy of the published Greek study material (tools/atla-ai/build/corpus.json), with the book
+ * library, as grounding for an AI service: a passage counts only if its text appears word for word here.
+ * The chat Worker that used it was removed (03/12/2026); the corpus is kept for the AI grader and later AI.
+ * Usage: node tools/atla-ai/build-worker-corpus.mjs (writes tools/atla-ai/build/corpus.json)
  */
-import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import {SOURCES,parsePublishedSource,transformSource} from '../../atla/knowledge/read-only-index.mjs';
 
 /** Same normalisation on both sides: whitespace collapsed, case and accents kept. */
@@ -27,7 +26,8 @@ export function buildCorpus(root='.'){
 }
 
 if(process.argv[1]&&import.meta.url.endsWith(process.argv[1].replace(/\\/g,'/').split('/').pop())){
- const out='workers/mentor-chat/corpus.json';
+ mkdirSync('tools/atla-ai/build',{recursive:true});
+ const out='tools/atla-ai/build/corpus.json';
  const corpus=buildCorpus('.');
  writeFileSync(out,JSON.stringify(corpus));
  console.log(out+':',corpus.count,'records,',Math.round(JSON.stringify(corpus).length/1024),'KB');

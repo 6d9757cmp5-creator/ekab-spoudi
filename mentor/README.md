@@ -1,5 +1,7 @@
 # MENTOR OS — Ένας κεντρικός φάκελος στο GitHub
 
+> **Αλλαγή 03/12/2026:** η συνομιλία AI (`workers/mentor-chat`, `atla/assistant.mjs`, `atla/ai/`, `mentor/ai/`), το avatar και η φωνή (`mentor/avatar`, `presence`, `voice`, `real-avatar`) αφαιρέθηκαν. Μένουν η βιβλιοθήκη πηγών, η γνώση και ο πυρήνας εξάσκησης. Ό,τι γράφεται παρακάτω για αυτά είναι ιστορικό.
+
 Ο MENTOR OS έχει **μία οργανωμένη βάση κώδικα**: τον φάκελο `mentor/`.
 
 ```text

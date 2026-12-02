@@ -23,7 +23,7 @@
 | `docs/` | Τεκμηρίωση, αναφορές και ιστορικά ευρήματα |
 | `services/` | Κοινές υπηρεσίες πελάτη (σημειώσεις, συγχρονισμός, πρόοδος, μοντέλο μάθησης) |
 | `tools/` | Ανεξάρτητα εργαλεία, ένα ανά φάκελο — μητρώο στο [tools/README.md](tools/README.md) |
-| `atla/`, `mentor/` | Ο ATLA και ο MENTOR |
+| `atla/`, `mentor/` | Γνώση, βιβλιοθήκη πηγών και πυρήνας εξάσκησης (η συνομιλία AI και το avatar αφαιρέθηκαν 03/12/2026) |
 | `functions/`, `workers/` | Υπηρεσίες που τρέχουν εκτός του browser, με δικό τους deployment |
 | `vendor/`, `third_party/` | Κώδικας τρίτων, με τη δική του άδεια |
 
@@ -35,7 +35,7 @@
 μετονομάζονται, επειδή το όνομά τους είναι κλειδί μέσα στα δεδομένα:
 
 - Τα `.json` της ρίζας: το όνομα γίνεται κλειδί εγγραφής στο `recordKey(source.file, id)` του
-  `tools/atla-ai/build-worker-corpus.mjs` και το ελέγχει το `workers/mentor-chat/worker.test.mjs`.
+  `tools/atla-ai/build-worker-corpus.mjs`, που χτίζει το σώμα κειμένων για την AI.
 - `farmaka-catalog.js` και `seminar-tracks.js`: καταχωρισμένα στο `SOURCES` του
   `atla/knowledge/read-only-index.mjs`.
 - `original.pdf` και `eoppep-source.pdf`: γράφονται ως `href` μέσα στα δεδομένα των εργαστηρίων
@@ -58,7 +58,7 @@ node tools/ci/root-guard.mjs
 node tools/ci/site-checks.mjs
 node --test tools/ci/repository-hygiene.test.mjs && node tools/ci/repository-hygiene.mjs
 node --test tools/atla-ai/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs   services/study-plan/plan.test.mjs services/learning-model/model.test.mjs   tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs   tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs
-node tools/atla-ai/build-worker-corpus.mjs && node --test workers/mentor-chat/worker.test.mjs
+node tools/atla-ai/build-worker-corpus.mjs
 node tools/anatomy-3d/test-greek-names.mjs
 node ui-tools/anatomy-3d/test-greek-names.mjs
 ```

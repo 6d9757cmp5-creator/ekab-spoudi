@@ -5,7 +5,7 @@
  * files so the Worker reads only a few kilobytes per question.
  * Sources: the extracted book texts in mentor/library/corpus/ and the archived PDFs that have no
  * text copy yet (needs pdftotext; without it those books are skipped with a warning).
- * Usage: node tools/atla-ai/books/build-book-assets.mjs   (writes workers/mentor-chat/books/, gitignored)
+ * Usage: node tools/atla-ai/books/build-book-assets.mjs   (writes tools/atla-ai/build/books/, gitignored)
  */
 import {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -15,7 +15,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=new URL('../../../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
-const OUT=new URL('workers/mentor-chat/books/',root);
+const OUT=new URL('tools/atla-ai/build/books/',root);
 const FULL_BOOKS='tools/atla-ai/knowledge-base/full-books/';
 // Archived PDFs whose text is not already in mentor/library/corpus/.
 const PDF_ONLY=['open-rn-nbk610445','open-rn-nbk610815','open-rn-nbk616982','open-rn-nbk615319','open-rn-nbk607454','uwm-cell-molecular-biology-5e'];
@@ -111,6 +111,6 @@ export function build(){
 
 if(process.argv[1]&&import.meta.url.endsWith(process.argv[1].replace(/\\/g,'/').split('/').pop())){
  const meta=build();
- console.log('books',Object.keys(meta.books).length,'chunks',meta.chunks,existsSync(new URL('books.json',OUT))?'→ workers/mentor-chat/books/':'');
+ console.log('books',Object.keys(meta.books).length,'chunks',meta.chunks,existsSync(new URL('books.json',OUT))?'→ tools/atla-ai/build/books/':'');
  for(const [id,b] of Object.entries(meta.books))console.log(' ',id,b.chunks,b.licence.slice(0,30));
 }

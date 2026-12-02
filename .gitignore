@@ -16,9 +16,7 @@ __pycache__/
 .env.*
 !.env.example
 !**/.env.example
-workers/mentor-chat/corpus.json
+tools/atla-ai/build/
 tools/atla-ai/eval/summary.json
-workers/mentor-chat/books/
-
 # Output of tools/ci/repository-hygiene.mjs; the workflow publishes it to its own branch.
 automation-reports/
