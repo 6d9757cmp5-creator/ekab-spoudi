@@ -97,3 +97,6 @@ html.b-legacy.b-legacy.b-legacy body #main #viewHint{color:#fff!important}
 html.b-legacy.b-legacy.b-legacy body #main #viewHint{background:rgba(0,0,0,.74)!important}
 html.b-legacy.b-legacy.b-legacy body #main .chapter-return{display:inline-flex;align-items:center;min-height:40px;margin:0 0 12px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:var(--lg-btn)!important;color:var(--link)!important;font-weight:500!important;box-shadow:none!important;text-decoration:none}
 html.b-legacy.b-legacy.b-legacy body #main .chapter-return[hidden]{display:none!important}
+/* camera pills: 44px touch targets, one row that fits a phone */
+html.b-legacy.b-legacy.b-legacy body #main .camera-tools button{min-height:44px!important;min-width:44px!important}
+@media (max-width:520px){html.b-legacy.b-legacy.b-legacy body .camera-tools{display:flex!important;gap:1px!important}html.b-legacy.b-legacy.b-legacy body #main .camera-tools button{flex:0 0 auto!important;width:auto!important;padding:0 7px!important;font-size:13px!important;height:44px!important}}
