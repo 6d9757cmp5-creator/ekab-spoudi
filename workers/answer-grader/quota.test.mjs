@@ -28,3 +28,18 @@ r=await call();assert.notEqual(r.status,402);
 account={$id:'free2',email:'y@example.com',emailVerification:true,labels:[]};
 r=await call();assert.notEqual(r.status,402);assert.equal(kvStore.get('quota:free2:'+day),'1');
 console.log('quota tests ok');
+
+// «Αναφορά λάθους» route: no token → 503; with a token → one GitHub issue, mentions neutralised; 6th report a day → 429.
+const report=(text='Λάθος αριθμός συμπιέσεων @someone')=>worker.fetch(new Request('https://w.test/report',{method:'POST',
+ headers:{Origin:ORIGIN,'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.9'},
+ body:JSON.stringify({text,page:'theory.html?question=EOP-A-001',title:'Ρυθμίσεις εξάσκησης',question:'EOP-A-001'})}),env);
+r=await report();assert.equal(r.status,503);
+env.GITHUB_ISSUES_TOKEN='test-token';
+let sent=[];globalThis.fetch=async(url,init)=>{sent.push({url,body:JSON.parse(init.body)});return new Response('{}',{status:201})};
+r=await report();assert.equal(r.status,200);
+assert.match(sent[0].url,/api\.github\.com\/repos\/6d9757cmp5-creator\/ekab-spoudi\/issues$/);
+assert.ok(!/@someone/.test(sent[0].body.body),'mention neutralised');
+assert.deepEqual(sent[0].body.labels,['αναφορά λάθους']);
+for(let i=0;i<4;i++)assert.equal((await report()).status,200);
+assert.equal((await report()).status,429);
+console.log('report tests ok');

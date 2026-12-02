@@ -273,6 +273,7 @@ export default {async fetch(request,env){
   'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Max-Age':'600'
  }}):reply({error:'Forbidden'},403);
  if(request.method!=='POST')return reply({error:'Μόνο POST'},405,origin);
+ if(origin===ALLOWED_ORIGIN&&new URL(request.url).pathname.replace(/\/+$/,'')==='/report')return reportMistake(request,env,origin);
  if(origin!==ALLOWED_ORIGIN)return reply({error:'Forbidden'},403);
  const jwt=request.headers.get('X-Appwrite-JWT')||'';
  let user;
@@ -310,3 +311,36 @@ export default {async fetch(request,env){
  }
 }};
 
+
+// «Αναφορά λάθους»: opens a GitHub issue for a mistake a student found. No account needed; at most
+// REPORTS_PER_DAY per network address per day (KV, address stored only as a hash). Student text is quoted,
+// @-mentions are neutralised, and only the page, title, question id and text are sent. Needs the secret
+// GITHUB_ISSUES_TOKEN (fine-grained, this repository only, Issues: read and write).
+const REPORTS_PER_DAY=5;
+async function reportMistake(request,env,origin){
+ if(!env.GITHUB_ISSUES_TOKEN)return reply({error:'Οι αναφορές δεν είναι διαθέσιμες ακόμα. Δοκίμασε αργότερα.'},503,origin);
+ let input;try{input=await request.json()}catch{return reply({error:'Μη έγκυρη αναφορά'},400,origin)}
+ const text=cleanText(input?.text,1500),page=cleanText(input?.page,200),title=cleanText(input?.title,120),question=cleanText(input?.question,60);
+ if(text.length<5)return reply({error:'Γράψε λίγα λόγια για το λάθος.'},400,origin);
+ if(!/^[\w./?=&%-]*$/.test(page)||!/^[\w.:-]*$/.test(question))return reply({error:'Μη έγκυρη αναφορά'},400,origin);
+ const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
+ if(kv){
+  const ip=request.headers.get('CF-Connecting-IP')||'unknown';
+  const key='report:'+(await sha256(ip)).slice(0,32)+':'+new Date().toISOString().slice(0,10);
+  let n=0;try{n=Number(await kv.get(key))||0}catch{}
+  if(n>=REPORTS_PER_DAY)return reply({error:'Έστειλες πολλές αναφορές σήμερα. Δοκίμασε αύριο.'},429,origin);
+  try{await kv.put(key,String(n+1),{expirationTtl:60*60*48})}catch{}
+ }
+ const safe=t=>t.replace(/@/g,'@\u200b').replace(/\r/g,'').replace(/`/g,'ʼ');
+ const lines=['**Σελίδα:** `'+page+'`'];
+ if(title)lines.push('**Τίτλος:** '+safe(title));
+ if(question)lines.push('**Ερώτηση:** `'+question+'`');
+ lines.push('','**Τι γράφει ο μαθητής:**','',safe(text).split('\n').map(l=>'> '+l).join('\n'),'',
+  '_Αυτόματη αναφορά από το κουμπί «Αναφορά λάθους». Ελέγχεται με το πρωτόκολλο ανεξάρτητου ελέγχου πριν από οποιαδήποτε διόρθωση._');
+ const repo=env.GITHUB_REPO||'6d9757cmp5-creator/ekab-spoudi';
+ const r=await fetch('https://api.github.com/repos/'+repo+'/issues',{method:'POST',signal:AbortSignal.timeout(8000),
+  headers:{'Authorization':'Bearer '+env.GITHUB_ISSUES_TOKEN,'Accept':'application/vnd.github+json','User-Agent':'ekab-spoudi-report','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
+  body:JSON.stringify({title:('Αναφορά λάθους: '+(title||page)).slice(0,120),body:lines.join('\n'),labels:['αναφορά λάθους']})}).catch(()=>null);
+ if(!r||!r.ok)return reply({error:'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.'},502,origin);
+ return reply({ok:true},200,origin);
+}
