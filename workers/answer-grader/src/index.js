@@ -5,6 +5,7 @@ import saekRubrics from '../../../functions/answer-grader/saek-exam-rubrics.json
 import seminarRubrics from '../../../functions/answer-grader/seminar-rubrics.json' with { type: 'json' };
 import practicalScenarios from '../../../tools/exam-sim/practical.json' with { type: 'json' };
 import { freeProviders, requestFreeGrade } from '../../../functions/answer-grader/free-providers.js';
+import { TERMS as VIBER_TERMS, INDEX as VIBER_INDEX } from './viber-terms.js';
 import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra-grading-references.mjs';
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
@@ -282,15 +283,68 @@ async function useFreeQuota(user,count,env){
  try{await kv.put(key,String(used+count),{expirationTtl:60*60*48})}catch{}
  return {ok:true,used:used+count,limit:FREE_DAILY};
 }
+// ——— Viber community «ΕΚΑΒ Σπουδή» ———
+// The callback answers 200 to everything, always. Viber disables a webhook that answers anything else,
+// and a disabled webhook also stops the release notes, so a failure here must stay silent.
+//
+// What it can answer: a bare term from medical-terms.json, with the audited definition and its source.
+// Nothing is generated and nothing is paraphrased. A message that is not a term in that table gets no
+// reply at all, because an invented answer about medicine is worse than silence (AGENTS.md section 4).
+// It stays off until VIBER_QA is set to 'on'.
+// Accents and final sigma must not decide whether a student gets an answer. Same rule as
+// tools/viber/build-terms.mjs, which built the table this looks in.
+const viberFold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/gu,'').replace(/ς/gu,'σ')
+ .toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const VIBER_API='https://chatapi.viber.com/pa';
+const viberOk=()=>new Response('',{status:200});
+
+/** Viber signs every callback with HMAC-SHA256 of the raw body, keyed by the account token. */
+async function viberSigned(raw,signature,token){
+ if(!signature)return false;
+ try{
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(token),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const mac=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(raw));
+  const hex=[...new Uint8Array(mac)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex.length!==signature.length)return false;
+  let same=0;for(let i=0;i<hex.length;i++)same|=hex.charCodeAt(i)^signature.charCodeAt(i);
+  return same===0;
+ }catch{return false}
+}
+
+async function viberWebhook(request,env){
+ const raw=await request.text().catch(()=>'');
+ if(env.VIBER_QA!=='on'||!env.VIBER_CHANNEL_TOKEN)return viberOk();
+ if(!await viberSigned(raw,request.headers.get('X-Viber-Content-Signature')||'',env.VIBER_CHANNEL_TOKEN))return viberOk();
+ let event={};try{event=JSON.parse(raw)}catch{return viberOk()}
+ if(event.event!=='message'||!event.message||event.message.type!=='text')return viberOk();
+ const text=String(event.message.text||'').trim();
+ // Only a bare term is answered. Anything longer is students talking to each other, and an answer
+ // nobody asked for is noise in their conversation.
+ if(!text||text.length>60)return viberOk();
+ const hit=VIBER_TERMS[VIBER_INDEX[viberFold(text)]];
+ if(!hit)return viberOk();
+ try{
+  const info=await (await fetch(VIBER_API+'/get_account_info',{method:'POST',signal:AbortSignal.timeout(5000),
+   headers:{'content-type':'application/json'},body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN})})).json();
+  const admin=(info.members||[]).find(m=>m.role==='superadmin');
+  // Never answer the account's own posts: that is how a bot ends up talking to itself.
+  if(!admin||(event.sender&&event.sender.id===admin.id))return viberOk();
+  const nl=String.fromCharCode(10,10);
+  const body=hit.t+(hit.en?' ('+hit.en+')':'')+nl+hit.d+(hit.src?nl+'Πηγή: '+hit.src:'')+
+   nl+'Εκπαιδευτικός ορισμός, όχι οδηγία θεραπείας.';
+  await fetch(VIBER_API+'/post',{method:'POST',signal:AbortSignal.timeout(8000),
+   headers:{'content-type':'application/json'},
+   body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,from:admin.id,type:'text',text:body.slice(0,7000)})});
+ }catch{}
+ return viberOk();
+}
+
 export default {
 async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0))},
 async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
- // Viber refuses to accept a post until the account has a webhook that answers 200, so this exists
- // only to answer 200. It reads nothing, stores nothing and tells the caller nothing, which is why it
- // is safe without a signature check. It is answered before the origin gate because Viber's servers
- // send no Origin header.
- if(new URL(request.url).pathname.replace(/\/+$/,'')==='/viber/webhook')return new Response('',{status:200});
+ // Viber's servers send no Origin header, so the community callback is answered before the origin gate.
+ if(new URL(request.url).pathname.replace(/\/+$/,'')==='/viber/webhook')return viberWebhook(request,env);
  if(request.method==='OPTIONS')return origin===ALLOWED_ORIGIN?new Response(null,{status:204,headers:{
   'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type, X-Appwrite-JWT',
   'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Max-Age':'600'
