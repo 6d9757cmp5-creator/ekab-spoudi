@@ -5,7 +5,7 @@ import saekRubrics from '../../../functions/answer-grader/saek-exam-rubrics.json
 import seminarRubrics from '../../../functions/answer-grader/seminar-rubrics.json' with { type: 'json' };
 import practicalScenarios from '../../../tools/exam-sim/practical.json' with { type: 'json' };
 import { freeProviders, requestFreeGrade } from '../../../functions/answer-grader/free-providers.js';
-import { TERMS as VIBER_TERMS, INDEX as VIBER_INDEX } from './viber-terms.js';
+import viberFaq from '../../../tools/viber/faq.json' with { type: 'json' };
 import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra-grading-references.mjs';
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
@@ -287,14 +287,19 @@ async function useFreeQuota(user,count,env){
 // The callback answers 200 to everything, always. Viber disables a webhook that answers anything else,
 // and a disabled webhook also stops the release notes, so a failure here must stay silent.
 //
-// What it can answer: a bare term from medical-terms.json, with the audited definition and its source.
-// Nothing is generated and nothing is paraphrased. A message that is not a term in that table gets no
-// reply at all, because an invented answer about medicine is worse than silence (AGENTS.md section 4).
+// What it answers: questions about the app itself, from tools/viber/faq.json, written by hand. It does
+// not answer questions about the material. That is a deliberate line: the app's own answers are facts
+// about a product, while a reply about medicine would be unaudited clinical text (AGENTS.md section 4).
+//
+// The answer goes to the asker alone through send_message, never to the group, because a definition is
+// for the person who wanted it and a public reply also announces what that person did not know.
 // It stays off until VIBER_QA is set to 'on'.
-// Accents and final sigma must not decide whether a student gets an answer. Same rule as
-// tools/viber/build-terms.mjs, which built the table this looks in.
-const viberFold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/gu,'').replace(/ς/gu,'σ')
- .toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// Accents and final sigma must not decide whether a student gets an answer.
+// toLowerCase runs before the final sigma is folded, not after: lowercasing ΣΥΓΧΡΟΝΙΣΜΟΣ produces a
+// final sigma of its own, and folding earlier would leave it standing, so a question typed in capitals
+// would never match its key.
+const viberFold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/gu,'')
+ .toLowerCase().replace(/ς/gu,'σ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const VIBER_API='https://chatapi.viber.com/pa';
 const viberOk=()=>new Response('',{status:200});
 
@@ -318,25 +323,60 @@ async function viberWebhook(request,env){
  let event={};try{event=JSON.parse(raw)}catch{return viberOk()}
  if(event.event!=='message'||!event.message||event.message.type!=='text')return viberOk();
  const text=String(event.message.text||'').trim();
- // Only a bare term is answered. Anything longer is students talking to each other, and an answer
- // nobody asked for is noise in their conversation.
- if(!text||text.length>60)return viberOk();
- const hit=VIBER_TERMS[VIBER_INDEX[viberFold(text)]];
+ const who=event.sender&&event.sender.id;
+ // A long message is a conversation between students, not a question for the table, and an answer
+ // nobody asked for is noise in their chat.
+ if(!text||text.length>120||!who)return viberOk();
+ const hit=viberAnswer(text);
  if(!hit)return viberOk();
+ const nl=String.fromCharCode(10,10);
+ const body=hit.title+nl+hit.text+(hit.href?nl+hit.href:'');
  try{
-  const info=await (await fetch(VIBER_API+'/get_account_info',{method:'POST',signal:AbortSignal.timeout(5000),
-   headers:{'content-type':'application/json'},body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN})})).json();
-  const admin=(info.members||[]).find(m=>m.role==='superadmin');
-  // Never answer the account's own posts: that is how a bot ends up talking to itself.
-  if(!admin||(event.sender&&event.sender.id===admin.id))return viberOk();
-  const nl=String.fromCharCode(10,10);
-  const body=hit.t+(hit.en?' ('+hit.en+')':'')+nl+hit.d+(hit.src?nl+'Πηγή: '+hit.src:'')+
-   nl+'Εκπαιδευτικός ορισμός, όχι οδηγία θεραπείας.';
-  await fetch(VIBER_API+'/post',{method:'POST',signal:AbortSignal.timeout(8000),
+  const sent=await (await fetch(VIBER_API+'/send_message',{method:'POST',signal:AbortSignal.timeout(8000),
    headers:{'content-type':'application/json'},
-   body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,from:admin.id,type:'text',text:body.slice(0,7000)})});
+   body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,receiver:who,min_api_version:7,
+    type:'text',text:body.slice(0,7000)})})).json();
+  if(sent&&sent.status===0)return viberOk();
+  // Viber delivers a one-to-one message only to someone who has already opened a chat with this
+  // account. The group then gets one line telling them how to switch it on, and never the question
+  // or the answer: it shows that somebody asked, not what they asked.
+  await viberHint(env,who);
  }catch{}
  return viberOk();
+}
+
+/** The longest matching key wins, so «διαγραφη λογαριασμου» cannot be taken by «λογαριασμος». */
+function viberAnswer(text){
+ const asked=' '+viberFold(text)+' ';
+ let best=null,length=0;
+ for(const item of viberFaq.items||[]){
+  for(const key of item.keys||[]){
+   const k=viberFold(key);
+   if(k&&k.length>length&&asked.includes(' '+k+' ')){best=item;length=k.length}
+  }
+ }
+ if(best)return best;
+ // A question that looks like one, with no answer in the table, is told so rather than ignored.
+ return /[;?]\s*$/.test(text)&&viberFaq.fallback?{title:'ΕΚΑΒ Σπουδή',text:viberFaq.fallback,href:''}:null;
+}
+
+/** One public hint per person per day, so a member without a chat does not fill the group with them. */
+async function viberHint(env,who){
+ const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
+ const key='viberhint:'+(await sha256(who)).slice(0,32)+':'+new Date().toISOString().slice(0,10);
+ if(kv){
+  let seen=null;try{seen=await kv.get(key)}catch{}
+  if(seen)return;
+ }
+ const info=await (await fetch(VIBER_API+'/get_account_info',{method:'POST',signal:AbortSignal.timeout(5000),
+  headers:{'content-type':'application/json'},body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN})})).json();
+ const admin=(info.members||[]).find(m=>m.role==='superadmin');
+ if(!admin)return;
+ await fetch(VIBER_API+'/post',{method:'POST',signal:AbortSignal.timeout(8000),
+  headers:{'content-type':'application/json'},
+  body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,from:admin.id,type:'text',
+   text:'Για να παίρνεις τις απαντήσεις προσωπικά, άνοιξε μία φορά συνομιλία με τον λογαριασμό ΕΚΑΒ Σπουδή και στείλε του οτιδήποτε. Μετά οι απαντήσεις έρχονται μόνο σε εσένα.'})});
+ if(kv){try{await kv.put(key,'1',{expirationTtl:60*60*48})}catch{}}
 }
 
 export default {

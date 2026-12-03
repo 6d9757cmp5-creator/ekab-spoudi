@@ -1,0 +1,33 @@
+{
+  "description": "Τα αρχεία περιεχομένου που παρακολουθούνται. Όταν ένα μεγαλώσει σε ένα push στο main, η ομάδα παίρνει μία γραμμή με τον μετρημένο αριθμό. Κανένας αριθμός δεν γράφεται με το χέρι: μετριέται στο αρχείο τη στιγμή της αποστολής, όπως απαιτεί η ενότητα 10 του AGENTS.md.",
+  "items": [
+    {
+      "file": "official_questions.json",
+      "count": "length",
+      "one": "ερώτηση ΕΟΠΠΕΠ",
+      "many": "ερωτήσεις ΕΟΠΠΕΠ",
+      "href": "https://6d9757cmp5-creator.github.io/ekab-spoudi/eoppep.html"
+    },
+    {
+      "file": "medical-terms.json",
+      "count": "items",
+      "one": "ιατρικός όρος",
+      "many": "ιατρικοί όροι",
+      "href": "https://6d9757cmp5-creator.github.io/ekab-spoudi/theory.html"
+    },
+    {
+      "file": "tools/exam-sim/practical.json",
+      "count": "length",
+      "one": "πρακτικό σενάριο",
+      "many": "πρακτικά σενάρια",
+      "href": "https://6d9757cmp5-creator.github.io/ekab-spoudi/exam-sim.html"
+    },
+    {
+      "file": "tools/viber/tips.json",
+      "count": "length",
+      "one": "συμβουλή",
+      "many": "συμβουλές",
+      "href": ""
+    }
+  ]
+}

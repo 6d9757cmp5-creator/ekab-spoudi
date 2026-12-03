@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - 'version.json'
+      - 'official_questions.json'
+      - 'medical-terms.json'
+      - 'tools/exam-sim/practical.json'
       - 'tools/viber/**'
       - '.github/workflows/viber-updates.yml'
   schedule:
@@ -18,7 +21,7 @@ on:
       mode:
         description: Which post to send
         type: choice
-        options: [tip, update]
+        options: [tip, update, content]
         default: tip
       dry_run:
         description: Print the text without sending it
@@ -34,11 +37,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # The content mode counts this commit against the one before it.
+          fetch-depth: 2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: The text is well formed before anything is sent
-        run: node --test tools/viber/post.test.mjs
+        run: node --test tools/viber/post.test.mjs tools/viber/faq.test.mjs
       - name: Post
         env:
           VIBER_CHANNEL_TOKEN: ${{ secrets.VIBER_CHANNEL_TOKEN }}
@@ -46,8 +52,12 @@ jobs:
           mode='${{ inputs.mode }}'
           dry='${{ inputs.dry_run }}'
           if [ -z "$mode" ]; then
-            # Not a manual run: a push means the release note changed, a cron means it is Monday.
-            if [ "${{ github.event_name }}" = "schedule" ]; then mode=tip; else mode=update; fi
+            # Not a manual run. A cron means it is Monday. A push that moved version.json is a
+            # release; any other watched push is new content, and "content" says nothing at all
+            # unless a watched file actually grew.
+            if [ "${{ github.event_name }}" = "schedule" ]; then mode=tip
+            elif git diff --name-only HEAD~1 HEAD | grep -qx 'version.json'; then mode=update
+            else mode=content; fi
           fi
           if [ "$dry" = "true" ]; then
             node tools/viber/post.mjs "$mode" --dry-run
