@@ -64,7 +64,9 @@ function audit([scheme, phone]) {
     if (/radial-gradient/.test(img)) bad('E2', e);
     if (/blur/.test(s.backdropFilter || '')) bad('E2', e);
     if (/rgba\(0, 113, 227|rgba\(10, 132, 255/.test(s.boxShadow)) bad('E2', e);
-    const grads = img.match(/linear-gradient\(([^()]*(\([^()]*\))?)*\)/g) || [];
+    // Each branch of the alternation consumes at least one character, so this cannot backtrack
+    // exponentially. The previous form nested a star over a group that could match nothing.
+    const grads = img.match(/linear-gradient\((?:[^()]|\([^()]*\))*\)/g) || [];
     for (const g of grads) { const cols = g.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/gi) || []; if (new Set(cols).size > 1 && !/transparent/.test(g)) { bad('E2', e); break; } }
     const filled = alpha(s.backgroundColor) > 0.5 ? bgc : null;
     const fromImg = (img.match(/rgba?\([^)]*\)/g) || []).find(c => alpha(c) > 0.5);

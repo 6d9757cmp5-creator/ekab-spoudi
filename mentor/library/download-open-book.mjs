@@ -4,8 +4,14 @@
  */
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {dirname,resolve,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const REPO=resolve(dirname(fileURLToPath(import.meta.url)),'..','..');
+// A path from the command line must not let a build script write outside the repository,
+// however the script is invoked. Anything that resolves outside is refused, not silently used.
+const inside=p=>{const r=resolve(p);if(r!==REPO&&!r.startsWith(REPO+sep))throw new Error('refusing a path outside the repository: '+r);return r};
 const url='https://wtcs.pressbooks.pub/emergencymedtech/open/download?type=xhtml';
-const output=process.argv[2]||'mentor-book-artifact';
+const output=inside(process.argv[2]||'mentor-book-artifact');
 const controller=new AbortController();
 const timer=setTimeout(()=>controller.abort(),90000);
 let response;
