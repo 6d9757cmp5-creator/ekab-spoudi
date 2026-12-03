@@ -52,6 +52,7 @@ export function initAccountUI() {
     <button class="btn secondary full apple-signin" type="button" disabled aria-describedby="appleSoon">Συνέχεια με Apple <span id="appleSoon" class="soon-tag">Σύντομα</span></button>
     <a class="btn secondary full" href="subscription.html">Συνδρομή</a>
     <button class="btn secondary full" type="button" data-account-logout hidden>Αποσύνδεση</button>
+    <button class="btn secondary full account-delete" type="button" data-account-delete hidden>Διαγραφή λογαριασμού</button>
     <section class="cloud-controls" data-cloud-controls hidden><h3>Συγχρονισμός συσκευών</h3>
       <p data-cloud-status role="status" aria-live="polite">Έλεγχος συγχρονισμού…</p>
       <div class="actions"><button class="btn compact" data-sync-enable type="button">Ενεργοποίηση σε αυτή τη συσκευή</button><button class="btn compact" data-sync-now type="button" hidden>Συγχρονισμός τώρα</button><button class="btn compact secondary" data-sync-pause type="button" hidden>Παύση</button></div>
@@ -80,6 +81,7 @@ export function initAccountUI() {
   const message = dialog.querySelector('[data-account-message]');
   const login = dialog.querySelector('[data-google-login]');
   const logout = dialog.querySelector('[data-account-logout]');
+  const remove = dialog.querySelector('[data-account-delete]');
   const recallToggle=dialog.querySelector('[data-atlas-recall-toggle]');
   const recallStatus=dialog.querySelector('[data-atlas-recall-status]');
   function recallSettings(){
@@ -118,7 +120,7 @@ export function initAccountUI() {
     if(!user||!cloudFeatures.sync||syncManager)return;
     const panel=dialog.querySelector('[data-cloud-controls]');panel.hidden=false;
     try {
-      const { initCloudSync }=await import('./cloud-sync.js?app=27.1.105');
+      const { initCloudSync }=await import('./cloud-sync.js?app=27.1.106');
       syncManager=await initCloudSync({user,status:panel.querySelector('[data-cloud-status]'),enableButton:panel.querySelector('[data-sync-enable]'),nowButton:panel.querySelector('[data-sync-now]'),pauseButton:panel.querySelector('[data-sync-pause]'),recoverButton:panel.querySelector('[data-sync-recover]')});
     }catch { panel.querySelector('[data-cloud-status]').textContent='Ο συγχρονισμός δεν είναι διαθέσιμος. Η τοπική αποθήκευση συνεχίζεται.'; }
   }
@@ -126,6 +128,7 @@ export function initAccountUI() {
     login.hidden = Boolean(user);
     login.disabled = !cloudFeatures.googleLogin;
     logout.hidden = !user;
+    remove.hidden = !user;
     message.textContent = user
       ? 'Έχεις συνδεθεί ως ' + (user.name || user.email || 'χρήστης') + '.'
       : cloudFeatures.googleLogin
@@ -161,6 +164,29 @@ export function initAccountUI() {
     try { syncManager?.stop(); syncManager=null; await account.deleteSession({ sessionId: 'current' }); sessionHint('none'); user = null; dialog.querySelector('[data-cloud-controls]').hidden=true; paint(); }
     catch { message.textContent = 'Η αποσύνδεση δεν ολοκληρώθηκε. Έλεγξε τη σύνδεσή σου.'; }
     finally { logout.disabled = false; }
+  });
+
+  // Account deletion: the synced copies go first, then the account itself. The worker deletes the user when it
+  // holds an Appwrite server key; without one the account is blocked, so it can no longer sign in.
+  remove.addEventListener('click', async () => {
+    if (!user || !confirm('Να διαγραφεί ο λογαριασμός σου; Σβήνονται τα αντίγραφα συγχρονισμού και ο λογαριασμός. Δεν αναιρείται. Η πρόοδος σε αυτή τη συσκευή μένει.')) return;
+    remove.disabled = true; message.textContent = 'Διαγραφή…';
+    try {
+      syncManager?.stop(); syncManager = null;
+      const { deleteCloudData } = await import('./cloud-sync.js?app=27.1.106');
+      await deleteCloudData(user.$id);
+      let deleted = false;
+      try {
+        const { jwt } = await account.createJWT();
+        const endpoint = String(window.EkabAIConfig?.workerUrl || '').replace(/\/+$/, '');
+        if (endpoint) { const r = await fetch(endpoint + '/account/delete', { method: 'POST', headers: { 'X-Appwrite-JWT': jwt } }); deleted = r.ok; }
+      } catch {}
+      if (!deleted) await account.updateStatus();
+      try { await account.deleteSession({ sessionId: 'current' }); } catch {}
+      sessionHint('none'); user = null; dialog.querySelector('[data-cloud-controls]').hidden = true; paint();
+      message.textContent = 'Ο λογαριασμός διαγράφηκε.';
+    } catch { message.textContent = 'Η διαγραφή δεν ολοκληρώθηκε. Δοκίμασε ξανά με σύνδεση.'; }
+    finally { remove.disabled = false; }
   });
 
   const legacyInput=dialog.querySelector('#restore');

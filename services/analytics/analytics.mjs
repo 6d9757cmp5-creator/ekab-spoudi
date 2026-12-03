@@ -21,6 +21,13 @@ function ask(){
  bar.querySelector('[data-no]').onclick=()=>{write('denied');bar.remove()};
  document.body.append(bar);
 }
+/** «Όροι και απόρρητο» › change the answer: forget it, stop measuring and ask again. */
+export function chooseAgain(){
+ try{localStorage.removeItem(KEY)}catch{}
+ if(window.gtag)gtag('consent','update',{analytics_storage:'denied'});
+ ask();
+}
+export const enabled=()=>Boolean(MEASUREMENT_ID);
 export function startAnalytics(){
  if(!MEASUREMENT_ID)return;
  const c=read();
