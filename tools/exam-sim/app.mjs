@@ -94,7 +94,11 @@ function result(){
  $('#simNew').onclick=()=>{state=null;try{localStorage.removeItem(KEY)}catch{}setup()};
  $('#simRetry')?.addEventListener('click',()=>{delete s.error;finish()});
 }
-document.querySelector('#simTitle').textContent='Προσομοίωση εξέτασης '+F.label;
-document.title='Προσομοίωση εξέτασης '+F.label+' — ΕΚΑΒ Σπουδή';
-// A finished exam opens on its results; an exam in progress continues (its time keeps running).
-if(state?.done)result();else if(state&&remaining(state.startedAt,F.minutes)===0)finish();else setup();
+// The practical exam has its own flow (practical.mjs).
+if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=1').then(m=>m.start());
+else{
+ document.querySelector('#simTitle').textContent='Προσομοίωση εξέτασης '+F.label;
+ document.title='Προσομοίωση εξέτασης '+F.label+' — ΕΚΑΒ Σπουδή';
+ // A finished exam opens on its results; an exam in progress continues (its time keeps running).
+ if(state?.done)result();else if(state&&remaining(state.startedAt,F.minutes)===0)finish();else setup();
+}
