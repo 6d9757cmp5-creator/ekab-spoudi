@@ -40,6 +40,9 @@ function switchTo(pane){
 }
 basicButton.addEventListener('click',()=>switchTo('base'));
 modelsButton.addEventListener('click',()=>switchTo('models'));
+// The tabs stay hidden: a small card under the body opens the detail pane, and its heading has the way back.
+document.querySelector('[data-an-detail]')?.addEventListener('click',()=>{switchTo('models');models.scrollIntoView({block:'start'})});
+document.querySelector('[data-an-whole]')?.addEventListener('click',()=>{switchTo('base');base.scrollIntoView({block:'start'})});
 for(const button of [basicButton,modelsButton]){
  button.addEventListener('keydown',event=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;

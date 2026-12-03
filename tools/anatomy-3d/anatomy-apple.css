@@ -102,3 +102,17 @@ html.b-legacy.b-legacy.b-legacy body #main .camera-tools button{min-height:44px!
 @media (max-width:520px){html.b-legacy.b-legacy.b-legacy body .camera-tools{display:flex!important;gap:1px!important}html.b-legacy.b-legacy.b-legacy body #main .camera-tools button{flex:0 0 auto!important;width:auto!important;padding:0 7px!important;font-size:13px!important;height:44px!important}}
 /* One body, fixed 4% outline: the model and outline controls stay in the page for lesson links but are not shown. */
 html.b-legacy.b-legacy.b-legacy body :is(.sex-switch,.opacity-control)[hidden]{display:none!important}
+
+/* «Λεπτομερής εξερεύνηση»: small card under the body instead of a tab (user decision 03/12/2026). */
+html.b-legacy.b-legacy.b-legacy body .one-anatomy-tabs[hidden]{display:none!important}
+html.b-legacy.b-legacy.b-legacy body .an-more{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:520px;min-height:64px;margin:16px 0!important;padding:12px 16px!important;border:1px solid rgba(0,0,0,.06)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important;color:#1d1d1f!important;font:inherit;text-align:left;cursor:pointer}
+html.b-legacy.b-legacy.b-legacy body .an-more>span{display:grid;gap:2px}
+html.b-legacy.b-legacy.b-legacy body .an-more b{font-size:16px;font-weight:600}
+html.b-legacy.b-legacy.b-legacy body .an-more>span>span{font-size:13px;color:#6e6e73}
+html.b-legacy.b-legacy.b-legacy body .an-more svg{flex:none;width:20px;height:20px;fill:none;stroke:#6e6e73;stroke-width:2}
+html.b-legacy.b-legacy.b-legacy body .an-more:active{transform:scale(.98)}
+html.b-legacy.b-legacy.b-legacy body .an-back{min-height:44px;padding:0 14px!important;margin:0 0 8px!important;border:0!important;border-radius:10px!important;background:rgba(118,118,128,.12)!important;color:#0071e3!important;font:inherit;font-weight:600;cursor:pointer}
+html.b-legacy.b-legacy.b-legacy[data-theme="dark"] body .an-more{background:#1c1c1e!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none!important;color:#f5f5f7!important}
+html.b-legacy.b-legacy.b-legacy[data-theme="dark"] body .an-more>span>span{color:#98989d}
+html.b-legacy.b-legacy.b-legacy[data-theme="dark"] body .an-back{background:rgba(118,118,128,.24)!important;color:#0a84ff!important}
+@media (prefers-color-scheme:dark){html.b-legacy.b-legacy.b-legacy:not([data-theme="light"]) body .an-more{background:#1c1c1e!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none!important;color:#f5f5f7!important}html.b-legacy.b-legacy.b-legacy:not([data-theme="light"]) body .an-more>span>span{color:#98989d}html.b-legacy.b-legacy.b-legacy:not([data-theme="light"]) body .an-back{background:rgba(118,118,128,.24)!important;color:#0a84ff!important}}
