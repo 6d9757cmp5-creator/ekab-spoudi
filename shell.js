@@ -56,7 +56,7 @@ const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτ
 const SECTION={'supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'study.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','mentor-ecg.html':'practice.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
  'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'study.html','contacts.html':'tools.html',
- 'study-plan.html':'tools.html','subscription.html':'progress-v6.html','legal.html':'progress-v6.html','exam-sim.html':'practice.html','flashcards.html':'practice.html'};
+ 'study-plan.html':'tools.html','subscription.html':'progress-v6.html','legal.html':'progress-v6.html','exam-sim.html':'practice.html','flashcards.html':'practice.html','algorithms.html':'study.html'};
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
 
@@ -497,6 +497,7 @@ const CLEAN={
  'mentor-library.html':{title:'main.sources-wrap>h1',info:['main.sources-wrap>h2+p','main.sources-wrap>p.muted.small'],foot:[]},
  'ui-tools/anatomy-3d/index.html':{title:'#main>h1.an-title',info:['#base-anatomy .intro-copy>p','.inspector .translation-help','.inspector details.controls-help>p','#base-anatomy details.notice>p','section.reference>div:first-child>p','section.reference .reference-links','#models .unified-library-heading>p'],hide:['section.reference','#base-anatomy details.notice','.inspector details.controls-help','#models .unified-library-heading>h2'],foot:[]},
  'exam-sim.html':{title:'#simTitle',info:['main p.sim-info'],foot:[]},
+ 'algorithms.html':{title:'#algTitle',info:['main p.alg-info'],foot:[]},
  'flashcards.html':{title:'#fcTitle',info:['main p.fc-info'],foot:[]},
  'subscription.html':{title:'main section.sub-page>h1',info:['main p.sub-info'],foot:[]},
  'study-plan.html':{title:'main section.panel>h1',info:['main section.panel>h1+p','main section.plan-method'],foot:[]},
