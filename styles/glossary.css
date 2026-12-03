@@ -1,0 +1,40 @@
+/* Medical dictionary dialog and the term card on selected words — Apple palette v3 (docs/DESIGN_RULES.md).
+   Loaded by global-tools.js after styles/global-tools.css, whose older green look it replaces. */
+.medical-glossary-dialog{border:1px solid rgba(0,0,0,.06)!important;border-radius:18px!important;box-shadow:0 12px 40px rgba(0,0,0,.18)!important;background:#f5f5f7!important;color:#1d1d1f!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+.medical-glossary-dialog::backdrop{background:rgba(0,0,0,.4)!important}
+.medical-glossary-head{align-items:center!important}
+.medical-glossary-head h2{font-size:22px!important;font-weight:700;color:inherit!important}
+.medical-glossary-close{min-height:44px;padding:0 16px!important;border:0!important;border-radius:999px!important;background:rgba(118,118,128,.12)!important;color:#1d1d1f!important;font:inherit;font-size:15px;cursor:pointer}
+.medical-glossary-help,.medical-glossary-count{color:#6e6e73!important;font-weight:400!important}
+.medical-glossary-search,.medical-glossary-select{box-sizing:border-box;min-height:44px;border:0!important;border-radius:10px!important;background:rgba(118,118,128,.12)!important;color:#1d1d1f!important;font:inherit;font-size:16px}
+.medical-glossary-entry{background:#fff!important;border:1px solid rgba(0,0,0,.06)!important;border-radius:14px!important;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.medical-glossary-entry .medical-glossary-term{min-height:56px!important;color:#1d1d1f!important}
+.medical-glossary-entry .medical-glossary-term:hover,.medical-glossary-entry .medical-glossary-term:focus-visible{background:rgba(118,118,128,.08)!important;outline:0!important}
+.medical-glossary-entry .medical-glossary-term:focus-visible{box-shadow:inset 0 0 0 2px #0071e3}
+.medical-glossary-titles small,.medical-glossary-symbols,.medical-glossary-arrow{color:#6e6e73!important;font-weight:400!important}
+.medical-glossary-detail{background:#fff!important;border-top:1px solid rgba(0,0,0,.06)!important}
+.medical-glossary-definition{color:#1d1d1f!important;font-size:15px!important}
+.medical-glossary-category,.medical-glossary-aliases,.medical-glossary-figure figcaption{color:#6e6e73!important;font-weight:400!important;font-size:13px!important}
+.medical-glossary-source,.medical-glossary-figure a{color:#0071e3!important;text-decoration:none!important;font-size:14px!important}
+.medical-glossary-figure{border:1px solid rgba(0,0,0,.06)!important;background:#fff!important}
+.medical-glossary-more{min-height:44px;border:0!important;border-radius:999px!important;background:rgba(118,118,128,.12)!important;color:#1d1d1f!important;font-weight:500!important}
+.ekab-term-pop{position:fixed;z-index:2147483000;box-sizing:border-box;width:min(320px,calc(100vw - 16px));padding:14px 16px 8px;border:1px solid rgba(0,0,0,.06);border-radius:14px;background:#fff;color:#1d1d1f;box-shadow:0 8px 28px rgba(0,0,0,.16);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+.ekab-term-pop[hidden]{display:none}
+.ekab-term-pop strong{display:block;font-size:17px;line-height:1.3}
+.ekab-term-pop small{display:block;font-size:13px;color:#6e6e73}
+.ekab-term-pop p{margin:8px 0 0;font-size:15px;line-height:1.45}
+.ekab-term-pop button{min-height:44px;padding:0;border:0;background:none;color:#0071e3;font:inherit;font-size:15px;cursor:pointer}
+:root[data-theme="dark"] .medical-glossary-dialog{background:#000!important;color:#f5f5f7!important;border-color:rgba(255,255,255,.06)!important}
+:root[data-theme="dark"] :is(.medical-glossary-entry,.medical-glossary-detail,.medical-glossary-figure,.ekab-term-pop){background:#1c1c1e!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none}
+:root[data-theme="dark"] :is(.medical-glossary-close,.medical-glossary-search,.medical-glossary-select,.medical-glossary-more){background:rgba(118,118,128,.24)!important;color:#f5f5f7!important}
+:root[data-theme="dark"] :is(.medical-glossary-entry .medical-glossary-term,.medical-glossary-definition,.ekab-term-pop){color:#f5f5f7!important}
+:root[data-theme="dark"] :is(.medical-glossary-help,.medical-glossary-count,.medical-glossary-titles small,.medical-glossary-symbols,.medical-glossary-arrow,.medical-glossary-category,.medical-glossary-aliases,.ekab-term-pop small){color:#98989d!important}
+:root[data-theme="dark"] :is(.medical-glossary-source,.ekab-term-pop button){color:#0a84ff!important}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .medical-glossary-dialog{background:#000!important;color:#f5f5f7!important;border-color:rgba(255,255,255,.06)!important}
+ :root:not([data-theme="light"]) :is(.medical-glossary-entry,.medical-glossary-detail,.medical-glossary-figure,.ekab-term-pop){background:#1c1c1e!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none}
+ :root:not([data-theme="light"]) :is(.medical-glossary-close,.medical-glossary-search,.medical-glossary-select,.medical-glossary-more){background:rgba(118,118,128,.24)!important;color:#f5f5f7!important}
+ :root:not([data-theme="light"]) :is(.medical-glossary-entry .medical-glossary-term,.medical-glossary-definition,.ekab-term-pop){color:#f5f5f7!important}
+ :root:not([data-theme="light"]) :is(.medical-glossary-help,.medical-glossary-count,.medical-glossary-titles small,.medical-glossary-symbols,.medical-glossary-arrow,.medical-glossary-category,.medical-glossary-aliases,.ekab-term-pop small){color:#98989d!important}
+ :root:not([data-theme="light"]) :is(.medical-glossary-source,.ekab-term-pop button){color:#0a84ff!important}
+}

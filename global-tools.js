@@ -281,7 +281,9 @@ function findGlossary(q,terms,category){
  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.term.term.localeCompare(b.term.term,'el'));
 }
 function installGlossary(){
- const util=document.querySelector('header.top .utility');if(!util||document.getElementById('medicalGlossaryOpen'))return;
+ const util=document.querySelector('header.top .utility');if(document.getElementById('medicalGlossaryDialog'))return;
+ // Apple palette for the dialog and the term popup (docs/DESIGN_RULES.md); the pages without the old header get it too.
+ if(!document.querySelector('link[href*="styles/glossary.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL('styles/glossary.css?v=1',document.currentScript?.src||document.querySelector('script[src*="global-tools.js"]')?.src||location.href).href;document.head.append(l)}
  const btn=el('button','utility-button glossary-open');btn.type='button';btn.id='medicalGlossaryOpen';
  btn.setAttribute('aria-label','Άνοιγμα ιατρικού λεξικού — αναζήτηση όρων');
  btn.setAttribute('aria-haspopup','dialog');
@@ -298,12 +300,12 @@ function installGlossary(){
  draw('path',{d:'M13.3 7.4v14M5.7 9.1c2.2-.1 4 .1 5.6.9M5.7 12c2.2-.1 4 .1 5.6.9'});
  draw('circle',{cx:'20.7',cy:'18.6',r:'3.3'});
  draw('path',{d:'m23.1 21 2.8 2.8'});
- btn.append(svg);btn.hidden=true;btn.style.display='none';util.append(btn);
+ btn.append(svg);btn.hidden=true;btn.style.display='none';util?.append(btn);
  const dialog=el('dialog','medical-glossary-dialog');dialog.id='medicalGlossaryDialog';
  const inner=el('div','medical-glossary-inner'),head=el('div','medical-glossary-head');
- const heading=el('div');heading.append(el('p','medical-eyebrow','Ελληνικά · English · Σύμβολα'),el('h2',null,'Ιατρικό λεξικό'));
+ const heading=el('div');heading.append(el('h2',null,'Ιατρικό λεξικό'));
  const closeBtn=el('button','medical-glossary-close','Κλείσιμο');closeBtn.type='button';head.append(heading,closeBtn);
- const help=el('p','medical-glossary-help','Αναζήτησε στα ελληνικά, στα αγγλικά ή με συντομογραφία / σύμβολο (SpO₂, ECG, mmHg). Πάτησε έναν όρο για την επεξήγηση και εικόνα, όπου υπάρχει.');
+ const help=el('p','medical-glossary-help','Γράψε στα ελληνικά, στα αγγλικά ή με σύμβολο (SpO₂, ECG). Σε κάθε κείμενο της εφαρμογής, κράτα πατημένη μια λέξη (ή διπλό κλικ) για να δεις τι σημαίνει.');
  const search=el('input','medical-glossary-search');search.type='search';search.placeholder='π.χ. καρδιά, heart, SpO₂, ECG…';search.setAttribute('aria-label','Αναζήτηση στα ελληνικά, αγγλικά ή με σύμβολα');
  const choice=el('select','medical-glossary-select');choice.setAttribute('aria-label','Επιλογή ιατρικής κατηγορίας');
  const count=el('p','medical-glossary-count');count.setAttribute('role','status');count.setAttribute('aria-live','polite');
@@ -370,6 +372,47 @@ function installGlossary(){
  choice.addEventListener('change',()=>{openId=null;limit=40;render()});
  more.addEventListener('click',()=>{limit+=40;render()});
  const incoming=new URLSearchParams(location.search).get('medicalTerm');if(incoming)open(incoming);
+ // Εργαλεία › Ιατρικό λεξικό, and any link marked data-open-glossary.
+ document.addEventListener('click',e=>{const a=e.target.closest?.('[data-open-glossary]');if(a){e.preventDefault();open()}});
+ if(location.hash==='#lexicon')open();
+ installTermPopup(open);
+}
+/* Select a word (long-press on a phone, double-click on a computer): if it is a dictionary term, a small card
+   shows its meaning, with «Περισσότερα» opening the dictionary at that term. */
+function installTermPopup(open){
+ const pop=el('div','ekab-term-pop');pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Ιατρικός όρος');
+ const title=el('strong'),en=el('small'),def=el('p'),more=el('button',null,'Περισσότερα');more.type='button';
+ pop.append(title,en,def,more);document.body.append(pop);
+ let timer,shown='';
+ const hide=()=>{pop.hidden=true;shown=''};
+ const lookup=(text,terms)=>{
+  const exact=findGlossary(text,terms,'').filter(x=>x.score>=110);
+  if(exact.length)return exact.find(x=>x.term.definition)||exact[0];
+  // Greek endings: «καρδιάς» finds «Καρδιά».
+  const n=medNormal(text);if(n.length<6||/\s/.test(n))return null;
+  const stem=n.slice(0,-2);
+  return findGlossary(stem,terms,'').filter(x=>x.score>=110&&medNormal(x.term.term).length<=n.length+1).find(x=>x.term.definition)||null;
+ };
+ async function check(){
+  const sel=getSelection(),text=String(sel||'').trim();
+  if(!sel.rangeCount||text.length<2||text.length>40||text.split(/\s+/).length>3){if(!pop.contains(document.activeElement))hide();return}
+  const node=sel.anchorNode?.nodeType===1?sel.anchorNode:sel.anchorNode?.parentElement;
+  if(!node||node.closest('input,textarea,select,dialog,[contenteditable],.b-top,.ekab-term-pop'))return;
+  let terms;try{terms=await loadGlossary()}catch{return}
+  const hit=lookup(text,terms);if(!hit){hide();return}
+  const t=hit.term;title.textContent=t.term;en.textContent=t.en&&t.en!==t.term?t.en:'';
+  def.textContent=t.definition||'';def.hidden=!t.definition;
+  more.onclick=()=>{hide();open(t.term)};
+  const r=sel.getRangeAt(0).getBoundingClientRect();pop.hidden=false;shown=text;
+  const w=pop.offsetWidth,h=pop.offsetHeight,vw=innerWidth,vh=innerHeight;
+  const below=r.bottom+12+h<vh-72;
+  pop.style.left=Math.max(8,Math.min(vw-w-8,r.left+r.width/2-w/2))+'px';
+  pop.style.top=(below?r.bottom+12:Math.max(8,r.top-h-12))+'px';
+ }
+ document.addEventListener('selectionchange',()=>{clearTimeout(timer);timer=setTimeout(check,400)});
+ document.addEventListener('scroll',()=>{if(shown)hide()},{passive:true,capture:true});
+ document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target))hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 }
 function showSearchPage(){
  const results=document.getElementById('globalSearchResultsPage');
