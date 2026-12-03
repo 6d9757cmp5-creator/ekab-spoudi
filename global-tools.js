@@ -119,6 +119,14 @@ window.EkabGlobalSearch={async query(query,category='Όλα'){
  else if(category==='Φάρμακα')found=found.filter(item=>item.href.startsWith('farmaka.html'));
  else if(category==='Εργαλεία')found=found.filter(item=>['practice','practical'].includes(item.kind)||(item.kind==='page'&&!item.href.startsWith('farmaka.html')));
  return pickDiverse(found,30);
+},
+// Quick results in the top bar: a few per group, so one kind of result does not crowd out the rest.
+async groups(query,per=3){
+ const found=find(query,await loadSearch()),drug=i=>String(i.href||'').startsWith('farmaka.html');
+ return [['Μαθήματα',i=>['saek','seminar','practical'].includes(i.kind)],['Ερωτήσεις',i=>['eoppep','practice'].includes(i.kind)],
+  ['Φάρμακα',drug],['Εργαλεία',i=>i.kind==='page'&&!drug(i)]]
+  .map(([name,f])=>{const all=found.filter(f);return {name,total:all.length,items:all.slice(0,per),best:found.indexOf(all[0])}}).filter(g=>g.total)
+  .sort((a,b)=>a.best-b.best); // the group holding the best match comes first
 }};
 window.dispatchEvent(new Event('ekab:global-search-ready'));
 function mountV6Search(){

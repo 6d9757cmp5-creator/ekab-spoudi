@@ -57,7 +57,7 @@
 node tools/ci/root-guard.mjs
 node tools/ci/site-checks.mjs
 node --test tools/ci/repository-hygiene.test.mjs && node tools/ci/repository-hygiene.mjs
-node --test tools/atla-ai/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs   services/study-plan/plan.test.mjs services/learning-model/model.test.mjs   tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs   tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs
+node --test tools/atla-ai/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs   services/study-plan/plan.test.mjs services/learning-model/model.test.mjs   tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs   tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs   tools/exam-sim/core.test.mjs tools/flashcards/core.test.mjs
 node tools/atla-ai/build-worker-corpus.mjs
 node tools/anatomy-3d/test-greek-names.mjs
 node ui-tools/anatomy-3d/test-greek-names.mjs

@@ -34,6 +34,9 @@ button,input{font:inherit;color:inherit}
 .b-results b{display:block;font-size:15px}
 .b-results span{display:block;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .b-results .empty{padding:12px;color:var(--muted);font-size:14px}
+.b-results .b-res-h{display:flex;justify-content:space-between;padding:12px 12px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.b-results .b-res-h:first-child{padding-top:4px}
+.b-results .b-res-h span{display:inline;font-weight:400}
 .b-tools{margin-left:auto;display:flex;gap:8px}
 .b-icon{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--radius-in);background:none;cursor:pointer;color:var(--ink);text-decoration:none}
 .b-icon:hover{background:rgba(118,118,128,.12)}
@@ -520,7 +523,7 @@ a.w:active{transform:scale(.98)}
 .b-res-foot a{flex:1;color:var(--link)!important;font-weight:500}
 .b-res-foot button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--link);font-size:14px;cursor:pointer}
 .b-res-foot button:hover{background:var(--accent-soft)}
-.b-res-foot svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.b-res-foot svg{position:static;transform:none;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 
 /* Quick access (quick-access.js) inside the side menu */
 .b-side .ekab-quick-access{margin:20px 0 0;padding:0}

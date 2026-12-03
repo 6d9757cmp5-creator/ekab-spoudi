@@ -56,7 +56,7 @@ const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτ
 const SECTION={'supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'study.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','mentor-ecg.html':'practice.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
  'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'study.html','contacts.html':'tools.html',
- 'study-plan.html':'tools.html','repair.html':'tools.html','subscription.html':'progress-v6.html','exam-sim.html':'practice.html'};
+ 'study-plan.html':'tools.html','repair.html':'tools.html','subscription.html':'progress-v6.html','exam-sim.html':'practice.html','flashcards.html':'practice.html'};
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
 
@@ -188,11 +188,12 @@ export function shell(current,opts={}){
  const run=async()=>{
   const v=q.value.trim();if(v.length<2){close();return}
   res.innerHTML='<li class="empty">Αναζήτηση…</li>';res.hidden=false;q.setAttribute('aria-expanded','true');
-  const api=await ready();let hits=[];
-  try{hits=api?await api.query(v,'Όλα'):[]}catch(_){hits=[]}
+  const api=await ready();let groups=[];
+  try{groups=api?(api.groups?await api.groups(v,3):[{name:'',items:(await api.query(v,'Όλα')).slice(0,10)}]):[]}catch(_){groups=[]}
   if(q.value.trim()!==v)return;
-  const all=at(`search.html?q=${encodeURIComponent(v)}`);
-  res.innerHTML=(hits.length?hits.slice(0,10).map((it,i)=>`<li><a role="option" id="b-opt-${i}" href="${esc(target(it.href))}"><b>${esc(it.title)}</b><span>${esc(kinds[it.kind]||'')}${it.subtitle?' · '+esc(it.subtitle):''}</span></a></li>`).join(''):`<li class="empty">${api?'Δεν βρέθηκε κάτι. Δοκίμασε άλλη λέξη.':'Η αναζήτηση δεν φορτώθηκε. Έλεγξε τη σύνδεση.'}</li>`)+
+  const all=at(`search.html?q=${encodeURIComponent(v)}`);let n=0;
+  // Grouped: Μαθήματα, Ερωτήσεις, Φάρμακα, Εργαλεία, three each; the full list is one tap away.
+  res.innerHTML=(groups.length?groups.map(g=>(g.name?`<li class="b-res-h" role="presentation">${esc(g.name)}<span>${g.total}</span></li>`:'')+g.items.map(it=>`<li><a role="option" id="b-opt-${n++}" href="${esc(target(it.href))}"><b>${esc(it.title)}</b><span>${esc(String(it.href||'').startsWith('farmaka.html')?'':kinds[it.kind]||'')}${it.subtitle?(String(it.href||'').startsWith('farmaka.html')?'':' · ')+esc(it.subtitle):''}</span></a></li>`).join('')).join(''):`<li class="empty">${api?'Δεν βρέθηκε κάτι. Δοκίμασε άλλη λέξη.':'Η αναζήτηση δεν φορτώθηκε. Έλεγξε τη σύνδεση.'}</li>`)+
    `<li class="b-res-foot"><a role="option" id="b-opt-all" href="${all}">Όλα τα αποτελέσματα για «${esc(v)}»</a><button type="button" data-lexicon>${svg('lexicon')}Ιατρικό λεξικό</button></li>`;
   sel=-1;
  };
@@ -221,7 +222,7 @@ function features(){
  const add=(src,module)=>{if(document.querySelector(`script[src^="${src.split('?')[0]}"],script[data-src="${src}"]`))return;const n=document.createElement('script');n.src=src;n.dataset.src=src;if(module)n.type='module';else n.defer=true;document.body.append(n)};
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
  css('styles/global-tools.css?v=27.1.129');
- add('global-tools.js?v=27.1.130');      // app-wide search index, medical lexicon, notifications
+ add('global-tools.js?v=27.1.131');      // app-wide search index, medical lexicon, notifications
  add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
  add('study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read
@@ -488,6 +489,7 @@ const CLEAN={
  'mentor-library.html':{title:'main.sources-wrap>h1',info:['main.sources-wrap>h2+p','main.sources-wrap>p.muted.small'],foot:[]},
  'ui-tools/anatomy-3d/index.html':{title:'#main>h1.an-title',info:['#base-anatomy .intro-copy>p','.inspector .translation-help','.inspector details.controls-help>p','#base-anatomy details.notice>p','section.reference>div:first-child>p','section.reference .reference-links','#models .unified-library-heading>p'],hide:['section.reference','#base-anatomy details.notice','.inspector details.controls-help','#models .unified-library-heading>h2'],foot:[]},
  'exam-sim.html':{title:'#simTitle',info:['main p.sim-info'],foot:[]},
+ 'flashcards.html':{title:'#fcTitle',info:['main p.fc-info'],foot:[]},
  'subscription.html':{title:'main section.sub-page>h1',info:['main p.sub-info'],foot:[]},
  'study-plan.html':{title:'main section.panel>h1',info:['main section.panel>h1+p','main section.plan-method'],foot:[]},
  'profession-law.html':{title:'main .law-hero>h2',info:['main .law-hero>p.law-muted'],foot:[]},
