@@ -108,7 +108,7 @@ shell();
  size.addEventListener('change',save);dys.addEventListener('change',save)}
 document.querySelector('[data-account-open]').addEventListener('click',e=>e.preventDefault());
 // Δωρεά: the row appears only when services/monetization holds the donation link.
-import('./services/monetization/monetization.mjs?v=2').then(({linkDonate})=>linkDonate());
+import('./services/monetization/monetization.mjs?v=3').then(({linkDonate})=>linkDonate());
 // Daily study reminder by Web Push (services/community).
 {const sel=document.getElementById('remHour'),help=document.getElementById('remHelp'),text=help.textContent;
  import('./services/community/community.mjs?v=2').then(({reminder,setReminder,pushSupported})=>{

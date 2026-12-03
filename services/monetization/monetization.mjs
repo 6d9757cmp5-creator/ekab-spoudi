@@ -4,7 +4,7 @@
    is asked by Google's own certified message (AdSense › Privacy & messaging › GDPR), which shows before any
    ad loads. Our statistics stay separate and never feed advertising (services/analytics). */
 // Donations (user decision 03/12/2026): «κέρασέ με» by PayPal (fixed amounts) and Magenta Pay.
-export const PAYPAL_ME='';        // the paypal.me name, e.g. 'ekabspoudi' for https://paypal.me/ekabspoudi
+export const PAYPAL_ME='cretapsyy';        // the paypal.me name, e.g. 'ekabspoudi' for https://paypal.me/ekabspoudi
 export const MAGENTA_PAY_URL='';  // the Magenta Pay payment link (https://…)
 export const TREATS=[['Ένας εσπρέσο',1],['Διπλός εσπρέσο',2],['Ένας φρέντο',3],['Καφές και κουλούρι',5]];
 export const ADSENSE_CLIENT='';  // ca-pub-XXXXXXXXXXXXXXXX
