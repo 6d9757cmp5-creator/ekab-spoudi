@@ -77,3 +77,17 @@ export async function setReminder(hour) {
  await call('push/subscribe', { endpoint: sub.endpoint, hour }, false);
  save(REMINDER, { hour });
 }
+
+/* The Viber community «ΕΚΑΒ Σπουδή»: release notes, the tip of the week and where students talk.
+   The invite link is handed out by Viber itself and cannot be derived from the account, so it lives
+   here as the one place to write it. While it is empty the row stays hidden, the same way the
+   statistics stay silent until a measurement id exists. */
+export const VIBER_COMMUNITY = '';
+
+/** Shows the community row once a link exists, and does nothing at all while it does not. */
+export function linkCommunity(row = document.querySelector('[data-viber-community]')) {
+ if (!row || !VIBER_COMMUNITY) return false;
+ row.href = VIBER_COMMUNITY;
+ row.removeAttribute('hidden');
+ return true;
+}
