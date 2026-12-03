@@ -116,7 +116,7 @@ export function shell(current,opts={}){
  const here=relPath();
  const top=document.createElement('header');top.className='b-top';
  top.innerHTML=`<button class="b-icon b-menu" type="button" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="b-side">${svg('menu')}</button>
- <a class="b-brand" href="${at('index.html')}" aria-label="ΕΚΑΒ Σπουδή, αρχική"><img src="${at('media/icon.svg')}" alt=""><span>ΕΚΑΒ Σπουδή</span></a>
+ <a class="b-brand" href="${at('index.html')}" aria-label="ΕΚΑΒ Σπουδή, αρχική"><img src="${at('media/icon.svg')}" alt=""><span>ΕΚΑΒ Σπουδή</span></a><a class="b-verified" href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/site-checks.yml" target="_blank" rel="noopener noreferrer" title="Οι αυτόματοι έλεγχοι της εφαρμογής"><span aria-hidden="true">✓</span> Ελεγμένο</a>
  <div class="b-search" role="search">${svg('search')}<label class="sr-only" for="b-q">Αναζήτηση σε όλη την εφαρμογή</label>
   <input id="b-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Αναζήτηση σε όλη την εφαρμογή" autocomplete="off" aria-controls="b-res" aria-expanded="false">
   <kbd class="b-kbd" aria-hidden="true">Ctrl K</kbd><button class="b-search-cancel" type="button">Άκυρο</button><ul class="b-results" id="b-res" role="listbox" hidden></ul></div>

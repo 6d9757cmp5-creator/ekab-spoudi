@@ -24,6 +24,14 @@ button,input{font:inherit;color:inherit}
 .b-top{position:fixed;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line);z-index:30}
 .b-brand{display:flex;align-items:center;gap:10px;width:calc(var(--side) - 16px);flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px}
 .b-brand img{width:32px;height:32px;border-radius:8px}
+/* Proof, not decoration: it links to the checks that actually ran. It uses the secondary text
+   tone, never the action blue, so it does not read as a button. */
+.b-verified{flex:none;display:inline-flex;align-items:center;gap:4px;margin-left:-4px;padding:4px 8px;
+ border-radius:6px;font-size:.72rem;line-height:1;white-space:nowrap;text-decoration:none;
+ color:var(--muted);background:rgba(118,118,128,.12)}
+.b-verified:hover{text-decoration:underline}
+:root[data-theme="dark"] .b-verified{background:rgba(118,118,128,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-verified{background:rgba(118,118,128,.24)}}
 .b-search{position:relative;flex:1;max-width:640px}
 .b-search input{width:100%;height:44px;padding:0 14px 0 44px;border:0;border-radius:var(--radius-in);background:rgba(118,118,128,.12);font-size:15px}
 .b-search input:focus{outline:none;box-shadow:0 0 0 3px var(--focus);background:var(--raise)}
@@ -174,6 +182,8 @@ button,input{font:inherit;color:inherit}
  .b-menu{display:grid}
  .b-brand{width:auto}
  .b-brand span{display:none}
+ /* The brand text is already hidden here; the badge goes with it, the bar has no room. */
+ .b-verified{display:none}
  .b-side{transform:translateX(-100%);transition:transform .2s ease;width:min(300px,85vw);box-shadow:none;z-index:40;top:0;padding-top:16px}
  .b-open .b-side{transform:none;box-shadow:0 0 40px rgb(0 0 0/.25)}
  .b-open .b-backdrop{display:block;position:fixed;inset:0;background:rgb(0 0 0/.35);border:0;z-index:35}
