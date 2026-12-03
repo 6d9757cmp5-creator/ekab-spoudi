@@ -5,7 +5,7 @@
  * The chat Worker that used it was removed (03/12/2026); the corpus is kept for the AI grader and later AI.
  * Usage: node tools/atla-ai/build-worker-corpus.mjs (writes tools/atla-ai/build/corpus.json)
  */
-import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync} from 'node:fs';
 import {SOURCES,parsePublishedSource,transformSource} from '../../atla/knowledge/read-only-index.mjs';
 
 /** Same normalisation on both sides: whitespace collapsed, case and accents kept. */
@@ -22,6 +22,14 @@ export function buildCorpus(root='.'){
  }
  const glossary=JSON.parse(readFileSync(root+'/medical-terms.json','utf8')).items||[];
  for(const t of glossary)if(t.term&&t.definition){records[recordKey('medical-terms.json',t.term)]={title:squash(t.term),body:squash(t.definition),href:null};count++}
+ // Book library (mentor/library/corpus): the owner confirmed the rights for AI use (03/12/2026). Each passage keeps
+ // its licence. WHO-ICRC BEC is CC BY-NC-SA (non-commercial only), so it stays out while a paid plan is planned.
+ const LIB=root+'/mentor/library/corpus';
+ if(existsSync(LIB))for(const f of readdirSync(LIB).filter(f=>f.endsWith('.json')&&f!=='manifest.json').sort()){
+  const book=JSON.parse(readFileSync(LIB+'/'+f,'utf8'));
+  if(!Array.isArray(book.passages)||/\bNC\b|non-?commercial/i.test(book.licence||''))continue;
+  for(const x of book.passages)if(x&&x.id&&x.text){records[recordKey('mentor/library/corpus/'+f,x.id)]={title:squash(book.title+(x.section&&x.section!=='whole-book'?' · '+x.section:'')),body:squash(x.text),href:book.origin||null,licence:book.licence||null};count++}
+ }
  return {version:new Date().toISOString().slice(0,10),count,records};
 }
 

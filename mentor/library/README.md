@@ -30,3 +30,10 @@ The Mentor is an educational AI tutor with evidence-backed, source-linked clinic
 ## Έλεγχος ετοιμότητας δημοσίευσης — 29/10/2026
 
 Το `review-readiness.mjs` δημιουργεί ειλικρινή **τεχνική απογραφή** πηγών και εκκρεμοτήτων. Διακρίνει τις επτά πράγματι εξαγμένες πηγές από τις μη εισαγμένες και δεν παρουσιάζει ούτε τις επτά ούτε τα υπόλοιπα βιβλία ως κλινικά ελεγμένα. Ελέγχει ότι υπάρχουν χωριστές καταστάσεις ανθρώπινης επιστημονικής επιμέλειας, αδειών δημοσίευσης και παραγωγικής σύνδεσης. Η επιτυχία του CI σημαίνει ότι ο έλεγχος εκτελέστηκε, **όχι ότι ολοκληρώθηκε η επιστημονική έγκριση**. Οι τιμές μητρώου απαιτούν ανεξάρτητη εξακρίβωση· δεν υποκαθιστούν ανθρώπινο reviewer. Οι εξαγωγές παραμένουν αποκλειστικά σε review branch και δεν συνδέονται στην εφαρμογή παραγωγής.
+
+
+## AI corpus (03/12/2026)
+The owner confirmed the rights for AI use of the library. `tools/atla-ai/build-worker-corpus.mjs` now adds the
+passages of six books to `tools/atla-ai/build/corpus.json`, each with its licence and origin. WHO-ICRC BEC stays
+out: CC BY-NC-SA allows non-commercial use only, and a paid plan is planned. The corpus is grounding text only;
+no current AI service reads it yet, and the scientific review of the books is still pending.
