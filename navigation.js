@@ -34,7 +34,7 @@ function init(){
  // Anonymous statistics: asks once, loads only after a yes (services/analytics).
  if(!backOnly)import(new URL('services/analytics/analytics.mjs?v=1',site).href).then(m=>m.startAnalytics()).catch(()=>{});
  // «Αναφορά λάθους» on every inner page: one place to report a mistake in a lesson or question.
- if(!backOnly&&!home&&!document.querySelector('.ekab-report-link')){const r=make('button','ekab-report-link','Αναφορά λάθους');r.type='button';r.addEventListener('click',()=>import(new URL('services/report/report.mjs?v=1',site).href).then(m=>m.openReport()).catch(()=>{}));const m=document.querySelector('.ekab-manual-link');m?m.after(' ',r):(document.querySelector('footer')||root()).append(' ',r)}
+ if(!backOnly&&!home&&!document.querySelector('.ekab-report-link')){const r=make('button','ekab-report-link','Αναφορά λάθους');r.type='button';r.addEventListener('click',()=>import(new URL('services/report/report.mjs?v=2',site).href).then(m=>m.openReport()).catch(()=>{}));const m=document.querySelector('.ekab-manual-link');m?m.after(' ',r):(document.querySelector('footer')||root()).append(' ',r)}
  let start=null;
  document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];start=t.clientX<25?{x:t.clientX,y:t.clientY,target:e.target}:null},{passive:true});
  document.addEventListener('touchcancel',()=>{start=null},{passive:true});

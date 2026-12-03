@@ -2,6 +2,13 @@
    opens a GitHub issue (the token stays on the server). The page, the question and the text are sent;
    nothing else about the student. */
 const WORKER=()=>(window.EkabAIConfig?.workerUrl||'https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/').replace(/\/$/,'')+'/report';
+/** POST to the worker's /report; kind 'feedback' is the weekly question. Throws with the worker's message. */
+export async function postReport(body){
+ const r=await fetch(WORKER(),{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(body)});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(data.error||'');
+ return data;
+}
 // The question in view, if the page shows one (exam/reader pages mark it with data-question-id or ?question=).
 function questionInView(){
  const q=new URLSearchParams(location.search).get('question');if(q)return q;
@@ -32,10 +39,7 @@ export function openReport(){
    if(text.length<5){msg.textContent='Γράψε λίγα λόγια για το λάθος.';return}
    send.disabled=true;msg.textContent='Αποστολή…';
    try{
-    const r=await fetch(WORKER(),{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',
-     body:JSON.stringify({text,page:location.pathname.split('/').pop()+location.search,title:pageTitle(),question:questionInView()})});
-    const data=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error(data.error||'');
+    await postReport({text,page:location.pathname.split('/').pop()+location.search,title:pageTitle(),question:questionInView()});
     msg.textContent='Ευχαριστούμε. Η αναφορά στάλθηκε.';d.querySelector('#reportText').value='';
     setTimeout(()=>d.close(),1400);
    }catch(err){msg.textContent=err.message||'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.'}
