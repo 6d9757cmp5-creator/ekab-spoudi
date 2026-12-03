@@ -167,7 +167,7 @@ const W = {
     paint() {} }
 };
 Object.assign(W, TOOLS);
-const DEFAULT = ['streak', 'points', 'pulse', 'cal'];
+const DEFAULT = ['streak', 'pulse', 'cal'];
 const KEY = 'ekab.home.widgets.v1';
 const order = () => { const v = json(KEY, null); return Array.isArray(v) ? v.filter(id => W[id]) : DEFAULT.slice(); };
 const save = list => store.set(KEY, JSON.stringify(list));

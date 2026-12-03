@@ -12,7 +12,7 @@ const write = process.argv.includes('--write');
 const PAGES = process.env.ONLY ? process.env.ONLY.split(',') : ['index.html', 'study.html', 'study.html?type=eoppep', 'practice.html', 'practice.html?type=skills', 'tools.html', 'progress-v6.html',
   'saek.html', 'saek-course-01.html', 'eoppep.html', 'theory.html?view=catalog', 'theory.html?mode=exam&section=practice', 'practical_exam.html',
   'seminar-prep.html?section=study', 'saek-exams.html', 'study_map.html', 'saek-videos.html', 'saek-images.html', 'eclass.html', 'pdf-library.html',
-  'farmaka.html', 'study-plan.html', 'contacts.html', 'profession-law.html', 'protocols.html', 'mentor-library.html', 'repair.html', 'search.html',
+  'farmaka.html', 'study-plan.html', 'contacts.html', 'profession-law.html', 'protocols.html', 'mentor-library.html', 'search.html',
   'ui-tools/anatomy-3d/index.html', 'mentor-ecg.html', 'mentor-vitals.html', 'mentor-airway.html', 'mentor-auscultation.html', 'mentor-equipment.html', 'mentor-handover.html'];
 const RULES = {
   A1: 'Πάνω μπάρα ημιδιάφανη με θόλωμα, χωρίς σκιά', B1: 'Πλαϊνό μενού στο φόντο της σελίδας, χωρίς θόλωμα',

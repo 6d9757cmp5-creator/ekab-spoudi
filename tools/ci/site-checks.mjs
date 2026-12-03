@@ -46,7 +46,7 @@ if(!assets.length)fail('SW','sw.js','ASSETS list not found');
 for(const a of assets){const p=decodeURI(a.replace(/^\.\//,'').split(/[?#]/)[0]);if(p&&!existsSync(p))fail('SW','sw.js','missing '+a)}
 
 // 4. Local references in published HTML pages.
-const pages=files.filter(f=>f.endsWith('.html')&&!/(^|\/)(ekab-ui-v1|ekab-intelligent-v2|paramind-inspired-preview|pr6-images-preview)\.html$/.test(f));
+const pages=files.filter(f=>f.endsWith('.html')&&!/(^|\/)(pr6-images-preview)\.html$/.test(f));
 const ATTR=/\b(?:href|src)\s*=\s*["']([^"'<>{}$]+)["']/gi;
 let refs=0;
 for(const page of pages){
