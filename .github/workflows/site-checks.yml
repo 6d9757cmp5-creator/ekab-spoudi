@@ -10,7 +10,10 @@ permissions:
   contents: read
 concurrency:
   group: site-checks-${{ github.ref }}
-  cancel-in-progress: true
+  # On a pull request the newest push is the only one worth checking, so cancel the rest.
+  # On main every commit ships, so runs queue instead of cancelling each other: with pushes
+  # arriving faster than the suite takes, cancelling meant no commit was ever verified.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   files:
     name: Scripts, JSON, offline cache and links
