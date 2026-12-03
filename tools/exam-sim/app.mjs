@@ -2,6 +2,7 @@
    move freely between them, change answers until «Παράδοση» or until time runs out.
    Answers, grade and AI feedback appear only at the end. Answers are kept on this device. */
 import {FORMATS,drawEoppep,drawSaek,grade,remaining,clock} from './core.mjs';
+import {shareButton} from './share.mjs?v=1';
 const $=s=>document.querySelector(s);
 const type=new URLSearchParams(location.search).get('type')==='saek'?'saek':'eoppep';
 const F=FORMATS[type],KEY='ekab.examsim.'+type+'.v1',HIST='ekab.examsim.history.v1';
@@ -85,17 +86,18 @@ function result(){
   :s.error==='subscription'?'Τελείωσαν οι δωρεάν αξιολογήσεις AI για σήμερα. Οι απαντήσεις είναι αποθηκευμένες.'
   :s.error?'Η αξιολόγηση δεν ολοκληρώθηκε. Οι απαντήσεις είναι αποθηκευμένες· πάτα «Βαθμολόγηση ξανά».':'';
  root.innerHTML=`<div class="sim-card sim-score">${complete?`<b class="sim-grade">${g.grade}<small>/20</small></b><span>${g.passed?'Πέρασες':'Δεν πέρασες'} · βάση ${F.pass}</span>`:`<span>${why||'Δεν απάντησες σε κανένα θέμα.'}</span>`}</div>
- <div class="sim-actions">${!complete&&answered?'<button type="button" class="sim-2" id="simRetry">Βαθμολόγηση ξανά</button>':''}<button type="button" class="sim-1" id="simNew">Νέα εξέταση</button></div>
+ <div class="sim-actions">${!complete&&answered?'<button type="button" class="sim-2" id="simRetry">Βαθμολόγηση ξανά</button>':''}${complete?'<button type="button" class="sim-2" id="simShare">Κοινοποίηση</button>':''}<button type="button" class="sim-1" id="simNew">Νέα εξέταση</button></div>
  <ol class="sim-review">${s.topics.map((t,i)=>{const r=res[t.id];return `<li class="sim-card"><p class="sim-qt">${i+1}. ${esc(t.question)}</p>
   <p class="sim-lbl">Η απάντησή σου${r?.ok?' · <b>'+LABEL[r.verdict]+'</b>':''}</p><p class="sim-ans">${esc(s.answers[i]||'Χωρίς απάντηση')}</p>
   ${r?.ok?`<div class="sim-ai" data-ai="${i}"></div>`:''}
   <details class="sim-ref"><summary>Σωστή απάντηση</summary><p>${esc(t.answer)}</p></details></li>`}).join('')}</ol>`;
  s.topics.forEach((t,i)=>{const box=root.querySelector(`[data-ai="${i}"]`);if(box&&window.EkabAIGrade?.render)try{window.EkabAIGrade.render(box,res[t.id])}catch{}});
+ if(complete)shareButton($('#simShare'),`Πήρα ${g.grade}/20 στην προσομοίωση εξέτασης ${type==='saek'?'ΣΑΕΚ':'ΕΟΠΠΕΠ'} στο ΕΚΑΒ Σπουδή.`);
  $('#simNew').onclick=()=>{state=null;try{localStorage.removeItem(KEY)}catch{}setup()};
  $('#simRetry')?.addEventListener('click',()=>{delete s.error;finish()});
 }
 // The practical exam has its own flow (practical.mjs).
-if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=1').then(m=>m.start());
+if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=2').then(m=>m.start());
 else{
  document.querySelector('#simTitle').textContent='Προσομοίωση εξέτασης '+F.label;
  document.title='Προσομοίωση εξέτασης '+F.label+' — ΕΚΑΒ Σπουδή';
