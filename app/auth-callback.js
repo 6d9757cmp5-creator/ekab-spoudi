@@ -1,6 +1,6 @@
-import { client } from './appwrite-client.js?app=27.1.65';
+import { client } from './app/appwrite-client.js?app=27.1.65';
 import { Account } from './vendor/appwrite-29.1.0/account.js';
-import { finishOAuthReturn } from './oauth-return.js';
+import { finishOAuthReturn } from './app/oauth-return.js';
 
 const account = new Account(client);
 finishOAuthReturn({

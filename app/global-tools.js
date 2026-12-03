@@ -283,7 +283,7 @@ function findGlossary(q,terms,category){
 function installGlossary(){
  const util=document.querySelector('header.top .utility');if(document.getElementById('medicalGlossaryDialog'))return;
  // Apple palette for the dialog and the term popup (docs/DESIGN_RULES.md); the pages without the old header get it too.
- if(!document.querySelector('link[href*="styles/glossary.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL('styles/glossary.css?v=1',document.currentScript?.src||document.querySelector('script[src*="global-tools.js"]')?.src||location.href).href;document.head.append(l)}
+ if(!document.querySelector('link[href*="styles/glossary.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href=new URL('styles/glossary.css?v=1',document.currentScript?.src||document.querySelector('script[src*="app/global-tools.js"]')?.src||location.href).href;document.head.append(l)}
  const btn=el('button','utility-button glossary-open');btn.type='button';btn.id='medicalGlossaryOpen';
  btn.setAttribute('aria-label','Άνοιγμα ιατρικού λεξικού — αναζήτηση όρων');
  btn.setAttribute('aria-haspopup','dialog');

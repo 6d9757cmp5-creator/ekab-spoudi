@@ -1,4 +1,4 @@
-import {CATEGORIES,TOPICS} from './protocols-data.mjs';
+import {CATEGORIES,TOPICS} from './app/protocols-data.mjs';
 const $=id=>document.getElementById(id);
 const safeText=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('el');
 let current='all';
