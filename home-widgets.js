@@ -66,6 +66,26 @@ const W = {
       $('.w-week', el).setAttribute('aria-label', `Μελέτη ${on7} από τις τελευταίες 7 ημέρες`);
     } },
 
+  points: { icon: I.ring, group: 'study', title: 'Πόντοι', desc: 'Πόντοι από σωστές απαντήσεις, κεφάλαια και ημέρες μελέτης, με τον επόμενο στόχο.', size: 's', base: true, link: './progress-v6.html',
+    html: () => head('ring', 'Πόντοι') + '<p><span class="w-num">0</span></p><p class="w-sub w-goal"></p>',
+    paint(el) {
+      // Every point comes from a stored answer, a chapter marked as read or a day of study on this device.
+      const saek = Object.values(json('ekab.saek.exams.v1', {})?.history || {});
+      const eop = Object.values(json('ekab-eoppep-official-v15', {}) || {}).flatMap(r => Array.isArray(r?.reviewHistory) ? r.reviewHistory : []);
+      const correct = saek.reduce((a, h) => a + (+h.correct || 0), 0) + eop.filter(e => e?.result === 'correct').length;
+      const partial = saek.reduce((a, h) => a + (+h.partial || 0), 0) + eop.filter(e => e?.result === 'partial' || e?.result === 'assisted').length;
+      let chapters = 0; for (const c of SAEK_COURSES) for (let i = 1; i <= c.chapters; i++) if (isRead(c.id, i)) chapters++;
+      const days = studyDays();
+      let run = 0; const d = new Date(); if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1); while (days.has(dayKey(d))) { run++; d.setDate(d.getDate() - 1); }
+      countTo($('.w-num', el), correct * 10 + partial * 5 + chapters * 20 + days.size * 5);
+      // Goals in order; the first not yet reached is shown with how far along it is.
+      const goals = [['Πρώτη σωστή απάντηση', correct, 1], ['Πρώτο κεφάλαιο', chapters, 1], ['3 μέρες στη σειρά', run, 3], ['50 σωστές απαντήσεις', correct, 50],
+        ['10 κεφάλαια', chapters, 10], ['7 μέρες στη σειρά', run, 7], ['200 σωστές απαντήσεις', correct, 200], ['30 μέρες μελέτης', days.size, 30],
+        ['50 κεφάλαια', chapters, 50], ['500 σωστές απαντήσεις', correct, 500]];
+      const next = goals.find(([, v, t]) => v < t);
+      $('.w-goal', el).textContent = next ? `Επόμενος στόχος: ${next[0]} (${Math.min(next[1], next[2])}/${next[2]})` : `Πέτυχες και τους ${goals.length} στόχους`;
+    } },
+
   pulse: { icon: I.pulse, group: 'study', title: 'Παλμός μελέτης', desc: 'Το πιο αδύναμο σημείο σου από τις απαντήσεις που έχεις δώσει.', size: 's', base: true, link: './practice.html',
     html: () => head('pulse', 'Παλμός μελέτης') + '<span class="w-ring" role="img"><b>—</b></span><p class="w-sub"></p>',
     paint(el) {
@@ -147,7 +167,7 @@ const W = {
     paint() {} }
 };
 Object.assign(W, TOOLS);
-const DEFAULT = ['streak', 'pulse', 'cal'];
+const DEFAULT = ['streak', 'points', 'pulse', 'cal'];
 const KEY = 'ekab.home.widgets.v1';
 const order = () => { const v = json(KEY, null); return Array.isArray(v) ? v.filter(id => W[id]) : DEFAULT.slice(); };
 const save = list => store.set(KEY, JSON.stringify(list));
