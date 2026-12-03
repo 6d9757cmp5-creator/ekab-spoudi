@@ -286,6 +286,11 @@ export default {
 async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0))},
 async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
+ // Viber refuses to accept a post until the account has a webhook that answers 200, so this exists
+ // only to answer 200. It reads nothing, stores nothing and tells the caller nothing, which is why it
+ // is safe without a signature check. It is answered before the origin gate because Viber's servers
+ // send no Origin header.
+ if(new URL(request.url).pathname.replace(/\/+$/,'')==='/viber/webhook')return new Response('',{status:200});
  if(request.method==='OPTIONS')return origin===ALLOWED_ORIGIN?new Response(null,{status:204,headers:{
   'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type, X-Appwrite-JWT',
   'Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin','Access-Control-Max-Age':'600'
