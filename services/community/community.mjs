@@ -82,7 +82,7 @@ export async function setReminder(hour) {
    The invite link is handed out by Viber itself and cannot be derived from the account, so it lives
    here as the one place to write it. While it is empty the row stays hidden, the same way the
    statistics stay silent until a measurement id exists. */
-export const VIBER_COMMUNITY = '';
+export const VIBER_COMMUNITY = 'https://invite.viber.com/?g2=AQBSUR%2F0Wjxqh1ePR7fhUpOHmiyp4Szd0aE4QlA2Aae%2Fd8ATVLLEVDZXxVLzV%2FPz';
 
 /** Shows the community row once a link exists, and does nothing at all while it does not. */
 export function linkCommunity(row = document.querySelector('[data-viber-community]')) {
