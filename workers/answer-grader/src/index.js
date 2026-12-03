@@ -392,7 +392,7 @@ async function viberHint(env,who){
  await fetch(VIBER_API+'/post',{method:'POST',signal:AbortSignal.timeout(8000),
   headers:{'content-type':'application/json'},
   body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,from:admin.id,type:'text',
-   text:'Οι απαντήσεις για την εφαρμογή είναι στον Οδηγό, με αναζήτηση: https://6d9757cmp5-creator.github.io/ekab-spoudi/manual.html#faq'})});
+   text:'Ο οδηγός της εφαρμογής απαντά σε ό,τι χρειάζεσαι: https://6d9757cmp5-creator.github.io/ekab-spoudi/manual.html'})});
  if(kv){try{await kv.put(key,'1',{expirationTtl:60*60*48})}catch{}}
 }
 

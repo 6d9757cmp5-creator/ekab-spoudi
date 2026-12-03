@@ -292,8 +292,7 @@
       "owner": "services/faq",
       "implementation": [
         "services/faq/faq.json",
-        "services/faq/faq.mjs",
-        "manual.html"
+        "workers/answer-grader/src/index.js"
       ]
     }
   ]

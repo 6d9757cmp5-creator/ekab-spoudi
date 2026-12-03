@@ -96,18 +96,7 @@ html.b-legacy main>section.man-page{background:none!important;border:0!important
 </div>
 </section>
 
-<section class="man-page" id="faq" aria-labelledby="faq-h">
-<h2 id="faq-h">Συχνές ερωτήσεις</h2>
-<p class="man-info">Γράψε μια λέξη για να φιλτράρεις, ή πάτα ένα θέμα για να ανοίξει. Οι ίδιες απαντήσεις δίνονται και στην ομάδα μαθητών στο Viber.</p>
-<label class="man-sr" for="faqQuery">Αναζήτηση στις συχνές ερωτήσεις</label>
-<input id="faqQuery" class="man-q" type="search" autocomplete="off" placeholder="Αναζήτηση, π.χ. συγχρονισμός">
-<div class="man-list" id="faqList"></div>
-</section>
 </main>
-<script type="module">
-import {mountFaq} from './services/faq/faq.mjs?v=1';
-mountFaq();
-</script>
 <script>
 // manual.html#exam opens that topic directly.
 (()=>{const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details.man-card'))d.open=true})();
