@@ -601,6 +601,25 @@ function mountBell(){
  tools.insertBefore(b,tools.querySelector('[data-theme-toggle]'));paintBell();
 }
 addEventListener('storage',e=>{if(e.key===NOTICES)paintBell()});
+/* In-app reminders, at most one of each kind: the exam countdown 7, 3 and 1 days before and on the day
+   (from the exam calendar), and in the evening a reminder to keep a study streak that would otherwise break. */
+async function reminders(){
+ const once=n=>{if(!readNotices().some(x=>x.id===n.id))window.EkabBell.add(n)};
+ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ try{
+  const p=await import('./services/study-plan/plan.mjs');
+  for(const e of p.parseExams(localStorage.getItem(p.STORAGE_KEY)||'[]')){
+   const d=p.daysUntil(e.date),name=p.EXAM_TYPES[e.type]||'Εξέταση';
+   if([7,3,1,0].includes(d))once({id:`exam-${e.type}-${e.date}-${d}`,title:d===0?`${name}: σήμερα`:`${name}: σε ${d===1?'1 ημέρα':d+' ημέρες'}`,body:d===0?'Καλή επιτυχία.':'Δες τι μένει στο πλάνο μελέτης.',href:'study-plan.html'});
+  }
+ }catch{}
+ try{
+  const now=new Date();if(now.getHours()<18)return;
+  const days=new Set(JSON.parse(localStorage.getItem('ekab.study.days.v1')||'[]'));if(days.has(key(now)))return;
+  const d=new Date(now);d.setDate(d.getDate()-1);let run=0;while(days.has(key(d))){run++;d.setDate(d.getDate()-1)}
+  if(run>=2)once({id:'streak-'+key(now),title:`Σερί ${run} ημερών`,body:'Δεν έχεις μελετήσει σήμερα. Λίγες κάρτες επανάληψης αρκούν για να συνεχίσει.',href:'flashcards.html'});
+ }catch{}
+}
 // Grade answers that were waiting, from whichever page is open (one at a time across tabs).
 async function drainAIQueue(){
  let q=[];try{q=JSON.parse(localStorage.getItem('ekab.ai.queue.v1')||'[]')}catch{}
@@ -626,6 +645,7 @@ async function drainAIQueue(){
  try{localStorage.removeItem('ekab.ai.drain.lock')}catch{}
 }
 {let n=0;const t=setInterval(()=>{mountBell();if(document.querySelector('.b-top .b-bell')||++n>40)clearInterval(t)},250)}
+setTimeout(reminders,1500);
 setTimeout(drainAIQueue,3000);addEventListener('online',drainAIQueue);
 
 // Free AI gradings for today are used up: offer the subscription once per page (its only home: subscription.html).
