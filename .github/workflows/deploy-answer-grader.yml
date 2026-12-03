@@ -58,12 +58,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
-          GITHUB_ISSUES_TOKEN: ${{ secrets.GITHUB_ISSUES_TOKEN }}
+          ISSUES_REPORT_TOKEN: ${{ secrets.ISSUES_REPORT_TOKEN }}
           APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
         run: |
           # Each key is copied into the Worker only if it exists as a repository secret.
-          for name in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY GITHUB_ISSUES_TOKEN APPWRITE_API_KEY; do
-            if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx --yes wrangler@4.20.0 secret put "$name"; else echo "$name: not set, skipped"; fi
+          # Pairs are "repository secret name:Worker secret name". They differ for the
+          # reports token because GitHub refuses any secret name starting with GITHUB_.
+          for pair in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY; do
+            name="${pair%%:*}"; target="${pair#*:}"
+            if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx --yes wrangler@4.20.0 secret put "$target"; else echo "$target: not set, skipped"; fi
           done
       - name: Smoke test
         run: |
