@@ -61,7 +61,7 @@ html.b-legacy main>section.man-page{background:none!important;border:0!important
 <details class="man-card" id="geo"><summary>Θέση</summary>
 <ol><li>Αν επιτρέψεις τη θέση σου, χρησιμοποιείται μόνο στη συσκευή, για την εφημερία και τους κοντινούς απινιδωτές. Δεν στέλνεται πουθενά.</li></ol></details>
 <details class="man-card" id="stats"><summary>Στατιστικά χρήσης</summary>
-<ol><li>Ανώνυμα στατιστικά (Google Analytics) μετρούν ποιες σελίδες ανοίγουν, μόνο αν το επιτρέψεις στο μήνυμα συναίνεσης.</li><li>Αλλάζεις την επιλογή σου όποτε θέλεις από το «Στατιστικά» στο τέλος αυτής της σελίδας.</li></ol></details>
+<ol><li>Ανώνυμα στατιστικά (Google Analytics) μετρούν ποιες σελίδες ανοίγουν και πώς πάει η μελέτη: ποια ερώτηση απαντήθηκε σωστά ή λάθος, ποιο κεφάλαιο διαβάστηκε, ο βαθμός ενός τεστ. Μόνο αν το επιτρέψεις στο μήνυμα συναίνεσης.</li><li>Δεν στέλνεται ποτέ το κείμενο των απαντήσεών σου, το όνομα, το email ή ο λογαριασμός σου. Τα στοιχεία χρησιμοποιούνται συγκεντρωτικά, για να βρούμε ποιες ερωτήσεις και ενότητες δυσκολεύουν και να τις βελτιώσουμε.</li><li>Αλλάζεις την επιλογή σου όποτε θέλεις από το «Στατιστικά» στο τέλος αυτής της σελίδας.</li></ol></details>
 <details class="man-card" id="third"><summary>Υλικό τρίτων και φιλοξενία</summary>
 <ol><li>Τα βίντεο (π.χ. YouTube, Scrimba), οι εικόνες της Wikimedia και ο ασύρματος φορτώνονται από τους δικούς τους servers, με τους δικούς τους όρους.</li><li>Η εφαρμογή φιλοξενείται στο GitHub Pages και ο worker στην Cloudflare. Καταγράφουν τεχνικά στοιχεία πρόσβασης για ασφάλεια.</li></ol></details>
 <details class="man-card" id="gdpr"><summary>Τα δικαιώματά σου</summary>
@@ -74,7 +74,7 @@ html.b-legacy main>section.man-page{background:none!important;border:0!important
 (()=>{const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details.man-card'))d.open=true})();
 </script>
 <script type="module">
-import {enabled,chooseAgain} from './services/analytics/analytics.mjs?v=3';
+import {enabled,chooseAgain} from './services/analytics/analytics.mjs?v=4';
 const b=document.querySelector('[data-analytics-choice]');if(enabled()){b.hidden=false;b.onclick=chooseAgain}
 </script>
 <script src="updates.js" defer></script>

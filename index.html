@@ -59,7 +59,7 @@
  </div>
 </main>
 <script type="module">
-import {COURSES,shell,readCount,isRead,store} from './shell.js?v=71';
+import {COURSES,shell,readCount,isRead,store} from './shell.js?v=72';
 import {chooseFocus} from './services/study-navigation/home-focus.mjs?v=1';
 import {parseExams,nextExam,daysUntil,EXAM_TYPES,STORAGE_KEY} from './services/study-plan/plan.mjs';
 shell();
@@ -82,7 +82,7 @@ const paint=()=>{
   const f=chooseFocus({...d,resume}),box=document.querySelector('.b-continue');
   document.getElementById('cont-kind').textContent=f.kind;
   document.getElementById('cont-h').textContent=f.title;
-  const go=document.getElementById('cont-go');go.href=f.href;go.textContent=f.button;
+  const go=document.getElementById('cont-go');go.href=f.href;go.textContent=f.button;go.onclick=()=>(window.__ekabLearnQ||=[]).push({e:'home_focus',p:{reason:f.reason}});
   box.style.visibility='';
  });
 };

@@ -17,7 +17,7 @@ export const COURSES=[
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch(_){return false}}};
 export {store};
 export const isRead=(c,n)=>store.get(`ekab.saek.read.v1.${c}.${n}`)==='1';
-export const setRead=(c,n,on)=>{const ok=store.set(`ekab.saek.read.v1.${c}.${n}`,on?'1':null);window.dispatchEvent(new Event('ekab:progress-changed'));return ok};
+export const setRead=(c,n,on)=>{const ok=store.set(`ekab.saek.read.v1.${c}.${n}`,on?'1':null);window.dispatchEvent(new Event('ekab:progress-changed'));if(on)(window.__ekabLearnQ||=[]).push({e:'lesson_read',p:{course:String(c),chapter:Number(n)}});return ok};
 export const readCount=c=>{let n=0;for(let i=1;i<=c.chapters;i++)if(isRead(c.id,i))n++;return n};
 // Study days for the streak widget; the course pages outside the beta record them in theme-init.js.
 export const logStudyDay=()=>{try{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let days=JSON.parse(store.get('ekab.study.days.v1')||'[]');if(!Array.isArray(days))days=[];if(days[days.length-1]!==day){days=days.filter(x=>x!==day);days.push(day);store.set('ekab.study.days.v1',JSON.stringify(days.slice(-120)))}}catch(_){}};

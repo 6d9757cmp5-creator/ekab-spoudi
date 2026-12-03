@@ -175,6 +175,7 @@ function showAnswer(){const q=pool[index];shownAnswer=true;$('#answerPanel').cla
 function assess(result){
  const q=pool[index];if(!q||!shownAnswer||q.answerStatus!=='reviewed_educational')return;
  const s=st(q),outcome=scheduler.record(s,result);
+ (window.__ekabLearnQ||=[]).push({e:'question_result',p:{q_id:String(q.id),verdict:result==='assisted'?'partial':result,source:'eoppep_theory'}});
  save();updateMetrics();
  $('#assessment').classList.add('hidden');
  const label=result==='correct'?'Ανάκληση χωρίς βοήθεια':result==='assisted'?'Χρειάστηκα βοήθεια':'Δεν το θυμήθηκα';
