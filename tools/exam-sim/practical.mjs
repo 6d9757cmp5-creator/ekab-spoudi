@@ -71,7 +71,7 @@ function sheet(){
 }
 function result(){
  const s=state,steps=s.scenario.steps,v=verdict(s.checked.length,steps.length);
- if(!s.saved){try{const h=JSON.parse(localStorage.getItem(HIST)||'[]');h.push({type:'practical',date:s.endedAt,passed:v.passed,covered:v.covered,total:v.total});localStorage.setItem(HIST,JSON.stringify(h.slice(-50)))}catch{}s.saved=true;save(s)}
+ if(!s.saved){try{const h=JSON.parse(localStorage.getItem(HIST)||'[]');h.push({type:'practical',date:s.endedAt,passed:v.passed,covered:v.covered,total:v.total});localStorage.setItem(HIST,JSON.stringify(h.slice(-50)))}catch{}s.saved=true;save(s);(window.__ekabLearnQ||=[]).push({e:'practical_finish',p:{scenario:String(s.scenario.id||s.scenario.title||'').slice(0,90),covered:v.covered,total:v.total,passed:v.passed?1:0}})}
  const missed=steps.filter((_,i)=>!s.checked.includes(i));
  root.innerHTML=`<div class="sim-card sim-score"><b class="sim-grade">${v.covered}<small>/${v.total}</small></b><span>${v.passed?'Επιτυχών':'Αποτυχών'} · κάλυψες ${v.covered} από τα ${v.total} βήματα</span></div>
  <div class="sim-actions"><button type="button" class="sim-2" id="simRegrade">Διόρθωση φύλλου</button><button type="button" class="sim-2" id="simShare">Κοινοποίηση</button><button type="button" class="sim-1" id="simNew">Νέα εξέταση</button></div>

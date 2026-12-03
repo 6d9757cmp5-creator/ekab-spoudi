@@ -122,6 +122,7 @@ function recordGrade(grade,method,feedback=null){
  step.grade=grade;step.method=method;step.revealed=true;
  if(feedback)step.feedback=feedback;
  E.recordGrade(state.history,step.id,grade);
+ (window.__ekabLearnQ||=[]).push({e:'question_result',p:{q_id:String(step.id),verdict:grade,source:'saek_test'}});
  save();renderQuestion();
 }
 async function gradeAI(){

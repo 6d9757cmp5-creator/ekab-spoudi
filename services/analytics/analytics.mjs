@@ -28,8 +28,19 @@ export function chooseAgain(){
  ask();
 }
 export const enabled=()=>Boolean(MEASUREMENT_ID);
+/* Learning events (pushed by the pages to window.__ekabLearnQ, kept until this module loads: answers, finished tests, lessons read, labs, the Home card)
+   go to GA4 only with consent. Only ids, verdicts and numbers: never the student's answer text, name or account.
+   They let the weekly report (tools/analytics-report) show which questions and lessons trouble students most. */
+const EVENTS=new Set(['question_result','exam_finish','practical_finish','lesson_read','lab_check','home_focus']);
+function forward(d){
+ if(!d||!EVENTS.has(d.e)||read()!=='granted'||!window.gtag)return;
+ const p={};for(const [k,v] of Object.entries(d.p||{}))if(/^[a-z_]{1,40}$/.test(k)&&(typeof v==='number'||typeof v==='string'))p[k]=typeof v==='string'?v.slice(0,100):v;
+ gtag('event',d.e,p);
+}
 export function startAnalytics(){
  if(!MEASUREMENT_ID)return;
  const c=read();
  if(c==='granted')load();else if(c!=='denied')ask();
+ // Send what the page queued before this module loaded, then everything new as it comes.
+ const q=window.__ekabLearnQ||=[];q.splice(0).forEach(forward);q.push=d=>{forward(d);return 0};
 }

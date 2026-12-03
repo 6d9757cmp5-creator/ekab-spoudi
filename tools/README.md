@@ -38,3 +38,11 @@
 Οι παραπάνω νέοι φάκελοι είναι **owner-mapped** εκτός από τις υπηρεσίες σημειώσεων/sync που έχουν πραγματικά μεταφερθεί. Δεν ισχυριζόμαστε ότι όλος ο root κώδικας μετακινήθηκε. Για την ακριβή, αυτόματα ελεγμένη κατάσταση ανατρέχουμε στο [μητρώο](../services/registry.json) και στους [κανόνες αρχιτεκτονικής 2026](../docs/ARCHITECTURE_2026.md).
 
 **Σημείωση PDF:** Η Βιβλιοθήκη PDF διαθέτει πλέον πραγματικό canonical app script στο [tools/pdf-library/app/](pdf-library/app/) και σταθερή root είσοδο. Έγινε αντικατάσταση της παλιάς PDF.js 3.11.174 με pinned ESM 6.4.299· η πλήρης offline προβολή και η δυναμική ανάγνωση iPhone απαιτούν επιπλέον browser validation.
+
+## Εβδομαδιαία αναφορά μελέτης · 2026-12-03
+
+[analytics-report](analytics-report/) — κάθε Δευτέρα (`.github/workflows/analytics-report.yml`) τραβά από το Google
+Analytics 4 τα ανώνυμα γεγονότα μάθησης (`services/analytics/analytics.mjs`: απαντήσεις, τεστ, κεφάλαια, εργαστήρια,
+κάρτα αρχικής), τα ενώνει με τις τράπεζες ερωτήσεων και ανοίγει issue στο private `ekab-spoudi-reports`: οι πιο
+δύσκολες ερωτήσεις, βαθμοί τεστ, σελίδες όπου μένουν λίγο. Χρειάζεται τα secrets `GA4_SERVICE_ACCOUNT`,
+`GA4_PROPERTY_ID` και `ISSUES_REPORT_TOKEN`. Δοκιμή: `node tools/analytics-report/weekly.test.mjs`.

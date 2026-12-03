@@ -1,0 +1,28 @@
+name: Weekly study report
+
+# Every Monday: anonymous learning events from Google Analytics 4, joined with the question banks, as an issue
+# in the private reports repository (tools/analytics-report/weekly.mjs). Skips quietly until the secrets exist.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/analytics-report/weekly.test.mjs
+      - name: Report
+        env:
+          GA4_SERVICE_ACCOUNT: ${{ secrets.GA4_SERVICE_ACCOUNT }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          REPORT_TOKEN: ${{ secrets.ISSUES_REPORT_TOKEN }}
+        run: node tools/analytics-report/weekly.mjs

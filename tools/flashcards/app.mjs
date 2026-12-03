@@ -15,7 +15,7 @@ const history=()=>{const h=store().history;return h&&typeof h==='object'&&!Array
 function readSet(){const set=new Set();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^ekab\.saek\.read\.v1\.(\d\d)\.(\d+)$/.exec(k||'');if(m&&localStorage.getItem(k)==='1')set.add(m[1]+'.'+m[2])}}catch{}return set}
 function write(id,grade){
  const s=store();if(!s.history||typeof s.history!=='object'||Array.isArray(s.history))s.history={};
- record(s.history,id,grade);try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch{return false}
+ record(s.history,id,grade);(window.__ekabLearnQ||=[]).push({e:'question_result',p:{q_id:String(id),verdict:grade,source:'flashcards'}});try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch{return false}
 }
 
 function courses(){

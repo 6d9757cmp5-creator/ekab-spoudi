@@ -81,7 +81,9 @@ function result(){
  const verdicts=s.topics.map(t=>res[t.id]?.ok?res[t.id].verdict:'incorrect');
  const graded=s.topics.filter(t=>res[t.id]?.ok).length,answered=s.answers.filter(a=>a.trim().length>=3).length;
  const complete=answered>0&&graded===answered,g=grade(verdicts,s.topics.length);
- if(complete&&!s.saved){try{const h=JSON.parse(localStorage.getItem(HIST)||'[]');h.push({type:s.type,date:s.endedAt,grade:g.grade});localStorage.setItem(HIST,JSON.stringify(h.slice(-50)))}catch{}s.saved=true;save(s)}
+ if(complete&&!s.saved){try{const h=JSON.parse(localStorage.getItem(HIST)||'[]');h.push({type:s.type,date:s.endedAt,grade:g.grade});localStorage.setItem(HIST,JSON.stringify(h.slice(-50)))}catch{}s.saved=true;save(s);
+  (window.__ekabLearnQ||=[]).push({e:'exam_finish',p:{exam_type:s.type,grade:g.grade,passed:g.passed?1:0}});
+  s.topics.forEach((t,i)=>(window.__ekabLearnQ||=[]).push({e:'question_result',p:{q_id:String(t.id),verdict:(s.answers[i]||'').trim()?verdicts[i]:'unanswered',source:'exam_sim'}}))}
  const why=s.error==='login'?'Συνδέσου στον λογαριασμό σου για να βαθμολογηθούν οι απαντήσεις. Είναι αποθηκευμένες.'
   :s.error==='subscription'?'Τελείωσαν οι δωρεάν αξιολογήσεις AI για σήμερα. Οι απαντήσεις είναι αποθηκευμένες.'
   :s.error?'Η αξιολόγηση δεν ολοκληρώθηκε. Οι απαντήσεις είναι αποθηκευμένες· πάτα «Βαθμολόγηση ξανά».':'';
@@ -97,7 +99,7 @@ function result(){
  $('#simRetry')?.addEventListener('click',()=>{delete s.error;finish()});
 }
 // The practical exam has its own flow (practical.mjs).
-if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=4').then(m=>m.start());
+if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=5').then(m=>m.start());
 else{
  document.querySelector('#simTitle').textContent='Προσομοίωση εξέτασης '+F.label;
  document.title='Προσομοίωση εξέτασης '+F.label+' — ΕΚΑΒ Σπουδή';
