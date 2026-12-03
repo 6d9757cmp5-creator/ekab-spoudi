@@ -60,6 +60,8 @@
 </main>
 <script type="module">
 import {COURSES,shell,readCount,isRead,store} from './shell.js?v=71';
+import {chooseFocus} from './services/study-navigation/home-focus.mjs?v=1';
+import {parseExams,nextExam,daysUntil,EXAM_TYPES,STORAGE_KEY} from './services/study-plan/plan.mjs';
 shell();
 
 const total=COURSES.reduce((n,c)=>n+c.chapters,0);
@@ -74,10 +76,28 @@ const paint=()=>{
  if(last){c=COURSES.find(x=>x.id===last[1]);ch=+last[2]||1}
  if(!c){c=COURSES.find(x=>{const n=readCount(x);return n>0&&n<x.chapters});if(c){ch=1;while(ch<c.chapters&&isRead(c.id,ch))ch++}}
  if(!c){c=COURSES[0];ch=1;kind='Ξεκίνα την ύλη'}
- document.getElementById('cont-kind').textContent=kind;
- document.getElementById('cont-h').textContent=`${c.title} · Κεφάλαιο ${ch}`;
- document.getElementById('cont-go').href=`saek-course-${c.id}.html#lesson-${ch}`;
+ const resume={kind,title:`${c.title} · Κεφάλαιο ${ch}`,href:`saek-course-${c.id}.html#lesson-${ch}`};
+ // The card adapts to what the student is doing: exam soon, cards due, repeated mistakes, else the lesson.
+ focusData().then(d=>{
+  const f=chooseFocus({...d,resume}),box=document.querySelector('.b-continue');
+  document.getElementById('cont-kind').textContent=f.kind;
+  document.getElementById('cont-h').textContent=f.title;
+  const go=document.getElementById('cont-go');go.href=f.href;go.textContent=f.button;
+  box.style.visibility='';
+ });
 };
+let bank=null;
+async function focusData(){
+ const out={exam:null,dueCards:0,rec:null};
+ try{const e=nextExam(parseExams(store.get(STORAGE_KEY)),Object.keys(EXAM_TYPES));if(e)out.exam={type:e.type,label:EXAM_TYPES[e.type],days:daysUntil(e.date)}}catch(_){}
+ try{const {canonicalLearnerProfile}=await import('./atla/student/profile.mjs');out.rec=canonicalLearnerProfile(localStorage,{scheduler:window.EkabStudyScheduler||null}).recommendation||null}catch(_){}
+ try{
+  const M=window.EkabLearningModel,hist=JSON.parse(store.get('ekab.saek.exams.v1')||'{}').history||{};
+  if(M&&Object.keys(hist).length){const {queue}=await import('./tools/flashcards/core.mjs');bank||=(await (await fetch('saek-exams-bank.json')).json()).items||[];out.dueCards=queue(bank,hist,M).due}
+ }catch(_){}
+ return out;
+}
+document.querySelector('.b-continue').style.visibility='hidden';
 paint();
 addEventListener('storage',paint);addEventListener('pageshow',paint);
 

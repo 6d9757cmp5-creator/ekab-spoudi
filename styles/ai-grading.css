@@ -52,3 +52,26 @@ html[data-theme="dark"] .ai-grading-takeaway{background:rgba(89,173,112,.11);bor
  .ai-grading-title{font-size:1rem}
  .ai-grading-section{padding:7px 0}
 }
+
+/* Verdict colours, the same everywhere: green correct, yellow partly correct, red wrong or unanswered. */
+.ai-grading-correct{border-left-color:#34c759}
+.ai-grading-partial{border-left-color:#ffcc00}
+.ai-grading-incorrect{border-left-color:#ff3b30}
+.ai-grading-uncertain,.ai-grading-unavailable{border-left-color:#8e8e93}
+.ai-grading-correct .ai-grading-title{color:#248a3d}
+.ai-grading-partial .ai-grading-title{color:#9a6700}
+.ai-grading-incorrect .ai-grading-title{color:#d70015}
+html[data-theme="dark"] .ai-grading-correct{border-left-color:#30d158}
+html[data-theme="dark"] .ai-grading-partial{border-left-color:#ffd60a}
+html[data-theme="dark"] .ai-grading-incorrect{border-left-color:#ff453a}
+html[data-theme="dark"] .ai-grading-correct .ai-grading-title{color:#30d158}
+html[data-theme="dark"] .ai-grading-partial .ai-grading-title{color:#ffd60a}
+html[data-theme="dark"] .ai-grading-incorrect .ai-grading-title{color:#ff6961}
+@media (prefers-color-scheme:dark){
+ html:not([data-theme="light"]) .ai-grading-correct{border-left-color:#30d158}
+ html:not([data-theme="light"]) .ai-grading-partial{border-left-color:#ffd60a}
+ html:not([data-theme="light"]) .ai-grading-incorrect{border-left-color:#ff453a}
+ html:not([data-theme="light"]) .ai-grading-correct .ai-grading-title{color:#30d158}
+ html:not([data-theme="light"]) .ai-grading-partial .ai-grading-title{color:#ffd60a}
+ html:not([data-theme="light"]) .ai-grading-incorrect .ai-grading-title{color:#ff6961}
+}

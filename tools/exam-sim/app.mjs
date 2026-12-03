@@ -87,8 +87,8 @@ function result(){
   :s.error?'Η αξιολόγηση δεν ολοκληρώθηκε. Οι απαντήσεις είναι αποθηκευμένες· πάτα «Βαθμολόγηση ξανά».':'';
  root.innerHTML=`<div class="sim-card sim-score">${complete?`<b class="sim-grade">${g.grade}<small>/20</small></b><span>${g.passed?'Πέρασες':'Δεν πέρασες'} · βάση ${F.pass}</span>`:`<span>${why||'Δεν απάντησες σε κανένα θέμα.'}</span>`}</div>
  <div class="sim-actions">${!complete&&answered?'<button type="button" class="sim-2" id="simRetry">Βαθμολόγηση ξανά</button>':''}${complete?'<button type="button" class="sim-2" id="simShare">Κοινοποίηση</button>':''}<button type="button" class="sim-1" id="simNew">Νέα εξέταση</button></div>
- <ol class="sim-review">${s.topics.map((t,i)=>{const r=res[t.id];return `<li class="sim-card"><p class="sim-qt">${i+1}. ${esc(t.question)}</p>
-  <p class="sim-lbl">Η απάντησή σου${r?.ok?' · <b>'+LABEL[r.verdict]+'</b>':''}</p><p class="sim-ans">${esc(s.answers[i]||'Χωρίς απάντηση')}</p>
+ <ol class="sim-review">${s.topics.map((t,i)=>{const r=res[t.id],none=!(s.answers[i]||'').trim(),v=none?'none':r?.ok&&r.verdict!=='uncertain'?r.verdict:'';return `<li class="sim-card"${v?` data-v="${v}"`:''}><p class="sim-qt">${i+1}. ${esc(t.question)}</p>
+  <p class="sim-lbl">Η απάντησή σου${none?' · <b>Χωρίς απάντηση · Λάθος</b>':r?.ok?' · <b>'+LABEL[r.verdict]+'</b>':''}</p>${none?'':`<p class="sim-ans">${esc(s.answers[i])}</p>`}
   ${r?.ok?`<div class="sim-ai" data-ai="${i}"></div>`:''}
   <details class="sim-ref"><summary>Σωστή απάντηση</summary><p>${esc(t.answer)}</p></details></li>`}).join('')}</ol>`;
  s.topics.forEach((t,i)=>{const box=root.querySelector(`[data-ai="${i}"]`);if(box&&window.EkabAIGrade?.render)try{window.EkabAIGrade.render(box,res[t.id])}catch{}});
@@ -97,7 +97,7 @@ function result(){
  $('#simRetry')?.addEventListener('click',()=>{delete s.error;finish()});
 }
 // The practical exam has its own flow (practical.mjs).
-if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=3').then(m=>m.start());
+if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=4').then(m=>m.start());
 else{
  document.querySelector('#simTitle').textContent='Προσομοίωση εξέτασης '+F.label;
  document.title='Προσομοίωση εξέτασης '+F.label+' — ΕΚΑΒ Σπουδή';
