@@ -279,6 +279,17 @@ export default {async fetch(request,env){
  if(origin===ALLOWED_ORIGIN&&new URL(request.url).pathname.replace(/\/+$/,'')==='/report')return reportMistake(request,env,origin);
  if(origin!==ALLOWED_ORIGIN)return reply({error:'Forbidden'},403);
  const jwt=request.headers.get('X-Appwrite-JWT')||'';
+ // Account deletion from «Λογαριασμός»: needs the APPWRITE_API_KEY secret (users.write). Without it the page
+ // blocks the account itself, so this answers 503 and changes nothing.
+ if(new URL(request.url).pathname.replace(/\/+$/,'')==='/account/delete'){
+  if(!env.APPWRITE_API_KEY)return reply({error:'unavailable'},503,origin);
+  let who;try{who=await authenticate(jwt,env)}catch{who=null}
+  if(!who)return reply({error:'Απαιτείται σύνδεση λογαριασμού'},401,origin);
+  const endpoint=env.APPWRITE_ENDPOINT||'https://fra.cloud.appwrite.io/v1';
+  const r=await fetch(endpoint+'/users/'+encodeURIComponent(who.id),{method:'DELETE',signal:AbortSignal.timeout(8000),
+   headers:{'X-Appwrite-Project':env.APPWRITE_PROJECT_ID||'6ade83ec00260198ae34','X-Appwrite-Key':env.APPWRITE_API_KEY}}).catch(()=>null);
+  return r&&(r.ok||r.status===404)?reply({ok:true},200,origin):reply({error:'Η διαγραφή δεν ολοκληρώθηκε'},502,origin);
+ }
  let user;
  try{user=await authenticate(jwt,env);}catch{return reply({error:'Η σύνδεση λογαριασμού δεν επαληθεύτηκε'},503,origin);}
  if(!user)return reply({error:'Απαιτείται σύνδεση λογαριασμού'},401,origin);
@@ -339,7 +350,7 @@ async function reportMistake(request,env,origin){
   try{await kv.put(key,String(n+1),{expirationTtl:60*60*48})}catch{}
  }
  const safe=t=>t.replace(/@/g,'@\u200b').replace(/\r/g,'').replace(/`/g,'ʼ');
- const repo=env.GITHUB_REPO||'6d9757cmp5-creator/ekab-spoudi';
+ const repo=env.GITHUB_REPO||'6d9757cmp5-creator/ekab-spoudi-reports';
  const issue=(t,body,label)=>fetch('https://api.github.com/repos/'+repo+'/issues',{method:'POST',signal:AbortSignal.timeout(8000),
   headers:{'Authorization':'Bearer '+env.GITHUB_ISSUES_TOKEN,'Accept':'application/vnd.github+json','User-Agent':'ekab-spoudi-report','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
   body:JSON.stringify({title:t.slice(0,120),body,labels:[label]})}).catch(()=>null);

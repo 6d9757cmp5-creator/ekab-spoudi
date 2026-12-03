@@ -24,6 +24,17 @@ async function listStates(userId){
   }
   throw new Error('too-many-snapshots');
 }
+/** Account deletion: removes every file in the sync bucket that belongs only to this user. */
+export async function deleteCloudData(userId){
+  let removed=0;
+  for(let round=0;round<50;round++){
+    const result=await storage.listFiles({bucketId:BUCKET,queries:[Query.limit(100)]});
+    const mine=result.files.filter(f=>privateTo(f,userId));
+    for(const f of mine){await storage.deleteFile({bucketId:BUCKET,fileId:f.$id});removed++}
+    if(!mine.length||result.files.length<100)return removed;
+  }
+  return removed;
+}
 export async function initCloudSync({user,status,enableButton,nowButton,pauseButton,recoverButton}) {
   const userId=user.$id;
   let state=await readState(userId),stopped=false,busy=false,timer,poll,applying=false,failures=0;

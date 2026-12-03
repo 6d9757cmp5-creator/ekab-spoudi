@@ -75,7 +75,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // Optional cloud setup never blocks the local app or update controls.
 import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
   .then(async ({ startAppwrite }) => {
-    try { const { initAccountUI } = await import(new URL('./account-ui.js?app=richer-sync-27.1.107', new URL('./appwrite-client.js?app=27.1.73', document.baseURI)).href); initAccountUI(); }
+    try { const { initAccountUI } = await import(new URL('./account-ui.js?app=delete-27.1.108', new URL('./appwrite-client.js?app=27.1.73', document.baseURI)).href); initAccountUI(); }
     finally { startAppwrite(); }
   })
   .catch(() => {
@@ -131,7 +131,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 /* Shared back button, mobile edge swipe and replacement user guide. */
 if(!document.querySelector('script[data-ekab-navigation]')){
  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./styles/navigation.css?v=4',document.currentScript?.src||document.baseURI).href;document.head.append(css);
- const script=document.createElement('script');script.src=new URL('./navigation.js?v=9',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
+ const script=document.createElement('script');script.src=new URL('./navigation.js?v=10',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
 }
 
 /* Classroom image presentation mode. */
