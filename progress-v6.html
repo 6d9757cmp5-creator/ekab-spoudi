@@ -84,13 +84,14 @@
   </div>
 
   <div class="b-lists"><section class="b-lgroup" aria-label="Οργάνωση"><div class="b-glist">
-   <a href="study-plan.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="b-li-t"><b>Ημερολόγιο εξετάσεων</b><span>Πλάνο ως την ημερομηνία εξέτασης</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="practice.html?type=seminars"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span class="b-li-t"><b>Σεμινάρια</b><span>Η πρόοδος των σεμιναρίων</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#" data-account-open role="button"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="b-li-t"><b>Λογαριασμός</b><span>Σύνδεση και συγχρονισμός συσκευών</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+   <a href="study-plan.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="b-li-t"><b>Ημερολόγιο εξετάσεων</b><span>Πλάνο ως την ημερομηνία εξέτασης</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="practice.html?type=seminars"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span class="b-li-t"><b>Σεμινάρια</b><span>Η πρόοδος των σεμιναρίων</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="leaderboard.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></span><span class="b-li-t"><b>Κατάταξη και ομάδες</b><span>Προαιρετικά, με ψευδώνυμο</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#" data-account-open role="button"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="b-li-t"><b>Λογαριασμός</b><span>Σύνδεση και συγχρονισμός συσκευών</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
   </div></section></div>
 
-  <h2 class="b-lgroup-h b-you-h">Εμφάνιση</h2>
+  <h2 class="b-lgroup-h b-you-h">Ρυθμίσεις</h2>
   <form class="b-form" id="youText" onsubmit="return false"><div class="b-fcard">
    <div class="b-frow"><label for="textSize">Μέγεθος κειμένου</label><select id="textSize" data-seg><option value="m" data-s="Κανονικό">Κανονικό μέγεθος</option><option value="l" data-s="Μεγάλο">Μεγάλο μέγεθος</option><option value="xl" data-s="Πολύ μεγάλο">Πολύ μεγάλο μέγεθος</option></select></div>
    <div class="b-frow"><label for="textDys">Κείμενο για δυσλεξία</label><select id="textDys" data-seg><option value="0" data-s="Όχι">Όχι</option><option value="1" data-s="Ναι">Ναι</option></select><p class="b-opt-help">Πιο ευανάγνωστη γραμματοσειρά (Verdana) με μεγαλύτερα κενά ανάμεσα σε γράμματα, λέξεις και γραμμές. Ισχύει σε όλη την εφαρμογή, σε αυτή τη συσκευή.</p></div>
+   <div class="b-frow" id="remRow"><label for="remHour">Υπενθύμιση μελέτης</label><select id="remHour"><option value="">Όχι</option><option value="8">08:00</option><option value="10">10:00</option><option value="12">12:00</option><option value="14">14:00</option><option value="16">16:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option></select><p class="b-opt-help" id="remHelp">Μία ειδοποίηση την ημέρα, την ώρα που διαλέγεις, για τις κάρτες που περιμένουν επανάληψη. Χωρίς λογαριασμό· κλείνει από εδώ ή από τις ρυθμίσεις της συσκευής. Στο iPhone χρειάζεται πρώτα «Προσθήκη στην οθόνη Αφετηρίας».</p></div>
   </div></form>
  </div>
 </main>
@@ -106,6 +107,14 @@ shell();
  const save=()=>{t={size:size.value,dys:dys.value==='1'};store.set('ekab.text.v1',JSON.stringify(t));applyText(t)};
  size.addEventListener('change',save);dys.addEventListener('change',save)}
 document.querySelector('[data-account-open]').addEventListener('click',e=>e.preventDefault());
+// Daily study reminder by Web Push (services/community).
+{const sel=document.getElementById('remHour'),help=document.getElementById('remHelp'),text=help.textContent;
+ import('./services/community/community.mjs?v=1').then(({reminder,setReminder,pushSupported})=>{
+  if(!pushSupported()){sel.disabled=true;help.textContent='Αυτός ο browser δεν δέχεται ειδοποιήσεις. Στο iPhone, πρόσθεσε πρώτα την εφαρμογή στην οθόνη Αφετηρίας.';return}
+  const r=reminder();sel.value=r?String(r.hour):'';
+  sel.addEventListener('change',async()=>{const before=reminder();sel.disabled=true;help.textContent=text;
+   try{await setReminder(sel.value===''?null:Number(sel.value))}catch(e){help.textContent=e.message;sel.value=before?String(before.hour):''}
+   sel.disabled=false})})}
 </script>
 <script type="module" src="progress-v6.mjs?v=20261203-1"></script>
 </body>

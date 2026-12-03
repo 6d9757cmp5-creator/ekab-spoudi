@@ -1,7 +1,7 @@
-const CACHE='ekab-spoudi-v27.1.306-algorithms-20261203';
+const CACHE='ekab-spoudi-v27.1.307-community-20261203';
 const ASSETS=["./services/learning-model/next-best.mjs?v=1","./tools/lab-guide.mjs?v=9","./services/learning-model/model.js?v=4","./tools/anatomy-3d/anatomy-apple.css?v=15","./tools/ecg-lab/apple.css?v=3","./study-map-tabs.js?v=1","./settings-form.js?v=3","./shift-presence.js?v=20261127-8","./styles/theme-system.css?v=20261127-7","./sidebar-beta.js?v=20261127-5","./styles/sidebar-beta.css?v=20261127-5","./styles/radio.css?v=20261122-1","./styles/radio-channels.css?v=20261122-1","./radio-config.js?v=20261122-1","./radio-widget.html","./radio-widget-loader.js?v=20261203-1","./radio.js","./radio-channels.js?v=20261203-1","./styles/home-v6.css?v=27.1.211","./home-live-widgets.mjs?v=27.1.211","./services/on-duty/heraklion.mjs","./services/progress/study-pulse.mjs","./theme-apply.js","./sources-ui.js?v=20261117-1","./styles/sources-ui.css?v=20261117-1","./styles/home-v6.css?v=27.1.211","./styles/v6-subsections.css?v=27.1.208","./styles/v6-home.css?v=27.1.171","./styles/learning-surface.css?v=v6-home-20261114","./learning-surface.mjs?v=v6-home-20261114","./study-plan.html","./subscription.html",
   "./exam-sim.html",
-  "./flashcards.html","./algorithms.html","./tools/algorithms/app.mjs?v=1","./tools/algorithms/algorithms.css?v=2",
+  "./flashcards.html","./algorithms.html","./leaderboard.html","./tools/leaderboard/app.mjs?v=1","./tools/leaderboard/leaderboard.css?v=1","./services/community/community.mjs?v=1","./tools/algorithms/app.mjs?v=1","./tools/algorithms/algorithms.css?v=2",
   "./styles/glossary.css?v=1",
   "./tools/flashcards/app.mjs?v=2",
   "./tools/flashcards/core.mjs",
@@ -22,6 +22,9 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const nam
 const ATLAS_CACHE='ekab-anatomy-atlas-v1';
 const pinnedAtlasFile=url=>url.hostname==='cdn.jsdelivr.net'&&(/^\/gh\/slorksmo\/Human-Atlas@[0-9a-f]{40}\//.test(url.pathname)||/^\/npm\/three@\d+\.\d+\.\d+\//.test(url.pathname));
 async function atlasFile(req){const cache=await caches.open(ATLAS_CACHE);const hit=await cache.match(req);if(hit)return hit;const resp=await fetch(req);if(resp.ok)cache.put(req,resp.clone()).catch(()=>{});return resp}
+// Daily study reminder: the push carries no payload (nothing to decrypt); the text lives here.
+self.addEventListener('push',event=>event.waitUntil(self.registration.showNotification('ΕΚΑΒ Σπουδή',{body:'Ώρα για λίγη μελέτη. Οι κάρτες σου περιμένουν επανάληψη.',icon:'./media/icon.svg',badge:'./media/icon.svg',tag:'ekab-reminder'})));
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const url=new URL('./flashcards.html',self.registration.scope).href;for(const c of await clients.matchAll({type:'window',includeUncontrolled:true}))if(c.url.startsWith(self.registration.scope)&&'focus'in c){if(c.navigate)await c.navigate(url).catch(()=>{});return c.focus()}return clients.openWindow(url)})())});
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(pinnedAtlasFile(url)){event.respondWith(atlasFile(req));return}if(url.origin!==self.location.origin)return;
  // Never cache OAuth return documents or URLs containing one-time credentials.
  if(url.pathname.endsWith('/oauth-callback.html')||url.searchParams.has('secret')||url.searchParams.has('userId'))return;

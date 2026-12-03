@@ -9,6 +9,7 @@ import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
 import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety-contrast-guard.mjs';
+import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders } from './community.js';
 import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
 const attempts=new Map();
@@ -281,7 +282,9 @@ async function useFreeQuota(user,count,env){
  try{await kv.put(key,String(used+count),{expirationTtl:60*60*48})}catch{}
  return {ok:true,used:used+count,limit:FREE_DAILY};
 }
-export default {async fetch(request,env){
+export default {
+async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0))},
+async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
  if(request.method==='OPTIONS')return origin===ALLOWED_ORIGIN?new Response(null,{status:204,headers:{
   'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type, X-Appwrite-JWT',
@@ -301,6 +304,27 @@ export default {async fetch(request,env){
   const r=await fetch(endpoint+'/users/'+encodeURIComponent(who.id),{method:'DELETE',signal:AbortSignal.timeout(8000),
    headers:{'X-Appwrite-Project':env.APPWRITE_PROJECT_ID||'6ade83ec00260198ae34','X-Appwrite-Key':env.APPWRITE_API_KEY}}).catch(()=>null);
   return r&&(r.ok||r.status===404)?reply({ok:true},200,origin):reply({error:'Η διαγραφή δεν ολοκληρώθηκε'},502,origin);
+ }
+ // Community: daily reminder by push (no account) and the opt-in leaderboard with study groups (account).
+ const path=new URL(request.url).pathname.replace(/\/+$/,'');
+ if(/^\/(push|lb)\//.test(path)){
+  const kv=env.GRADES&&typeof env.GRADES.list==='function'?env.GRADES:null;
+  if(!kv)return reply({error:'Η υπηρεσία δεν είναι διαθέσιμη αυτή τη στιγμή.'},503,origin);
+  let body={};try{body=await request.json()}catch{}
+  try{
+   let out;
+   if(path==='/push/subscribe')out=await subscribePush(body,kv);
+   else if(path==='/push/unsubscribe')out=await unsubscribePush(body,kv);
+   else{
+    let who;try{who=await authenticate(jwt,env)}catch{who=null}
+    if(!who)return reply({error:'Συνδέσου στον λογαριασμό σου για την κατάταξη.'},401,origin);
+    if(path==='/lb/submit')out=await submitScore(body,who,kv);
+    else if(path==='/lb/top')out=await topScores(body,who,kv);
+    else if(path==='/lb/leave')out=await leaveBoard(who,kv);
+    else return reply({error:'Not found'},404,origin);
+   }
+   return reply(out[0],out[1],origin);
+  }catch{return reply({error:'Δοκίμασε ξανά σε λίγο.'},503,origin)}
  }
  let user;
  try{user=await authenticate(jwt,env);}catch{return reply({error:'Η σύνδεση λογαριασμού δεν επαληθεύτηκε'},503,origin);}
