@@ -3,6 +3,7 @@
    Here: one of the 6 official scenarios is drawn, the student writes the actions, then checks the answer
    against the grading sheet (the reviewed steps of practical_exam.html). Answers stay on this device. */
 import {remaining,clock} from './core.mjs';
+import {shareButton} from './share.mjs?v=1';
 const $=s=>document.querySelector(s);
 const KEY='ekab.examsim.practical.v1',HIST='ekab.examsim.history.v1',MINUTES=120;
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}};
@@ -60,10 +61,11 @@ function result(){
  if(!s.saved){try{const h=JSON.parse(localStorage.getItem(HIST)||'[]');h.push({type:'practical',date:s.endedAt,passed:v.passed,covered:v.covered,total:v.total});localStorage.setItem(HIST,JSON.stringify(h.slice(-50)))}catch{}s.saved=true;save(s)}
  const missed=steps.filter((_,i)=>!s.checked.includes(i));
  root.innerHTML=`<div class="sim-card sim-score"><b class="sim-grade">${v.covered}<small>/${v.total}</small></b><span>${v.passed?'Επιτυχών':'Αποτυχών'} · κάλυψες ${v.covered} από τα ${v.total} βήματα</span></div>
- <div class="sim-actions"><button type="button" class="sim-2" id="simRegrade">Διόρθωση φύλλου</button><button type="button" class="sim-1" id="simNew">Νέα εξέταση</button></div>
+ <div class="sim-actions"><button type="button" class="sim-2" id="simRegrade">Διόρθωση φύλλου</button><button type="button" class="sim-2" id="simShare">Κοινοποίηση</button><button type="button" class="sim-1" id="simNew">Νέα εξέταση</button></div>
  ${missed.length?`<div class="sim-card sim-q"><p class="sim-qt">Τι έλειπε</p><ul class="sim-missed">${missed.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  <a class="sim-link" href="${esc(s.scenario.href)}">Δες το σενάριο με βίντεο</a></div>`:''}
  <div class="sim-card sim-q"><p class="sim-lbl">Η απάντησή σου</p><p class="sim-ans">${esc(s.answer||'Χωρίς απάντηση')}</p></div>`;
+ shareButton($('#simShare'),`Κάλυψα ${v.covered} από τα ${v.total} βήματα στην προσομοίωση πρακτικής ΕΟΠΠΕΠ στο ΕΚΑΒ Σπουδή.`);
  $('#simNew').onclick=()=>{state=null;try{localStorage.removeItem(KEY)}catch{}setup()};
  $('#simRegrade').onclick=()=>{s.graded=false;s.saved=false;try{const h=JSON.parse(localStorage.getItem(HIST)||'[]');h.pop();localStorage.setItem(HIST,JSON.stringify(h))}catch{}save(s);sheet()};
 }

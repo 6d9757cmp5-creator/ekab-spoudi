@@ -2,6 +2,7 @@
    answer, reveals the correct one with its chapter, and rates it. Ratings go to the shared SAEK history,
    so tests, cards and «Εσύ» use one schedule. Everything stays on this device (synced with the account). */
 import {KEY,RATINGS,queue,record,nextDays,when} from './core.mjs';
+import {shareButton} from '../exam-sim/share.mjs?v=1';
 const $=s=>document.querySelector(s);
 const M=window.EkabLearningModel;
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -63,7 +64,8 @@ function end(){
  const s=session;
  root.innerHTML=`<div class="sim-card sim-score"><b class="sim-grade">${s.known}<small>/${s.done}</small></b><span>κάρτες που ήξερες</span></div>
  <p class="sim-wait">Κάθε κάρτα θα ξαναφανεί λίγο πριν την ξεχάσεις. Η πρόοδος φαίνεται στο «Εσύ».</p>
- <div class="sim-actions"><a class="sim-link" href="progress-v6.html">Εσύ</a><button type="button" class="sim-1" id="fcAgain">Νέος γύρος</button></div>`;
+ <div class="sim-actions"><a class="sim-link" href="progress-v6.html">Εσύ</a><button type="button" class="sim-2" id="fcShare">Κοινοποίηση</button><button type="button" class="sim-1" id="fcAgain">Νέος γύρος</button></div>`;
+ shareButton($('#fcShare'),`Ήξερα ${s.known} από ${s.done} κάρτες επανάληψης στο ΕΚΑΒ Σπουδή.`);
  $('#fcAgain').onclick=()=>{session=null;setup()};
 }
 document.addEventListener('keydown',e=>{
