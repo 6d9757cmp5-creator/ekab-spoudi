@@ -33,6 +33,6 @@ The Mentor is an educational AI tutor with evidence-backed, source-linked clinic
 
 
 ## AI corpus (03/12/2026)
-`tools/atla-ai/build-worker-corpus.mjs` adds the passages of all seven books to
-`tools/atla-ai/build/corpus.json`, each with its licence and origin; the text is not altered. The corpus is grounding text only;
+`tools/anatomy-library/build-worker-corpus.mjs` adds the passages of all seven books to
+`tools/anatomy-library/build/corpus.json`, each with its licence and origin; the text is not altered. The corpus is grounding text only;
 no current AI service reads it yet, and the scientific review of the books is still pending.

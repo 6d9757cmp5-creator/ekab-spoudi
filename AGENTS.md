@@ -35,7 +35,7 @@
 μετονομάζονται, επειδή το όνομά τους είναι κλειδί μέσα στα δεδομένα:
 
 - Τα `.json` της ρίζας: το όνομα γίνεται κλειδί εγγραφής στο `recordKey(source.file, id)` του
-  `tools/atla-ai/build-worker-corpus.mjs`, που χτίζει το σώμα κειμένων για την AI.
+  `tools/anatomy-library/build-worker-corpus.mjs`, που χτίζει το σώμα κειμένων για την AI.
 - `farmaka-catalog.js` και `seminar-tracks.js`: καταχωρισμένα στο `SOURCES` του
   `atla/knowledge/read-only-index.mjs`.
 - `original.pdf` και `eoppep-source.pdf`: γράφονται ως `href` μέσα στα δεδομένα των εργαστηρίων
@@ -58,8 +58,8 @@ node tools/ci/root-guard.mjs
 node tools/ci/registry-check.mjs
 node tools/ci/site-checks.mjs
 node --test tools/ci/repository-hygiene.test.mjs && node tools/ci/repository-hygiene.mjs
-node --test tools/atla-ai/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs   services/study-plan/plan.test.mjs services/learning-model/model.test.mjs   tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs   tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs   tools/exam-sim/core.test.mjs tools/flashcards/core.test.mjs
-node tools/atla-ai/build-worker-corpus.mjs
+node --test tools/anatomy-library/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs   services/study-plan/plan.test.mjs services/learning-model/model.test.mjs   tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs   tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs   tools/exam-sim/core.test.mjs tools/flashcards/core.test.mjs
+node tools/anatomy-library/build-worker-corpus.mjs
 node tools/anatomy-3d/test-greek-names.mjs
 node ui-tools/anatomy-3d/test-greek-names.mjs
 ```
@@ -94,8 +94,8 @@ email και τηλέφωνα. Τρέχει στο GitHub από το `.github/w
 ## 5. Πηγές γνώσης του ATLA
 
 Μόνιμη πολιτική κάθε αυτοματοποιημένης αναζήτησης ή εμπλουτισμού ιατρικής γνώσης:
-[TRUSTED-SOURCES-POLICY.md](tools/atla-ai/knowledge-refresh/TRUSTED-SOURCES-POLICY.md), με τεχνικό
-φίλτρο `tools/atla-ai/knowledge-refresh/source-policy.mjs`. Αποκλείει μη καταχωρισμένους εκδότες
+[TRUSTED-SOURCES-POLICY.md](tools/anatomy-library/knowledge-refresh/TRUSTED-SOURCES-POLICY.md), με τεχνικό
+φίλτρο `tools/anatomy-library/knowledge-refresh/source-policy.mjs`. Αποκλείει μη καταχωρισμένους εκδότες
 και εγγραφές PubMed που είναι ανακληθείσες ή μη αξιολογημένες προδημοσιεύσεις.
 
 **Καταχωρισμένη πηγή δεν σημαίνει επιστημονικά επαληθευμένο έγγραφο.** Το PubMed, το DOI, το ISBN

@@ -21,5 +21,5 @@ The figures below are DIFFERENT UNITS and must not be summed as one model total.
 - NIH catalog: **15688** published metadata entries across three possible destination modules.
 - NIH binary release audit: **14/250** canonical groups, **41517** original files across **969** NIH entries. Status: **PARTIAL_OR_UNVERIFIED**.
 
-Source manifests: tools/atla-ai/resources/master-resource-index.json and each dataset manifest above.
+Source manifests: tools/anatomy-library/resources/master-resource-index.json and each dataset manifest above.
 New resources require per-file provenance, format/scale/coordinate checks and educational relevance before activation.

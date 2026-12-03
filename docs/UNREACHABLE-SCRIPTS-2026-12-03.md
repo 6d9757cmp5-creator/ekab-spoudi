@@ -41,7 +41,7 @@ mentor/core/identity.mjs          mentor/library/ingest.mjs
 Η κατεδάφιση ήταν **σε εξέλιξη** όταν γράφτηκε αυτό. Περίμενε να ολοκληρωθεί πριν κρίνεις τι
 απέμεινε, αλλιώς δύο αλλαγές χτυπούν στα ίδια αρχεία.
 
-### `tools/atla-ai/knowledge-refresh/` — 6 αρχεία · εκκρεμής δουλειά, όχι σκουπίδι
+### `tools/anatomy-library/knowledge-refresh/` — 6 αρχεία · εκκρεμής δουλειά, όχι σκουπίδι
 
 ```
 live-full-discovery.mjs   pipeline.mjs      scientific-qa.mjs
@@ -59,13 +59,13 @@ live-pubmed-probe.mjs     scan.mjs          source-policy.mjs
 ```
 tools/anatomy-3d/anatomy.js                  ui-tools/anatomy-3d/anatomy.js
 tools/anatomy-3d/saek-jumps.js               ui-tools/anatomy-3d/greek-candidates.js
-tools/atla-ai/3d-library.mjs                 ui-tools/anatomy-3d/hires-anatomy.js
-tools/atla-ai/books/build-book-assets.mjs    ui-tools/anatomy-3d/audit-greek-coverage.mjs
-tools/atla-ai/books/text.mjs                 services/study-navigation/hubs.mjs
-tools/atla-ai/eval/run.mjs                   workers/answer-grader/bind-kv.mjs
-tools/atla-ai/nih3d-biomedical-scope.mjs     workers/radio-rooms/src/index.js
-tools/atla-ai/nih3d-original-source-gateway.mjs
-tools/atla-ai/nih3d-scientific-ontology.mjs
+tools/anatomy-library/3d-library.mjs                 ui-tools/anatomy-3d/hires-anatomy.js
+tools/anatomy-library/books/build-book-assets.mjs    ui-tools/anatomy-3d/audit-greek-coverage.mjs
+tools/anatomy-library/books/text.mjs                 services/study-navigation/hubs.mjs
+tools/anatomy-library/eval/run.mjs                   workers/answer-grader/bind-kv.mjs
+tools/anatomy-library/nih3d-biomedical-scope.mjs     workers/radio-rooms/src/index.js
+tools/anatomy-library/nih3d-original-source-gateway.mjs
+tools/anatomy-library/nih3d-scientific-ontology.mjs
 ```
 
 Δύο προειδοποιήσεις για αυτή τη λίστα:

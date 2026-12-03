@@ -6,10 +6,10 @@ const iso=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))&&new Date(v).to
 const fail=reason=>{throw Error("research-source-unverified:"+reason)};
 const plain=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ").toLowerCase().trim();
 export const QUEUE_PATHS=Object.freeze({
- metadata:"tools/atla-ai/knowledge-refresh/queue/last-scan.json",
- health:"tools/atla-ai/knowledge-refresh/queue/source-health.json",
- pending:"tools/atla-ai/knowledge-refresh/queue/pending-pubmed.json",
- review:"tools/atla-ai/knowledge-refresh/queue/ai-research-review.json"
+ metadata:"tools/anatomy-library/knowledge-refresh/queue/last-scan.json",
+ health:"tools/anatomy-library/knowledge-refresh/queue/source-health.json",
+ pending:"tools/anatomy-library/knowledge-refresh/queue/pending-pubmed.json",
+ review:"tools/anatomy-library/knowledge-refresh/queue/ai-research-review.json"
 });
 export function validateResearch({metadata,health,pending,review}={}){
  const at=metadata?.checked_at;
