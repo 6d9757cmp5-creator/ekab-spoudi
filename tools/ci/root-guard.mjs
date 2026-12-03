@@ -17,6 +17,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ALLOWED = new Set([
   // GitHub only reads the licence from the repository root, so this one has to stay here.
   'LICENSE',
+  // GitHub only shows a security policy from the root, and robots.txt and ai.txt are fetched
+  // from the site root by crawlers. None of these can live in a folder.
+  'SECURITY.md',
+  'ai.txt',
   '.gitignore',
   '.sonarcloud.properties',
   'AGENTS.md',

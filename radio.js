@@ -376,6 +376,11 @@
     sdkPromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = "https://cdn.jsdelivr.net/npm/livekit-client@2.24.1/dist/livekit-client.umd.min.js";
+      // Pinned bytes, verified by the browser before the script runs: without this a CDN that
+      // served something else would execute arbitrary code inside the app. crossOrigin is
+      // required, because integrity is ignored on a cross-origin request without it.
+      script.integrity = "sha384-bEBX66JcfDtveS4XnY3CM0ELufJ30A+CMwvispkDJIVEfQ0PNbMKMFX6aRlS93we";
+      script.crossOrigin = "anonymous";
       script.async = true;
       let done = false;
       const timeout = setTimeout(() => finish(false), 16000);

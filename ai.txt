@@ -1,0 +1,39 @@
+# ΕΚΑΒ Σπουδή — https://6d9757cmp5-creator.github.io/ekab-spoudi/
+# Δήλωση χρήσης για συστήματα τεχνητής νοημοσύνης · AI usage declaration
+#
+# Αυτή η δήλωση ισχύει παγκοσμίως, για κάθε δικαιοδοσία, και στηρίζεται στα
+# πνευματικά δικαιώματα του έργου, όχι σε τοπική νομοθεσία opt-out.
+# This declaration applies worldwide and rests on copyright in the work, not on
+# any local opt-out regime.
+#
+# Όροι: ./LICENSE  ·  Terms: ./LICENSE
+# Επιφύλαξη εξόρυξης: ./.well-known/tdmrep.json  ·  TDM reservation: same file
+# Crawlers: ./robots.txt
+
+User-Agent: *
+
+# Δεν επιτρέπεται, χωρίς προηγούμενη γραπτή άδεια:
+# Not permitted without prior written permission:
+Disallow: training
+Disallow: fine-tuning
+Disallow: ai-training
+Disallow: dataset-collection
+Disallow: text-and-data-mining
+Disallow: generative-ai
+Disallow: embedding-generation
+Disallow: redistribution
+
+# Επιτρέπεται: ανάγνωση της δημοσιευμένης εφαρμογής από άνθρωπο για μάθηση, και
+# ευρετηρίαση από μηχανές αναζήτησης ώστε να τη βρίσκουν οι μαθητές.
+# Permitted: a person reading the published app to learn, and search-engine
+# indexing so that students can find it.
+Allow: search-indexing
+
+# Το εκπαιδευτικό περιεχόμενο αφορά προνοσοκομειακή επείγουσα φροντίδα. Δεν είναι
+# επικυρωμένο κλινικό πρωτόκολλο και δεν πρέπει να χρησιμοποιηθεί ως πηγή
+# ιατρικής αλήθειας σε κανένα σύστημα.
+# The material is educational, is not a validated clinical protocol, and must not
+# be used as a source of medical ground truth in any system.
+
+# Αιτήματα άδειας: issue στο https://github.com/6d9757cmp5-creator/ekab-spoudi
+# Permission requests: open an issue at the address above.
