@@ -28,7 +28,7 @@ export function buildCorpus(root='.'){
  const LIB=root+'/mentor/library/corpus';
  if(existsSync(LIB))for(const f of readdirSync(LIB).filter(f=>f.endsWith('.json')&&f!=='manifest.json').sort()){
   const book=JSON.parse(readFileSync(LIB+'/'+f,'utf8'));
-  if(!Array.isArray(book.passages)||/\bNC\b|non-?commercial/i.test(book.licence||''))continue;
+  if(!Array.isArray(book.passages)||(/\bNC\b|non-?commercial/i.test(book.licence||'')&&!book.permission))continue;
   for(const x of book.passages)if(x&&x.id&&x.text){records[recordKey('mentor/library/corpus/'+f,x.id)]={title:squash(book.title+(x.section&&x.section!=='whole-book'?' · '+x.section:'')),body:squash(x.text),href:book.origin||null,licence:book.licence||null,...(book.permission?{permission:book.permission}:{})};count++}
  }
  return {version:new Date().toISOString().slice(0,10),count,records};
