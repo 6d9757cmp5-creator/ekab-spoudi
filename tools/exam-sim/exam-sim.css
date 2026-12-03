@@ -53,6 +53,19 @@
  :root:not([data-theme="light"]) .sim-nums button[aria-current="true"]{border-color:#0a84ff;color:#0a84ff}
  :root:not([data-theme="light"]) .sim-ref summary{color:#0a84ff}
 }
+/* Practical exam: grading sheet */
+.sim-sheet,.sim-missed{list-style:none;margin:0;padding:0}
+.sim-sheet li{border-top:1px solid rgba(0,0,0,.06)}.sim-sheet li:first-child{border-top:0}
+.sim-sheet label{font-weight:400!important;display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 0;font-size:15px;line-height:1.45;color:#1d1d1f;cursor:pointer}
+.sim-sheet input{flex:none;width:22px;height:22px;margin:0;accent-color:#0071e3}
+.sim-missed li{max-width:none!important;padding:6px 0 6px 16px;position:relative;line-height:1.45;color:#1d1d1f}
+.sim-missed li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:#6e6e73}
+.sim-link{display:inline-flex;align-items:center;min-height:44px;color:#0071e3;text-decoration:none}
+.sim-sheet-h{margin:8px 0}
+:root[data-theme="dark"] :is(.sim-sheet label,.sim-missed li){color:#f5f5f7}
+:root[data-theme="dark"] .sim-sheet li{border-color:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .sim-link{color:#0a84ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.sim-sheet label,.sim-missed li){color:#f5f5f7}:root:not([data-theme="light"]) .sim-sheet li{border-color:rgba(255,255,255,.06)}:root:not([data-theme="light"]) .sim-link{color:#0a84ff}}
 /* Legacy page styles paint buttons and sections; these win over them. */
 html.b-legacy .sim-seg button{background:none!important;border:0!important;box-shadow:none!important}
 html.b-legacy .sim-seg button[aria-checked="true"]{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
