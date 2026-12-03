@@ -1,3 +1,8 @@
+# Jekyll leaves out anything starting with a dot, so the machine-readable reservation
+# against text and data mining would never reach the published site without this.
+include:
+  - .well-known
+
 # GitHub Pages builds this repository with Jekyll. Data used only by build scripts and tests is
 # left out of the published site to keep it within the Pages size limit; it stays in the
 # repository. Jekyll's own default exclusions are repeated because a list here replaces them.
