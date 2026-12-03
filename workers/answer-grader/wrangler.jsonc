@@ -24,7 +24,10 @@
     "OPENROUTER_FREE_MODEL": "google/gemma-4-31b-it:free",
     // Automatic answers in the Viber community. "off" until a real message event is seen, because
     // a post cannot be deleted through the Viber API. Set it to "on" in the dashboard to switch on.
-    "VIBER_QA": "on"
+    "VIBER_QA": "on",
+    // The weekly standings in the Viber group, Sunday 18:00 Greek time. "off" stops it without a
+    // deployment. Only nicknames and points are posted; the board is pseudonymous.
+    "VIBER_BOARD": "on"
   }
 }
 

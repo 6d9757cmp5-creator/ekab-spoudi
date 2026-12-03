@@ -24,6 +24,13 @@ export async function submitScore(input,user,kv){
 /** POST /lb/leave — removes the student from the leaderboard. */
 export async function leaveBoard(user,kv){await kv.delete('lb:'+user.id);await kv.delete('lbtop');return [{ok:true},200]}
 
+/** The first few of the board, nicknames and points only: no ids, no groups, nothing else.
+    The board is pseudonymous on purpose, so only what a student chose as a nickname ever leaves. */
+export async function topFew(kv,howMany=5){
+ const list=await allEntries(kv);
+ return list.slice(0,howMany).map((x,i)=>({rank:i+1,n:x.n,p:x.p}));
+}
+
 async function allEntries(kv){
  const cached=await kv.get('lbtop','json').catch(()=>null);
  if(cached&&Date.now()-cached.at<TOP_TTL_MS)return cached.list;

@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { countIn, contentText } from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const faq = JSON.parse(readFileSync(join(ROOT, 'tools', 'viber', 'faq.json'), 'utf8'));
+const faq = JSON.parse(readFileSync(join(ROOT, 'services', 'faq', 'faq.json'), 'utf8'));
 const watch = JSON.parse(readFileSync(join(ROOT, 'tools', 'viber', 'content-watch.json'), 'utf8'));
 
 /** The same folding the Worker uses, so a test passing here means the Worker matches. */
