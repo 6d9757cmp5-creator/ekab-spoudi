@@ -9,7 +9,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: site-checks-${{ github.ref }}
+  # One group per commit on main, so no run can ever cancel another: a group per branch
+  # meant two pushes 33 seconds apart cancelled each other and the badge read failing.
+  # On a pull request the group stays per branch, where cancelling is what you want.
+  group: site-checks-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   # On a pull request the newest push is the only one worth checking, so cancel the rest.
   # On main every commit ships, so runs queue instead of cancelling each other: with pushes
   # arriving faster than the suite takes, cancelling meant no commit was ever verified.

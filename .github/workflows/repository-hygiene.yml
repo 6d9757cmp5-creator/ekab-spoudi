@@ -22,8 +22,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: repository-hygiene-${{ github.ref }}
-  cancel-in-progress: true
+  # Same reason as site-checks: one group per commit on main, so a second push cannot
+  # cancel the first and leave the badge reading failing.
+  group: repository-hygiene-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   scan:
