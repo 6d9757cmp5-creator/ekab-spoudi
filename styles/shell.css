@@ -73,11 +73,15 @@ button,input{font:inherit;color:inherit}
 .b-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .b-row a{font-size:15px;white-space:nowrap}
 
-/* Continue */
-.b-continue{display:flex;align-items:center;gap:24px;padding:24px;border-radius:var(--radius);background:var(--raise);box-shadow:var(--shadow);border:1px solid var(--line)}
-.b-continue p{margin:0;font-size:14px;color:var(--muted)}
-.b-continue h2{margin:4px 0 0;font-size:22px;line-height:1.3}
-.b-continue .b-btn{margin-left:auto}
+/* Continue — a compact row below the widgets */
+.b-continue-sec{margin-top:4px}
+.b-continue{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:44px;border-radius:var(--radius-in);background:var(--raise);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.b-continue:active{transform:scale(.99)}
+.b-continue-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.b-continue-txt span{font-size:12px;color:var(--muted)}
+.b-continue-txt b{font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-continue-go{font-size:14px;font-weight:500;color:var(--accent);white-space:nowrap}
+.b-continue-chev{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .b-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--radius-in);border:0;background:var(--accent);color:var(--accent-ink);font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s ease-out,transform .15s ease-out}
 .b-btn:hover{background:var(--accent-hover)}
 .b-btn:active{transform:scale(.98)}
@@ -190,8 +194,7 @@ button,input{font:inherit;color:inherit}
  .b-open body{overflow:hidden}
  .b-main{margin-left:0;padding:calc(var(--top) + 24px) 16px 48px}
  .b-main h1{font-size:24px}
- .b-continue{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
- .b-continue .b-btn{margin-left:0}
+ .b-continue{gap:12px;padding:11px 14px}
  .b-quick{grid-template-columns:1fr 1fr;gap:12px}
  .b-quick a{padding:16px}
  .b-list{grid-template-columns:1fr}
