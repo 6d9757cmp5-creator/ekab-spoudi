@@ -7,8 +7,8 @@ export const POINT_STATUS = ['present', 'missing', 'wrong'];
 
 // Key points of a reference: explicit criteria when the rubric has them, otherwise its sentences and
 // "·"/";" clauses (2–6 points, very short fragments merged into the previous one).
-export function keyPoints(reference, criteria) {
-  if (Array.isArray(criteria) && criteria.length) return criteria.map(String).map(s => s.trim()).filter(Boolean).slice(0, 6);
+export function keyPoints(reference, criteria, max = 6) {
+  if (Array.isArray(criteria) && criteria.length) return criteria.map(String).map(s => s.trim()).filter(Boolean).slice(0, max);
   const parts = String(reference || '')
     .replace(/\s+/g, ' ')
     .split(/(?<=[.;·!?])\s+|\n+/)
