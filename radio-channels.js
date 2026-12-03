@@ -32,6 +32,11 @@
   const pick = (name) => names.includes(name);
   const validRoom = (value) => typeof value === "string" && /^[\w.:-]{3,100}$/.test(value);
   const initial = new URL(location.href);
+  // The radio follows the student across pages: the live public channel is kept for this tab and
+  // re-joined on the next page (a page load ends the voice connection). «Αποσύνδεση» or closing forgets it.
+  const LIVE = "ekab.radio.live";
+  const remember = (channel) => { try { channel && channel !== "private" ? sessionStorage.setItem(LIVE, channel) : sessionStorage.removeItem(LIVE); } catch {} };
+  const remembered = () => { try { return sessionStorage.getItem(LIVE); } catch { return null; } };
   const deepChannel = pick(initial.searchParams.get("channel")) ? initial.searchParams.get("channel") : null;
   const deepRoom = deepChannel !== "private" && validRoom(initial.searchParams.get("room"))
     ? initial.searchParams.get("room") : null;
@@ -44,6 +49,8 @@
   $("channelSelfName").textContent = "Εσύ: " + pseudonym;
   let selected = null;
   let joined = null;
+  let navigatingAway = false;
+  addEventListener("pagehide", () => { navigatingAway = true; });
   let joining = null;
   let roomCode = "";
   let frameReady = false;
@@ -164,6 +171,7 @@
     launch.focus({ preventScroll: true });
   };
   const close = () => {
+    remember(null);
     audioPaused = false;
     stopVoice();
     updatePauseButton();
@@ -290,6 +298,7 @@
     voiceSerial++;
     const previous = joined;
     const oldCode = roomCode;
+    if (!navigatingAway) remember(null);
     joined = null;
     joining = null;
     roomCode = "";
@@ -539,6 +548,7 @@
         }
         if (!validRoom(data.roomCode)) { status("Μη έγκυρη απάντηση δωματίου."); break; }
         joined = channel;
+        remember(channel);
         joining = null;
         roomCode = data.roomCode;
         actualPeers = null;
@@ -622,5 +632,9 @@
     show();
     select(deepChannel);
     if (deepChannel !== "private") connect(deepChannel, deepRoom);
+  } else if (pick(remembered()) && remembered() !== "private") {
+    const channel = remembered();
+    select(channel);
+    connect(channel);
   }
 })();
