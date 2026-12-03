@@ -131,7 +131,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 /* Shared back button, mobile edge swipe and replacement user guide. */
 if(!document.querySelector('script[data-ekab-navigation]')){
  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./styles/navigation.css?v=4',document.currentScript?.src||document.baseURI).href;document.head.append(css);
- const script=document.createElement('script');script.src=new URL('./navigation.js?v=14',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
+ const script=document.createElement('script');script.src=new URL('./navigation.js?v=15',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
 }
 
 /* Classroom image presentation mode. */
