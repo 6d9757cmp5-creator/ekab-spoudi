@@ -1,7 +1,7 @@
 /* Anonymous page statistics (Google Analytics 4), only after the student says yes.
    Until MEASUREMENT_ID is set nothing loads and no question is shown. No advertising signals,
    no user id; the answer is kept on this device (ekab.analytics.consent). */
-const MEASUREMENT_ID=''; // e.g. 'G-XXXXXXXXXX' — set once the GA4 property exists
+const MEASUREMENT_ID='G-N1E2MP3916'; // GA4 web stream «ΕΚΑΒ Σπουδή» (stream 16472910937)
 const KEY='ekab.analytics.consent';
 const read=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 const write=v=>{try{localStorage.setItem(KEY,v)}catch{}};

@@ -74,7 +74,7 @@ html.b-legacy main>section.man-page{background:none!important;border:0!important
 (()=>{const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.matches('details.man-card'))d.open=true})();
 </script>
 <script type="module">
-import {enabled,chooseAgain} from './services/analytics/analytics.mjs?v=2';
+import {enabled,chooseAgain} from './services/analytics/analytics.mjs?v=3';
 const b=document.querySelector('[data-analytics-choice]');if(enabled()){b.hidden=false;b.onclick=chooseAgain}
 </script>
 <script src="updates.js" defer></script>
