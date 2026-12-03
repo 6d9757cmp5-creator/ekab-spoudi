@@ -23,7 +23,7 @@
 <a href="ui-tools/anatomy-3d/index.html"><span class="b-li-ic" style="--ic:var(--hl-3d-ink)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M8 9.5h8M12 14l-3 6.5M12 14l3 6.5M9 9.5 7 14M15 9.5l2 4.5"/></svg></span><span class="b-li-t"><b>3D Ανατομία</b><span>Σκελετός και όργανα σε 3D</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 <a href="study-plan.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="b-li-t"><b>Ημερολόγιο εξετάσεων</b><span>Οργάνωσε τη μελέτη ως την ημερομηνία εξέτασης</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 <a href="contacts.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="b-li-t"><b>Επαφές και απινιδωτές</b><span>Τηλέφωνα έκτακτης ανάγκης και χάρτης AED</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-<a href="#radio" data-radio role="button"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="3"/><path d="m7 9 10-5"/><circle cx="16" cy="15" r="2.5"/><path d="M6.5 13.5h4M6.5 16.5h4"/></svg></span><span class="b-li-t"><b>Ραδιόφωνο</b><span>Μουσική για τη μελέτη</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<a href="#radio" data-radio role="button"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V2"/><rect x="6" y="7" width="12" height="15" rx="2.5"/><path d="M9.5 11h5M9.5 14h5M9.5 17h5"/></svg></span><span class="b-li-t"><b>Ασύρματος</b><span>Κανάλια φωνής για σπουδαστές</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 <a href="profession-law.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="b-li-t"><b>Επάγγελμα και νομοθεσία</b><span>Νομοθεσία και επαγγελματικές πηγές</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
    </div></section>
    <section class="b-lgroup" aria-labelledby="tools-app"><h2 class="b-lgroup-h" id="tools-app">Εφαρμογή</h2><div class="b-glist">
@@ -35,10 +35,10 @@
 <script type="module">
 import {shell} from './shell.js?v=71';
 shell();
-// Ραδιόφωνο opens the same player as the radio button in the top bar.
+// Ασύρματος opens the same player as the radio button in the top bar.
 document.querySelector('[data-radio]').addEventListener('click',e=>{e.preventDefault();const r=document.getElementById('radioLaunch');if(r)r.click()});
 </script>
 <script src="./radio-config.js?v=20261122-1" defer></script>
-<script src="./radio-widget-loader.js?v=20261203-1" defer></script>
+<script src="./radio-widget-loader.js?v=20261203-2" defer></script>
 </body>
 </html>
