@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="./styles/radio.css?v=20261122-1">
 <link rel="stylesheet" href="./styles/radio-channels.css?v=20261122-1">
-<link rel="stylesheet" href="styles/shell.css?v=67">
+<link rel="stylesheet" href="styles/shell.css?v=68">
 <link rel="stylesheet" href="styles/shell-radio.css?v=1">
 </head>
 <body class="b-home">
@@ -34,17 +34,17 @@
    </div>
   </section>
   <div class="b-toast" role="status" aria-live="polite" hidden></div>
-  <section class="b-section" aria-labelledby="cont-h">
-   <div class="b-continue">
-    <div><p id="cont-kind">Συνέχισε από εκεί που έμεινες</p><h2 id="cont-h">Ανατομία · Κεφάλαιο 1</h2></div>
-    <a class="b-btn" id="cont-go" href="saek-course-01.html#lesson-1">Συνέχεια</a>
-   </div>
-   <a class="b-nextbest" id="next-best" href="#" hidden><span>Πιο χρήσιμο τώρα: <b id="nb-name"></b></span><span class="b-nextbest-gain"><b id="nb-gain"></b> πιθανότητα επιτυχίας ΣΑΕΚ</span></a>
-  </section>
-
   <section class="b-section" aria-labelledby="w-h">
    <div class="b-row"><h2 id="w-h">Τα widget μου</h2><button class="b-btn ghost b-edit" type="button" data-widgets-edit>Επεξεργασία</button></div>
    <div class="b-tiles"></div>
+  </section>
+  <section class="b-section b-continue-sec" aria-labelledby="cont-h">
+   <a class="b-continue" id="cont-go" href="saek-course-01.html#lesson-1">
+    <span class="b-continue-txt"><span id="cont-kind">Συνέχισε από εκεί που έμεινες</span><b id="cont-h">Ανατομία · Κεφάλαιο 1</b></span>
+    <span class="b-continue-go" id="cont-go-label">Συνέχεια</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="b-continue-chev"><path d="m9 6 6 6-6 6"/></svg>
+   </a>
+   <a class="b-nextbest" id="next-best" href="#" hidden><span>Πιο χρήσιμο τώρα: <b id="nb-name"></b></span><span class="b-nextbest-gain"><b id="nb-gain"></b> πιθανότητα επιτυχίας ΣΑΕΚ</span></a>
   </section>
   <dialog class="b-sheet" id="widgets-sheet" aria-labelledby="ws-h">
    <div class="ws-head"><h2 id="ws-h">Widget αρχικής</h2><button class="b-btn" type="button" data-close>Τέλος</button></div>
@@ -82,7 +82,7 @@ const paint=()=>{
   const f=chooseFocus({...d,resume}),box=document.querySelector('.b-continue');
   document.getElementById('cont-kind').textContent=f.kind;
   document.getElementById('cont-h').textContent=f.title;
-  const go=document.getElementById('cont-go');go.href=f.href;go.textContent=f.button;go.onclick=()=>(window.__ekabLearnQ||=[]).push({e:'home_focus',p:{reason:f.reason}});
+  const go=document.getElementById('cont-go');go.href=f.href;document.getElementById('cont-go-label').textContent=f.button;go.onclick=()=>(window.__ekabLearnQ||=[]).push({e:'home_focus',p:{reason:f.reason}});
   box.style.visibility='';
  });
 };
