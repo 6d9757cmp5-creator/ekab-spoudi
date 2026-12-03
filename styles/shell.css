@@ -1047,7 +1047,16 @@ html .b-info::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .b-course-bars a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:6px 0;color:var(--ink);text-decoration:none}
 .b-course-bars span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-course-bars b{font-size:14px;font-variant-numeric:tabular-nums}
-.b-course-bars i{grid-column:1/-1;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--accent) var(--pct),rgba(118,118,128,.18) var(--pct))}
+.b-course-bars i{grid-column:1/-1;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--lvl,var(--accent)) var(--pct),rgba(118,118,128,.18) var(--pct))}
+/* Weak points: the bar colour says how ready the course is (below 50%, 50–70%, 70% and up). */
+.b-course-bars .lvl-low{--lvl:#ff3b30}.b-course-bars .lvl-mid{--lvl:#ff9f0a}.b-course-bars .lvl-high{--lvl:#34c759}
+:root[data-theme="dark"] .b-course-bars .lvl-low{--lvl:#ff453a}:root[data-theme="dark"] .b-course-bars .lvl-mid{--lvl:#ff9f0a}:root[data-theme="dark"] .b-course-bars .lvl-high{--lvl:#30d158}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-course-bars .lvl-low{--lvl:#ff453a}:root:not([data-theme="light"]) .b-course-bars .lvl-high{--lvl:#30d158}}
+.b-stat .b-weak-go{justify-self:start;align-self:start;width:max-content!important;max-width:100%;height:auto!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 20px;border-radius:999px;background:#0071e3;color:#fff!important;font-size:15px;text-decoration:none;transition:transform .1s}
+.b-weak-go:active{transform:scale(.97)}
+:root[data-theme="dark"] .b-weak-go{background:#0a84ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-weak-go{background:#0a84ff}}
+@media (prefers-reduced-motion:reduce){.b-weak-go{transition:none}}
 .b-course-bars small{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .b-more{margin-top:6px}.b-more>summary{cursor:pointer;color:var(--link);font-size:14px;font-weight:500;list-style:none}
 @media (max-width:720px){.b-odds-grid{grid-template-columns:1fr}.b-ring{width:96px;height:96px}.b-odds-num strong{font-size:34px!important}}

@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="styles/shell.css?v=60">
+<link rel="stylesheet" href="styles/shell.css?v=62">
 </head>
 <body>
 <main class="b-main" id="main">
@@ -77,7 +77,7 @@
    <article class="b-stat" id="youTrend"><span class="b-stat-l">Τάση 14 ημερών</span><strong id="youTrendPct">—</strong><span class="b-stat-s" id="youTrendSub">σωστές απαντήσεις</span><svg class="b-spark" id="youSpark" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
    <article class="b-stat" id="youProjection"><span class="b-stat-l">Ημέρα εξέτασης</span><strong id="youProjPct">—</strong><span class="b-stat-s" id="youProjSub">Βάλε ημερομηνία στο Ημερολόγιο</span><span class="b-stat-bar"><i id="youProjBar" style="--pct:0%"></i></span><span class="b-stat-s b-need" id="youProjNeed"></span></article>
    <article class="b-stat" id="youAccuracy"><span class="b-stat-l">Ακρίβεια του μοντέλου</span><strong id="youAccPct">—</strong><span class="b-stat-s" id="youAccSub"></span><span class="b-calib" id="youAccBins" aria-hidden="true"></span><span class="b-stat-s" id="youAccLegend"></span></article>
-   <article class="b-stat b-courses" id="youCourses"><span class="b-stat-l">Μαθήματα ΣΑΕΚ · από το πιο αδύναμο</span><ol class="b-course-bars" id="youCourseBars"></ol><details class="b-more"><summary>Όλα τα μαθήματα</summary><ol class="b-course-bars" id="youCourseAll"></ol></details></article>
+   <article class="b-stat b-courses" id="youCourses"><span class="b-stat-l">Μαθήματα ΣΑΕΚ · από το πιο αδύναμο</span><ol class="b-course-bars" id="youCourseBars"></ol><a class="b-weak-go" id="youWeakGo" href="saek-exams.html" hidden>Επανάληψη αδύναμων</a><details class="b-more"><summary>Όλα τα μαθήματα</summary><ol class="b-course-bars" id="youCourseAll"></ol></details></article>
    <article class="b-stat b-month-card"><span class="b-stat-l">Τελευταίες 4 εβδομάδες</span><span class="b-month" id="youMonth" aria-hidden="true"></span><span class="b-stat-s" id="youMonthSub"></span></article>
    <a class="b-stat" id="youLast" href="saek-exams.html" hidden><span class="b-stat-l">Τελευταίο τεστ ΣΑΕΚ</span><span class="b-stat-s" id="youLastSub"></span><span class="b-score" id="youLastBar"></span><span class="b-stat-s" id="youLastLegend"></span></a>
    <article class="b-stat" id="youRepeat" hidden><span class="b-stat-l">Για επανάληψη</span><a class="b-rep" id="youRepeatSaekRow" href="saek-exams.html"><strong id="youRepeatSaek">0</strong><span>ερωτήσεις ΣΑΕΚ με λάθη</span></a><a class="b-rep" id="youRepeatEopRow" href="theory.html?mode=exam&amp;section=practice"><strong id="youRepeatEop">0</strong><span>ερωτήσεις ΕΟΠΠΕΠ θέλουν επανάληψη</span></a></article>
@@ -95,6 +95,6 @@ import {shell} from './shell.js?v=66';
 shell();
 document.querySelector('[data-account-open]').addEventListener('click',e=>e.preventDefault());
 </script>
-<script type="module" src="progress-v6.mjs?v=20261201-6"></script>
+<script type="module" src="progress-v6.mjs?v=20261203-1"></script>
 </body>
 </html>
