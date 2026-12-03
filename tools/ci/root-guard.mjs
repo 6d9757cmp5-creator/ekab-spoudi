@@ -21,6 +21,7 @@ export const ALLOWED = new Set([
   'CLAUDE.md',
   'ECLASS_INVENTORY.json',
   'README.md',
+  'robots.txt',
   '_config.yml',
   'account-ui.js',
   'activity-time.js',
