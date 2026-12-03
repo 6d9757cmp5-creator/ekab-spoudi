@@ -22,7 +22,7 @@ const endpoint = path => { const base = window.EkabAIConfig?.workerUrl; if (!bas
 
 async function jwt() {
  try {
-  const { client } = await import('../../appwrite-client.js');
+  const { client } = await import('../../app/appwrite-client.js');
   const { Account } = await import('../../vendor/appwrite-29.1.0/account.js');
   return (await new Account(client).createJWT()).jwt;
  } catch (_) { const e = new Error('Συνδέσου στον λογαριασμό σου.'); e.signin = true; throw e; }
