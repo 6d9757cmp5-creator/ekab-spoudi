@@ -33,7 +33,7 @@ function init(){
  if(!backOnly&&!home&&!/manual\.html$/.test(location.pathname)&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='manual.html';(document.querySelector('footer')||root()).append(' ',a)}
  if(!backOnly&&!home&&!/legal\.html$/.test(location.pathname)&&!document.querySelector('.ekab-legal-link')){const a=make('a','ekab-manual-link ekab-legal-link','Όροι και απόρρητο');a.href='legal.html';(document.querySelector('footer')||root()).append(' ',a)}
  // Anonymous statistics: asks once, loads only after a yes (services/analytics).
- if(!backOnly)import(new URL('services/analytics/analytics.mjs?v=2',site).href).then(m=>m.startAnalytics()).catch(()=>{});
+ if(!backOnly)import(new URL('services/analytics/analytics.mjs?v=3',site).href).then(m=>m.startAnalytics()).catch(()=>{});
  // Radio on every page (user decision 03/12/2026): the same launcher as on the home page.
  if(!backOnly&&!document.getElementById('radioLaunch')&&!document.querySelector('script[src*="radio-widget-loader"]')){const add=(f,next)=>{const s=document.createElement('script');s.src=new URL(f,site).href;s.defer=true;if(next)s.onload=next;document.body.append(s)};add('radio-config.js?v=20261122-1',()=>add('radio-widget-loader.js?v=20261203-1'))}
  // «Αναφορά λάθους» on every inner page: one place to report a mistake in a lesson or question.
