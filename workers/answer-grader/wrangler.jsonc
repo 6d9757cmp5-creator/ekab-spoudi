@@ -9,11 +9,15 @@
   "observability": { "enabled": true },
   // Keep variables already set in the Cloudflare dashboard when deploying from GitHub.
   "keep_vars": true,
+  // Hourly: sends the daily study reminder to students whose chosen hour (Greek time) has come.
+  "triggers": { "crons": ["0 * * * *"] },
   "vars": {
     "APPWRITE_PROJECT_ID": "6ade83ec00260198ae34",
     "APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io/v1",
     // Reports and weekly feedback go to a private repository (user decision 03/12/2026).
     "GITHUB_REPO": "6d9757cmp5-creator/ekab-spoudi-reports",
+    // Web Push (daily study reminder): public key; the private key is the VAPID_PRIVATE_KEY secret.
+    "VAPID_PUBLIC_KEY": "BASMou5X9McNQxEjSHU3T662-HfLA5b7i1EdA8DcdZGT6PR6ryYfU6uyHLEWYulVOR4IHqRqz1UKhUJxmz2IM_A",
     // The owner confirmed these keys are on free plans (15/11/2026).
     "GROQ_FREE_PLAN_CONFIRMED": "true",
     "GEMINI_FREE_PLAN_CONFIRMED": "true",

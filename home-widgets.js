@@ -6,6 +6,7 @@ import { weakestStudyArea } from './services/progress/study-pulse.mjs';
 import { STORAGE_KEY, EXAM_TYPES, SAEK_COURSES, parseExams, daysUntil, examItems, buildPlan } from './services/study-plan/plan.mjs';
 import { store, esc } from './shell.js?v=71';
 import { TOOLS } from './home-tools.js?v=2';
+import { points } from './services/community/community.mjs?v=1';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,14 +71,10 @@ const W = {
     html: () => head('ring', 'Πόντοι') + '<p><span class="w-num">0</span></p><p class="w-sub w-goal"></p>',
     paint(el) {
       // Every point comes from a stored answer, a chapter marked as read or a day of study on this device.
-      const saek = Object.values(json('ekab.saek.exams.v1', {})?.history || {});
-      const eop = Object.values(json('ekab-eoppep-official-v15', {}) || {}).flatMap(r => Array.isArray(r?.reviewHistory) ? r.reviewHistory : []);
-      const correct = saek.reduce((a, h) => a + (+h.correct || 0), 0) + eop.filter(e => e?.result === 'correct').length;
-      const partial = saek.reduce((a, h) => a + (+h.partial || 0), 0) + eop.filter(e => e?.result === 'partial' || e?.result === 'assisted').length;
-      let chapters = 0; for (const c of SAEK_COURSES) for (let i = 1; i <= c.chapters; i++) if (isRead(c.id, i)) chapters++;
+      const { correct, chapters, total } = points(k => store.get(k));
       const days = studyDays();
       let run = 0; const d = new Date(); if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1); while (days.has(dayKey(d))) { run++; d.setDate(d.getDate() - 1); }
-      countTo($('.w-num', el), correct * 10 + partial * 5 + chapters * 20 + days.size * 5);
+      countTo($('.w-num', el), total);
       // Goals in order; the first not yet reached is shown with how far along it is.
       const goals = [['Πρώτη σωστή απάντηση', correct, 1], ['Πρώτο κεφάλαιο', chapters, 1], ['3 μέρες στη σειρά', run, 3], ['50 σωστές απαντήσεις', correct, 50],
         ['10 κεφάλαια', chapters, 10], ['7 μέρες στη σειρά', run, 7], ['200 σωστές απαντήσεις', correct, 200], ['30 μέρες μελέτης', days.size, 30],

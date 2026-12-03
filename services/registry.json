@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-18",
+  "updated": "2026-12-03",
   "description": "Source-backed ownership registry. owner-mapped means existing implementation remains at a historical path; it is NOT a completed move or verification of clinical correctness.",
   "entries": [
     {
@@ -263,6 +263,18 @@
         "services/grading/additional-practice.js"
       ],
       "description": "Shared existing supplementary MCQ counters, same storage key; reused by standalone and mixed practice. No AI or official-progress writes."
+    },
+    {
+      "id": "community",
+      "kind": "service",
+      "status": "canonical",
+      "owner": "services/community",
+      "implementation": [
+        "services/community/community.mjs",
+        "leaderboard.html",
+        "tools/leaderboard/app.mjs",
+        "workers/answer-grader/src/community.js"
+      ]
     }
   ]
 }

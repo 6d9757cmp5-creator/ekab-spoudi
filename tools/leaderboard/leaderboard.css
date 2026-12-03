@@ -1,0 +1,55 @@
+/* Κατάταξη και ομάδες — builds on tools/algorithms/algorithms.css (segmented control, cards). */
+.lb-me{margin:12px 0}
+html main .alg-seg[hidden],html main .lb-list:empty{display:none!important}
+html main :is(.lb-list,.lb-glist)>li{max-width:none!important}
+.lb-me b{font-size:20px}
+.lb-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.lb-in{flex:1 1 180px;min-height:44px;padding:0 12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;color:#1d1d1f;font:inherit;font-size:16px}
+.lb-btn{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#0071e3;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+.lb-btn2{background:rgba(118,118,128,.12);color:#0071e3}
+.lb-btn:active,.lb-link:active{transform:scale(.97)}
+.lb-btn:disabled{opacity:.5}
+.lb-link{min-height:44px;padding:0;border:0;background:none;color:#0071e3;font:inherit;font-size:15px;cursor:pointer}
+.lb-err{margin:6px 0 0;color:#6e6e73;font-size:14px}
+.lb-err:empty{display:none}
+.lb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lb-list{list-style:none;margin:0;padding:0;border:1px solid rgba(0,0,0,.06);border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.lb-list li{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;min-height:44px;padding:0 16px;font-size:16px;color:#1d1d1f}
+.lb-list li+li{border-top:1px solid rgba(0,0,0,.06)}
+.lb-list .lb-mine{color:#0071e3;font-weight:600}
+.lb-n{color:#6e6e73;font-variant-numeric:tabular-nums}
+.lb-p{font-variant-numeric:tabular-nums}
+.lb-list .lb-empty{display:block;padding:12px 16px;color:#6e6e73}
+.lb-h{margin:24px 0 8px;font-size:20px;font-weight:600}
+.lb-glist{list-style:none;margin:0;padding:0}
+.lb-glist li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.lb-glist li+li{border-top:1px solid rgba(0,0,0,.06)}
+.lb-glist li>span:first-child{display:grid}
+.lb-code{color:#6e6e73;font-size:14px;letter-spacing:.06em}
+.lb-gact{display:flex;gap:16px}
+.lb-groups>p{margin:0 0 4px;color:#6e6e73}
+:root[data-theme="dark"] :is(.lb-list,.lb-in){background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none;color:#f5f5f7}
+:root[data-theme="dark"] .lb-list li{color:#f5f5f7}
+:root[data-theme="dark"] :is(.lb-list li+li,.lb-glist li+li){border-color:rgba(255,255,255,.06)}
+:root[data-theme="dark"] :is(.lb-n,.lb-code,.lb-err,.lb-list .lb-empty,.lb-groups>p){color:#98989d}
+:root[data-theme="dark"] :is(.lb-link,.lb-list .lb-mine){color:#0a84ff}
+:root[data-theme="dark"] .lb-btn{background:#0a84ff}
+:root[data-theme="dark"] .lb-btn2{background:rgba(118,118,128,.24);color:#0a84ff}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) :is(.lb-list,.lb-in){background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none;color:#f5f5f7}
+ :root:not([data-theme="light"]) .lb-list li{color:#f5f5f7}
+ :root:not([data-theme="light"]) :is(.lb-list li+li,.lb-glist li+li){border-color:rgba(255,255,255,.06)}
+ :root:not([data-theme="light"]) :is(.lb-n,.lb-code,.lb-err,.lb-list .lb-empty,.lb-groups>p){color:#98989d}
+ :root:not([data-theme="light"]) :is(.lb-link,.lb-list .lb-mine){color:#0a84ff}
+ :root:not([data-theme="light"]) .lb-btn{background:#0a84ff}
+ :root:not([data-theme="light"]) .lb-btn2{background:rgba(118,118,128,.24);color:#0a84ff}
+}
+/* Legacy page styles turn every button into a card; these keep their own look. */
+html.b-legacy main :is(.lb-btn,.lb-link){box-shadow:none!important;margin:0!important;width:auto!important}
+html.b-legacy main .lb-btn{min-height:44px!important;padding:0 18px!important;border:0!important;border-radius:10px!important;background:#0071e3!important;color:#fff!important}
+html.b-legacy main .lb-btn2{background:rgba(118,118,128,.12)!important;color:#0071e3!important}
+html.b-legacy main .lb-link{padding:0!important;border:0!important;background:none!important;color:#0071e3!important}
+:root[data-theme="dark"] main .lb-btn{background:#0a84ff!important}
+:root[data-theme="dark"] main .lb-btn2{background:rgba(118,118,128,.24)!important;color:#0a84ff!important}
+:root[data-theme="dark"] main .lb-link{color:#0a84ff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .lb-btn{background:#0a84ff!important}:root:not([data-theme="light"]) main .lb-btn2{background:rgba(118,118,128,.24)!important;color:#0a84ff!important}:root:not([data-theme="light"]) main .lb-link{color:#0a84ff!important}}
