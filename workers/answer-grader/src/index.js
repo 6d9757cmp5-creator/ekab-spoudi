@@ -3,6 +3,7 @@
 import eoppepRubrics from '../../../functions/answer-grader/eoppep-rubrics.json' with { type: 'json' };
 import saekRubrics from '../../../functions/answer-grader/saek-exam-rubrics.json' with { type: 'json' };
 import seminarRubrics from '../../../functions/answer-grader/seminar-rubrics.json' with { type: 'json' };
+import practicalScenarios from '../../../tools/exam-sim/practical.json' with { type: 'json' };
 import { freeProviders, requestFreeGrade } from '../../../functions/answer-grader/free-providers.js';
 import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra-grading-references.mjs';
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
@@ -148,6 +149,16 @@ async function findReference(input){
   if(!q||q.answerStatus!=='reviewed_educational'||!cleanText(q.answer,12000))throw new Error('Το θέμα δεν είναι διαθέσιμο για αυτόματη αξιολόγηση');
   return {id:q.id,question:cleanText(q.question,1200),reference:cleanText(q.answer,8000),context:'Ενδεικτική εκπαιδευτική απάντηση, όχι επίσημο λυσάρι.',kind:'ΕΟΠΠΕΠ θεωρία',criteria:SOURCE_COMPLETENESS[q.id]?.essential||null};
  }
+ if(input.section==='eoppep_practical'){
+  // Practical exam simulation: the grading sheet is the reviewed steps of the scenario; each step is one point.
+  if(!/^eoppep-practical-\d{1,2}$/.test(input.questionId||''))throw new Error('Μη έγκυρο σενάριο');
+  const q=practicalScenarios.find(x=>x.id===input.questionId);
+  if(!q||!Array.isArray(q.steps)||!q.steps.length)throw new Error('Δεν βρέθηκε το σενάριο');
+  const steps=q.steps.map(s=>cleanText(s,400));
+  return {id:q.id,question:'Περιέγραψε με τη σειρά τι κάνεις στο σενάριο «'+cleanText(q.title,200)+'»: '+cleanText(q.focus,400),
+   reference:steps.map((s,i)=>(i+1)+'. '+s).join('\n'),context:'Φύλλο βαθμολόγησης πρακτικής ΕΟΠΠΕΠ (εκπαιδευτική προσομοίωση, όχι επίσημη βαθμολογία).',
+   kind:'ΕΟΠΠΕΠ πρακτική',criteria:steps,maxPoints:steps.length,clinicalScenario:true};
+ }
  if(input.section==='old_written'||input.section==='mentor_oral'){
   if(typeof input.questionId!=='string'||!/^(?:old-\d{3}|scene|report|handover|equipment|observations|reflection)$/.test(input.questionId))
    throw new Error('Μη έγκυρη ερώτηση ανάπτυξης');
@@ -182,7 +193,7 @@ async function gradeAnswer(question,answer,env,level=1){
  const providers=[...(env.AI?[{id:'cloudflare_binding',model:'@cf/google/gemma-4-26b-a4b-it'},
   {id:'cloudflare_binding',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'}]:[]),...freeProviders(env)];
  const system=(question.clinicalScenario?scenarioSys:sys)+'\n'+SEMANTIC_GRADING_POLICY+'\nΕπέστρεψε αποκλειστικά JSON που τηρεί αυτό το schema: '+JSON.stringify(schema);
- const points=keyPoints(question.reference,question.criteria);
+ const points=keyPoints(question.reference,question.criteria,question.maxPoints||6);
  const pointRule='\nΚΡΙΤΗΡΙΑ: στο πεδίο points γράψε για ΚΑΘΕ αριθμημένο keyPoint αν η απάντηση του μαθητή το καλύπτει με το νόημά του (present), το παραλείπει (missing) ή το αντικρούει (wrong). Το verdict υπολογίζεται από αυτά με σταθερό κανόνα, οπότε κρίνε κάθε σημείο ανεξάρτητα και με τον ίδιο τρόπο για όλους.';
  const messages=[{role:'system',content:system+pointRule},{role:'user',content:JSON.stringify({keyPoints:points.map((p,i)=>({point:i+1,text:p})),section:question.kind,question:question.question,reference:question.reference,case:question.context,essentialCriteria:question.criteria||null,studentAnswer:answer})}];
  // Isolated per authenticated user; cache never contains the original student text.
@@ -203,7 +214,8 @@ async function gradeAnswer(question,answer,env,level=1){
    if(question.kind==='Ανεπίσημη άσκηση BLS/AED'&&!/σφυγμ|παλμ/i.test(question.reference+' '+question.context)&&
     /σφυγμ|παλμ/i.test(graded.missingPoints.join(' ')+' '+graded.explanation))throw new Error('unsupported_bls_pulse_requirement');
    const toPerfect=graded.verdict==='correct'?missingKeyPoints(parsed?.points,points).slice(0,3):[];
-   console.log('AI grading provider:',provider.id);return {...graded,level,toPerfect,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
+   console.log('AI grading provider:',provider.id);const steps=question.maxPoints&&Array.isArray(parsed?.points)?points.map((_,i)=>{const p=parsed.points.find(x=>x&&x.point===i+1);return ['present','missing','wrong'].includes(p?.status)?p.status:'missing'}):undefined;
+   return {...graded,level,toPerfect,steps,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
   }catch(err){
    // Limits/credits (429/402) are distinct from bad configuration, network errors,
    // or invalid model output. Never tell the student all AIs are exhausted unless

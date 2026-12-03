@@ -52,9 +52,22 @@ function sheet(){
  <p class="sim-lbl">Η απάντησή σου</p><p class="sim-ans">${esc(s.answer||'Χωρίς απάντηση')}</p></div>
  <p class="sim-lbl sim-sheet-h">Φύλλο βαθμολόγησης: σημείωσε κάθε βήμα που καλύπτει η απάντησή σου.</p>
  <div class="sim-card"><ul class="sim-sheet">${steps.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}"${s.checked.includes(i)?' checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>
- <div class="sim-actions"><button type="button" class="sim-1" id="simGrade">Αποτέλεσμα</button></div>`;
+ <p class="sim-wait" id="simAiMsg" role="status" aria-live="polite"></p>
+ <div class="sim-actions">${window.EkabAIGrade?.available()&&(s.answer||'').trim().length>=3?'<button type="button" class="sim-2" id="simAi">Έλεγχος με AI</button>':''}<button type="button" class="sim-1" id="simGrade">Αποτέλεσμα</button></div>`;
  root.querySelector('.sim-sheet').addEventListener('change',e=>{const i=+e.target.dataset.i;s.checked=e.target.checked?[...new Set([...s.checked,i])]:s.checked.filter(x=>x!==i);save(s)});
  $('#simGrade').onclick=()=>{s.graded=true;save(s);result()};
+ // AI check: marks the steps the answer covers (one point per step of the sheet); the student can still change any box.
+ $('#simAi')?.addEventListener('click',async e=>{
+  const btn=e.currentTarget,msg=$('#simAiMsg');btn.disabled=true;msg.textContent='Έλεγχος…';
+  try{
+   const r=await window.EkabAIGrade.evaluate({section:'eoppep_practical',questionId:s.scenario.id,answer:(s.answer||'').slice(0,3500)});
+   if(!Array.isArray(r.steps)||r.steps.length!==steps.length)throw new Error('Η AI δεν έδωσε αποτέλεσμα ανά βήμα. Σημείωσε τα βήματα μόνος σου.');
+   s.checked=r.steps.map((v,i)=>v==='present'?i:-1).filter(i=>i>=0);s.ai=r.steps;save(s);
+   for(const box of root.querySelectorAll('.sim-sheet input'))box.checked=s.checked.includes(+box.dataset.i);
+   const wrong=r.steps.filter(v=>v==='wrong').length;
+   msg.textContent=`Η AI βρήκε ${s.checked.length} από τα ${steps.length} βήματα${wrong?` και ${wrong} με λάθος`:''}. Έλεγξε τα κουτιά και πάτα «Αποτέλεσμα».`+(r.explanation?' '+r.explanation:'');
+  }catch(err){msg.textContent=err.message||'Ο έλεγχος δεν ολοκληρώθηκε.';btn.disabled=false}
+ });
 }
 function result(){
  const s=state,steps=s.scenario.steps,v=verdict(s.checked.length,steps.length);

@@ -46,7 +46,7 @@ r=await report();assert.equal(r.status,503);
 env.GITHUB_ISSUES_TOKEN='test-token';
 let sent=[];globalThis.fetch=async(url,init)=>{sent.push({url,body:JSON.parse(init.body)});return new Response('{}',{status:201})};
 r=await report();assert.equal(r.status,200);
-assert.match(sent[0].url,/api\.github\.com\/repos\/6d9757cmp5-creator\/ekab-spoudi\/issues$/);
+assert.match(sent[0].url,/api\.github\.com\/repos\/6d9757cmp5-creator\/ekab-spoudi-reports\/issues$/);
 assert.ok(!/@someone/.test(sent[0].body.body),'mention neutralised');
 assert.deepEqual(sent[0].body.labels,['αναφορά λάθους']);
 for(let i=0;i<4;i++)assert.equal((await report()).status,200);

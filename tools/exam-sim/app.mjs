@@ -97,7 +97,7 @@ function result(){
  $('#simRetry')?.addEventListener('click',()=>{delete s.error;finish()});
 }
 // The practical exam has its own flow (practical.mjs).
-if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=2').then(m=>m.start());
+if(new URLSearchParams(location.search).get('type')==='practical')import('./practical.mjs?v=3').then(m=>m.start());
 else{
  document.querySelector('#simTitle').textContent='Προσομοίωση εξέτασης '+F.label;
  document.title='Προσομοίωση εξέτασης '+F.label+' — ΕΚΑΒ Σπουδή';
