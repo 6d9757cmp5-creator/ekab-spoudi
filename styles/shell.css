@@ -1264,3 +1264,21 @@ html main .b-you .b-fseg button[aria-checked="true"]{background:var(--seg-on,#ff
 :root[data-theme="dark"] main .b-you .b-fseg button[aria-checked="true"]{background:#636366!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .b-you :is(#_,.b-fcard){background:#1c1c1e!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none!important}:root:not([data-theme="light"]) main .b-you .b-fseg button[aria-checked="true"]{background:#636366!important}}
 html main .b-you :is(#_,.b-form){margin:0 0 24px!important}
+
+/* Weekly question on the home page (services/report/weekly.mjs). */
+.b-weekly-card{padding:20px 24px;border-radius:var(--radius);background:var(--raise);box-shadow:var(--shadow);border:1px solid var(--line)}
+.b-weekly-card h2{margin:0 0 14px;font-size:17px;line-height:1.35}
+.b-weekly-rate{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:3px;border-radius:12px;background:rgba(118,118,128,.12);max-width:420px}
+.b-weekly-rate button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.b-weekly-rate button[aria-checked="true"]{background:var(--seg-on,#fff);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.b-weekly-ends{display:flex;justify-content:space-between;max-width:420px;margin:4px 0 0;font-size:13px;color:var(--muted)}
+.b-weekly-more{margin-top:14px}
+.b-weekly-more label{display:block;margin:0 0 6px;font-size:14px;color:var(--muted)}
+.b-weekly-more textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:0;border-radius:10px;background:rgba(118,118,128,.12);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.b-weekly-msg{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.b-weekly-msg:empty{display:none}
+.b-weekly-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.b-weekly-act .b-btn:disabled{opacity:.4;cursor:default}
+:root[data-theme="dark"] .b-weekly-rate button[aria-checked="true"]{background:#636366}
+:root[data-theme="dark"] :is(.b-weekly-rate,.b-weekly-more textarea){background:rgba(118,118,128,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-weekly-rate button[aria-checked="true"]{background:#636366}:root:not([data-theme="light"]) :is(.b-weekly-rate,.b-weekly-more textarea){background:rgba(118,118,128,.24)}}

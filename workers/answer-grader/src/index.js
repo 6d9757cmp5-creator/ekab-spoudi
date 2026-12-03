@@ -324,8 +324,11 @@ const REPORTS_PER_DAY=5;
 async function reportMistake(request,env,origin){
  if(!env.GITHUB_ISSUES_TOKEN)return reply({error:'Οι αναφορές δεν είναι διαθέσιμες ακόμα. Δοκίμασε αργότερα.'},503,origin);
  let input;try{input=await request.json()}catch{return reply({error:'Μη έγκυρη αναφορά'},400,origin)}
+ // Weekly question on the home page: a 1–5 rating and an optional comment.
+ const feedback=input?.kind==='feedback',rating=Number(input?.rating);
+ if(feedback&&!(Number.isInteger(rating)&&rating>=1&&rating<=5))return reply({error:'Μη έγκυρη απάντηση'},400,origin);
  const text=cleanText(input?.text,1500),page=cleanText(input?.page,200),title=cleanText(input?.title,120),question=cleanText(input?.question,60);
- if(text.length<5)return reply({error:'Γράψε λίγα λόγια για το λάθος.'},400,origin);
+ if(!feedback&&text.length<5)return reply({error:'Γράψε λίγα λόγια για το λάθος.'},400,origin);
  if(!/^[\w./?=&%-]*$/.test(page)||!/^[\w.:-]*$/.test(question))return reply({error:'Μη έγκυρη αναφορά'},400,origin);
  const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
  if(kv){
@@ -336,15 +339,23 @@ async function reportMistake(request,env,origin){
   try{await kv.put(key,String(n+1),{expirationTtl:60*60*48})}catch{}
  }
  const safe=t=>t.replace(/@/g,'@\u200b').replace(/\r/g,'').replace(/`/g,'ʼ');
+ const repo=env.GITHUB_REPO||'6d9757cmp5-creator/ekab-spoudi';
+ const issue=(t,body,label)=>fetch('https://api.github.com/repos/'+repo+'/issues',{method:'POST',signal:AbortSignal.timeout(8000),
+  headers:{'Authorization':'Bearer '+env.GITHUB_ISSUES_TOKEN,'Accept':'application/vnd.github+json','User-Agent':'ekab-spoudi-report','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
+  body:JSON.stringify({title:t.slice(0,120),body,labels:[label]})}).catch(()=>null);
+ if(feedback){
+  const week=/^\d{4}-W\d{2}$/.test(String(input?.week||''))?input.week:'';
+  const body=['**Βαθμός:** '+rating+'/5',...(text?['','**Σχόλιο:**','',safe(text).split('\n').map(l=>'> '+l).join('\n')]:[]),'',
+   '_Αυτόματα από την εβδομαδιαία ερώτηση της αρχικής. Χωρίς στοιχεία μαθητή._'].join('\n');
+  const fr=await issue('Γνώμη εβδομάδας'+(week?' '+week:'')+': '+rating+'/5',body,'γνώμη');
+  return fr&&fr.ok?reply({ok:true},200,origin):reply({error:'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.'},502,origin);
+ }
  const lines=['**Σελίδα:** `'+page+'`'];
  if(title)lines.push('**Τίτλος:** '+safe(title));
  if(question)lines.push('**Ερώτηση:** `'+question+'`');
  lines.push('','**Τι γράφει ο μαθητής:**','',safe(text).split('\n').map(l=>'> '+l).join('\n'),'',
   '_Αυτόματη αναφορά από το κουμπί «Αναφορά λάθους». Ελέγχεται με το πρωτόκολλο ανεξάρτητου ελέγχου πριν από οποιαδήποτε διόρθωση._');
- const repo=env.GITHUB_REPO||'6d9757cmp5-creator/ekab-spoudi';
- const r=await fetch('https://api.github.com/repos/'+repo+'/issues',{method:'POST',signal:AbortSignal.timeout(8000),
-  headers:{'Authorization':'Bearer '+env.GITHUB_ISSUES_TOKEN,'Accept':'application/vnd.github+json','User-Agent':'ekab-spoudi-report','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
-  body:JSON.stringify({title:('Αναφορά λάθους: '+(title||page)).slice(0,120),body:lines.join('\n'),labels:['αναφορά λάθους']})}).catch(()=>null);
+ const r=await issue('Αναφορά λάθους: '+(title||page),lines.join('\n'),'αναφορά λάθους');
  if(!r||!r.ok)return reply({error:'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.'},502,origin);
  return reply({ok:true},200,origin);
 }
