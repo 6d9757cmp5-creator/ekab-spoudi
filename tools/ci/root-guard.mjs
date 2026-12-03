@@ -15,6 +15,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // Files that were already at the root and stay there.
 export const ALLOWED = new Set([
+  // GitHub only reads the licence from the repository root, so this one has to stay here.
+  'LICENSE',
   '.gitignore',
   '.sonarcloud.properties',
   'AGENTS.md',
