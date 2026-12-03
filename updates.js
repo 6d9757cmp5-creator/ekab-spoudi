@@ -9,7 +9,7 @@ if(!document.querySelector('link[data-ekab-global-tools]')){
  const style=document.createElement('link');style.rel='stylesheet';style.href='styles/global-tools.css?v=27.1.130';style.dataset.ekabGlobalTools='';document.head.append(style);
 }
 if(!document.querySelector('script[data-ekab-global-tools]')){
- const script=document.createElement('script');script.src='global-tools.js?v=27.1.130';script.dataset.ekabGlobalTools='';document.head.append(script);
+ const script=document.createElement('script');script.src='global-tools.js?v=27.1.131';script.dataset.ekabGlobalTools='';document.head.append(script);
 }
 
 /* Independent floating notebook: private notes and SOS only, never global search. */
