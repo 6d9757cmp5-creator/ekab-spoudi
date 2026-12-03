@@ -16,7 +16,7 @@ function load(){
 function ask(){
  if(document.getElementById('consentBar'))return;
  const bar=document.createElement('div');bar.id='consentBar';bar.className='b-consent';bar.setAttribute('role','region');bar.setAttribute('aria-label','Στατιστικά');
- bar.innerHTML='<p>Μετράμε ανώνυμα ποιες σελίδες ανοίγουν και πού κολλάνε οι μαθητές, για να βελτιώνουμε την εφαρμογή. Χωρίς διαφημίσεις.</p><div><button type="button" data-no>Όχι</button><button type="button" data-yes>Εντάξει</button></div>';
+ bar.innerHTML='<p>Μετράμε ανώνυμα ποιες σελίδες ανοίγουν και πού κολλάνε οι μαθητές, για να βελτιώνουμε την εφαρμογή. Δεν χρησιμοποιούνται για διαφημίσεις.</p><div><button type="button" data-no>Όχι</button><button type="button" data-yes>Εντάξει</button></div>';
  bar.querySelector('[data-yes]').onclick=()=>{write('granted');bar.remove();load()};
  bar.querySelector('[data-no]').onclick=()=>{write('denied');bar.remove()};
  document.body.append(bar);

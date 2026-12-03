@@ -275,6 +275,15 @@
     "tools/leaderboard/app.mjs",
     "workers/answer-grader/src/community.js"
    ]
+  },
+  {
+   "id": "monetization",
+   "kind": "service",
+   "status": "canonical",
+   "owner": "services/monetization",
+   "implementation": [
+    "services/monetization/monetization.mjs"
+   ]
   }
  ]
 }
