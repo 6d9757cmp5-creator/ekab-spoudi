@@ -25,6 +25,7 @@ export const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>'
 
 const icon={
  home:'<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>',
+ chat:'<path d="M21 11.5c0 4.14-4.03 7.5-9 7.5-.9 0-1.77-.11-2.58-.32L5 21v-3.7C3.73 15.94 3 13.8 3 11.5 3 7.36 7.03 4 12 4s9 3.36 9 7.5z"/><path d="M9 9.5c1.5.3 3.2 2 3.5 3.5"/>',
  book:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22zM3 5.5v14A2.5 2.5 0 0 1 5.5 17H20"/>',
  cert:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
  hands:'<path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v7M15 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3 14a2 2 0 0 1 3.4-2L7 13"/>',
@@ -119,7 +120,7 @@ export function shell(current,opts={}){
  <div class="b-search" role="search">${svg('search')}<label class="sr-only" for="b-q">Αναζήτηση σε όλη την εφαρμογή</label>
   <input id="b-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Αναζήτηση σε όλη την εφαρμογή" autocomplete="off" aria-controls="b-res" aria-expanded="false">
   <kbd class="b-kbd" aria-hidden="true">Ctrl K</kbd><button class="b-search-cancel" type="button">Άκυρο</button><ul class="b-results" id="b-res" role="listbox" hidden></ul></div>
- <div class="b-tools"><button class="b-icon b-search-btn" type="button" aria-label="Αναζήτηση">${svg('search')}</button><button class="b-icon" type="button" data-theme-toggle></button><button class="b-icon b-account" type="button" data-account-open aria-label="Λογαριασμός και συγχρονισμός" title="Λογαριασμός">${svg('user')}</button></div>`;
+ <div class="b-tools"><button class="b-icon b-search-btn" type="button" aria-label="Αναζήτηση">${svg('search')}</button><button class="b-icon" type="button" data-theme-toggle></button><a class="b-icon b-group" data-viber-community href="#" target="_blank" rel="noopener noreferrer" aria-label="Η ομάδα μαθητών στο Viber" title="Ομάδα στο Viber" hidden>${svg('chat')}</a><button class="b-icon b-account" type="button" data-account-open aria-label="Λογαριασμός και συγχρονισμός" title="Λογαριασμός">${svg('user')}</button></div>`;
  const side=document.createElement('nav');side.className='b-side';side.id='b-side';side.setAttribute('aria-label','Κύριο μενού');
  const sec=current||((here==='theory.html'&&/mode=exam/.test(location.search))||(here==='seminar-prep.html'&&/section=practice/.test(location.search))?'practice.html':SECTION[here])||(/^saek-course-\d\d\.html$/.test(here)?'study.html':here);
  // The five section pages need no back button (the menu and tab bar are there).
@@ -160,6 +161,11 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
+ // Ομάδα στο Viber: the invite link lives in one file, so the button stays hidden until that file
+ // carries it. ROOT resolves the import from a page in any folder, not only from the root.
+ import(new URL('services/community/community.mjs?v=2',ROOT).href)
+  .then(({linkCommunity})=>{if(!linkCommunity(top.querySelector('[data-viber-community]')))top.querySelector('[data-viber-community]')?.remove()})
+  .catch(()=>top.querySelector('[data-viber-community]')?.remove());
  if(!opts.legacy)features();
 
  // Phone drawer

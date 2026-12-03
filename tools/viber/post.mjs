@@ -13,9 +13,11 @@
    Run:
      node tools/viber/post.mjs update            # the newest entry of version.json notes
      node tools/viber/post.mjs tip               # the tip whose turn it is this ISO week
+     node tools/viber/post.mjs content           # what grew in this commit, counted in the files
      node tools/viber/post.mjs tip --dry-run     # print what would be sent, send nothing
 */
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -54,6 +56,52 @@ export function tipText(tips, week = isoWeek()) {
   return `${tip.title}\n\n${tip.text}${source}\n\n${SITE}`.slice(0, TEXT_LIMIT);
 }
 
+
+/** The declared counting rule for one watched file: a list's length, or the length of one key. */
+export function countIn(json, how) {
+  if (how === 'length') return Array.isArray(json) ? json.length : 0;
+  const part = json && json[how];
+  return Array.isArray(part) ? part.length : 0;
+}
+
+/* The file as it was one commit ago: null when it genuinely did not exist, and undefined when it could
+   not be read. The difference decides whether a number may be published. Treating an unreadable file as
+   an absent one once announced "Προστέθηκαν 314 ερωτήσεις" for a file that had not changed in months,
+   because official_questions.json is over 1 MB and git's output silently blew past the default
+   maxBuffer. A count that cannot be proved is not published (AGENTS.md section 10). */
+function previous(file) {
+  try {
+    execFileSync('git', ['cat-file', '-e', `HEAD~1:${file}`], { cwd: ROOT, stdio: 'ignore' });
+  } catch {
+    return null; // The file is new in this commit, so everything in it is new.
+  }
+  try {
+    return JSON.parse(execFileSync('git', ['show', `HEAD~1:${file}`],
+      { encoding: 'utf8', cwd: ROOT, maxBuffer: 256 * 1024 * 1024 }));
+  } catch {
+    return undefined; // It exists and we could not read it: say nothing about this file.
+  }
+}
+
+/** One line per watched file that grew, with the number measured in the file, never retyped. */
+export function contentText(watch, read = f => JSON.parse(readFileSync(join(ROOT, f), 'utf8')), was = previous) {
+  const lines = [];
+  for (const item of watch.items || []) {
+    let now;
+    try { now = countIn(read(item.file), item.count); } catch { continue; }
+    const before = was(item.file);
+    if (before === undefined) continue; // Unreadable, so no number about it can be trusted.
+    const then = before === null ? 0 : countIn(before, item.count);
+    if (now <= then) continue;
+    const added = now - then;
+    lines.push(`${added === 1 ? 'Προστέθηκε' : 'Προστέθηκαν'} ${added} ${added === 1 ? item.one : item.many}` +
+      `, σύνολο ${now}.${item.href ? ' ' + item.href : ''}`);
+  }
+  if (!lines.length) return '';
+  const nl = String.fromCharCode(10);
+  return `Νέο στο ΕΚΑΒ Σπουδή${nl}${nl}${lines.join(nl)}`.slice(0, TEXT_LIMIT);
+}
+
 async function call(path, body) {
   const r = await fetch(`${API}/${path}`, {
     method: 'POST',
@@ -78,15 +126,16 @@ async function superAdminId(token) {
 async function main() {
   const [mode] = process.argv.slice(2).filter(a => !a.startsWith('--'));
   const dryRun = process.argv.includes('--dry-run');
-  if (mode !== 'update' && mode !== 'tip') {
-    console.error('Usage: node tools/viber/post.mjs <update|tip> [--dry-run]');
+  if (mode !== 'update' && mode !== 'tip' && mode !== 'content') {
+    console.error('Usage: node tools/viber/post.mjs <update|tip|content> [--dry-run]');
     process.exit(2);
   }
 
+  const file = f => JSON.parse(readFileSync(join(ROOT, ...f.split('/')), 'utf8'));
   const text =
-    mode === 'update'
-      ? updateText(JSON.parse(readFileSync(join(ROOT, 'version.json'), 'utf8')))
-      : tipText(JSON.parse(readFileSync(join(ROOT, 'tools', 'viber', 'tips.json'), 'utf8')));
+    mode === 'update' ? updateText(file('version.json'))
+    : mode === 'content' ? contentText(file('tools/viber/content-watch.json'))
+    : tipText(file('tools/viber/tips.json'));
 
   if (!text) {
     console.log(`${mode}: nothing to say, posted nothing`);
