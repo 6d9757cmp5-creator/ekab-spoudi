@@ -81,7 +81,7 @@ async function main(){
  const tok=await token(sa,'https://www.googleapis.com/auth/analytics.edit https://www.googleapis.com/auth/analytics.readonly');
  try{await ensureCustom(prop,tok)}catch(e){console.log('Custom dimensions not created ('+e.message+'). Give the service account the Editor role, or add them by hand.')}
  const run=body=>api(`https://analyticsdata.googleapis.com/v1beta/properties/${prop}:runReport`,tok,{dateRanges:[{startDate:'7daysAgo',endDate:'yesterday'}],...body}).catch(e=>{console.log('report skipped:',e.message);return {}});
- const ev=(name,dims,metrics,extra={})=>run({dimensions:dims.map(n=>({name})),metrics:metrics.map(name=>({name})),dimensionFilter:eventIs(name),limit:10000,...extra}).then(rows);
+ const ev=(name,dims,metrics,extra={})=>run({dimensions:dims.map(n=>({name:n})),metrics:metrics.map(n=>({name:n})),dimensionFilter:eventIs(name),limit:10000,...extra}).then(rows);
  const [q,ex,pg,hm,lb,ls]=await Promise.all([
   ev('question_result',['customEvent:q_id','customEvent:verdict','customEvent:source'],['eventCount']),
   ev('exam_finish',['customEvent:exam_type'],['eventCount','customEvent:grade','customEvent:passed']),
