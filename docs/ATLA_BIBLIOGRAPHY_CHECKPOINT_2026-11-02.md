@@ -1,6 +1,6 @@
 # ATLA — απολογισμός πραγματικών βιβλιογραφικών προσθηκών 02/11/2026
 
-**Τελική ενημέρωση 03/11/2026:** Οι 13 νέες βιβλιογραφικές εγγραφές μεταφέρθηκαν στο `main` ως μεταδεδομένα. **Ξεχωριστά, ολοκληρώθηκε η αρχειοθέτηση 10/10 ολόκληρων PDF** στη [μόνιμη βιβλιοθήκη ATLA](../tools/atla-ai/knowledge-base/full-books/README.md) με [69 SHA-256 ελεγμένα τμήματα, 12.641 σελίδες και 1.062.150.913 bytes](../tools/atla-ai/knowledge-base/full-books/archive-manifest.json). Οι 10 τίτλοι δεν ταυτίζονται με τα 13 νέα βιβλιογραφικά στοιχεία. **Η ενεργοποίηση της γνώσης στον ATLA AI παραμένει ανεξάρτητη εκκρεμότητα** (`scientific_approval:false`, `clinical_retrieval_enabled:false`).
+**Τελική ενημέρωση 03/11/2026:** Οι 13 νέες βιβλιογραφικές εγγραφές μεταφέρθηκαν στο `main` ως μεταδεδομένα. **Ξεχωριστά, ολοκληρώθηκε η αρχειοθέτηση 10/10 ολόκληρων PDF** στη [μόνιμη βιβλιοθήκη ATLA](../tools/anatomy-library/knowledge-base/full-books/README.md) με [69 SHA-256 ελεγμένα τμήματα, 12.641 σελίδες και 1.062.150.913 bytes](../tools/anatomy-library/knowledge-base/full-books/archive-manifest.json). Οι 10 τίτλοι δεν ταυτίζονται με τα 13 νέα βιβλιογραφικά στοιχεία. **Η ενεργοποίηση της γνώσης στον ATLA AI παραμένει ανεξάρτητη εκκρεμότητα** (`scientific_approval:false`, `clinical_retrieval_enabled:false`).
 
 ## Τι πραγματικά μεταφέρθηκε
 - Πριν: **15** εγγραφές στον `mentor/library/source-index.json`.
@@ -23,9 +23,9 @@
 ## Αποτελέσματα ελέγχου και όρια
 - Ελέγχθηκαν τα πραγματικά αρχεία `main` μέσω της διασύνδεσης GitHub: counts/IDs, `assertPublicCatalog`, Paramedic filter, zero clinical retrieval, statuses και ύπαρξη αναφορών.
 - Ο ανεξάρτητος έλεγχος κώδικα σε περιβάλλον JavaScript (εκτός GitHub Runner) πέρασε τα συγκεκριμένα assertions μεταδεδομένων/φίλτρων.
-- Το [GitHub workflow](../.github/workflows/atla-daily-knowledge-refresh.yml) πλέον καλεί `node --test scripts/test-mentor-source-index.mjs` και `node --test tools/atla-ai/knowledge-refresh/scan.test.mjs` κατά τις αλλαγές και πριν από κάθε σάρωση.
+- Το [GitHub workflow](../.github/workflows/atla-daily-knowledge-refresh.yml) πλέον καλεί `node --test scripts/test-mentor-source-index.mjs` και `node --test tools/anatomy-library/knowledge-refresh/scan.test.mjs` κατά τις αλλαγές και πριν από κάθε σάρωση.
 - Έχουν προκύψει πραγματικά παραδοτέα στο `main`: η **πρώτη καταγεγραμμένη σάρωση νέων πηγών** στις 02/11/2026 09:28:46 UTC (44 διευθύνσεις, 34 απαντήσεις OK, 15 υποψήφιες δημοσιεύσεις σε αναμονή, 0 αποτυχίες PubMed), καθώς και **10/10 πλήρη αρχειοθετημένα PDF** στις 02/11/2026 20:31:56 UTC. **Δεν σημαίνουν αυτόματη επιστημονική έγκριση, browser smoke, ενεργό RAG ή ελεγμένο αποτέλεσμα όλων των επιμέρους CI checks**.
-- Δεσμευτική πηγή αξιοπιστίας: [TRUSTED-SOURCES-POLICY](../tools/atla-ai/knowledge-refresh/TRUSTED-SOURCES-POLICY.md).
+- Δεσμευτική πηγή αξιοπιστίας: [TRUSTED-SOURCES-POLICY](../tools/anatomy-library/knowledge-refresh/TRUSTED-SOURCES-POLICY.md).
 
 ## Επόμενα ακριβή βήματα
 1. **Αρχειοθέτηση 10 αρχικών πλήρων PDF: Ολοκληρώθηκε** — συντήρηση και δυνατότητα ανασύνθεσης από τα 69 τεμάχια, χωρίς νέες επαναλήψεις λήψης όταν τα hashes ταιριάζουν.

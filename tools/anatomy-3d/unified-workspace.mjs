@@ -20,7 +20,7 @@ function show(pane){
  if(specialist&&!initiated){
   initiated=true;
   // Never load the heavy specialist 3D engine until the user requests it.
-  import('../atla-ai/model-preview.mjs').then(()=>{
+  import('../anatomy-library/model-preview.mjs').then(()=>{
    if(message)message.hidden=true;
   }).catch(error=>{
    initiated=false;
