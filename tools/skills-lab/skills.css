@@ -58,13 +58,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sl-empty{margin:4px 0 8px;padding:8px 12px;border-radius:8px;background:#eff5f1;color:#2f4535}
 .sl-verdict{font-weight:700;padding:8px 12px;border-radius:8px}
 .sl-verdict.sl-ok{background:#e3f4ea}.sl-verdict.sl-partial{background:#fff3dc}
-.sl-ok{color:#14603a}.sl-bad{color:#9a3412}
+.sl-ok{color:#248a3d}.sl-bad{color:#d70015}
 .sl-why{color:#2f4535;font-weight:400}
 .sl-rows{padding-left:20px;line-height:1.5}
 .sl-explain{background:#f5f8f6;border-left:4px solid #204f2c;padding:8px 12px;border-radius:6px}
 html[data-theme="dark"] #sl-topic-nav button,html[data-theme="dark"] .sl-order li,html[data-theme="dark"] .sl-fields select,html[data-theme="dark"] .sl-fields input,html[data-theme="dark"] .sl-card,html[data-theme="dark"] .sl-card select,html[data-theme="dark"] .sl-locate-item{background:#1b3422;border-color:#43694d;color:#e8f1eb}
 html[data-theme="dark"] .sl-explain,html[data-theme="dark"] .sl-empty{background:#172c1c;color:#e8f1eb}
-html[data-theme="dark"] .sl-ok{color:#86efac}html[data-theme="dark"] .sl-bad{color:#fdba74}
+html[data-theme="dark"] .sl-ok{color:#30d158}html[data-theme="dark"] .sl-bad{color:#ff6961}
 html[data-theme="dark"] .sl-verdict.sl-ok{background:#123826}html[data-theme="dark"] .sl-verdict.sl-partial{background:#3b2a10}
 html[data-theme="dark"] .sl-chest-body{fill:#243c2a}html[data-theme="dark"] .sl-chest-bone{fill:#2e4a35}html[data-theme="dark"] .sl-chest-text{fill:#e8f1eb}
 /* Attribution page link: required by the CC licences, kept as unobtrusive as possible. */
@@ -79,3 +79,6 @@ html[data-theme="dark"] .sl-input-bad{background:#3a2412!important;border-color:
 .sl-cards.sl-pics{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
 @media (max-width:520px){.sl-cards.sl-pics{grid-template-columns:1fr 1fr;gap:8px}.sl-cards.sl-pics .sl-card{padding:8px}.sl-cards.sl-pics .sl-card-title{margin:0 0 4px}}
 @media (max-width:520px){.sl-cards.sl-pics img{width:100%;height:130px;object-fit:contain}}
+.sl-verdict.sl-bad{background:#fde8e7}
+html[data-theme="dark"] .sl-verdict.sl-bad{background:#3a1614}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .sl-ok{color:#30d158}html:not([data-theme="light"]) .sl-bad{color:#ff6961}html:not([data-theme="light"]) .sl-verdict.sl-ok{background:#123826}html:not([data-theme="light"]) .sl-verdict.sl-partial{background:#3b2a10}html:not([data-theme="light"]) .sl-verdict.sl-bad{background:#3a1614}}
