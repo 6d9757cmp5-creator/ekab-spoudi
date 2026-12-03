@@ -43,9 +43,8 @@
         <div class="controls-top">
           <fieldset class="mode-switch" aria-label="Επιλογή ανατομικής απεικόνισης">
             <legend>Προβολή</legend>
-            <button type="button" data-mode="skeleton" aria-pressed="false">🦴 Σκελετός</button>
-            <button type="button" data-mode="organs" aria-pressed="false">🫀 Όργανα</button>
-            <button type="button" data-mode="both" class="active" aria-pressed="true">◈ Συνδυασμός</button>
+            <button type="button" data-mode="skeleton" aria-pressed="false">Σκελετός</button>
+            <button type="button" data-mode="organs" aria-pressed="false">Όργανα</button>
           </fieldset>
           <fieldset class="sex-switch" aria-label="Επιλογή ανατομικού μοντέλου" hidden>
             <legend>Μοντέλο</legend>
@@ -59,7 +58,7 @@
             <div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span><strong>Φόρτωση 3D μοντέλου…</strong><small>Προετοιμασία ανατομικών στοιχείων</small></div>
             <div id="errorBox" class="error-box" role="alert" hidden><strong>Η υψηλής λεπτομέρειας 3D ανατομία δεν φορτώθηκε.</strong><p>Απαιτείται WebGL και σύνδεση για τα ανατομικά αρχεία. Δεν προβάλλεται σχηματικό υποκατάστατο ως ακριβής ανατομία.</p><button type="button" id="retryBtn">Νέα προσπάθεια</button></div>
             <button type="button" id="quizBackToAnswers" class="quiz-back-to-answers" hidden>↓ Επιστροφή στις 4 απαντήσεις</button>
-            <div class="viewport-head"><span id="modelTag">Ανδρικό · Συνδυασμός</span><span class="live-dot">Ζωντανή προβολή 3D</span></div>
+            <div class="viewport-head"><span id="modelTag">Ανδρικό · Σκελετός</span><span class="live-dot">Ζωντανή προβολή 3D</span></div>
             <div class="view-guide" aria-hidden="true"><span class="guide-line"></span><span>Πρόσθια όψη</span></div>
             <div id="viewHint" class="view-hint">Σύρε για να γυρίσεις · ροδέλα ή τσίμπημα για zoom · διπλό πάτημα για εστίαση · δύο δάχτυλα, δεξί κλικ ή Shift για μετακίνηση · πάτα ένα σημείο για το όνομά του</div>
             <div class="camera-tools" role="group" aria-label="Έλεγχοι κάμερας">
