@@ -64,6 +64,14 @@ function applyTheme(t){
  const root=document.documentElement;
  if(t==='dark'||t==='light')root.dataset.theme=t;else delete root.dataset.theme;
 }
+/** Text size ('m' | 'l' | 'xl') and dyslexia-friendly text, stored as ekab.text.v1. */
+export function applyText(t){
+ if(!t){try{t=JSON.parse(store.get('ekab.text.v1')||'{}')}catch{t={}}}
+ const root=document.documentElement;
+ if(t.size==='l'||t.size==='xl')root.dataset.text=t.size;else delete root.dataset.text;
+ root.classList.toggle('ekab-dys',!!t.dys);
+}
+applyText();
 const currentTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 
 /* An existing page inside the new shell: its own scripts and features stay; theme-init.js already loads the shared ones. */
