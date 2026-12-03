@@ -1,5 +1,9 @@
 # 🚑 ΕΚΑΒ Σπουδή
 
+[![Έλεγχοι](https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/site-checks.yml/badge.svg)](https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/site-checks.yml)
+[![Απόρρητο](https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/repository-hygiene.yml/badge.svg)](https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/repository-hygiene.yml)
+[![Δημοσίευση](https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/6d9757cmp5-creator/ekab-spoudi/deployments)
+
 Ελληνική εκπαιδευτική εφαρμογή για τη ΣΑΕΚ ΕΚΑΒ, την προετοιμασία ΕΟΠΠΕΠ και τα σεμινάρια επείγουσας φροντίδας. Τρέχει μέσα στο πρόγραμμα περιήγησης, σε κινητό, tablet και υπολογιστή.
 
 **[🚀 Άνοιξε την εφαρμογή](https://6d9757cmp5-creator.github.io/ekab-spoudi/)** · [Τεκμηρίωση](docs/) · [Ιστορικές αναφορές ελέγχων](docs/archive/README.md)
@@ -91,7 +95,9 @@
 
 ## 📄 Άδεια χρήσης
 
-Δεν έχει οριστεί άδεια ανοιχτού κώδικα. Όλα τα δικαιώματα διατηρούνται: ο κώδικας και το εκπαιδευτικό περιεχόμενο δεν διατίθενται για επανάχρηση, τροποποίηση ή αναδιανομή χωρίς γραπτή άδεια. Το υλικό τρίτων μέσα στο `third_party/` διατηρεί τη δική του άδεια και τις δικές του αναφορές προέλευσης.
+**Είσαι ελεύθερος να μάθεις.** Η χρήση της ζωντανής εφαρμογής για προσωπική μελέτη είναι ελεύθερη και χωρίς κόστος: άνοιξε την, διάβασε την ύλη, λύσε τις ασκήσεις, κράτα την πρόοδό σου.
+
+**Ο κώδικας δεν είναι ανοιχτού κώδικα.** Αντιγραφή, fork, τροποποίηση, φιλοξενία αντιγράφου και κάθε εμπορική χρήση απαιτούν γραπτή άδεια. Όλοι οι όροι: [LICENSE](LICENSE). Το υλικό τρίτων μέσα στο `third_party/` διατηρεί τη δική του άδεια και τις δικές του αναφορές προέλευσης.
 
 ## 🚑 Η επόμενη κίνηση είναι δική σου
 
