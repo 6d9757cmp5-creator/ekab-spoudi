@@ -40,8 +40,17 @@
   const deepChannel = pick(initial.searchParams.get("channel")) ? initial.searchParams.get("channel") : null;
   const deepRoom = deepChannel !== "private" && validRoom(initial.searchParams.get("room"))
     ? initial.searchParams.get("room") : null;
-  const participantId = (typeof crypto !== "undefined" && crypto.randomUUID
-    ? crypto.randomUUID() : "beta-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2));
+  // crypto.getRandomValues is the fallback, not Math.random: the id identifies a participant
+  // in a room, and a predictable one can be guessed by someone else.
+  const randomId = () => {
+    if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const b = new Uint8Array(16); crypto.getRandomValues(b);
+      return "beta-" + Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+    }
+    return "beta-" + Date.now().toString(36) + performance.now().toString(36).replace(".", "");
+  };
+  const participantId = randomId();
   const aliases = ["Άρης", "Μαρία", "Νίκη", "Ίριδα", "Λέων", "Ελένη", "Αλέξης", "Σοφία", "Μάριος", "Δανάη", "Πέτρος", "Αθηνά"];
   const seed = parseInt(participantId.replace(/[^a-f0-9]/gi, "").slice(0, 7), 16) || Math.floor(Math.random() * 1000000);
   const pseudonym = aliases[seed % aliases.length] + " · " + String(100 + seed % 900);
