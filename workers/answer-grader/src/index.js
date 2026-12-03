@@ -5,12 +5,12 @@ import saekRubrics from '../../../functions/answer-grader/saek-exam-rubrics.json
 import seminarRubrics from '../../../functions/answer-grader/seminar-rubrics.json' with { type: 'json' };
 import practicalScenarios from '../../../tools/exam-sim/practical.json' with { type: 'json' };
 import { freeProviders, requestFreeGrade } from '../../../functions/answer-grader/free-providers.js';
-import viberFaq from '../../../tools/viber/faq.json' with { type: 'json' };
+import appFaq from '../../../services/faq/faq.json' with { type: 'json' };
 import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra-grading-references.mjs';
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
 import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety-contrast-guard.mjs';
-import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders } from './community.js';
+import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders, topFew } from './community.js';
 import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
 const attempts=new Map();
@@ -321,6 +321,14 @@ async function viberWebhook(request,env){
  if(env.VIBER_QA!=='on'||!env.VIBER_CHANNEL_TOKEN)return viberOk();
  if(!await viberSigned(raw,request.headers.get('X-Viber-Content-Signature')||'',env.VIBER_CHANNEL_TOKEN))return viberOk();
  let event={};try{event=JSON.parse(raw)}catch{return viberOk()}
+ // Someone who opens a chat with the account, or subscribes, gets the list of topics once. Only
+ // these three events carry a person to answer; everything else is acknowledged and dropped.
+ if(event.event==='conversation_started'||event.event==='subscribed'){
+  const to=(event.user&&event.user.id)||(event.sender&&event.sender.id);
+  const intro=(appFaq.items||[]).find(i=>(i.keys||[]).some(k=>viberFold(k)==='βοηθεια'));
+  if(to&&intro)await viberSend(env,to,intro.title+String.fromCharCode(10,10)+intro.text).catch(()=>0);
+  return viberOk();
+ }
  if(event.event!=='message'||!event.message||event.message.type!=='text')return viberOk();
  const text=String(event.message.text||'').trim();
  const who=event.sender&&event.sender.id;
@@ -332,11 +340,7 @@ async function viberWebhook(request,env){
  const nl=String.fromCharCode(10,10);
  const body=hit.title+nl+hit.text+(hit.href?nl+hit.href:'');
  try{
-  const sent=await (await fetch(VIBER_API+'/send_message',{method:'POST',signal:AbortSignal.timeout(8000),
-   headers:{'content-type':'application/json'},
-   body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,receiver:who,min_api_version:7,
-    type:'text',text:body.slice(0,7000)})})).json();
-  if(sent&&sent.status===0)return viberOk();
+  if(await viberSend(env,who,body))return viberOk();
   // Viber delivers a one-to-one message only to someone who has already opened a chat with this
   // account. The group then gets one line telling them how to switch it on, and never the question
   // or the answer: it shows that somebody asked, not what they asked.
@@ -345,11 +349,20 @@ async function viberWebhook(request,env){
  return viberOk();
 }
 
+/** One place sends a one-to-one message, and answers what Viber said about it. */
+async function viberSend(env,to,text){
+ const r=await (await fetch(VIBER_API+'/send_message',{method:'POST',signal:AbortSignal.timeout(8000),
+  headers:{'content-type':'application/json'},
+  body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,receiver:to,min_api_version:7,
+   type:'text',text:String(text).slice(0,7000)})})).json();
+ return r&&r.status===0;
+}
+
 /** The longest matching key wins, so «διαγραφη λογαριασμου» cannot be taken by «λογαριασμος». */
 function viberAnswer(text){
  const asked=' '+viberFold(text)+' ';
  let best=null,length=0;
- for(const item of viberFaq.items||[]){
+ for(const item of appFaq.items||[]){
   for(const key of item.keys||[]){
    const k=viberFold(key);
    if(k&&k.length>length&&asked.includes(' '+k+' ')){best=item;length=k.length}
@@ -357,10 +370,14 @@ function viberAnswer(text){
  }
  if(best)return best;
  // A question that looks like one, with no answer in the table, is told so rather than ignored.
- return /[;?]\s*$/.test(text)&&viberFaq.fallback?{title:'ΕΚΑΒ Σπουδή',text:viberFaq.fallback,href:''}:null;
+ return /[;?]\s*$/.test(text)&&appFaq.fallback?{title:'ΕΚΑΒ Σπουδή',text:appFaq.fallback,href:''}:null;
 }
 
-/** One public hint per person per day, so a member without a chat does not fill the group with them. */
+/* One public line per person per day, and never the question or the answer.
+   Viber answers `6 notSubscribed` when the account sends a one-to-one message to a member of a
+   community, because those members have no 1:1 chat with the account to receive it in. That is
+   structural, not a setting, so this line points at the guide inside the app, where the same
+   answers live and where reading them is private by definition. */
 async function viberHint(env,who){
  const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
  const key='viberhint:'+(await sha256(who)).slice(0,32)+':'+new Date().toISOString().slice(0,10);
@@ -375,12 +392,44 @@ async function viberHint(env,who){
  await fetch(VIBER_API+'/post',{method:'POST',signal:AbortSignal.timeout(8000),
   headers:{'content-type':'application/json'},
   body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,from:admin.id,type:'text',
-   text:'Για να παίρνεις τις απαντήσεις προσωπικά, άνοιξε μία φορά συνομιλία με τον λογαριασμό ΕΚΑΒ Σπουδή και στείλε του οτιδήποτε. Μετά οι απαντήσεις έρχονται μόνο σε εσένα.'})});
+   text:'Οι απαντήσεις για την εφαρμογή είναι στον Οδηγό, με αναζήτηση: https://6d9757cmp5-creator.github.io/ekab-spoudi/manual.html#faq'})});
  if(kv){try{await kv.put(key,'1',{expirationTtl:60*60*48})}catch{}}
 }
 
+/* The week's standings in the Viber group, Sunday at 18:00 Greek time. The cron runs hourly, so the
+   hour is checked here. Only nicknames and points go out: the board is pseudonymous, and a real name
+   appears only if a student typed their own name as their nickname.
+
+   VIBER_BOARD switches it off without a deployment. Nothing is posted when the board is empty. */
+async function viberBoard(env){
+ if(env.VIBER_BOARD==='off'||env.VIBER_QA!=='on'||!env.VIBER_CHANNEL_TOKEN)return;
+ const kv=env.GRADES&&typeof env.GRADES.get==='function'?env.GRADES:null;
+ if(!kv)return;
+ // Greek time is UTC+2 in winter and UTC+3 in summer; Intl knows which, the Worker does not.
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Athens'}));
+ if(now.getDay()!==0||now.getHours()!==18)return;
+ const key='viberboard:'+now.toISOString().slice(0,10);
+ try{if(await kv.get(key))return}catch{}
+ const few=await topFew(kv,5);
+ if(!few.length)return;
+ const nl=String.fromCharCode(10);
+ const lines=few.map(x=>x.rank+'. '+x.n+' — '+x.p+' πόντοι').join(nl);
+ const text='Η εβδομάδα στην κατάταξη'+nl+nl+lines+nl+nl+
+  'Προαιρετική και με ψευδώνυμο. Μπαίνεις και βγαίνεις όποτε θέλεις: '+
+  'https://6d9757cmp5-creator.github.io/ekab-spoudi/leaderboard.html';
+ const info=await (await fetch(VIBER_API+'/get_account_info',{method:'POST',signal:AbortSignal.timeout(5000),
+  headers:{'content-type':'application/json'},body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN})})).json();
+ const admin=(info.members||[]).find(m=>m.role==='superadmin');
+ if(!admin)return;
+ await fetch(VIBER_API+'/post',{method:'POST',signal:AbortSignal.timeout(8000),
+  headers:{'content-type':'application/json'},
+  body:JSON.stringify({auth_token:env.VIBER_CHANNEL_TOKEN,from:admin.id,type:'text',text:text.slice(0,7000)})});
+ try{await kv.put(key,'1',{expirationTtl:60*60*48})}catch{}
+}
+
 export default {
-async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0))},
+async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0));
+ ctx.waitUntil(viberBoard(env).catch(()=>0))},
 async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
  // Viber's servers send no Origin header, so the community callback is answered before the origin gate.
