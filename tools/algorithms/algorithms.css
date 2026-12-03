@@ -1,0 +1,46 @@
+/* Αλγόριθμοι ERC 2025 — builds on tools/exam-sim/exam-sim.css (page width, links). */
+.alg-seg{display:flex;gap:2px;padding:2px;margin:12px 0 4px;border-radius:9px;background:rgba(118,118,128,.12);overflow-x:auto}
+.alg-seg button{flex:1 0 auto;min-height:44px;padding:0 12px;border:0;border-radius:7px;background:none;color:#1d1d1f;font:inherit;font-size:15px;cursor:pointer}
+.alg-seg button[aria-selected=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.alg-sub{margin:12px 0;color:#6e6e73;font-size:15px}
+.alg-flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.alg-step{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;padding-bottom:12px}
+.alg-step:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:rgba(0,0,0,.12)}
+.alg-n{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#0071e3;color:#fff;font-size:14px;font-weight:600}
+.alg-card{padding:12px 16px;border:1px solid rgba(0,0,0,.06);border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.alg-card b{display:block;font-size:16px;font-weight:600;color:#1d1d1f}
+.alg-card p{margin:4px 0 0;font-size:15px;line-height:1.5;color:#1d1d1f}
+.alg-card details{margin-top:6px}
+.alg-card summary{min-height:44px;display:flex;align-items:center;color:#0071e3;font-size:15px;cursor:pointer}
+.alg-card .alg-warn{color:#6e6e73}
+.alg-actions{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+.alg-src{margin:8px 0 24px;color:#6e6e73;font-size:13px;line-height:1.5}
+.alg-src a{color:inherit}
+html.b-legacy main>section.sim-page .alg-card b{font-weight:600!important}
+html.b-legacy main>section.sim-page .alg-flow{max-width:760px}
+:root[data-theme="dark"] .alg-seg{background:rgba(118,118,128,.24)}
+:root[data-theme="dark"] .alg-seg button{color:#f5f5f7}
+:root[data-theme="dark"] .alg-seg button[aria-selected=true]{background:#636366;box-shadow:none}
+:root[data-theme="dark"] .alg-n{background:#0a84ff}
+:root[data-theme="dark"] .alg-card{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+:root[data-theme="dark"] :is(.alg-card b,.alg-card p){color:#f5f5f7}
+:root[data-theme="dark"] :is(.alg-card .alg-warn,.alg-sub,.alg-src){color:#98989d}
+:root[data-theme="dark"] .alg-card summary{color:#0a84ff}
+:root[data-theme="dark"] .alg-step:not(:last-child)::before{background:rgba(255,255,255,.16)}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .alg-seg{background:rgba(118,118,128,.24)}
+ :root:not([data-theme="light"]) .alg-seg button{color:#f5f5f7}
+ :root:not([data-theme="light"]) .alg-seg button[aria-selected=true]{background:#636366;box-shadow:none}
+ :root:not([data-theme="light"]) .alg-n{background:#0a84ff}
+ :root:not([data-theme="light"]) .alg-card{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+ :root:not([data-theme="light"]) :is(.alg-card b,.alg-card p){color:#f5f5f7}
+ :root:not([data-theme="light"]) :is(.alg-card .alg-warn,.alg-sub,.alg-src){color:#98989d}
+ :root:not([data-theme="light"]) .alg-card summary{color:#0a84ff}
+ :root:not([data-theme="light"]) .alg-step:not(:last-child)::before{background:rgba(255,255,255,.16)}
+}
+/* Legacy page styles turn every button into a card; the segmented control keeps its own look. */
+html.b-legacy main .alg-seg button{min-height:44px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:7px!important;background:none!important;box-shadow:none!important;color:#1d1d1f!important;font-weight:400!important}
+html.b-legacy main .alg-seg button[aria-selected=true]{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;font-weight:600!important}
+:root[data-theme="dark"] main .alg-seg button{color:#f5f5f7!important}
+:root[data-theme="dark"] main .alg-seg button[aria-selected=true]{background:#636366!important;box-shadow:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .alg-seg button{color:#f5f5f7!important}:root:not([data-theme="light"]) main .alg-seg button[aria-selected=true]{background:#636366!important;box-shadow:none!important}}
