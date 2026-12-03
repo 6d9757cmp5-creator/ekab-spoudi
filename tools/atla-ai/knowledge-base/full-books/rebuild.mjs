@@ -2,10 +2,14 @@
 /* Reconstruct byte-for-byte complete archived PDF from Git-safe shards. */
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {dirname,resolve,join} from 'node:path';
+import {dirname,resolve,join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const here=dirname(fileURLToPath(import.meta.url));
 const id=process.argv[2];
+const REPO=resolve(here,'..','..','..','..');
+// A path from the command line must not let a build script write outside the repository,
+// however the script is invoked. Anything that resolves outside is refused, not silently used.
+const inside=p=>{const r=resolve(p);if(r!==REPO&&!r.startsWith(REPO+sep))throw new Error('refusing a path outside the repository: '+r);return r};
 const target=process.argv[3];
 if(!id||!/^[a-z0-9][a-z0-9-]{3,80}$/.test(id)||!target){
  console.error('Usage: node rebuild.mjs <book-id> <output.pdf>');
@@ -26,7 +30,7 @@ if(!id||!/^[a-z0-9][a-z0-9-]{3,80}$/.test(id)||!target){
   if(total!==book.original_pdf_bytes||h.digest('hex')!==book.original_pdf_sha256)throw Error('Original PDF SHA256 mismatch');
   const pdf=Buffer.concat(buffers);
   if(pdf.subarray(0,5).toString()!=='%PDF-')throw Error('Not a full PDF');
-  await writeFile(resolve(target),pdf,{flag:'wx'});
+  await writeFile(inside(target),pdf,{flag:'wx'});
   console.log('FULL ORIGINAL PDF restored:',id,'size:',total,'SHA256:',book.original_pdf_sha256);
  }catch(e){console.error(e.message);process.exitCode=1}
 }

@@ -35,8 +35,20 @@
   stations=(data.places||[]).map(([place,n])=>`${place} ${n}`);if(!stations.length)stations=[String(data.total)];
   chip.querySelector('.ekab-shift-label').textContent=data.total+' σε βάρδια';
   rotate(false);
-  const rows=(data.places||[]).map(([place,n])=>`<li><span>${place.replace(/[<>&]/g,'')}</span><b>${n}</b></li>`).join('');
-  list.innerHTML=`<p>${data.total===1?'1 άτομο':data.total+' άτομα'} στην εφαρμογή τώρα</p><ul>${rows}</ul><small>Περιοχή από τη σύνδεση, χωρίς ονόματα.</small>`;
+  // Built as nodes, not as a string: the places and counts come from the presence service, and
+  // innerHTML would run any markup it returned. Stripping characters only covers what you think of.
+  const head=document.createElement('p');
+  head.textContent=(data.total===1?'1 άτομο':data.total+' άτομα')+' στην εφαρμογή τώρα';
+  const ul=document.createElement('ul');
+  for(const [place,n] of (data.places||[])){
+   const li=document.createElement('li');
+   const sp=document.createElement('span');sp.textContent=String(place);
+   const b=document.createElement('b');b.textContent=String(n);
+   li.append(sp,b);ul.append(li);
+  }
+  const note=document.createElement('small');
+  note.textContent='Περιοχή από τη σύνδεση, χωρίς ονόματα.';
+  list.replaceChildren(head,ul,note);
   const where=(data.places||[]).map(([place,n])=>`${place} ${n}`).join(', ');
   chip.setAttribute('aria-label',`${data.total} σε βάρδια τώρα${where?': '+where:''}`);chip.title=where;
   chip.hidden=false;

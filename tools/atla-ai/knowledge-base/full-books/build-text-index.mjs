@@ -7,10 +7,14 @@
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {dirname,join,resolve} from 'node:path';
+import {dirname,join,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const HERE=dirname(fileURLToPath(import.meta.url));
-const OUTPUT=resolve(process.argv[2]||join(HERE,'text-index-output'));
+const REPO=resolve(HERE,'..','..','..','..');
+// A path from the command line must not let a build script write outside the repository,
+// however the script is invoked. Anything that resolves outside is refused, not silently used.
+const inside=p=>{const r=resolve(p);if(r!==REPO&&!r.startsWith(REPO+sep))throw new Error('refusing a path outside the repository: '+r);return r};
+const OUTPUT=inside(process.argv[2]||join(HERE,'text-index-output'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function validateArchive(manifest,catalog){
  if(manifest.complete_verified!==10||manifest.books.length!==10||catalog.books.length!==10)throw Error('Expected ten archived books');

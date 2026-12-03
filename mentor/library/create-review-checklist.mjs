@@ -4,6 +4,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {dirname,resolve,sep} from 'node:path';
 
 export const FIELDS=['passage_id','source_id','section','source_url','text_sha256','automated_topic_hint','review_status','reviewer','review_date','primary_source_verified','license_verified','clinical_approval_evidence'];
 export function csvField(value){
@@ -52,7 +53,12 @@ export async function generate(rootDir=new URL('./',import.meta.url)){
   return {records:all,books:manifest.books.length,counts:Object.fromEntries(manifest.books.map(b=>[b.source_id,b.passage_count]))};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
-  const out=process.argv[2]||'/tmp/mentor-review-checklist.csv';
+  // The default used to be /tmp, a directory anyone on the machine can write to and replace
+  // the file in. It now lands inside the repository, and a path from the command line is
+  // refused when it resolves outside it.
+  const REPO=resolve(dirname(fileURLToPath(import.meta.url)),'..','..');
+  const inside=p=>{const r=resolve(p);if(r!==REPO&&!r.startsWith(REPO+sep))throw new Error('refusing a path outside the repository: '+r);return r};
+  const out=inside(process.argv[2]||'mentor-review-checklist.csv');
   try{
     const result=await generate();
     await writeFile(out,toCsv(result.records),'utf8');

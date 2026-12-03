@@ -5,12 +5,18 @@
  * The search shows name, category and mechanism only; doses stay on the drug card itself.
  */
 import {readFileSync,writeFileSync} from 'node:fs';
-import vm from 'node:vm';
+const ASSIGN='window.EKAB_PHARMA=';
+// The catalogue is a single assignment of a JSON object, so it is parsed rather than run.
+// Executing a data file to read it gives the file the power to do anything the build can;
+// if the shape ever stops being plain JSON, build-search.test.mjs fails and says so.
 export function catalog(){
- const sandbox={window:{}};
- vm.runInNewContext(readFileSync(new URL('./farmaka-catalog.js',import.meta.url),'utf8'),sandbox);
- // Plain copy: objects from the sandbox realm would not compare equal to ordinary ones.
- return JSON.parse(JSON.stringify(sandbox.window.EKAB_PHARMA.medicines));
+ const text=readFileSync(new URL('./farmaka-catalog.js',import.meta.url),'utf8');
+ const at=text.indexOf(ASSIGN);
+ if(at<0)throw new Error('farmaka-catalog.js no longer starts with '+ASSIGN);
+ const body=text.slice(at+ASSIGN.length).trim().replace(/;\s*$/,'');
+ const data=JSON.parse(body);
+ if(!Array.isArray(data.medicines))throw new Error('farmaka-catalog.js has no medicines array');
+ return data.medicines;
 }
 export function searchItems(medicines=catalog()){
  return medicines.map(m=>({kind:'page',title:m.name,subtitle:'Φαρμακολογία · '+m.category+' · '+m.english,
