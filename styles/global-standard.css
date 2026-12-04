@@ -151,3 +151,7 @@
 /* math formula (MathML), centred on its own line */
 .gs-formula{margin:4px 0 14px;font-size:19px;overflow-x:auto}
 .gs-formula math{color:var(--ink)}
+
+/* locked level in the lessons list */
+.gs-lvl.gs-locked{opacity:.72}
+.gs-lock-note{margin:6px 0 2px;color:var(--ink-2);font-size:14px}
