@@ -43,7 +43,7 @@ async function evaluate(input){
  const answer=typeof input?.answer==='string'?input.answer.trim():'';
  if(answer.length<3||answer.length>3500)throw new Error('Γράψε μια απάντηση από 3 έως 3500 χαρακτήρες.');
  let client;
- try{({client}=await import('./app/appwrite-client.js'));}catch{throw new Error('Δεν φορτώθηκε η υπηρεσία λογαριασμού. Δοκίμασε ενημέρωση.');}
+ try{({client}=await import('./appwrite-client.js'));}catch{throw new Error('Δεν φορτώθηκε η υπηρεσία λογαριασμού. Δοκίμασε ενημέρωση.');}
  const workerUrl=window.EkabAIConfig.workerUrl;
  if(workerUrl){
   try{
@@ -163,7 +163,7 @@ async function evaluateBatch(items){
  if(!available())throw new Error('unavailable');
  if(navigator.onLine===false)throw new Error('offline');
  const workerUrl=window.EkabAIConfig.workerUrl;if(!workerUrl)throw new Error('unavailable');
- let client;try{({client}=await import('./app/appwrite-client.js'));}catch{throw new Error('unavailable');}
+ let client;try{({client}=await import('./appwrite-client.js'));}catch{throw new Error('unavailable');}
  let jwt;try{const {Account}=await import('./vendor/appwrite-29.1.0/account.js');jwt=(await new Account(client).createJWT()).jwt;}
  catch{throw new Error('login');}
  const level=studentLevel();
