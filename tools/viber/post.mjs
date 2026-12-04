@@ -1,4 +1,4 @@
-/* Posts to the ΕΚΑΒ Σπουδή Viber Channel: either the newest release note, or the tip of the week.
+/* Posts to the ΕΚΑΒ Σπουδή Viber Channel: a big change written in version.json "announce", or the tip of the week.
 
    Two deliberate limits, both from AGENTS.md:
    - Nothing here writes educational content. The release note is read from version.json and the tip
@@ -11,7 +11,7 @@
    posts nothing, the same way the Worker answers 503 instead of failing when a key is missing.
 
    Run:
-     node tools/viber/post.mjs update            # the newest entry of version.json notes
+     node tools/viber/post.mjs update            # version.json "announce", only when it changed
      node tools/viber/post.mjs tip               # the tip whose turn it is this ISO week
      node tools/viber/post.mjs content           # what grew in this commit, counted in the files
      node tools/viber/post.mjs tip --dry-run     # print what would be sent, send nothing
@@ -34,7 +34,8 @@ export function isoWeek(date = new Date()) {
   return Math.ceil(((d - start) / 86400000 + 1) / 7);
 }
 
-/** The last numbered entry of version.json notes is the newest one. */
+/** The last numbered entry of version.json notes is the newest one. The app shows these notes; the
+   community does not get them, because most are small fixes nobody in the group needs to hear about. */
 export function newestNote(json) {
   const lines = String(json.notes || '')
     .split(/\\n|\n/)
@@ -43,10 +44,15 @@ export function newestNote(json) {
   return lines.length ? lines[lines.length - 1] : '';
 }
 
-export function updateText(json) {
-  const note = newestNote(json);
-  if (!note) return '';
-  return `ΕΚΑΒ Σπουδή ${json.version}\n\n${note}\n\n${SITE}`.slice(0, TEXT_LIMIT);
+/* Only a big change reaches the group, and a person decides what is big: the "announce" field of
+   version.json, written by hand in plain words. It goes out once, on the push that changes it. A release
+   without a new "announce" posts nothing, so moves, renames, fixes and cache bumps stay out of the
+   group, and the same text is never sent twice when only the version number moves. */
+export function updateText(json, before = null) {
+  const now = String(json.announce || '').trim();
+  if (!now) return '';
+  if (before && String(before.announce || '').trim() === now) return '';
+  return `Νέο στο ΕΚΑΒ Σπουδή\n\n${now}\n\n${SITE}`.slice(0, TEXT_LIMIT);
 }
 
 export function tipText(tips, week = isoWeek()) {
@@ -133,7 +139,7 @@ async function main() {
 
   const file = f => JSON.parse(readFileSync(join(ROOT, ...f.split('/')), 'utf8'));
   const text =
-    mode === 'update' ? updateText(file('version.json'))
+    mode === 'update' ? updateText(file('version.json'), previous('version.json') || null)
     : mode === 'content' ? contentText(file('tools/viber/content-watch.json'))
     : tipText(file('tools/viber/tips.json'));
 

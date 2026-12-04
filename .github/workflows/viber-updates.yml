@@ -1,6 +1,6 @@
 name: Viber updates and tips
-# Posts to the Ekav_spoudi Viber community: the newest release note whenever version.json changes on
-# main, and the tip of the week every Monday. Both texts come from files in this repository that a
+# Posts to the Ekav_spoudi Viber community: a big change, only when the hand-written "announce" of
+# version.json changes on main, and the tip of the week every Monday. Both texts come from files in this repository that a
 # human wrote, never from generated text (AGENTS.md section 4). Without the VIBER_CHANNEL_TOKEN
 # secret the job prints that it posted nothing and succeeds, so a fork never fails here.
 on:

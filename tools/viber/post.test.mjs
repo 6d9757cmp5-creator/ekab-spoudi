@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { isoWeek, newestNote, updateText, tipText } from './post.mjs';
+import { isoWeek, updateText, tipText } from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tips = JSON.parse(readFileSync(join(ROOT, 'tools', 'viber', 'tips.json'), 'utf8'));
@@ -48,15 +48,29 @@ test('isoWeek answers a week between 1 and 53', () => {
   }
 });
 
-test('the release post carries the version and the newest note', () => {
-  const note = newestNote(version);
-  assert.ok(note.length > 0, 'version.json has no notes to post');
-  const text = updateText(version);
-  assert.ok(text.includes(version.version), 'the post does not name the version');
+test('a big change goes out once, in the words of the announce field', () => {
+  const text = updateText({ version: '2.0.0', notes: '2.0.0 — μετακίνηση', announce: 'Νέα ενότητα.' });
+  assert.ok(text.includes('Νέα ενότητα.'));
+  assert.ok(!text.includes('μετακίνηση'), 'the developer note leaked into the group');
+  assert.ok(text.includes('github.io/ekab-spoudi'), 'a post without the link to the app');
   assert.ok(text.length <= 7000, 'over the Viber text limit');
+});
+
+test('a release without a new announce posts nothing', () => {
+  assert.equal(updateText({ version: '2.0.1', notes: '2.0.1 — διόρθωση' }), '');
+  const same = { announce: 'Νέα ενότητα.' };
+  assert.equal(updateText({ version: '2.0.2', ...same }, { version: '2.0.1', ...same }), '',
+    'the same announce was sent again because only the version moved');
+});
+
+test('the current announce, if any, is short and plain', () => {
+  const a = String(version.announce || '');
+  assert.ok(a.length <= 600, 'an announce longer than a phone screen');
+  assert.ok(!/\p{Extended_Pictographic}/u.test(a), 'emoji in the announce');
 });
 
 test('nothing is posted when there is no note', () => {
   assert.equal(updateText({ version: '1.0.0', notes: '' }), '');
+  assert.equal(updateText({ version: '1.0.0', announce: '   ' }), '');
   assert.equal(tipText([]), '');
 });
