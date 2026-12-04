@@ -1,4 +1,4 @@
-import { readSeminarValues, applySeminarValues } from '../../seminar-sync.js';
+import { readSeminarValues, applySeminarValues } from '../../app/seminar-sync.js';
 import { noteValues, applyNoteValues } from '../notes/notes-store.js';
 export const QKEY='ekab-eoppep-official-v15';
 let syncDb, pdfDb;
