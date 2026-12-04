@@ -67,7 +67,7 @@ export function initAccountUI() {
 </div>
 <div class="app-version-row"><div><strong>Έκδοση <span id="currentAppVersion">v27.1.73</span></strong><p id="updateCheckStatus" role="status" aria-live="polite">Έλεγχος διαθέσιμης έκδοσης…</p></div><button class="btn compact secondary" id="checkAppUpdates" type="button">Έλεγχος ενημέρωσης</button></div>
 <details class="storage-advanced"><summary>Προχωρημένες επιλογές</summary><div class="advanced-content"><h3>Παλαιό αντίγραφο ΕΟΠΠΕΠ</h3><p class="small muted">Μόνο για παλαιότερα αρχεία προόδου v15–v19.</p><div class="file-select"><input id="restore" type="file" accept=".json,application/json" aria-label="Επιλογή παλαιού αντιγράφου ΕΟΠΠΕΠ"><label class="btn compact secondary" for="restore">Επιλογή παλαιού JSON</label><span data-file-label>Δεν έχει επιλεγεί αρχείο</span></div><p class="small muted" id="restoreNotice" role="status" aria-live="polite"></p><div class="reset-progress"><h3>Επαναφορά προόδου ανά ενότητα</h3><p>Διάλεξε τι θέλεις να μηδενίσεις. Τα προσωπικά PDF, ο λογαριασμός και οι ρυθμίσεις σύνδεσης δεν διαγράφονται.</p>
-<div class="actions"><button class="btn compact danger-button" data-reset-scope="eoppep" type="button">Μηδενισμός ΕΟΠΠΕΠ</button><button class="btn compact danger-button" data-reset-scope="saek" type="button">Μηδενισμός ΣΑΕΚ</button><button class="btn compact danger-button" data-reset-scope="seminar:bls" type="button">Μηδενισμός BLS/AED</button><button class="btn compact danger-button" data-reset-scope="seminar:pbls" type="button">Μηδενισμός PBLS</button><button class="btn compact danger-button" data-reset-scope="seminar:ils" type="button">Μηδενισμός ILS</button><button class="btn compact danger-button" data-reset-scope="seminar:phtls" type="button">Μηδενισμός PHTLS</button><button class="btn compact danger-button" data-reset-scope="seminar:als" type="button">Μηδενισμός ALS</button></div><p class="small muted" data-reset-notice role="status" aria-live="polite"></p></div></div></details>
+<div class="actions"><button class="btn compact danger-button" data-reset-scope="all" type="button">Μηδενισμός όλων</button><button class="btn compact danger-button" data-reset-scope="eoppep" type="button">Μηδενισμός ΕΟΠΠΕΠ</button><button class="btn compact danger-button" data-reset-scope="saek" type="button">Μηδενισμός ΣΑΕΚ</button><button class="btn compact danger-button" data-reset-scope="seminar:bls" type="button">Μηδενισμός BLS/AED</button><button class="btn compact danger-button" data-reset-scope="seminar:pbls" type="button">Μηδενισμός PBLS</button><button class="btn compact danger-button" data-reset-scope="seminar:ils" type="button">Μηδενισμός ILS</button><button class="btn compact danger-button" data-reset-scope="seminar:phtls" type="button">Μηδενισμός PHTLS</button><button class="btn compact danger-button" data-reset-scope="seminar:als" type="button">Μηδενισμός ALS</button></div><p class="small muted" data-reset-notice role="status" aria-live="polite"></p></div></div></details>
 </div></details>
     <details class="fold atlas-recall-settings"><summary>Υπενθυμίσεις επανάληψης</summary><div class="body">
       <p class="small muted" data-atlas-recall-status role="status" aria-live="polite"></p>
@@ -190,8 +190,9 @@ export function initAccountUI() {
   });
 
   const legacyInput=dialog.querySelector('#restore');
-  const resetLabels={eoppep:'ΕΟΠΠΕΠ',saek:'ΣΑΕΚ','seminar:bls':'BLS/AED','seminar:pbls':'PBLS','seminar:ils':'ILS','seminar:phtls':'PHTLS','seminar:als':'ALS'};
+  const resetLabels={eoppep:'ΕΟΠΠΕΠ',saek:'ΣΑΕΚ','seminar:bls':'BLS/AED','seminar:pbls':'PBLS','seminar:ils':'ILS','seminar:phtls':'PHTLS','seminar:als':'ALS',all:'όλων των ενοτήτων'};
   function scopedKeys(scope){
+    if(scope==='all')return Object.keys(resetLabels).filter(s=>s!=='all').flatMap(scopedKeys);
     if(scope.startsWith('seminar:')){
       try{
         const saved=JSON.parse(localStorage.getItem('ekab.seminar-prep.local.v1')||'{}');
