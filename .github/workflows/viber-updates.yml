@@ -43,6 +43,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: A week of history for the Monday list of small changes
+        if: github.event_name == 'schedule' || inputs.mode == 'tip'
+        run: git fetch --quiet --shallow-since="$(date -u -d '9 days ago' +%F)" origin "${{ github.ref_name }}" || true
       - name: The text is well formed before anything is sent
         run: node --test tools/viber/post.test.mjs tools/viber/faq.test.mjs
       - name: Post

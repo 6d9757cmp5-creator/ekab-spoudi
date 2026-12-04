@@ -55,11 +55,42 @@ export function updateText(json, before = null) {
   return `Νέο στο ΕΚΑΒ Σπουδή\n\n${now}\n\n${SITE}`.slice(0, TEXT_LIMIT);
 }
 
-export function tipText(tips, week = isoWeek()) {
+export function tipText(tips, week = isoWeek(), changes = []) {
   if (!Array.isArray(tips) || !tips.length) return '';
   const tip = tips[week % tips.length];
   const source = tip.source ? `\n\nΠηγή: ${tip.source}` : '';
-  return `${tip.title}\n\n${tip.text}${source}\n\n${SITE}`.slice(0, TEXT_LIMIT);
+  const digest = changes.length ? `\n\nΜικρές αλλαγές της εβδομάδας:\n${changes.map(c => `- ${c}`).join('\n')}` : '';
+  return `${tip.title}\n\n${tip.text}${source}${digest}\n\n${SITE}`.slice(0, TEXT_LIMIT);
+}
+
+/* The small changes of the week, for the Monday post: the notes lines that exist now and did not a week
+   ago, without the version number, cut to their first sentence and to 120 characters, at most eight. Big changes already
+   went out on their own through "announce", so this is the one place the small ones are mentioned. */
+export const DIGEST_MAX = 8;
+export function weeklyChanges(now, then) {
+  const lines = j => String((j && j.notes) || '').split(/\\n|\n/).map(l => l.trim()).filter(Boolean);
+  const old = new Set(lines(then));
+  return lines(now)
+    .filter(l => !old.has(l))
+    .map(l => l.replace(/^\d+(\.\d+)+\s*[—–-]\s*/, ''))
+    .map(l => { const m = l.match(/^.*?[.;·](?=\s|$)/); return (m ? m[0] : l).replace(/[.;·]$/, '').trim(); })
+    .filter(Boolean)
+    .map(l => (l.length > 120 ? l.slice(0, l.lastIndexOf(' ', 118)) + '…' : l))
+    .slice(-DIGEST_MAX);
+}
+
+/* version.json as it was seven days ago. The workflow fetches that much history on Mondays; when it is
+   not there, the digest is left out rather than guessed (AGENTS.md section 10). */
+function weekAgoVersion() {
+  try {
+    const sha = execFileSync('git', ['rev-list', '-1', '--before=7 days ago', 'HEAD'],
+      { encoding: 'utf8', cwd: ROOT }).trim();
+    if (!sha) return undefined;
+    return JSON.parse(execFileSync('git', ['show', `${sha}:version.json`],
+      { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }));
+  } catch {
+    return undefined;
+  }
 }
 
 
@@ -141,7 +172,8 @@ async function main() {
   const text =
     mode === 'update' ? updateText(file('version.json'), previous('version.json') || null)
     : mode === 'content' ? contentText(file('tools/viber/content-watch.json'))
-    : tipText(file('tools/viber/tips.json'));
+    : tipText(file('tools/viber/tips.json'), isoWeek(),
+        (then => then === undefined ? [] : weeklyChanges(file('version.json'), then))(weekAgoVersion()));
 
   if (!text) {
     console.log(`${mode}: nothing to say, posted nothing`);
