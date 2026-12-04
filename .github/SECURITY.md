@@ -29,10 +29,4 @@
 - Απουσία κεφαλίδων HTTP που το GitHub Pages δεν επιτρέπει να σταλούν.
 - Denial of service με φόρτο.
 
-## Τι προστατεύει σήμερα το repository
 
-Secret scanning με push protection, Dependabot security updates, ιδιωτική αναφορά
-τρωτοτήτων, SonarCloud code scanning, τα actions καρφωμένα σε commit SHA, και
-διακριτικό workflow μόνο για ανάγνωση. Κανένα
-κλειδί δεν ζει μέσα σε αρχείο που δημοσιεύεται: ο κανόνας είναι η ενότητα 6 του
-[AGENTS.md](../AGENTS.md) και τον επιβάλλει το `tools/ci/repository-hygiene.mjs`.
