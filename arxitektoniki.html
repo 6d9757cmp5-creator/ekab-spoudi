@@ -57,6 +57,20 @@
 :root[data-theme="dark"] .arch .s,:root[data-theme="dark"] .arch .lb,:root[data-theme="dark"] .arch .ph-l{fill:#98989d}
 :root[data-theme="dark"] .arch .m,:root[data-theme="dark"] .arch .ph-n{fill:#0a84ff}
 :root[data-theme="dark"] .man-card code,:root[data-theme="dark"] .kt-math code{background:rgba(118,118,128,.24)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .kt-h2,:root:not([data-theme="light"]) .kt-stats b,:root:not([data-theme="light"]) .kt-math p{color:#f5f5f7}
+:root:not([data-theme="light"]) .kt-lead,:root:not([data-theme="light"]) .kt-foot,:root:not([data-theme="light"]) .kt-stats span,:root:not([data-theme="light"]) .kt-math figcaption{color:#98989d}
+:root:not([data-theme="light"]) .kt-note{color:#98989d!important}
+:root:not([data-theme="light"]) .kt-stats div,:root:not([data-theme="light"]) .kt-math figure,:root:not([data-theme="light"]) .man-card{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+:root:not([data-theme="light"]) .man-card summary,:root:not([data-theme="light"]) .man-card ol{color:#f5f5f7}
+:root:not([data-theme="light"]) .arch .band{fill:none}
+:root:not([data-theme="light"]) .arch .n rect{fill:#1c1c1e;stroke:rgba(255,255,255,.14)}
+:root:not([data-theme="light"]) .arch .n-out rect,:root:not([data-theme="light"]) .arch .chip{fill:rgba(118,118,128,.24)}
+:root:not([data-theme="light"]) .arch .t,:root:not([data-theme="light"]) .arch .c{fill:#f5f5f7}
+:root:not([data-theme="light"]) .arch .s,:root:not([data-theme="light"]) .arch .lb,:root:not([data-theme="light"]) .arch .ph-l{fill:#98989d}
+:root:not([data-theme="light"]) .arch .m,:root:not([data-theme="light"]) .arch .ph-n{fill:#0a84ff}
+:root:not([data-theme="light"]) .man-card code,:root:not([data-theme="light"]) .kt-math code{background:rgba(118,118,128,.24)}
+}
 </style></head>
 <body>
 <main class="b-main" id="main">
@@ -157,133 +171,6 @@
 <text class="lb" x="264" y="111">απορρίπτεται</text>
 <text class="lb" x="510" y="233">επιστροφή για διόρθωση</text>
 <text class="lb" x="24" y="912">επόμενη κίνηση</text>
-</svg></div>
-<h2 class="kt-h2">Η εφαρμογή σε στρώσεις</h2>
-<div class="kt-stats"><div><b>283</b><span>αρχεία κώδικα</span></div><div><b>881</b><span>συνδέσεις</span></div><div><b>87</b><span>σελίδες</span></div><div><b>24</b><span>εργαλεία</span></div><div><b>18</b><span>υπηρεσίες</span></div><div><b>144</b><span>αρχεία δεδομένων</span></div><div><b>19</b><span>αρχεία test</span></div><div><b>8</b><span>workflows</span></div></div>
-<div class="arch-wrap"><svg class="arch" viewBox="0 0 660 862" role="img" aria-label="Η εφαρμογή σε στρώσεις: κέλυφος, σελίδες, φάκελοι της εφαρμογής, εργαλεία, κοινές υπηρεσίες, υπηρεσίες εκτός browser και δεδομένα." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="ab3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker></defs>
-<path class="e" d="M330,116 L330,140" stroke="#0071e3" marker-end="url(#ab3)"/>
-<path class="e" d="M330,248 L330,272" stroke="#0071e3" marker-end="url(#ab3)"/>
-<path class="e" d="M330,350 L330,374" stroke="#0071e3" marker-end="url(#ab3)"/>
-<path class="e" d="M330,482 L330,506" stroke="#0071e3" marker-end="url(#ab3)"/>
-<path class="e" d="M330,614 L330,638" stroke="#0071e3" marker-end="url(#ab3)"/>
-<path class="e" d="M330,716 L330,740" stroke="#0071e3" marker-end="url(#ab3)"/>
-<g class="n"><rect x="8" y="8" width="644" height="108" rx="12"/>
-<text class="t" x="22" y="28">Κέλυφος</text>
-<text class="s" x="638" y="28" text-anchor="end">ένα σε κάθε σελίδα</text>
-<rect class="chip" x="22" y="48" width="79.2" height="24" rx="6"/>
-<text class="c" x="32" y="64">shell.js</text>
-<rect class="chip" x="108.2" y="48" width="116.2" height="24" rx="6"/>
-<text class="c" x="118.2" y="64">navigation.js</text>
-<rect class="chip" x="231.4" y="48" width="116.2" height="24" rx="6"/>
-<text class="c" x="241.4" y="64">theme-init.js</text>
-<rect class="chip" x="354.6" y="48" width="123.6" height="24" rx="6"/>
-<text class="c" x="364.6" y="64">theme-apply.js</text>
-<rect class="chip" x="485.2" y="48" width="57" height="24" rx="6"/>
-<text class="c" x="495.2" y="64">sw.js</text>
-<rect class="chip" x="22" y="78" width="94" height="24" rx="6"/>
-<text class="c" x="32" y="94">updates.js</text>
-</g>
-<g class="n"><rect x="8" y="140" width="644" height="108" rx="12"/>
-<text class="t" x="22" y="160">Σελίδες · 87</text>
-<text class="s" x="638" y="160" text-anchor="end">κάθε μία δημόσια διεύθυνση</text>
-<rect class="chip" x="22" y="180" width="57" height="24" rx="6"/>
-<text class="c" x="32" y="196">index</text>
-<rect class="chip" x="86" y="180" width="57" height="24" rx="6"/>
-<text class="c" x="96" y="196">study</text>
-<rect class="chip" x="150" y="180" width="79.2" height="24" rx="6"/>
-<text class="c" x="160" y="196">practice</text>
-<rect class="chip" x="236.2" y="180" width="57" height="24" rx="6"/>
-<text class="c" x="246.2" y="196">tools</text>
-<rect class="chip" x="300.2" y="180" width="101.4" height="24" rx="6"/>
-<text class="c" x="310.2" y="196">progress-v6</text>
-<rect class="chip" x="408.6" y="180" width="145.8" height="24" rx="6"/>
-<text class="c" x="418.6" y="196">saek-course-01…13</text>
-<rect class="chip" x="22" y="210" width="79.2" height="24" rx="6"/>
-<text class="c" x="32" y="226">+6 ακόμη</text>
-</g>
-<g class="n"><rect x="8" y="272" width="644" height="78" rx="12"/>
-<text class="t" x="22" y="292">app/ · 13 φάκελοι</text>
-<text class="s" x="638" y="292" text-anchor="end">τα scripts της εφαρμογής</text>
-<rect class="chip" x="22" y="312" width="57" height="24" rx="6"/>
-<text class="c" x="32" y="328">exams</text>
-<rect class="chip" x="86" y="312" width="57" height="24" rx="6"/>
-<text class="c" x="96" y="328">study</text>
-<rect class="chip" x="150" y="312" width="34.8" height="24" rx="6"/>
-<text class="c" x="160" y="328">ui</text>
-<rect class="chip" x="191.8" y="312" width="49.6" height="24" rx="6"/>
-<text class="c" x="201.8" y="328">home</text>
-<rect class="chip" x="248.4" y="312" width="57" height="24" rx="6"/>
-<text class="c" x="258.4" y="328">radio</text>
-<rect class="chip" x="312.4" y="312" width="64.4" height="24" rx="6"/>
-<text class="c" x="322.4" y="328">pharma</text>
-<rect class="chip" x="383.8" y="312" width="79.2" height="24" rx="6"/>
-<text class="c" x="393.8" y="328">+7 ακόμη</text>
-</g>
-<g class="n"><rect x="8" y="374" width="644" height="108" rx="12"/>
-<text class="t" x="22" y="394">tools/ · 24 εργαλεία</text>
-<text class="s" x="638" y="394" text-anchor="end">ανεξάρτητα, ένα ανά φάκελο</text>
-<rect class="chip" x="22" y="414" width="94" height="24" rx="6"/>
-<text class="c" x="32" y="430">anatomy-3d</text>
-<rect class="chip" x="123" y="414" width="131" height="24" rx="6"/>
-<text class="c" x="133" y="430">anatomy-library</text>
-<rect class="chip" x="261" y="414" width="71.8" height="24" rx="6"/>
-<text class="c" x="271" y="430">ecg-lab</text>
-<rect class="chip" x="339.8" y="414" width="94" height="24" rx="6"/>
-<text class="c" x="349.8" y="430">skills-lab</text>
-<rect class="chip" x="440.8" y="414" width="108.8" height="24" rx="6"/>
-<text class="c" x="450.8" y="430">handover-lab</text>
-<rect class="chip" x="22" y="444" width="101.4" height="24" rx="6"/>
-<text class="c" x="32" y="460">vital-signs</text>
-<rect class="chip" x="130.4" y="444" width="86.6" height="24" rx="6"/>
-<text class="c" x="140.4" y="460">+18 ακόμη</text>
-</g>
-<g class="n"><rect x="8" y="506" width="644" height="108" rx="12"/>
-<text class="t" x="22" y="526">services/ · 18 υπηρεσίες</text>
-<text class="s" x="638" y="526" text-anchor="end">κοινές, με μητρώο 29 εγγραφών</text>
-<rect class="chip" x="22" y="546" width="123.6" height="24" rx="6"/>
-<text class="c" x="32" y="562">learning-model</text>
-<rect class="chip" x="152.6" y="546" width="94" height="24" rx="6"/>
-<text class="c" x="162.6" y="562">study-plan</text>
-<rect class="chip" x="253.6" y="546" width="138.4" height="24" rx="6"/>
-<text class="c" x="263.6" y="562">study-navigation</text>
-<rect class="chip" x="399" y="546" width="79.2" height="24" rx="6"/>
-<text class="c" x="409" y="562">progress</text>
-<rect class="chip" x="485.2" y="546" width="57" height="24" rx="6"/>
-<text class="c" x="495.2" y="562">notes</text>
-<rect class="chip" x="549.2" y="546" width="49.6" height="24" rx="6"/>
-<text class="c" x="559.2" y="562">sync</text>
-<rect class="chip" x="22" y="576" width="86.6" height="24" rx="6"/>
-<text class="c" x="32" y="592">+12 ακόμη</text>
-</g>
-<g class="n"><rect x="8" y="638" width="644" height="78" rx="12"/>
-<text class="t" x="22" y="658">Εκτός browser</text>
-<text class="s" x="638" y="658" text-anchor="end">δικό τους deployment</text>
-<rect class="chip" x="22" y="678" width="175.4" height="24" rx="6"/>
-<text class="c" x="32" y="694">workers/answer-grader</text>
-<rect class="chip" x="204.4" y="678" width="160.6" height="24" rx="6"/>
-<text class="c" x="214.4" y="694">workers/radio-rooms</text>
-<rect class="chip" x="372" y="678" width="94" height="24" rx="6"/>
-<text class="c" x="382" y="694">functions/</text>
-</g>
-<g class="n"><rect x="8" y="740" width="644" height="108" rx="12"/>
-<text class="t" x="22" y="760">Δεδομένα · 144 αρχεία</text>
-<text class="s" x="638" y="760" text-anchor="end">ύλη, ερωτήσεις, φάρμακα, όροι</text>
-<rect class="chip" x="22" y="780" width="131" height="24" rx="6"/>
-<text class="c" x="32" y="796">saek-exams-bank</text>
-<rect class="chip" x="160" y="780" width="153.2" height="24" rx="6"/>
-<text class="c" x="170" y="796">official_questions</text>
-<rect class="chip" x="320.2" y="780" width="131" height="24" rx="6"/>
-<text class="c" x="330.2" y="796">farmaka-catalog</text>
-<rect class="chip" x="458.2" y="780" width="131" height="24" rx="6"/>
-<text class="c" x="468.2" y="796">medical-lexicon</text>
-<rect class="chip" x="22" y="810" width="94" height="24" rx="6"/>
-<text class="c" x="32" y="826">eoppep-sos</text>
-<rect class="chip" x="123" y="810" width="123.6" height="24" rx="6"/>
-<text class="c" x="133" y="826">seminar-tracks</text>
-<rect class="chip" x="253.6" y="810" width="79.2" height="24" rx="6"/>
-<text class="c" x="263.6" y="826">+1 ακόμη</text>
-</g>
 </svg></div>
 <h2 class="kt-h2">Τα μαθηματικά της μάθησης</h2>
 <div class="kt-math">
