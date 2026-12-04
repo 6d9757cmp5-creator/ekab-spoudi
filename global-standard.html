@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles/shell.css?v=68">
-<link rel="stylesheet" href="styles/global-standard.css?v=3">
+<link rel="stylesheet" href="styles/global-standard.css?v=4">
 </head>
 <body>
 <main class="b-main" id="main">
@@ -182,14 +182,21 @@ function runQuiz(root,questions,opts){
 /* ---- Μαθήματα: level list + lesson reader (hash #L1-01) ---- */
 function renderLearnList(){
  const root=$('learn');root.innerHTML='';
- for(const lv of DATA.levels){
-  const sec=document.createElement('section');sec.className='b-lgroup gs-lvl';
+ let unlocked=0;try{unlocked=+(localStorage.getItem('ekab.gs.unlocked')||0)||0;}catch(e){}
+ DATA.levels.forEach((lv,i)=>{
+  const locked=i>unlocked;
+  const sec=document.createElement('section');sec.className='b-lgroup gs-lvl'+(locked?' gs-locked':'');
   const h=document.createElement('div');h.className='gs-lvl-h';
   h.innerHTML=`<b>${esc(lv.code)} · ${esc(lv.title)}</b>`+
    (lv.englishTitle?`<span class="gs-en">${esc(lv.englishTitle)}</span>`:'')+
    (lv.summary?`<span class="gs-sum">${esc(lv.summary)}</span>`:'')+
    (lv.standards&&lv.standards.length?`<span class="gs-std">${lv.standards.map(s=>`<span>${esc(s)}</span>`).join('')}</span>`:'');
   sec.append(h);
+  if(locked){
+   const lk=document.createElement('p');lk.className='gs-lock-note';
+   lk.textContent='Κλειδωμένο. Πέρασε με 70% τις ερωτήσεις του προηγούμενου επιπέδου για να ανοίξει.';
+   sec.append(lk);root.append(sec);return;
+  }
   const list=document.createElement('div');list.className='b-cards b-cards-sm';
   lv.lessons.forEach(l=>{
    const a=document.createElement('a');a.href='#'+l.id;
@@ -197,12 +204,15 @@ function renderLearnList(){
    list.append(a);
   });
   sec.append(list);root.append(sec);
- }
+ });
 }
 function findLesson(id){for(const lv of DATA.levels)for(const l of lv.lessons)if(l.id===id)return {l,lv};return null}
 function renderReader(id){
  const hit=findLesson(id);if(!hit){location.hash='';return}
- const {l,lv}=hit,root=$('learn');root.innerHTML='';
+ const {l,lv}=hit,root=$('learn');
+ let unlocked=0;try{unlocked=+(localStorage.getItem('ekab.gs.unlocked')||0)||0;}catch(e){}
+ if(DATA.levels.indexOf(lv)>unlocked){location.hash='';renderLearnList();return}
+ root.innerHTML='';
  const back=document.createElement('a');back.className='b-back-in';back.href='#';
  back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Μαθήματα</span>';
  back.addEventListener('click',e=>{e.preventDefault();location.hash=''});
@@ -255,7 +265,8 @@ function startExam(ex){
  back.addEventListener('click',e=>{e.preventDefault();renderExamPicker();});
  const qroot=document.createElement('div');
  root.append(back,qroot);
- runQuiz(qroot,ex.questions,{onComplete:(ok)=>{if(ex.level!=null&&ok)unlockLevel(ex.level+1);}});
+ const lvl=/^[0-9]+$/.test(ex.key)?+ex.key:null;
+ runQuiz(qroot,ex.questions,{onComplete:(ok)=>{if(lvl!=null&&ok){unlockLevel(lvl);renderLearnList();}}});
 }
 
 /* ---- boot ---- */
