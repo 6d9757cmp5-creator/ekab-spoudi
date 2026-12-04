@@ -72,7 +72,7 @@
       "owner": "tools/protocol-lab",
       "implementation": [
         "protocols.html",
-        "protocols-data.mjs"
+        "app/study/protocols-data.mjs"
       ]
     },
     {
@@ -82,7 +82,7 @@
       "owner": "tools/saek-study",
       "implementation": [
         "saek.html",
-        "saek-exam-engine.js"
+        "app/exams/saek-exam-engine.js"
       ]
     },
     {
@@ -92,7 +92,7 @@
       "owner": "tools/eoppep-exams",
       "implementation": [
         "eoppep.html",
-        "old_type_written.js"
+        "app/exams/old_type_written.js"
       ]
     },
     {
@@ -113,7 +113,7 @@
       "owner": "tools/emergency-directory",
       "implementation": [
         "contacts.html",
-        "contacts-nearby-aed.js"
+        "app/tools/contacts-nearby-aed.js"
       ]
     },
     {
@@ -123,7 +123,7 @@
       "owner": "tools/profession-law",
       "implementation": [
         "profession-law.html",
-        "profession-acts.js"
+        "app/tools/profession-acts.js"
       ]
     },
     {
@@ -132,8 +132,8 @@
       "status": "owner-mapped",
       "owner": "tools/study-planner",
       "implementation": [
-        "study-scheduler.js",
-        "study-resume.js"
+        "app/study/study-scheduler.js",
+        "app/study/study-resume.js"
       ]
     },
     {
@@ -185,9 +185,9 @@
       "status": "owner-mapped",
       "owner": "services/progress",
       "implementation": [
-        "progress.js",
-        "home-progress-panel.js",
-        "activity-time.js",
+        "app/progress/progress.js",
+        "app/home/home-progress-panel.js",
+        "app/progress/activity-time.js",
         "services/progress/study-pulse.mjs"
       ]
     },
@@ -226,7 +226,7 @@
       "status": "owner-mapped",
       "owner": "services/educational-media",
       "implementation": [
-        "educational-animation-engine.js",
+        "app/media/educational-animation-engine.js",
         "workers/educational-animation/worker.mjs"
       ]
     },
@@ -250,7 +250,7 @@
         "study.html",
         "practice.html",
         "services/study-navigation/hubs.mjs",
-        "learning-context.js"
+        "app/study/learning-context.js"
       ],
       "description": "Reading and practice entrypoints; reuse canonical SAEK, EOPPEP and seminar tools. No new grade store."
     },

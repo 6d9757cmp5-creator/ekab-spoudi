@@ -382,7 +382,7 @@ body :is(.compact-sources-body a, .ekab-manual-link, .ph-case-option, .ph-disclo
 }
 
 
-/* "Σε βάρδια" live count next to the search bar (shift-presence.js). */
+/* "Σε βάρδια" live count next to the search bar (app/radio/shift-presence.js). */
 .ekab-shift-wrap { position: relative; flex: none; }
 .ekab-shift-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .ekab-shift-chip[hidden] { display: none; }

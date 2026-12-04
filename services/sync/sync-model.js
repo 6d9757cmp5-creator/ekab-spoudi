@@ -1,4 +1,4 @@
-import { validSeminarCourse, mergeSeminarCourse, SEMINAR_COURSES } from '../../seminar-sync.js';
+import { validSeminarCourse, mergeSeminarCourse, SEMINAR_COURSES } from '../../app/seminars/seminar-sync.js';
 import { validNote, validNoteId } from '../notes/notes-store.js';
 export const SCHEMA = 'ekab-sync-v1';
 export const DRAFT_SEPARATOR = '\n\n—— Σημείωση από άλλη συσκευή ——\n\n';

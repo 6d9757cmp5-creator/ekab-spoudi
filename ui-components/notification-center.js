@@ -181,7 +181,7 @@ function checkDue(){
 }
 function enableDue(){
  if(window.EkabStudyScheduler){checkDue();return;}
- const script=document.createElement('script');script.src=new URL('study-scheduler.js',ROOT).href;
+ const script=document.createElement('script');script.src=new URL('app/study/study-scheduler.js',ROOT).href;
  script.addEventListener('load',checkDue,{once:true});document.head.append(script);
 }
 function monitorSync(){

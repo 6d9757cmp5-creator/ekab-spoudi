@@ -21,14 +21,14 @@ if(!document.querySelector('script[data-ekab-notes-panel]')){
 
 /* Focus-aware time recording runs only on educational pages. */
 if(!document.querySelector('script[data-ekab-activity-time]')){
- const s=document.createElement('script');s.src='activity-time.js?v=27.1.105';
+ const s=document.createElement('script');s.src='app/progress/activity-time.js?v=27.1.105';
  s.defer=true;s.dataset.ekabActivityTime='1';document.head.append(s);
 }
 
 /* Ensure progress export/restore is available from Account on every page. */
 if(!window.EkabProgress && !Array.from(document.scripts).some(node=>node.src.includes('/progress.js'))){
  const progressScript=document.createElement('script');
- progressScript.src='progress.js?v=27.1.83';
+ progressScript.src='app/progress/progress.js?v=27.1.83';
  progressScript.dataset.ekabSharedProgress='1';
  document.head.append(progressScript);
 }
@@ -89,7 +89,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 (function(){
  if(document.querySelector('script[data-ekab-first-run]'))return;
  const s=document.createElement('script');
- s.src=new URL('./ekab-first-run.js',document.currentScript?.src||document.baseURI).href;
+ s.src=new URL('./app/home/ekab-first-run.js',document.currentScript?.src||document.baseURI).href;
  s.dataset.ekabFirstRun='1';
  s.defer=true;
  document.head.appendChild(s);
@@ -105,7 +105,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
  'use strict';
  function install(){
   if(!/\/saek-course-\d{2}\.html$/.test(location.pathname))return;
-  if(document.querySelector('script[src*="saek-course-series.js"]'))return;
+  if(document.querySelector('script[src*="app/exams/saek-course-series.js"]'))return;
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';
   stylesheet.href=new URL('./styles/saek-course-series.css?v=27.1.90',document.baseURI).href;
@@ -113,12 +113,12 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
   document.head.append(stylesheet);
 
   const config=document.createElement('script');
-  config.src=new URL('./saek-videos.js?v=27.1.90',document.baseURI).href;
+  config.src=new URL('./app/exams/saek-videos.js?v=27.1.90',document.baseURI).href;
   config.dataset.saekSeriesAuto='config';
   config.onload=()=>{
-   if(document.querySelector('script[src*="saek-course-series.js"]'))return;
+   if(document.querySelector('script[src*="app/exams/saek-course-series.js"]'))return;
    const player=document.createElement('script');
-   player.src=new URL('./saek-course-series.js?v=27.1.90',document.baseURI).href;
+   player.src=new URL('./app/exams/saek-course-series.js?v=27.1.90',document.baseURI).href;
    player.dataset.saekSeriesAuto='player';
    document.body.append(player);
   };
@@ -135,4 +135,4 @@ if(!document.querySelector('script[data-ekab-navigation]')){
 }
 
 /* Classroom image presentation mode. */
-if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src='classroom-images.js?v=2';s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}
+if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src='app/media/classroom-images.js?v=2';s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}

@@ -4,13 +4,13 @@ on:
     branches: [main]
     paths:
       - 'workers/radio-rooms/**'
-      - 'radio-config.js'
+      - 'app/radio/radio-config.js'
       - 'radio.css'
       - 'radio-channels.css'
       - 'radio-widget.html'
       - 'radio-widget-loader.js'
-      - 'radio.js'
-      - 'radio-channels.js'
+      - 'app/radio/radio.js'
+      - 'app/radio/radio-channels.js'
       - '.github/workflows/deploy-radio-rooms.yml'
   workflow_dispatch:
 permissions:
