@@ -1,6 +1,39 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153c54"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="media/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles/styles.css"><link rel="stylesheet" href="styles/global-tools.css?v=27.1.129" data-ekab-global-tools><script src="theme-init.js"></script><title>Πώς φτιάχνεται · ΕΚΑΒ Σπουδή</title><meta name="description" content="Η διαδρομή της ύλης: πηγές, έλεγχος, δημοσίευση, εξάσκηση και το μοντέλο μάθησης.">
-<style id="preview-compact-layout">main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head){padding-block:clamp(.75rem,2vw,1.1rem);margin-block:.65rem;min-height:0}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) h1{font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.2;margin-block:0 .3rem}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) p{margin-block:.3rem 0;max-width:72ch}.ecg-head{background:none;border:0;padding-inline:0}.ecg-training-note{color:#c1ccc3;font-size:.88rem;margin:.35rem 0}.ecg-panel#ecg-monitor-training{margin-top:.6rem;padding:clamp(.5rem,2vw,.85rem)}</style><script defer src="app/ui/arrow-navigation.js"></script><link rel="stylesheet" href="styles/spoudi-theme.css"><style>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153c54"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="media/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles/styles.css"><link rel="stylesheet" href="styles/global-tools.css?v=27.1.129" data-ekab-global-tools><script src="theme-init.js"></script><title>Αρχιτεκτονική · ΕΚΑΒ Σπουδή</title><meta name="description" content="Η διαδρομή της ύλης: πηγές, έλεγχος, δημοσίευση, εξάσκηση και το μοντέλο μάθησης.">
+<style id="preview-compact-layout">main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head){padding-block:clamp(.75rem,2vw,1.1rem);margin-block:.65rem;min-height:0}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) h1{font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.2;margin-block:0 .3rem}main :is(.pagehead,.page-head,.hero,.tool-hero,.lab-hero,.mentor-hero,.ecg-head) p{margin-block:.3rem 0;max-width:72ch}.ecg-head{background:none;border:0;padding-inline:0}.ecg-training-note{color:#c1ccc3;font-size:.88rem;margin:.35rem 0}.ecg-panel#ecg-monitor-training{margin-top:.6rem;padding:clamp(.5rem,2vw,.85rem)}
+.arch-wrap{overflow-x:auto;margin:0 0 22px;padding-bottom:4px}
+.arch{display:block;width:100%;min-width:560px;height:auto;overflow:visible}
+.arch .n rect{fill:#fff;stroke:rgba(0,0,0,.12);stroke-width:1}
+.arch .n-out rect{fill:rgba(118,118,128,.12);stroke:rgba(0,0,0,.08)}
+.arch .t{font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#1d1d1f}
+.arch .s{font:400 12px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#6e6e73}
+.arch .lb{font:400 11px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#6e6e73}
+.arch .e{fill:none;stroke-width:1.6}
+.kt-h2{font-size:19px;margin:26px 0 10px;color:#1d1d1f}
+.kt-math{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:12px;margin:0 0 8px}
+.kt-math figure{margin:0;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;
+ box-shadow:0 1px 3px rgba(0,0,0,.06);padding:12px 14px}
+.kt-math figcaption{font-size:13px;color:#6e6e73;margin-bottom:6px}
+.kt-math p{margin:0 0 6px;font-size:15px;color:#1d1d1f;line-height:1.5}
+.kt-note{font-size:13px!important;color:#6e6e73!important;line-height:1.45!important}
+:root[data-theme="dark"] .arch .n rect{fill:#1c1c1e;stroke:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .arch .n-out rect{fill:rgba(118,118,128,.24);stroke:rgba(255,255,255,.1)}
+:root[data-theme="dark"] .arch .t{fill:#f5f5f7}
+:root[data-theme="dark"] .arch .s,:root[data-theme="dark"] .arch .lb{fill:#98989d}
+:root[data-theme="dark"] .kt-h2{color:#f5f5f7}
+:root[data-theme="dark"] .kt-math figure{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+:root[data-theme="dark"] .kt-math p{color:#f5f5f7}
+:root[data-theme="dark"] .kt-math figcaption,:root[data-theme="dark"] .kt-note{color:#98989d!important}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .arch .n rect{fill:#1c1c1e;stroke:rgba(255,255,255,.14)}
+ :root:not([data-theme="light"]) .arch .n-out rect{fill:rgba(118,118,128,.24);stroke:rgba(255,255,255,.1)}
+ :root:not([data-theme="light"]) .arch .t{fill:#f5f5f7}
+ :root:not([data-theme="light"]) .arch .s,:root:not([data-theme="light"]) .arch .lb{fill:#98989d}
+ :root:not([data-theme="light"]) .kt-h2{color:#f5f5f7}
+ :root:not([data-theme="light"]) .kt-math figure{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+ :root:not([data-theme="light"]) .kt-math p{color:#f5f5f7}
+ :root:not([data-theme="light"]) .kt-math figcaption,:root:not([data-theme="light"]) .kt-note{color:#98989d!important}}
+</style><script defer src="app/ui/arrow-navigation.js"></script><link rel="stylesheet" href="styles/spoudi-theme.css"><style>
 .man-main .man-page{max-width:760px;margin:0 auto;padding:0 16px}
 html.b-legacy main>section.man-page{background:none!important;border:0!important;box-shadow:none!important;padding:0 16px!important}
 .man-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start;margin-top:8px}
@@ -43,24 +76,119 @@ html.b-legacy main>section.man-page{background:none!important;border:0!important
  :root:not([data-theme="light"]) .kt-lead,:root:not([data-theme="light"]) .kt-foot{color:#98989d}
  :root:not([data-theme="light"]) .man-card code{background:rgba(118,118,128,.24)}}
 </style></head>
-<body><nav class="style-preview-nav" aria-label="Κύριες ενότητες"><strong class="preview-brand"><span>✚</span> ΕΚΑΒ Σπουδή</strong><svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="beta-nav-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></symbol><symbol id="beta-nav-book" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22zM3 5.5v14A2.5 2.5 0 0 1 5.5 17H20M8 7h8M8 10h7"/></symbol><symbol id="beta-nav-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol><symbol id="beta-nav-tools" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></symbol><symbol id="beta-nav-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M7 15l4-4 3 2 6-7M16 6h4v4"/></symbol></svg><a href="index.html#/home"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-home"></use></svg>Αρχική</a><a href="study.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-book"></use></svg>Μελέτη</a><a href="practice.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-target"></use></svg>Εξάσκηση</a><a href="tools.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-tools"></use></svg>Εργαλεία</a><a href="progress-v6.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-chart"></use></svg>Πρόοδος</a></nav>
+<body><nav class="style-preview-nav" aria-label="Κύριες ενότητες"><strong class="preview-brand"><span>✚</span> ΕΚΑΒ Σπουδή</strong><svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="beta-nav-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></symbol><symbol id="beta-nav-book" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22zM3 5.5v14A2.5 2.5 0 0 1 5.5 17H20M8 7h8M8 10h7"/></symbol><symbol id="beta-nav-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol><symbol id="beta-nav-tools" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></symbol><symbol id="beta-nav-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M7 15l4-4 3 2 6-7M16 6h4v4"/></symbol></svg></div><a href="index.html#/home"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-home"></use></svg>Αρχική</a><a href="study.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-book"></use></svg>Μελέτη</a><a href="practice.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-target"></use></svg>Εξάσκηση</a><a href="tools.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-tools"></use></svg>Εργαλεία</a><a href="progress-v6.html"><svg class="preview-section-icon" aria-hidden="true"><use href="#beta-nav-chart"></use></svg>Πρόοδος</a></nav>
 <header class="top"><div class="container"><div class="header-row"><div class="brand"><div class="logo" aria-hidden="true">✚</div><div><h1>ΕΚΑΒ Σπουδή</h1><p>Διασώστης – Πλήρωμα Ασθενοφόρου</p></div></div><div class="utility" role="group" aria-label="Γρήγορες ρυθμίσεις"><button type="button" class="account-button" data-account-open aria-haspopup="dialog" disabled>Σύνδεση</button><button id="themeToggle" type="button" class="utility-button" aria-label="Ενεργοποίηση σκοτεινού θέματος" title="Σκούρο θέμα" aria-pressed="false"><svg class="ui-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.7 8.7 0 0 1 9.5 3.5 8.8 8.8 0 1 0 20.5 14.5Z"/></svg><svg class="ui-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="utility-button" href="contacts.html" aria-label="Επαφές και τηλέφωνα ΕΚΑΒ" title="Επαφές και τηλέφωνα ΕΚΑΒ"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72l.53 3.11a2 2 0 0 1-.57 1.72L8.5 11.1a16 16 0 0 0 4.4 4.4l1.55-1.54a2 2 0 0 1 1.72-.57l3.11.53A2 2 0 0 1 22 16.92Z"/></svg></a></div></div><nav class="nav" aria-label="Κύριες ενότητες"><a href="theory.html" class="active" aria-current="page">Θεωρία ΕΟΠΠΕΠ</a><a href="practical_exam.html">Πρακτικό ΕΟΠΠΕΠ</a><a href="saek.html">Κατάρτιση ΣΑΕΚ</a></nav></div></header>
 <aside id="updateBanner" class="update-banner" hidden aria-live="polite"><div class="update-inner"><div><strong>Ενημέρωση εφαρμογής</strong><p id="updateDescription">Υπάρχει διαθέσιμη νέα έκδοση.</p></div><div class="update-actions"><button id="applyUpdate" class="btn compact" type="button">Ενημέρωση τώρα</button><button id="dismissUpdate" class="btn compact ghost" type="button" aria-label="Κλείσιμο ειδοποίησης">Αργότερα</button></div></div></aside><div id="recoveryBanner" class="recovery-banner" hidden>Βρέθηκε τοπικό αντίγραφο προόδου. <button class="btn compact secondary" type="button">Επαναφορά προόδου</button></div>
 <main class="main man-main">
 <section class="man-page">
-<h1>Πώς φτιάχνεται</h1>
-<p class="kt-lead">Η διαδρομή κάθε θέματος, από την πηγή μέχρι την οθόνη του μαθητή, με τα νούμερα όπως μετρήθηκαν στον κώδικα.</p>
-<ol class="kt-flow">
-<li><span class="kt-n">1</span><strong>Πηγή</strong><span class="kt-d">14 φορείς · φίλτρο εκδοτών</span></li>
-<li><span class="kt-n">2</span><strong>Βιβλιοθήκη</strong><span class="kt-d">10 βιβλία · 4.746 εγγραφές</span></li>
-<li><span class="kt-n">3</span><strong>Έλεγχος</strong><span class="kt-d">εκπαιδευτικός και επιστημονικός</span></li>
-<li><span class="kt-n">4</span><strong>Ύλη</strong><span class="kt-d">247 κεφάλαια · 314 SOS</span></li>
-<li><span class="kt-n">5</span><strong>Πύλες</strong><span class="kt-d">8 workflows · 19 αρχεία test</span></li>
-<li><span class="kt-n">6</span><strong>Δημοσίευση</strong><span class="kt-d">GitHub Pages · δίκτυο πρώτα</span></li>
-<li><span class="kt-n">7</span><strong>Μελέτη</strong><span class="kt-d">κεφάλαιο, φάρμακο, όρος</span></li>
-<li><span class="kt-n">8</span><strong>Εξάσκηση</strong><span class="kt-d">314 ΕΟΠΠΕΠ · 5 εργαστήρια</span></li>
-<li><span class="kt-n">9</span><strong>Μοντέλο</strong><span class="kt-d">ικανότητα, μνήμη, πρόβλεψη</span></li>
-</ol>
+<h1>Αρχιτεκτονική</h1>
+<p class="kt-lead">Η διαδρομή κάθε θέματος, από την πηγή μέχρι την οθόνη του μαθητή. Μπλε η κύρια ροή, κόκκινο η απόρριψη και η επιστροφή για διόρθωση.</p>
+<div class="arch-wrap"><svg class="arch" viewBox="0 0 640 820" role="img" aria-label="Η διαδρομή από την πηγή στον μαθητή, με τα στάδια ελέγχου και το μοντέλο μάθησης." xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c7362f"/></marker>
+</defs>
+<path class="e" d="M320,62 L320,92" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M440,118 L460,118" stroke="#c7362f" marker-end="url(#ar)"/>
+<path class="e" d="M320,144 L320,174" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M320,226 L320,256" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M320,308 L160,324 L160,338" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M320,308 L480,324 L480,338" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M160,390 L160,406 L320,420" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M480,390 L480,406 L320,420" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M440,446 L460,446 L460,282 L440,282" stroke="#c7362f" marker-end="url(#ar)"/>
+<path class="e" d="M320,472 L320,502" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M320,554 L320,574 L160,596" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M260,622 L380,622" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M480,648 L480,690" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M380,716 L260,716" stroke="#0071e3" marker-end="url(#ab)"/>
+<path class="e" d="M160,690 L160,648" stroke="#0071e3" marker-end="url(#ab)"/>
+<g class="n"><rect x="200" y="10" width="240" height="52" rx="12"/>
+<text class="t" x="214" y="32">Πηγές</text>
+<text class="s" x="214" y="50">14 επίσημοι φορείς</text>
+</g>
+<g class="n"><rect x="200" y="92" width="240" height="52" rx="12"/>
+<text class="t" x="214" y="114">Έλεγχος πηγής</text>
+<text class="s" x="214" y="132">source-policy.mjs</text>
+</g>
+<g class="n n-out"><rect x="460" y="92" width="175" height="52" rx="12"/>
+<text class="t" x="474" y="114">Εκτός</text>
+<text class="s" x="474" y="132">ανακληθέν · preprint</text>
+</g>
+<g class="n"><rect x="200" y="174" width="240" height="52" rx="12"/>
+<text class="t" x="214" y="196">Ουρά υποψηφίων</text>
+<text class="s" x="214" y="214">καμία αυτόματη δημοσίευση</text>
+</g>
+<g class="n"><rect x="200" y="256" width="240" height="52" rx="12"/>
+<text class="t" x="214" y="278">Ανεξάρτητος έλεγχος</text>
+<text class="s" x="214" y="296">CRITICAL και HIGH κόβουν</text>
+</g>
+<g class="n"><rect x="60" y="338" width="200" height="52" rx="12"/>
+<text class="t" x="74" y="360">Ύλη</text>
+<text class="s" x="74" y="378">247 κεφάλαια · 70 φάρμακα</text>
+</g>
+<g class="n"><rect x="380" y="338" width="200" height="52" rx="12"/>
+<text class="t" x="394" y="360">SOS</text>
+<text class="s" x="394" y="378">314 κρίσιμα σημεία</text>
+</g>
+<g class="n"><rect x="200" y="420" width="240" height="52" rx="12"/>
+<text class="t" x="214" y="442">Πύλες</text>
+<text class="s" x="214" y="460">8 workflows · 19 αρχεία test</text>
+</g>
+<g class="n"><rect x="200" y="502" width="240" height="52" rx="12"/>
+<text class="t" x="214" y="524">Δημοσίευση</text>
+<text class="s" x="214" y="542">δίκτυο πρώτα · cache εκτός</text>
+</g>
+<g class="n"><rect x="60" y="596" width="200" height="52" rx="12"/>
+<text class="t" x="74" y="618">Μελέτη</text>
+<text class="s" x="74" y="636">κεφάλαιο · φάρμακο · όρος</text>
+</g>
+<g class="n"><rect x="380" y="596" width="200" height="52" rx="12"/>
+<text class="t" x="394" y="618">Εξάσκηση</text>
+<text class="s" x="394" y="636">247 αυτοελέγχου · 5 εργαστήρια</text>
+</g>
+<g class="n"><rect x="380" y="690" width="200" height="52" rx="12"/>
+<text class="t" x="394" y="712">Εξετάσεις</text>
+<text class="s" x="394" y="730">314 ΕΟΠΠΕΠ · προσομοίωση</text>
+</g>
+<g class="n"><rect x="60" y="690" width="200" height="52" rx="12"/>
+<text class="t" x="74" y="712">Μοντέλο</text>
+<text class="s" x="74" y="730">ικανότητα · μνήμη · πρόβλεψη</text>
+</g>
+<text class="lb" x="436" y="84">απορρίπτεται</text>
+<text class="lb" x="464" y="408">επιστροφή</text>
+<text class="lb" x="168" y="676">επόμενη κίνηση</text>
+</svg>
+<h2 class="kt-h2">Τα μαθηματικά της μάθησης</h2>
+<div class="kt-math">
+<figure><figcaption>Ικανότητα — Rasch 1PL</figcaption>
+<p><code>P(σωστό | θ, b) = σ(θ − b)</code>, με <code>σ(x) = 1 / (1 + e^−x)</code></p>
+<p class="kt-note">Το <code>θ</code> είναι η ικανότητα του μαθητή, το <code>b</code> η δυσκολία
+της ερώτησης από το επίπεδό της: 1, 2, 3 αντιστοιχούν σε −0,8, 0,2 και 1,2.</p></figure>
+<figure><figcaption>Βαρύτητα παλαιότητας</figcaption>
+<p><code>ω = 2^(−ημέρες / 120)</code></p>
+<p class="kt-note">Κάθε απάντηση μετρά λιγότερο όσο παλιώνει· στις 120 ημέρες μετρά τη μισή.
+Η εκτίμηση είναι MAP με prior <code>N(0, 1)</code>.</p></figure>
+<figure><figcaption>Μερική συγκέντρωση ανά μάθημα</figcaption>
+<p><code>θ_c ~ N(θ_global, 0,6²)</code></p>
+<p class="kt-note">Μάθημα με λίγες απαντήσεις μένει κοντά στη γενική ικανότητα· με πολλές,
+ακολουθεί τα δικά του δεδομένα.</p></figure>
+<figure><figcaption>Πιθανότητα ανά ερώτηση</figcaption>
+<p><code>p̂ = (s + k · σ(θ_c − b)) / (n + k)</code>, με <code>k = 2</code></p>
+<p class="kt-note">Beta–Binomial με την πρόβλεψη Rasch ως αφετηρία. Για αναπάντητη ερώτηση
+<code>σ(θ_c − b − δ)</code>, με <code>δ = 0,4</code> αν το κεφάλαιο διαβάστηκε και
+<code>1,5</code> αν δεν ανοίχτηκε ποτέ.</p></figure>
+<figure><figcaption>Μνήμη</figcaption>
+<p><code>R(t) = 0,9^(t / S)</code></p>
+<p class="kt-note">Η σταθερότητα <code>S</code> βγαίνει από την απόσταση των επαναλήψεων,
+κατά FSRS. Από εκεί προκύπτει πότε επανέρχεται ένα θέμα.</p></figure>
+<figure><figcaption>Πρόβλεψη και επόμενη κίνηση</figcaption>
+<p><code>Δ = P(επιτυχία | μάθημα μελετημένο) − P(επιτυχία τώρα)</code></p>
+<p class="kt-note">Σε εξέταση 20 ερωτήσεων, ανά μάθημα. Το μεγαλύτερο <code>Δ</code> είναι
+η επόμενη πιο χρήσιμη κίνηση. Ελέγχεται με προσομοιωμένους μαθητές σε ανάκτηση ικανότητας,
+calibration και backtest.</p></figure>
+</div>
+<h2 class="kt-h2">Κάθε στάδιο αναλυτικά</h2>
 <div class="man-list">
 <details class="man-card"><summary>Οι πηγές και το φίλτρο</summary><ol>
 <li>Η ύλη πατά σε 14 φορείς: ΕΚΑΒ και ΕΟΠΠΕΠ, Υπουργείο Υγείας, ΕΟΦ, Εθνικό Τυπογραφείο, ERC, EMA, ECDC, Resuscitation Council UK, NICE, AHA, NIH, MedlinePlus, CDC.</li>

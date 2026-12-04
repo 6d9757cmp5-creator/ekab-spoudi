@@ -9,7 +9,7 @@
 
 **[Άνοιξε την εφαρμογή](https://6d9757cmp5-creator.github.io/ekab-spoudi/)**
 
-[Πώς φτιάχνεται](https://6d9757cmp5-creator.github.io/ekab-spoudi/kataskevi.html) — η διαδρομή της ύλης, από την πηγή μέχρι την οθόνη.
+[Αρχιτεκτονική](https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html) — η διαδρομή της ύλης και τα μαθηματικά της μάθησης.
 
 > **Εκπαιδευτικό υλικό, όχι κλινική οδηγία.** Ανεξάρτητο βοήθημα μελέτης· 
 ## Περιεχόμενο
