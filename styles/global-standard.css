@@ -1,0 +1,115 @@
+/* Παγκόσμιο πρότυπο διασώστη (beta). Reuses the shell palette variables so light/dark follow the
+   app. Only the answer-verdict colours are explicit, with a dark value for each (DESIGN_RULES 2, 21). */
+
+/* beta marker: a neutral control chip, never blue (blue is for actions only). */
+.gs-beta{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;
+ background:rgba(118,118,128,.12);color:var(--muted);font-size:13px;font-weight:600;vertical-align:middle;margin-left:10px}
+:root[data-theme="dark"] .gs-beta{background:rgba(118,118,128,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-beta{background:rgba(118,118,128,.24)}}
+.gs-beta b{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+
+/* a quiet one-line caution at the foot of a reader, in the sanctioned warning surface */
+.gs-note{margin:18px 0 0;padding:10px 14px;border:1px solid var(--sos-line);background:var(--sos);
+ border-radius:var(--radius-in);color:var(--ink);font-size:14px}
+
+/* in-page back, above a reader or a question set */
+.b-back-in{display:inline-flex;align-items:center;gap:4px;margin:4px 0 14px;color:var(--accent);text-decoration:none;font-size:15px;min-height:44px}
+.b-back-in svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* level blocks in the Μαθήματα view */
+.gs-lvl{margin:0 0 10px}
+.gs-lvl-h{display:flex;flex-direction:column;gap:2px;margin:18px 0 10px}
+.gs-lvl-h b{font-size:20px;font-weight:700}
+.gs-lvl-h .gs-en{color:var(--muted);font-size:14px}
+.gs-lvl-h .gs-sum{color:var(--muted);font-size:14px;line-height:1.5;margin-top:4px}
+.gs-std{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gs-std span{background:rgba(118,118,128,.12);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:12px}
+:root[data-theme="dark"] .gs-std span{background:rgba(118,118,128,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-std span{background:rgba(118,118,128,.24)}}
+
+/* reader */
+.gs-reader h2{font-size:22px;margin:0 0 4px}
+.gs-reader .gs-sub{color:var(--muted);margin:0 0 14px}
+.gs-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.gs-chips span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;
+ background:rgba(118,118,128,.12);color:var(--ink);font-size:13px}
+:root[data-theme="dark"] .gs-chips span{background:rgba(118,118,128,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-chips span{background:rgba(118,118,128,.24)}}
+.gs-chips span.gs-min{color:var(--muted)}
+.gs-h3{font-size:13px;font-weight:600;color:var(--muted);margin:22px 0 8px}
+.gs-reader p{margin:0 0 12px}
+.gs-card{background:var(--raise);border:1px solid var(--line);border-radius:var(--radius);
+ box-shadow:var(--shadow);padding:18px 20px;margin:0 0 14px}
+.gs-steps{margin:0;padding-left:22px}
+.gs-steps li{margin:0 0 7px}
+.gs-red-h{color:var(--sos-line)}
+.gs-red{margin:0;padding:12px 14px 12px 32px;border:1px solid var(--sos-line);background:var(--sos);
+ border-radius:var(--radius-in);list-style:none}
+.gs-red li{position:relative;margin:0 0 6px}
+.gs-red li:last-child{margin:0}
+.gs-red li::before{content:"";position:absolute;left:-18px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--sos-line)}
+.gs-pharm{margin:0;padding-left:22px}
+.gs-pharm li{margin:0 0 6px}
+
+/* clinical context (exam) */
+.gs-ctx{background:var(--raise);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.gs-ctx .gs-chief{font-weight:600;margin:0 0 2px}
+.gs-ctx .gs-age{color:var(--muted);font-size:14px;margin:0 0 12px}
+.gs-vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.gs-vit{background:rgba(118,118,128,.1);border-radius:10px;padding:8px 10px;text-align:center}
+:root[data-theme="dark"] .gs-vit{background:rgba(118,118,128,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-vit{background:rgba(118,118,128,.2)}}
+.gs-vit b{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:none}
+.gs-vit span{font-size:15px;font-weight:600}
+.gs-ecg{margin:12px 0 0;color:var(--muted);font-size:14px}
+
+/* questions and answer verdict */
+.gs-q{font-size:17px;font-weight:600;margin:0 0 14px}
+.gs-opts{display:flex;flex-direction:column;gap:10px;margin:0 0 4px}
+.gs-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:44px;
+ padding:13px 16px;border:1px solid var(--line);border-radius:var(--radius-in);background:var(--raise);
+ color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.gs-opt:hover{border-color:var(--accent)}
+.gs-opt .gs-ix{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(118,118,128,.14);
+ display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+:root[data-theme="dark"] .gs-opt .gs-ix{background:rgba(118,118,128,.26)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-opt .gs-ix{background:rgba(118,118,128,.26)}}
+.gs-opt[disabled]{cursor:default}
+.gs-opt.ok{border-color:#34c759;background:rgba(52,199,89,.14)}
+.gs-opt.ok .gs-ix{background:#34c759;color:#fff}
+.gs-opt.bad{border-color:#ff3b30;background:rgba(255,59,48,.12)}
+.gs-opt.bad .gs-ix{background:#ff3b30;color:#fff}
+:root[data-theme="dark"] .gs-opt.ok{border-color:#30d158;background:rgba(48,209,88,.2)}
+:root[data-theme="dark"] .gs-opt.ok .gs-ix{background:#30d158}
+:root[data-theme="dark"] .gs-opt.bad{border-color:#ff453a;background:rgba(255,69,58,.2)}
+:root[data-theme="dark"] .gs-opt.bad .gs-ix{background:#ff453a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ .gs-opt.ok{border-color:#30d158;background:rgba(48,209,88,.2)}
+ .gs-opt.ok .gs-ix{background:#30d158}
+ .gs-opt.bad{border-color:#ff453a;background:rgba(255,69,58,.2)}
+ .gs-opt.bad .gs-ix{background:#ff453a}}}
+
+/* feedback after answering: the why + the source to read */
+.gs-fb{margin:14px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--raise);box-shadow:var(--shadow)}
+.gs-fb .gs-why{margin:0 0 10px}
+.gs-fb .gs-src{color:var(--muted);font-size:14px;margin:0}
+.gs-safety{display:inline-flex;align-items:center;gap:6px;color:var(--sos-line);font-size:13px;font-weight:600;margin:0 0 8px}
+.gs-safety::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sos-line);transform:rotate(45deg)}
+
+/* navigation between questions */
+.gs-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0}
+.gs-count{color:var(--muted);font-size:14px}
+
+/* reference guide */
+.gs-guide h2{font-size:18px;margin:22px 0 10px}
+.gs-gcard{background:var(--raise);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:0 0 12px}
+.gs-gcard>b{font-size:17px}
+.gs-gcard .gs-meta{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.gs-gcard ul{margin:8px 0 0;padding-left:20px}
+.gs-gcard li{margin:0 0 5px}
+.gs-gcard a{color:var(--link)}
+.gs-table{width:100%;border-collapse:collapse;font-size:14px}
+.gs-table th,.gs-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.gs-table th{color:var(--muted);font-weight:600}
+.gs-table tr:last-child td{border-bottom:0}
+.gs-tbl-wrap{overflow-x:auto;background:var(--raise);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
