@@ -27,7 +27,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 /* Every page shares the home-brand link; the quick guide only runs on the home page. */
 (function(){
  const script=document.createElement('script');
- script.src=ekabAt('app/ui-guide.js');
+ script.src=ekabAt('ui-guide.js');
  script.async=true;
  document.head.appendChild(script);
 })();
@@ -41,7 +41,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 /* One tiny read-only resume tracker shared by Home, SAEK and EOPPEP. */
 (function(){
  const script=document.createElement('script');
- script.src=ekabAt('app/study-resume.js?v=27.1.109');
+ script.src=ekabAt('study-resume.js?v=27.1.109');
  script.async=true;
  document.head.appendChild(script);
 })();
@@ -53,7 +53,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
  sheet.rel='stylesheet';sheet.href=ekabAt('styles/experience-v4.css?v=20261101');
  document.head.appendChild(sheet);
  const module=document.createElement('script');
- module.type='module';module.src=ekabAt('app/experience-v4.mjs?v=20261101');
+ module.type='module';module.src=ekabAt('experience-v4.mjs?v=20261101');
  document.head.appendChild(module);
 })();
 
@@ -89,10 +89,10 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 })();
 
 /* Shared reading/practice navigation, without another scoring or progress store. */
-(function(){const file=location.pathname.split('/').pop();if(/^(saek-course-\d{2}|saek|saek-exams|theory|eoppep|practical_exam|supplementary_practice|seminar-prep)\.html$/.test(file)){const script=document.createElement('script');script.src=ekabAt('app/learning-context.js?v=20261118-1');document.head.append(script);}})();
+(function(){const file=location.pathname.split('/').pop();if(/^(saek-course-\d{2}|saek|saek-exams|theory|eoppep|practical_exam|supplementary_practice|seminar-prep)\.html$/.test(file)){const script=document.createElement('script');script.src=ekabAt('learning-context.js?v=20261118-1');document.head.append(script);}})();
 
 /* Anonymous presence heartbeat for the home "Βάρδια τώρα" strip, from every page. */
-(function(){if(document.querySelector('script[src*="app/shift-presence.js"]'))return;const s=document.createElement('script');s.src=new URL('app/shift-presence.js?v=20261204-1',document.currentScript?.src||location.href).href;s.defer=true;document.head.appendChild(s)})();
+(function(){if(document.querySelector('script[src*="shift-presence.js"]'))return;const s=document.createElement('script');s.src=new URL('shift-presence.js?v=20261204-1',document.currentScript?.src||location.href).href;s.defer=true;document.head.appendChild(s)})();
 
 /* Study days for the "Συνέπεια μελέτης" widget: the date only (YYYY-MM-DD), on this device, when a study or practice page is opened. */
 (function(){try{const file=location.pathname.split('/').pop()||'';if(!/^(saek-course-\d\d|saek-exams|theory|eoppep|practical_exam|written_exam|exam_focus|supplementary_practice|seminar-prep|farmaka|protocols|profession-law|mentor-[a-z-]+)\.html$/.test(file))return;

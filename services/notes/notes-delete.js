@@ -2,7 +2,7 @@
    Keep explicit empty strings for edits stored inside shared EOPPEP/seminar
    records so cloud sync captures the deletion instead of resurrecting text. */
 import { readNotes, writeNotes, validNoteId } from './notes-store.js';
-import { validSeminarCourse } from '../../app/seminar-sync.js';
+import { validSeminarCourse } from '../../seminar-sync.js';
 
 export const EOP_NOTES_KEY='ekab-eoppep-official-v15';
 export const SEM_NOTES_KEY='ekab.seminar-prep.local.v1';
