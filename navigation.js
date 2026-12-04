@@ -30,6 +30,15 @@ function init(){
  if(!home&&!document.querySelector('[data-ekab-back]')&&(spot||!document.querySelector('header.top .nav'))){const b=make('button','ekab-nav-back','← Πίσω');b.type='button';b.dataset.ekabBack='';const fallback=spot?.getAttribute('href');b.addEventListener('click',()=>back(fallback));if(spot){b.classList.add('inline');spot.before(b);spot.style.display='none'}else root().prepend(b)}
  // A page that already has its own back button keeps only that one.
  if(spot&&spot.style.display!=='none'&&document.querySelector('[data-ekab-back]'))spot.style.display='none';
+ // Ένα στυλ για τους συνδέσμους του υποσέλιδου σε κάθε σελίδα. Τα όριζαν πέντε φύλλα στυλ
+ // με !important και διαφορετικό χρώμα και μέγεθος: #0066cc 16px, #0066cc 14px, και το
+ // χρώμα κειμένου στις νέες σελίδες. Τρεις φορές η ίδια κλάση κερδίζει σε ειδικότητα.
+ if(!document.getElementById('ekab-foot-style')){const st=document.createElement('style');st.id='ekab-foot-style';
+  st.textContent=':is(#_,.ekab-manual-link):is(#_,.ekab-manual-link){color:#0071e3!important;font-size:15px!important;'
+   +'display:inline-flex!important;align-items:center;min-height:44px;text-decoration:none}'
+   +':root[data-theme="dark"] :is(#_,.ekab-manual-link):is(#_,.ekab-manual-link){color:#0a84ff!important}'
+   +'@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#_,.ekab-manual-link):is(#_,.ekab-manual-link){color:#0a84ff!important}}';
+  document.head.append(st)}
  if(!backOnly&&!home&&!/manual\.html$/.test(location.pathname)&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='manual.html';(document.querySelector('footer')||root()).append(' ',a)}
  if(!backOnly&&!home&&!/legal\.html$/.test(location.pathname)&&!document.querySelector('.ekab-legal-link')){const a=make('a','ekab-manual-link ekab-legal-link','Όροι και απόρρητο');a.href='legal.html';(document.querySelector('footer')||root()).append(' ',a)}
  // Πώς φτιάχνεται η ύλη και πώς ελέγχεται, δίπλα στους όρους (απόφαση χρήστη 04/12/2026).
