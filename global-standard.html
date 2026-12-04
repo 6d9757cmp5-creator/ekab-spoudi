@@ -17,7 +17,8 @@
  <div class="b-wrap">
   <h1 id="gsTitle">Διεθνές πρότυπο<span class="gs-beta"><b></b>beta</span></h1>
   <p class="gs-info">Beta ενότητα. Διεθνές εκπαιδευτικό υλικό διασώστη — μαθήματα, κλινικά πρωτόκολλα και ερωτήσεις από διεθνή πρότυπα (NREMT, JRCALC, ERC, AMLS/PHTLS).</p>
-  <p class="gs-info">Υπό έλεγχο: δεν έχει περάσει ακόμη τον ανεξάρτητο εκπαιδευτικό και επιστημονικό έλεγχο της εφαρμογής. Είναι υλικό μελέτης, όχι κλινική οδηγία.</p>
+  <p class="gs-info">Εύρος αρμοδιοτήτων: αντικατοπτρίζει τον διεθνή ρόλο του paramedic. Πολλές πράξεις (RSI, χειρουργική κρικοθυρεοτομή, θωρακοστομία, εγχύσεις αγγειοσυσπαστικών, προϊόντα αίματος) ξεπερνούν τις αρμοδιότητες του Έλληνα διασώστη ΕΚΑΒ. Είναι για γνώση, όχι για εφαρμογή εκτός ορίων.</p>
+  <p class="gs-info">Υπό έλεγχο: δεν έχει περάσει ακόμη τον ανεξάρτητο εκπαιδευτικό και επιστημονικό έλεγχο της εφαρμογής. Είναι υλικό μελέτης, όχι κλινική οδηγία, και δεν αντικαθιστά τα επίσημα πρωτόκολλα του ΕΚΑΒ.</p>
 
   <div class="b-seg" role="tablist" aria-label="Ενότητες">
    <button type="button" role="tab" id="tab-learn" aria-controls="learn" aria-selected="true">Μαθήματα</button>
@@ -113,7 +114,7 @@ function renderReader(id){
   const qh=document.createElement('p');qh.className='gs-h3';qh.textContent='Έλεγξε τον εαυτό σου';art.append(qh);
   l.quiz.forEach(q=>{const c=document.createElement('div');c.className='gs-card';c.innerHTML=`<p class="gs-q">${esc(q.q)}</p>`;c.append(quizBlock(q));art.append(c)});
  }
- const note=document.createElement('p');note.className='gs-note';note.textContent='Beta υλικό, υπό έλεγχο. Δεν αντικαθιστά τα επίσημα πρωτόκολλα του ΕΚΑΒ.';
+ const note=document.createElement('p');note.className='gs-note';note.textContent='Beta υλικό, υπό έλεγχο. Διεθνές εύρος: περιλαμβάνει πράξεις εκτός αρμοδιοτήτων Έλληνα διασώστη. Δεν αντικαθιστά τα επίσημα πρωτόκολλα του ΕΚΑΒ.';
  root.append(back,art,note);window.scrollTo(0,0);
 }
 function routeLearn(){const id=location.hash.slice(1);if(id&&findLesson(id))renderReader(id);else renderLearnList()}
@@ -131,6 +132,8 @@ function renderExamPicker(){
   grid.append(a);
  });
  root.append(grid);
+ const note=document.createElement('p');note.className='gs-note';note.textContent='Beta υλικό, υπό έλεγχο. Διεθνή σενάρια με πράξεις εκτός αρμοδιοτήτων Έλληνα διασώστη. Για γνώση, όχι κλινική οδηγία.';
+ root.append(note);
 }
 function renderExamQ(){
  const root=$('exam');root.innerHTML='';
