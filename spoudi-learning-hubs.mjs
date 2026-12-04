@@ -17,7 +17,7 @@ const link = (text, href) => { const n = node('a', text, 'btn secondary'); n.hre
 let seriesReady = null;
 function loadSeries() {
   if (window.EKAB_COURSE_VIDEO_SERIES) return Promise.resolve();
-  return seriesReady ||= new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = 'app/saek-videos.js'; s.onload = resolve; s.onerror = reject; document.head.append(s); });
+  return seriesReady ||= new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = 'saek-videos.js'; s.onload = resolve; s.onerror = reject; document.head.append(s); });
 }
 function introDialog() {
   let d = document.getElementById('course-intro-dialog');

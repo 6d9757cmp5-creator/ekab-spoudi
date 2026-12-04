@@ -230,7 +230,7 @@ test('uncorroborated partial or incorrect model verdict becomes ungraded rather 
 test('all optional written assessment surfaces invoke the same safe client',()=>{
  const html=readFileSync(new URL('../../written_exam.html',import.meta.url),'utf8');
  const oral=readFileSync(new URL('../../mentor-oral.html',import.meta.url),'utf8');
- const script=readFileSync(new URL('../../app/old_type_written.js',import.meta.url),'utf8');
+ const script=readFileSync(new URL('../../old_type_written.js',import.meta.url),'utf8');
  const oralScript=readFileSync(new URL('../../mentor/app/oral.js',import.meta.url),'utf8');
  // The two old pages now forward to the unified EOPPEP test (written topics are B133–B143 of the 314).
  assert.match(html,/theory\.html\?mode=exam/);assert.match(oral,/practice\.html\?type=eoppep/);

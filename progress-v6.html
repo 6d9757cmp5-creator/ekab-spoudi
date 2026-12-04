@@ -95,8 +95,8 @@
   </div></form>
  </div>
 </main>
-<script src="app/settings-form.js?v=3" defer></script>
-<script src="app/study-scheduler.js"></script>
+<script src="settings-form.js?v=3" defer></script>
+<script src="study-scheduler.js"></script>
 <script src="services/learning-model/model.js?v=4"></script>
 <script type="module">
 import {shell,store,applyText} from './shell.js?v=77';
@@ -118,6 +118,6 @@ import('./services/monetization/monetization.mjs?v=4').then(({linkDonate})=>link
    try{await setReminder(sel.value===''?null:Number(sel.value))}catch(e){help.textContent=e.message;sel.value=before?String(before.hour):''}
    sel.disabled=false})})}
 </script>
-<script type="module" src="app/progress-v6.mjs?v=20261203-1"></script>
+<script type="module" src="progress-v6.mjs?v=20261203-1"></script>
 </body>
 </html>

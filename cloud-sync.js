@@ -1,10 +1,10 @@
-import { client } from './app/appwrite-client.js?app=27.1.68';
+import { client } from './appwrite-client.js?app=27.1.68';
 import { Account } from './vendor/appwrite-29.1.0/account.js';
 import { Storage } from './vendor/appwrite-29.1.0/storage.js';
 import { Query } from './vendor/appwrite-29.1.0/client.js';
-import { SCHEMA, stable, validValue, captureEdits, mergeEntries, visibleEntries, validateManifest } from './app/sync-model.js';
-import { readState, saveState, allPdfs, readLocalValues, checkpoint, applyValues, applyPdfs, latestRecovery } from './app/sync-local.js';
-import { encodeState, decodeState } from './app/sync-codec.js?app=27.1.68';
+import { SCHEMA, stable, validValue, captureEdits, mergeEntries, visibleEntries, validateManifest } from './sync-model.js';
+import { readState, saveState, allPdfs, readLocalValues, checkpoint, applyValues, applyPdfs, latestRecovery } from './sync-local.js';
+import { encodeState, decodeState } from './sync-codec.js?app=27.1.68';
 
 export const BUCKET='6ade94d200192fabecef';
 const MAX_FILE=50000000,MAX_STATE=20000000;
