@@ -249,7 +249,7 @@ button,input{font:inherit;color:inherit}
 @media (max-width:1100px){.b-live{grid-template-columns:1fr 1fr}.b-live-card:last-child{grid-column:1/-1}}
 @media (max-width:720px){.b-live{grid-template-columns:1fr;gap:12px}}
 
-/* "Βάρδια" chip next to the search (shift-presence.js) */
+/* "Βάρδια" chip next to the search (app/radio/shift-presence.js) */
 .ekab-shift-wrap{position:relative;flex:none}
 .ekab-shift-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--radius-in);background:rgba(118,118,128,.12);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ekab-shift-chip[hidden]{display:none}

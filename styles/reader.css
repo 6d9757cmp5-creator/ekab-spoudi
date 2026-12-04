@@ -36,7 +36,7 @@ html[data-theme="dark"] .complete.done{background:#1f3a29;color:#bfe8cc;border-c
 html[data-theme="dark"] mark{background:#5a4c1a;color:#fff4cc}
 html[data-theme="dark"] body{background:var(--bg)}
 
-/* One page at a time (see reader.js). */
+/* One page at a time (see app/study/reader.js). */
 .reader-paged:not(.reader-searching) .chapter:not(.reader-current) { display: none; }
 .reader-searching .reader-pager { display: none; }
 .reader-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 32px; }

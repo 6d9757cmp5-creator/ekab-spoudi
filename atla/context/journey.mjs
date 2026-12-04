@@ -4,7 +4,7 @@
  * text, account IDs, clinical records, chat, localStorage or personal information.
  * Context is visible in the URL and is never used to answer active exams.
  */
-import {ALL_TOPICS} from '../../protocols-data.mjs';
+import {ALL_TOPICS} from '../../app/study/protocols-data.mjs';
 
 const TOPICS=new Set(ALL_TOPICS.map(item=>item.id));
 const SOURCES=new Set([
