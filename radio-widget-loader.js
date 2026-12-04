@@ -9,7 +9,7 @@
     })
     .then((markup) => {
       document.body.insertAdjacentHTML("beforeend", markup);
-      return ["app/radio.js", "app/radio-channels.js?v=20261204-1"].reduce(
+      return ["radio.js", "radio-channels.js?v=20261204-1"].reduce(
         (chain, file) => chain.then(() => new Promise((resolve, reject) => {
           const node = document.createElement("script");
           node.src = new URL(file, base).href;

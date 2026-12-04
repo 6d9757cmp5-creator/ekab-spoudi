@@ -1,8 +1,8 @@
 /* EKAB Σπουδή — floating, searchable personal notebook, separate from global search.
    Personal writing is never used as searchable public study material. */
-import { readNotes, writeNotes, NOTE_LIMIT } from './app/notes-store.js';
-import { canDeletePersonalEntry, deletePersonalEntry } from './app/notes-delete.js';
-import { NOTES_FAB_POSITION, NOTES_WINDOW_POSITION, clampFloating, ratiosForFloating, floatingFromRatios, readFloatingPosition, saveFloatingPosition, NOTES_FAB_HIDDEN_KEY, readFloatingVisibility, saveFloatingVisibility } from './app/notes-position.js';
+import { readNotes, writeNotes, NOTE_LIMIT } from './notes-store.js';
+import { canDeletePersonalEntry, deletePersonalEntry } from './notes-delete.js';
+import { NOTES_FAB_POSITION, NOTES_WINDOW_POSITION, clampFloating, ratiosForFloating, floatingFromRatios, readFloatingPosition, saveFloatingPosition, NOTES_FAB_HIDDEN_KEY, readFloatingVisibility, saveFloatingVisibility } from './notes-position.js';
 
 const EOP_KEY='ekab-eoppep-official-v15';
 const SEM_KEY='ekab.seminar-prep.local.v1';

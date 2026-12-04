@@ -1,5 +1,5 @@
 /** Visible, privacy-safe lesson context for the existing 3D MENTOR OS. */
-import {ALL_TOPICS} from './app/protocols-data.mjs';
+import {ALL_TOPICS} from './protocols-data.mjs';
 import {contextFromQuery,makeJourneyUrl,returnPage} from './mentor/context/journey.mjs';
 
 const context=contextFromQuery(location.search);

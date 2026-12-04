@@ -4,7 +4,7 @@
 function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.src).href:p;}
 /* Pages in the new shell skip the old V6 shell and side menu entirely (no second shell, no flash). */
 (function(){const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';window.__ekabNewShell=/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|legal|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search|subscription|exam-sim|flashcards|algorithms|leaderboard).html$/.test(file)})();
-(function(){if(window.__ekabNewShell)return;document.documentElement.dataset.sidebarBeta='true';const script=document.createElement('script');script.src=ekabAt('app/sidebar-beta.js?v=20261127-5');document.head.appendChild(script)})();
+(function(){if(window.__ekabNewShell)return;document.documentElement.dataset.sidebarBeta='true';const script=document.createElement('script');script.src=ekabAt('sidebar-beta.js?v=20261127-5');document.head.appendChild(script)})();
 (function(){if(document.querySelector('[data-ekab-theme-system]'))return;const link=document.createElement('link');link.rel='stylesheet';link.href=ekabAt('styles/theme-system.css?v=20261127-7');link.dataset.ekabThemeSystem='';document.head.appendChild(link)})();
 (function(){var value=null;try{value=localStorage.getItem('ekab.theme.v1')}catch(e){}if(value!=='dark'&&value!=='light'){try{var item=document.cookie.split(';').map(function(part){return part.trim()}).find(function(part){return part.indexOf('ekab.theme.v1=')===0});value=item?item.slice(14):null}catch(e){value=null}}document.documentElement.dataset.theme=value==='light'?'light':'dark'})();;
 
@@ -27,7 +27,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 /* Every page shares the home-brand link; the quick guide only runs on the home page. */
 (function(){
  const script=document.createElement('script');
- script.src=ekabAt('app/ui-guide.js');
+ script.src=ekabAt('ui-guide.js');
  script.async=true;
  document.head.appendChild(script);
 })();
@@ -35,13 +35,13 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 /* Shared on desktop, phone and tablet: chapter suggestions and starter medical book. */
 (function(){
  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=ekabAt('styles/global-tools.css?v=27.1.129');document.head.appendChild(sheet);
- const script=document.createElement('script');script.src=ekabAt('app/global-tools.js?v=27.1.132');script.async=true;document.head.appendChild(script);
+ const script=document.createElement('script');script.src=ekabAt('global-tools.js?v=27.1.132');script.async=true;document.head.appendChild(script);
 })();
 
 /* One tiny read-only resume tracker shared by Home, SAEK and EOPPEP. */
 (function(){
  const script=document.createElement('script');
- script.src=ekabAt('app/study-resume.js?v=27.1.109');
+ script.src=ekabAt('study-resume.js?v=27.1.109');
  script.async=true;
  document.head.appendChild(script);
 })();
@@ -53,7 +53,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
  sheet.rel='stylesheet';sheet.href=ekabAt('styles/experience-v4.css?v=20261101');
  document.head.appendChild(sheet);
  const module=document.createElement('script');
- module.type='module';module.src=ekabAt('app/experience-v4.mjs?v=20261101');
+ module.type='module';module.src=ekabAt('experience-v4.mjs?v=20261101');
  document.head.appendChild(module);
 })();
 
@@ -67,7 +67,7 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
 /* V6 academic shell for the existing learning pages. */
 (function(){
  // Keep the page hidden (on the V6 background) until the shell and palette are in place, so the
- // old layout never flashes; app/v6-shell-loader.js reveals it, and a 6 s fallback always does (large chapters on a slow phone network need about 4 s).
+ // old layout never flashes; v6-shell-loader.js reveals it, and a 6 s fallback always does (large chapters on a slow phone network need about 4 s).
  // Paths are relative to this script (the site root), so pages in subfolders work too.
  const base=document.currentScript?.src,url=p=>base?new URL(p,base).href:p;
  const rootPath=base?new URL('./',base).pathname:'/';
@@ -81,18 +81,18 @@ function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.sr
   window.__ekabV6Reveal=()=>root.classList.remove('v6-booting');
   setTimeout(window.__ekabV6Reveal,6000);
   // Start fetching the shell files now instead of one after another.
-  for(const [href,as] of [['styles/v6-shell.css?v=68.1.178','style'],['styles/v6-subsections.css?v=27.1.208','style'],['app/v6-shell.js?v=75.1.175','script']]){
+  for(const [href,as] of [['styles/v6-shell.css?v=68.1.178','style'],['styles/v6-subsections.css?v=27.1.208','style'],['v6-shell.js?v=75.1.175','script']]){
    const l=document.createElement('link');l.rel='preload';l.as=as;l.href=url(href);document.head.appendChild(l);
   }
  }
- const s=document.createElement('script');s.src=url('app/v6-shell-loader.js?v=27.1.208');document.head.appendChild(s);
+ const s=document.createElement('script');s.src=url('v6-shell-loader.js?v=27.1.208');document.head.appendChild(s);
 })();
 
 /* Shared reading/practice navigation, without another scoring or progress store. */
-(function(){const file=location.pathname.split('/').pop();if(/^(saek-course-\d{2}|saek|saek-exams|theory|eoppep|practical_exam|supplementary_practice|seminar-prep)\.html$/.test(file)){const script=document.createElement('script');script.src=ekabAt('app/learning-context.js?v=20261118-1');document.head.append(script);}})();
+(function(){const file=location.pathname.split('/').pop();if(/^(saek-course-\d{2}|saek|saek-exams|theory|eoppep|practical_exam|supplementary_practice|seminar-prep)\.html$/.test(file)){const script=document.createElement('script');script.src=ekabAt('learning-context.js?v=20261118-1');document.head.append(script);}})();
 
 /* Anonymous presence heartbeat for the home "Βάρδια τώρα" strip, from every page. */
-(function(){if(document.querySelector('script[src*="app/shift-presence.js"]'))return;const s=document.createElement('script');s.src=new URL('app/shift-presence.js?v=20261204-1',document.currentScript?.src||location.href).href;s.defer=true;document.head.appendChild(s)})();
+(function(){if(document.querySelector('script[src*="shift-presence.js"]'))return;const s=document.createElement('script');s.src=new URL('shift-presence.js?v=20261204-1',document.currentScript?.src||location.href).href;s.defer=true;document.head.appendChild(s)})();
 
 /* Study days for the "Συνέπεια μελέτης" widget: the date only (YYYY-MM-DD), on this device, when a study or practice page is opened. */
 (function(){try{const file=location.pathname.split('/').pop()||'';if(!/^(saek-course-\d\d|saek-exams|theory|eoppep|practical_exam|written_exam|exam_focus|supplementary_practice|seminar-prep|farmaka|protocols|profession-law|mentor-[a-z-]+)\.html$/.test(file))return;

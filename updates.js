@@ -9,26 +9,26 @@ if(!document.querySelector('link[data-ekab-global-tools]')){
  const style=document.createElement('link');style.rel='stylesheet';style.href='styles/global-tools.css?v=27.1.130';style.dataset.ekabGlobalTools='';document.head.append(style);
 }
 if(!document.querySelector('script[data-ekab-global-tools]')){
- const script=document.createElement('script');script.src='app/global-tools.js?v=27.1.132';script.dataset.ekabGlobalTools='';document.head.append(script);
+ const script=document.createElement('script');script.src='global-tools.js?v=27.1.132';script.dataset.ekabGlobalTools='';document.head.append(script);
 }
 
 /* Independent floating notebook: private notes and SOS only, never global search. */
 if(!document.querySelector('script[data-ekab-notes-panel]')){
  const css=document.createElement('link');css.rel='stylesheet';css.href='styles/notes-panel.css?v=27.1.177';css.dataset.ekabNotesPanel='css';document.head.append(css);
- const script=document.createElement('script');script.type='module';script.src='app/notes-panel.js?v=27.1.128';
+ const script=document.createElement('script');script.type='module';script.src='notes-panel.js?v=27.1.128';
  script.dataset.ekabNotesPanel='js';document.head.append(script);
 }
 
 /* Focus-aware time recording runs only on educational pages. */
 if(!document.querySelector('script[data-ekab-activity-time]')){
- const s=document.createElement('script');s.src='app/activity-time.js?v=27.1.105';
+ const s=document.createElement('script');s.src='activity-time.js?v=27.1.105';
  s.defer=true;s.dataset.ekabActivityTime='1';document.head.append(s);
 }
 
 /* Ensure progress export/restore is available from Account on every page. */
 if(!window.EkabProgress && !Array.from(document.scripts).some(node=>node.src.includes('/progress.js'))){
  const progressScript=document.createElement('script');
- progressScript.src='app/progress.js?v=27.1.83';
+ progressScript.src='progress.js?v=27.1.83';
  progressScript.dataset.ekabSharedProgress='1';
  document.head.append(progressScript);
 }
@@ -73,9 +73,9 @@ window.EkabUpdates={check,version:CURRENT};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 // Optional cloud setup never blocks the local app or update controls.
-import(new URL('./app/appwrite-client.js?app=27.1.73', document.baseURI).href)
+import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
   .then(async ({ startAppwrite }) => {
-    try { const { initAccountUI } = await import(new URL('./app/account-ui.js?app=delete-27.1.108', new URL('./app/appwrite-client.js?app=27.1.73', document.baseURI)).href); initAccountUI(); }
+    try { const { initAccountUI } = await import(new URL('./account-ui.js?app=delete-27.1.108', new URL('./appwrite-client.js?app=27.1.73', document.baseURI)).href); initAccountUI(); }
     finally { startAppwrite(); }
   })
   .catch(() => {
@@ -89,7 +89,7 @@ import(new URL('./app/appwrite-client.js?app=27.1.73', document.baseURI).href)
 (function(){
  if(document.querySelector('script[data-ekab-first-run]'))return;
  const s=document.createElement('script');
- s.src=new URL('./app/ekab-first-run.js',document.currentScript?.src||document.baseURI).href;
+ s.src=new URL('./ekab-first-run.js',document.currentScript?.src||document.baseURI).href;
  s.dataset.ekabFirstRun='1';
  s.defer=true;
  document.head.appendChild(s);
@@ -98,14 +98,14 @@ import(new URL('./app/appwrite-client.js?app=27.1.73', document.baseURI).href)
 
 /* EKAB-SAEK-VIDEO-AUTOLOADER
  * Enable the shared video → written-chapter navigation in every SAEK course.
- * New lessons need only a valid course/part entry in app/saek-videos.js, never page edits.
+ * New lessons need only a valid course/part entry in saek-videos.js, never page edits.
  * Courses with explicit player script tags are left alone to avoid duplicate players.
  */
 (function(){
  'use strict';
  function install(){
   if(!/\/saek-course-\d{2}\.html$/.test(location.pathname))return;
-  if(document.querySelector('script[src*="app/saek-course-series.js"]'))return;
+  if(document.querySelector('script[src*="saek-course-series.js"]'))return;
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';
   stylesheet.href=new URL('./styles/saek-course-series.css?v=27.1.90',document.baseURI).href;
@@ -113,12 +113,12 @@ import(new URL('./app/appwrite-client.js?app=27.1.73', document.baseURI).href)
   document.head.append(stylesheet);
 
   const config=document.createElement('script');
-  config.src=new URL('./app/saek-videos.js?v=27.1.90',document.baseURI).href;
+  config.src=new URL('./saek-videos.js?v=27.1.90',document.baseURI).href;
   config.dataset.saekSeriesAuto='config';
   config.onload=()=>{
-   if(document.querySelector('script[src*="app/saek-course-series.js"]'))return;
+   if(document.querySelector('script[src*="saek-course-series.js"]'))return;
    const player=document.createElement('script');
-   player.src=new URL('./app/saek-course-series.js?v=27.1.90',document.baseURI).href;
+   player.src=new URL('./saek-course-series.js?v=27.1.90',document.baseURI).href;
    player.dataset.saekSeriesAuto='player';
    document.body.append(player);
   };
@@ -135,4 +135,4 @@ if(!document.querySelector('script[data-ekab-navigation]')){
 }
 
 /* Classroom image presentation mode. */
-if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src='app/classroom-images.js?v=2';s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}
+if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src='classroom-images.js?v=2';s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}
