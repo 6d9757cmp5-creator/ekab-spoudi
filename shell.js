@@ -237,8 +237,8 @@ function features(){
  const css=href=>{if(document.querySelector(`link[href^="${href.split('?')[0]}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)};
  css('styles/global-tools.css?v=27.1.129');
  add('global-tools.js?v=27.1.132');      // app-wide search index, medical lexicon, notifications
- add('study-scheduler.js');              // dated retrieval practice used by reminders and the plan
- add('study-resume.js?v=27.1.109');      // "continue where you left off" history
+ add('app/study-scheduler.js');              // dated retrieval practice used by reminders and the plan
+ add('app/study-resume.js?v=27.1.109');      // "continue where you left off" history
  add('services/recall/popup.mjs',true);  // review reminders from chapters already read
  add('updates.js?v=27.1.180');           // offline updates; loads the account and device sync
 }
@@ -296,7 +296,7 @@ function lessonReader(){
  const top=()=>scrollTo(0,0);requestAnimationFrame(top);addEventListener('load',()=>setTimeout(top,0),{once:true});
  // Tapping a chapter image opens it enlarged (same as its "Μεγέθυνση εικόνας" button).
  document.querySelector('.reader-chapters')?.addEventListener('click',e=>{const img=e.target.closest('.saek-source-image');if(!img)return;e.preventDefault();e.stopPropagation();const figs=[...img.closest('details.reader-fold').querySelectorAll('.saek-source-figure')];photoViewer(figs.map(f=>({src:f.querySelector('img').currentSrc||f.querySelector('img').src,title:f.querySelector('.saek-source-title')?.textContent.trim()||'',caption:f.querySelector('.saek-source-caption')?.textContent.trim()||'',alt:f.querySelector('img').alt||''})),figs.indexOf(img.closest('figure')))},true);
- // saek-videos.js may load after this runs: add the video once the list is there.
+ // app/saek-videos.js may load after this runs: add the video once the list is there.
  if(!window.EKAB_LESSON_VIDEOS){let tries=0;const t=setInterval(()=>{if(window.EKAB_LESSON_VIDEOS||++tries>40){clearInterval(t);const f=folds.find(x=>x.open);if(f)addVideo(f)}},250)}
 }
 
@@ -348,9 +348,9 @@ export function photoViewer(items,start=0){
 }
 
 /* "▶ Εισαγωγή" for every SAEK course: on the course list (saek.html) and in each lesson's title row.
-   The intro is chapter 0 of the course video series (saek-videos.js), shown in the full-screen viewer. */
+   The intro is chapter 0 of the course video series (app/saek-videos.js), shown in the full-screen viewer. */
 let seriesLoad=null;
-const loadSeries=()=>window.EKAB_COURSE_VIDEO_SERIES?Promise.resolve():seriesLoad||=new Promise((ok,no)=>{const n=document.createElement('script');n.src=at('saek-videos.js');n.onload=ok;n.onerror=no;document.head.append(n)});
+const loadSeries=()=>window.EKAB_COURSE_VIDEO_SERIES?Promise.resolve():seriesLoad||=new Promise((ok,no)=>{const n=document.createElement('script');n.src=at('app/saek-videos.js');n.onload=ok;n.onerror=no;document.head.append(n)});
 async function playIntro(cid,name){
  try{await loadSeries()}catch(_){return}
  const part=(window.EKAB_COURSE_VIDEO_SERIES?.[cid]?.parts||[]).find(p=>Number(p.chapter)===0);
@@ -431,7 +431,7 @@ function pagedReading(){
 }
 
 /* The student radio button lives in the top bar next to search (it never covers content); its panel opens
-   under the bar. radio.js finds the button by id, so moving it keeps its behaviour. */
+   under the bar. app/radio.js finds the button by id, so moving it keeps its behaviour. */
 {
  const dock=()=>{const r=document.getElementById('radioLaunch'),t=document.querySelector('.b-top .b-tools');
   if(!r||!t)return false;if(r.parentNode!==t){t.insertBefore(r,t.querySelector('[data-theme-toggle]'));r.classList.add('b-icon')}return true};
@@ -636,7 +636,7 @@ async function drainAIQueue(){
  const lock=Number(localStorage.getItem('ekab.ai.drain.lock')||0);if(Date.now()-lock<60000)return;
  try{localStorage.setItem('ekab.ai.drain.lock',String(Date.now()))}catch{}
  const load=src=>new Promise((ok,no)=>{const n=document.createElement('script');n.src=at(src);n.onload=ok;n.onerror=no;document.head.append(n)});
- try{if(!window.EkabAIConfig)await load('ai-grading-config.js?v=27.1.82');if(!window.EkabAIGrade)await load('ai-grading-client.js?v=20261202-sub')}catch{return}
+ try{if(!window.EkabAIConfig)await load('app/ai-grading-config.js?v=27.1.82');if(!window.EkabAIGrade)await load('ai-grading-client.js?v=20261202-sub')}catch{return}
  const ai=window.EkabAIGrade;if(!ai?.evaluateBatch)return;
  let done={};try{done=JSON.parse(localStorage.getItem('ekab.ai.done.v1')||'{}')||{}}catch{}
  for(const job of ai.queue.all()){

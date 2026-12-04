@@ -4,8 +4,8 @@
 import { heraklionOnDuty } from './services/on-duty/heraklion.mjs';
 import { weakestStudyArea } from './services/progress/study-pulse.mjs';
 import { STORAGE_KEY, EXAM_TYPES, SAEK_COURSES, parseExams, daysUntil, examItems, buildPlan } from './services/study-plan/plan.mjs';
-import { store, esc } from './shell.js?v=77';
-import { TOOLS } from './home-tools.js?v=2';
+import { store, esc } from '../shell.js?v=77';
+import { TOOLS } from './app/home-tools.js?v=2';
 import { points } from './services/community/community.mjs?v=1';
 
 const $ = (s, r = document) => r.querySelector(s);
