@@ -20,7 +20,6 @@
    <button type="button" role="tab" id="tab-saek" aria-controls="saek" aria-selected="true">ΣΑΕΚ</button>
    <button type="button" role="tab" id="tab-eoppep" aria-controls="eoppep" aria-selected="false">ΕΟΠΠΕΠ</button>
    <button type="button" role="tab" id="tab-seminars" aria-controls="seminars" aria-selected="false">Σεμινάρια</button>
-   <button type="button" role="tab" id="tab-global" aria-controls="global" aria-selected="false">Διεθνές</button>
   </div>
 
   <section class="b-section b-hub" id="saek" role="tabpanel" aria-labelledby="tab-saek" data-h="saek-h">
@@ -55,23 +54,13 @@
 
   </section>
 
-  <section class="b-section b-hub" id="global" role="tabpanel" aria-labelledby="tab-global" hidden>
-   <a class="b-feature" href="global-standard.html">
-    <span class="b-feature-text"><b>Διεθνές πρότυπο διασώστη</b><span>Beta: 32 μαθήματα, κλινικά πρωτόκολλα και 142 ερωτήσεις από διεθνή πρότυπα. Υλικό μελέτης υπό έλεγχο.</span></span>
-   </a>
-   <div class="b-cards b-cards-sm">
-    <a href="global-standard.html?view=learn"><b>Μαθήματα</b><span>Έξι επίπεδα με θεωρία και πρωτόκολλα</span></a>
-    <a href="global-standard.html?view=exam"><b>Ερωτήσεις</b><span>142 κλινικά σενάρια</span></a>
-   </div>
-  </section>
-
  </div>
 </main>
 <script type="module">
-import {COURSES,shell,readCount,store} from './shell.js?v=76';
+import {COURSES,shell,readCount,store} from './shell.js?v=77';
 shell();
 // One section at a time. study.html?type=eoppep (older links) and the last tab used choose which.
-const TABS=['saek','eoppep','seminars','global'];
+const TABS=['saek','eoppep','seminars'];
 const show=(id,push)=>{
  for(const t of TABS){const on=t===id;document.getElementById('tab-'+t).setAttribute('aria-selected',String(on));document.getElementById('tab-'+t).tabIndex=on?0:-1;document.getElementById(t).hidden=!on}
  store.set('ekab.study.tab',id);
