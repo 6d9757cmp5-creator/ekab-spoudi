@@ -116,3 +116,38 @@
 .gs-table th{color:var(--muted);font-weight:600}
 .gs-table tr:last-child td{border-bottom:0}
 .gs-tbl-wrap{overflow-x:auto;background:var(--raise);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* open-answer (ανάπτυξη): textarea, rubric checklist, score */
+.gs-answer{width:100%;min-height:120px;resize:vertical;padding:12px 14px;border:1px solid var(--line);
+ border-radius:var(--radius-in);background:var(--raise);color:var(--ink);font:inherit;font-size:15px;line-height:1.5}
+.gs-answer:focus{outline:none;border-color:var(--accent)}
+.gs-answer[aria-invalid="true"]{border-color:#ff3b30}
+:root[data-theme="dark"] .gs-answer[aria-invalid="true"]{border-color:#ff453a}
+.gs-err{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:#d70015;font-size:14px}
+:root[data-theme="dark"] .gs-err{color:#ff453a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-err{color:#ff453a}}
+.gs-model{margin:0 0 12px}
+.gs-model>b{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+.gs-crit-h{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+.gs-check{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.gs-chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;min-height:28px}
+.gs-chk input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent);flex:0 0 auto}
+.gs-score{font-weight:600;font-size:15px;margin:0 0 6px}
+.gs-score.pass{color:#1a7f37} .gs-score.fail{color:#d70015}
+:root[data-theme="dark"] .gs-score.pass{color:#30d158} :root[data-theme="dark"] .gs-score.fail{color:#ff453a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){.gs-score.pass{color:#30d158}.gs-score.fail{color:#ff453a}}}
+
+/* calc: numeric answer */
+.gs-calc{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.gs-num{width:160px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--radius-in);
+ background:var(--raise);color:var(--ink);font:inherit;font-size:16px}
+.gs-num:focus{outline:none;border-color:var(--accent)}
+.gs-num[aria-invalid="true"]{border-color:#ff3b30}
+.gs-unit{color:var(--muted);font-size:15px}
+
+/* the check button sits in the question card, below the input */
+.gs-card>.b-btn{margin-top:12px}
+
+/* math formula (MathML), centred on its own line */
+.gs-formula{margin:4px 0 14px;font-size:19px;overflow-x:auto}
+.gs-formula math{color:var(--ink)}
