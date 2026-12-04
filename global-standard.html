@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Παγκόσμιο πρότυπο — ΕΚΑΒ Σπουδή</title>
+<title>Διεθνές πρότυπο — ΕΚΑΒ Σπουδή</title>
 <link rel="icon" href="./media/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
@@ -15,19 +15,17 @@
 <body>
 <main class="b-main" id="main">
  <div class="b-wrap">
-  <h1 id="gsTitle">Παγκόσμιο πρότυπο<span class="gs-beta"><b></b>beta</span></h1>
-  <p class="gs-info">Beta ενότητα. Παγκόσμιο εκπαιδευτικό υλικό διασώστη — μαθήματα, κλινικά πρωτόκολλα και ερωτήσεις από διεθνή πρότυπα (NREMT, JRCALC, ERC, AMLS/PHTLS).</p>
+  <h1 id="gsTitle">Διεθνές πρότυπο<span class="gs-beta"><b></b>beta</span></h1>
+  <p class="gs-info">Beta ενότητα. Διεθνές εκπαιδευτικό υλικό διασώστη — μαθήματα, κλινικά πρωτόκολλα και ερωτήσεις από διεθνή πρότυπα (NREMT, JRCALC, ERC, AMLS/PHTLS).</p>
   <p class="gs-info">Υπό έλεγχο: δεν έχει περάσει ακόμη τον ανεξάρτητο εκπαιδευτικό και επιστημονικό έλεγχο της εφαρμογής. Είναι υλικό μελέτης, όχι κλινική οδηγία.</p>
 
   <div class="b-seg" role="tablist" aria-label="Ενότητες">
    <button type="button" role="tab" id="tab-learn" aria-controls="learn" aria-selected="true">Μαθήματα</button>
    <button type="button" role="tab" id="tab-exam" aria-controls="exam" aria-selected="false">Ερωτήσεις</button>
-   <button type="button" role="tab" id="tab-guide" aria-controls="guide" aria-selected="false">Οδηγός</button>
   </div>
 
   <section id="learn" role="tabpanel" aria-labelledby="tab-learn"></section>
   <section id="exam" role="tabpanel" aria-labelledby="tab-exam" hidden></section>
-  <section id="guide" role="tabpanel" aria-labelledby="tab-guide" hidden></section>
  </div>
 </main>
 <script type="module">
@@ -38,7 +36,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const VIT={hr:'Καρδ. σφ.',bp:'Αρτ. πίεση',rr:'Αναπνοές',spo2:'SpO₂',etco2:'EtCO₂',temp:'Θερμ.',gcs:'GCS',glucose:'Γλυκόζη',map:'MAP'};
 
 const $=id=>document.getElementById(id);
-const TABS=['learn','exam','guide'];
+const TABS=['learn','exam'];
 let DATA=null;
 
 function showTab(id,push){
@@ -159,37 +157,6 @@ function renderExamQ(){
  nav.append(count,btns);root.append(nav);window.scrollTo(0,0);
 }
 
-/* ---- Οδηγός: πυλώνες, συγγράμματα, πιστοποιήσεις, αδειοδότηση, σύγκριση ---- */
-function renderGuide(){
- const root=$('guide');if(root.dataset.done)return;root.dataset.done='1';
- const g=DATA.guide;let h='';
- if(g.pillars&&g.pillars.length){h+='<h2>Συστήματα διασώστη ανά περιοχή</h2>';
-  for(const p of g.pillars)h+=`<div class="gs-gcard"><b>${esc(p.region)}</b><p class="gs-meta">${esc(p.framework)} — ${esc(p.focusTitle)}</p><p>${esc(p.detailedAnalysis)}</p>`+
-   (p.signatureCapabilities&&p.signatureCapabilities.length?`<ul>${p.signatureCapabilities.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+`</div>`;}
- if(g.textbooks&&g.textbooks.length){h+='<h2>Βασικά συγγράμματα</h2>';
-  for(const t of g.textbooks)h+=`<div class="gs-gcard"><b>${esc(t.title)}</b><p class="gs-meta">${esc(t.authorsOrOrg)} · ${esc(t.editionAndYear)} · ${esc(t.systemOrigin)}</p><p>${esc(t.roleInCurriculum)}</p>`+
-   (t.coreChaptersToMaster&&t.coreChaptersToMaster.length?`<ul>${t.coreChaptersToMaster.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
-   (t.studyStrategy?`<p class="gs-meta">Τρόπος μελέτης: ${esc(t.studyStrategy)}</p>`:'')+
-   (t.officialUrl?`<p><a href="${esc(t.officialUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.officialUrlLabel||t.officialUrl)}</a></p>`:'')+`</div>`;}
- if(g.certifications&&g.certifications.length){h+='<h2>Πιστοποιήσεις</h2>';
-  for(const c of g.certifications)h+=`<div class="gs-gcard"><b>${esc(c.acronym)} — ${esc(c.fullName)}</b><p class="gs-meta">${esc(c.issuingBody)} · ${esc(c.guidelineCycle)}</p>`+
-   (c.coreClinicalCompetencies&&c.coreClinicalCompetencies.length?`<ul>${c.coreClinicalCompetencies.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
-   (c.prerequisites?`<p class="gs-meta">Προϋποθέσεις: ${esc(c.prerequisites)}</p>`:'')+
-   (c.durationAndFormat?`<p class="gs-meta">Μορφή: ${esc(c.durationAndFormat)}</p>`:'')+
-   (c.validityPeriod?`<p class="gs-meta">Ισχύς: ${esc(c.validityPeriod)}</p>`:'')+
-   (c.officialPortalUrl?`<p><a href="${esc(c.officialPortalUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.officialPortalLabel||c.officialPortalUrl)}</a></p>`:'')+`</div>`;}
- if(g.licensure&&g.licensure.length){h+='<h2>Αδειοδότηση ανά χώρα</h2>';
-  for(const l of g.licensure)h+=`<div class="gs-gcard"><b>${esc(l.country)}</b><p class="gs-meta">${esc(l.protectedTitle)} · ${esc(l.regulatoryBody)}</p>`+
-   (l.educationRequirement?`<p>${esc(l.educationRequirement)}</p>`:'')+
-   (l.recognitionSteps&&l.recognitionSteps.length?`<ul>${l.recognitionSteps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
-   (l.realisticTimelineAndNotes?`<p class="gs-meta">${esc(l.realisticTimelineAndNotes)}</p>`:'')+
-   (l.officialLinkUrl?`<p><a href="${esc(l.officialLinkUrl)}" target="_blank" rel="noopener noreferrer">${esc(l.officialLinkLabel||l.officialLinkUrl)}</a></p>`:'')+`</div>`;}
- if(g.comparison&&g.comparison.length){h+='<h2>Σύγκριση συστημάτων</h2><div class="gs-tbl-wrap"><table class="gs-table"><thead><tr><th>Τομέας</th><th>Ελλάδα / ΕΚΑΒ</th><th>ΗΠΑ / NREMT</th><th>Ηνωμένο Βασίλειο / JRCALC</th><th>Ευρώπη</th></tr></thead><tbody>';
-  for(const r of g.comparison)h+=`<tr><td><b>${esc(r.domain)}</b></td><td>${esc(r.greeceEkab)}</td><td>${esc(r.usaNremt)}</td><td>${esc(r.ukJrcalc)}</td><td>${esc(r.europeErcNotfall)}</td></tr>`;
-  h+='</tbody></table></div>';}
- root.innerHTML=h;
-}
-
 /* ---- boot ---- */
 fetch('./global-standard/global-standard.json').then(r=>r.json()).then(d=>{
  DATA=d;
@@ -197,12 +164,11 @@ fetch('./global-standard/global-standard.json').then(r=>r.json()).then(d=>{
  const asked=new URLSearchParams(location.search).get('view');
  showTab(TABS.includes(asked)?asked:'learn');
  if((!asked||asked==='learn')&&location.hash.slice(1))routeLearn();
- if(asked==='guide')renderGuide();
 }).catch(()=>{$('learn').innerHTML='<p class="gs-note">Το υλικό δεν φορτώθηκε. Έλεγξε τη σύνδεση και δοκίμασε ξανά.</p>';});
 
 const seg=document.querySelector('.b-seg');
-seg.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;const id=b.id.slice(4);showTab(id,true);if(id==='learn')routeLearn();if(id==='guide')renderGuide();});
-seg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=TABS.indexOf(document.activeElement.id.slice(4)),n=TABS[(i+(e.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length];showTab(n,true);$('tab-'+n).focus();if(n==='learn')routeLearn();if(n==='guide')renderGuide();});
+seg.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;const id=b.id.slice(4);showTab(id,true);if(id==='learn')routeLearn();});
+seg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=TABS.indexOf(document.activeElement.id.slice(4)),n=TABS[(i+(e.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length];showTab(n,true);$('tab-'+n).focus();if(n==='learn')routeLearn();});
 addEventListener('hashchange',()=>{if(!$('learn').hidden)routeLearn()});
 </script>
 </body>
