@@ -294,6 +294,18 @@
         "services/faq/faq.json",
         "workers/answer-grader/src/index.js"
       ]
+    },
+    {
+      "id": "global-standard",
+      "kind": "module",
+      "status": "beta",
+      "owner": "global-standard",
+      "description": "Beta ενότητα μελέτης: παγκόσμιο πρότυπο διασώστη (μαθήματα, ερωτήσεις, οδηγός). Υλικό υπό έλεγχο, εκτός του AI corpus.",
+      "implementation": [
+        "global-standard.html",
+        "global-standard/global-standard.json",
+        "styles/global-standard.css"
+      ]
     }
   ]
 }
