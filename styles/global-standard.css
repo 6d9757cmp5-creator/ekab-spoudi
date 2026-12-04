@@ -8,6 +8,9 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-beta{background:rgba(118,118,128,.24)}}
 .gs-beta b{width:6px;height:6px;border-radius:50%;background:var(--muted)}
 
+/* small label above the page title (user decision 04/12, overrides design rule 9 for this beta module) */
+.gs-eyebrow{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--muted)}
+
 /* a quiet one-line caution at the foot of a reader, in the sanctioned warning surface */
 .gs-note{margin:18px 0 0;padding:10px 14px;border:1px solid var(--sos-line);background:var(--sos);
  border-radius:var(--radius-in);color:var(--ink);font-size:14px}
