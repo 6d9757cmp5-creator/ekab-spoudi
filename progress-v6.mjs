@@ -259,12 +259,14 @@ async function renderModel() {
   /* courses: expected success now per SAEK course, weakest first */
   if (S.ab && sItems.length) {
     const by = {}; for (const it of sItems) { const st = M.itemState(it, M.thetaFor(it, S.ab)); (by[it.courseId] ||= { name: it.course, q: 0, n: 0, seen: 0 }); by[it.courseId].q += st.q; by[it.courseId].n++; if (st.seen) by[it.courseId].seen++; }
-    const rows = Object.entries(by).map(([id, v]) => ({ id, name: v.name, q: v.q / v.n, cov: v.seen / v.n })).sort((a, b) => a.q - b.q);
+    // Only courses with at least one answered question: no score for material never studied.
+    const rows = Object.entries(by).filter(([, v]) => v.seen > 0).map(([id, v]) => ({ id, name: v.name, q: v.q / v.n, cov: v.seen / v.n })).sort((a, b) => a.q - b.q);
     const lvl = q => q < 0.5 ? 'lvl-low' : q < 0.7 ? 'lvl-mid' : 'lvl-high'; // red / orange / green bar
     const li = r => `<li class="${lvl(r.q)}"><a href="saek-course-${r.id}.html"><span>${r.name}</span><b>${pctTxt(r.q)}</b><i style="--pct:${(r.q * 100).toFixed(0)}%"></i><small>κάλυψη ${pctTxt(r.cov)}</small></a></li>`;
-    $('youCourseBars').innerHTML = rows.slice(0, 5).map(li).join('');
+    $('youCourseBars').innerHTML = rows.length ? rows.slice(0, 5).map(li).join('') : '<li class="b-course-empty"><small>Δεν έχεις απαντήσει ακόμη ερωτήσεις ΣΑΕΚ. Τα μαθήματα εμφανίζονται εδώ μόλις ξεκινήσεις.</small></li>';
+    const more = $('youCourseAll')?.closest('details'); if (more) more.hidden = rows.length <= 5;
     $('youCourseAll').innerHTML = rows.slice(5).map(li).join('');
-    const go = $('youWeakGo'); if (go && rows.length) { go.href = `saek-exams.html?course=${encodeURIComponent(rows[0].id)}`; go.hidden = false; }
+    const go = $('youWeakGo'); if (go) go.hidden = true; if (go && rows.length) { go.href = `saek-exams.html?course=${encodeURIComponent(rows[0].id)}`; go.hidden = false; }
   }
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pass]'); if (!b) return; try { localStorage.setItem(PASS_KEY, b.dataset.pass); } catch {} renderModel(); });
