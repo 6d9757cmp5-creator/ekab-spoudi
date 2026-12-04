@@ -192,7 +192,13 @@ export function initAccountUI() {
   const legacyInput=dialog.querySelector('#restore');
   const resetLabels={eoppep:'ΕΟΠΠΕΠ',saek:'ΣΑΕΚ','seminar:bls':'BLS/AED','seminar:pbls':'PBLS','seminar:ils':'ILS','seminar:phtls':'PHTLS','seminar:als':'ALS',all:'όλων των ενοτήτων'};
   function scopedKeys(scope){
-    if(scope==='all')return Object.keys(resetLabels).filter(s=>s!=='all').flatMap(scopedKeys);
+    if(scope==='all'){
+      // Everything the app stores, except the account/login, the theme and text settings and consent. Personal PDFs live in IndexedDB and stay.
+      const keep=new Set(['ekab.theme.v1','ekab.text.v1','ekab.account.session-hint','ekab.sync.owner.v1','ekab.sync.device.v1','ekab.analytics.consent']);
+      const all=[];
+      for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^(ekab[.:_-]|oaa\.)/.test(k)&&!keep.has(k)&&!k.startsWith('ekab-cloud-sync'))all.push(k)}
+      return all;
+    }
     if(scope.startsWith('seminar:')){
       try{
         const saved=JSON.parse(localStorage.getItem('ekab.seminar-prep.local.v1')||'{}');
@@ -213,7 +219,7 @@ export function initAccountUI() {
     if(!label)return;
     const keys=scopedKeys(scope),notice=dialog.querySelector('[data-reset-notice]');
     if(!keys.length){notice.textContent='Δεν βρέθηκε αποθηκευμένη πρόοδος για '+label+'.';return}
-    if(!confirm('1/2 — Να μηδενιστεί η πρόοδος '+label+'; Τα προσωπικά PDF διατηρούνται.'))return;
+    if(!confirm(scope==='all'?'1/2 — Να διαγραφούν ΟΛΑ τα δεδομένα μελέτης: πρόοδος, ιστορικό, σερί, σημειώσεις, εξετάσεις; Μένουν μόνο ο λογαριασμός, τα προσωπικά PDF και οι ρυθμίσεις εμφάνισης.':'1/2 — Να μηδενιστεί η πρόοδος '+label+'; Τα προσωπικά PDF διατηρούνται.'))return;
     if(!confirm('2/2 — ΟΡΙΣΤΙΚΗ ΕΠΙΒΕΒΑΙΩΣΗ: Θα διαγραφεί η αποθηκευμένη πρόοδος '+label+'. Έχεις κρατήσει αντίγραφο ασφαλείας;'))return;
     button.disabled=true;
     try{
