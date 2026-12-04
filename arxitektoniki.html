@@ -33,6 +33,33 @@
  :root:not([data-theme="light"]) .kt-math figure{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
  :root:not([data-theme="light"]) .kt-math p{color:#f5f5f7}
  :root:not([data-theme="light"]) .kt-math figcaption,:root:not([data-theme="light"]) .kt-note{color:#98989d!important}}
+.arch .chip{fill:rgba(118,118,128,.12);stroke:none}
+.arch .c{font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1d1d1f}
+:root[data-theme="dark"] .arch .chip{fill:rgba(118,118,128,.24)}
+:root[data-theme="dark"] .arch .c{fill:#f5f5f7}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .arch .chip{fill:rgba(118,118,128,.24)}
+ :root:not([data-theme="light"]) .arch .c{fill:#f5f5f7}}
+.kt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:0 0 18px}
+.kt-stats div{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:12px 14px}
+.kt-stats b{display:block;font-size:26px;line-height:1.1;color:#1d1d1f;letter-spacing:-.02em}
+.kt-stats span{font-size:12px;color:#6e6e73}
+:root[data-theme="dark"] .kt-stats div{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+:root[data-theme="dark"] .kt-stats b{color:#f5f5f7}
+:root[data-theme="dark"] .kt-stats span{color:#98989d}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .kt-stats div{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
+ :root:not([data-theme="light"]) .kt-stats b{color:#f5f5f7}
+ :root:not([data-theme="light"]) .kt-stats span{color:#98989d}}
+.arch .band{fill:rgba(118,118,128,.07);stroke:none}
+.arch .ph-n{font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#0071e3}
+.arch .ph-l{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#6e6e73;letter-spacing:.04em}
+.arch .m{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#0071e3}
+:root[data-theme="dark"] .arch .band{fill:rgba(118,118,128,.14)}
+:root[data-theme="dark"] .arch .ph-n,:root[data-theme="dark"] .arch .m{fill:#0a84ff}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .arch .band{fill:rgba(118,118,128,.14)}
+ :root:not([data-theme="light"]) .arch .ph-n,:root:not([data-theme="light"]) .arch .m{fill:#0a84ff}}
 </style><script defer src="app/ui/arrow-navigation.js"></script><link rel="stylesheet" href="styles/spoudi-theme.css"><style>
 .man-main .man-page{max-width:760px;margin:0 auto;padding:0 16px}
 html.b-legacy main>section.man-page{background:none!important;border:0!important;box-shadow:none!important;padding:0 16px!important}
@@ -83,81 +110,227 @@ html.b-legacy main>section.man-page{background:none!important;border:0!important
 <section class="man-page">
 <h1>Αρχιτεκτονική</h1>
 <p class="kt-lead">Η διαδρομή κάθε θέματος, από την πηγή μέχρι την οθόνη του μαθητή. Μπλε η κύρια ροή, κόκκινο η απόρριψη και η επιστροφή για διόρθωση.</p>
-<div class="arch-wrap"><svg class="arch" viewBox="0 0 640 820" role="img" aria-label="Η διαδρομή από την πηγή στον μαθητή, με τα στάδια ελέγχου και το μοντέλο μάθησης." xmlns="http://www.w3.org/2000/svg">
+<div class="arch-wrap"><svg class="arch" viewBox="0 0 700 760" role="img" aria-label="Η διαδρομή σε έξι φάσεις: πηγή, έλεγχος, παραγωγή, πύλες, μάθηση και μοντέλο." xmlns="http://www.w3.org/2000/svg">
 <defs>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c7362f"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker>
+<marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c7362f"/></marker>
 </defs>
-<path class="e" d="M320,62 L320,92" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M440,118 L460,118" stroke="#c7362f" marker-end="url(#ar)"/>
-<path class="e" d="M320,144 L320,174" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M320,226 L320,256" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M320,308 L160,324 L160,338" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M320,308 L480,324 L480,338" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M160,390 L160,406 L320,420" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M480,390 L480,406 L320,420" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M440,446 L460,446 L460,282 L440,282" stroke="#c7362f" marker-end="url(#ar)"/>
-<path class="e" d="M320,472 L320,502" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M320,554 L320,574 L160,596" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M260,622 L380,622" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M480,648 L480,690" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M380,716 L260,716" stroke="#0071e3" marker-end="url(#ab)"/>
-<path class="e" d="M160,690 L160,648" stroke="#0071e3" marker-end="url(#ab)"/>
-<g class="n"><rect x="200" y="10" width="240" height="52" rx="12"/>
-<text class="t" x="214" y="32">Πηγές</text>
-<text class="s" x="214" y="50">14 επίσημοι φορείς</text>
+<rect class="band" x="8" y="10" width="684" height="106" rx="14"/>
+<text class="ph-n" x="26" y="32">01</text>
+<text class="ph-l" x="56" y="32">Πηγή</text>
+<rect class="band" x="8" y="136" width="684" height="106" rx="14"/>
+<text class="ph-n" x="26" y="158">02</text>
+<text class="ph-l" x="56" y="158">Έλεγχος</text>
+<rect class="band" x="8" y="262" width="684" height="106" rx="14"/>
+<text class="ph-n" x="26" y="284">03</text>
+<text class="ph-l" x="56" y="284">Παραγωγή</text>
+<rect class="band" x="8" y="388" width="684" height="106" rx="14"/>
+<text class="ph-n" x="26" y="410">04</text>
+<text class="ph-l" x="56" y="410">Πύλες</text>
+<rect class="band" x="8" y="514" width="684" height="106" rx="14"/>
+<text class="ph-n" x="26" y="536">05</text>
+<text class="ph-l" x="56" y="536">Μάθηση</text>
+<rect class="band" x="8" y="640" width="684" height="106" rx="14"/>
+<text class="ph-n" x="26" y="662">06</text>
+<text class="ph-l" x="56" y="662">Μοντέλο</text>
+<path class="e" d="M326,73 L360,73" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M510,73 L352,107" stroke="#c7362f" marker-end="url(#fr)"/>
+<path class="e" d="M510,102 L510,136 L176,136 L176,170" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M326,199 L360,199" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M510,228 L510,262 L176,262 L176,296" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M326,325 L360,325" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M510,354 L510,388 L176,388 L176,422" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M326,437 L346,437 L346,219 L660,219" stroke="#c7362f" marker-end="url(#fr)"/>
+<path class="e" d="M326,465 L360,465" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M510,480 L510,514 L176,514 L176,548" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M326,577 L360,577" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M510,606 L510,640 L343,640 L343,674" stroke="#0071e3" marker-end="url(#fb)"/>
+<path class="e" d="M26,703 L16,703 L16,577 L26,577" stroke="#0071e3" stroke-dasharray="5 4" marker-end="url(#fb)"/>
+<g class="n"><rect x="26" y="44" width="300" height="58" rx="12"/>
+<text class="t" x="40" y="65">Επίσημοι φορείς</text>
+<text class="m" x="312" y="65" text-anchor="end">14</text>
+<text class="s" x="40" y="86">ΕΚΑΒ · ERC · AHA · NICE · CDC</text>
 </g>
-<g class="n"><rect x="200" y="92" width="240" height="52" rx="12"/>
-<text class="t" x="214" y="114">Έλεγχος πηγής</text>
-<text class="s" x="214" y="132">source-policy.mjs</text>
+<g class="n"><rect x="360" y="44" width="300" height="58" rx="12"/>
+<text class="t" x="374" y="65">Φίλτρο εκδοτών</text>
+<text class="m" x="646" y="65" text-anchor="end">source-policy</text>
+<text class="s" x="374" y="86">κόβει ανακληθέν και preprint</text>
 </g>
-<g class="n n-out"><rect x="460" y="92" width="175" height="52" rx="12"/>
-<text class="t" x="474" y="114">Εκτός</text>
-<text class="s" x="474" y="132">ανακληθέν · preprint</text>
+<g class="n"><rect x="26" y="170" width="300" height="58" rx="12"/>
+<text class="t" x="40" y="191">Ουρά υποψηφίων</text>
+<text class="m" x="312" y="191" text-anchor="end">scan.mjs</text>
+<text class="s" x="40" y="212">καμία αυτόματη δημοσίευση</text>
 </g>
-<g class="n"><rect x="200" y="174" width="240" height="52" rx="12"/>
-<text class="t" x="214" y="196">Ουρά υποψηφίων</text>
-<text class="s" x="214" y="214">καμία αυτόματη δημοσίευση</text>
+<g class="n"><rect x="360" y="170" width="300" height="58" rx="12"/>
+<text class="t" x="374" y="191">Ανεξάρτητος έλεγχος</text>
+<text class="m" x="646" y="191" text-anchor="end">CRITICAL</text>
+<text class="s" x="374" y="212">και HIGH σταματούν το θέμα</text>
 </g>
-<g class="n"><rect x="200" y="256" width="240" height="52" rx="12"/>
-<text class="t" x="214" y="278">Ανεξάρτητος έλεγχος</text>
-<text class="s" x="214" y="296">CRITICAL και HIGH κόβουν</text>
+<g class="n"><rect x="26" y="296" width="300" height="58" rx="12"/>
+<text class="t" x="40" y="317">Ύλη</text>
+<text class="m" x="312" y="317" text-anchor="end">247</text>
+<text class="s" x="40" y="338">κεφάλαια · 70 φάρμακα · 203 όροι</text>
 </g>
-<g class="n"><rect x="60" y="338" width="200" height="52" rx="12"/>
-<text class="t" x="74" y="360">Ύλη</text>
-<text class="s" x="74" y="378">247 κεφάλαια · 70 φάρμακα</text>
+<g class="n"><rect x="360" y="296" width="300" height="58" rx="12"/>
+<text class="t" x="374" y="317">Κρίσιμα σημεία</text>
+<text class="m" x="646" y="317" text-anchor="end">314</text>
+<text class="s" x="374" y="338">πηγή σε κάθε ένα</text>
 </g>
-<g class="n"><rect x="380" y="338" width="200" height="52" rx="12"/>
-<text class="t" x="394" y="360">SOS</text>
-<text class="s" x="394" y="378">314 κρίσιμα σημεία</text>
+<g class="n"><rect x="26" y="422" width="300" height="58" rx="12"/>
+<text class="t" x="40" y="443">Αυτόματοι έλεγχοι</text>
+<text class="m" x="312" y="443" text-anchor="end">8+19</text>
+<text class="s" x="40" y="464">workflows και αρχεία test</text>
 </g>
-<g class="n"><rect x="200" y="420" width="240" height="52" rx="12"/>
-<text class="t" x="214" y="442">Πύλες</text>
-<text class="s" x="214" y="460">8 workflows · 19 αρχεία test</text>
+<g class="n"><rect x="360" y="422" width="300" height="58" rx="12"/>
+<text class="t" x="374" y="443">Δημοσίευση</text>
+<text class="m" x="646" y="443" text-anchor="end">Pages</text>
+<text class="s" x="374" y="464">δίκτυο πρώτα, cache εκτός</text>
 </g>
-<g class="n"><rect x="200" y="502" width="240" height="52" rx="12"/>
-<text class="t" x="214" y="524">Δημοσίευση</text>
-<text class="s" x="214" y="542">δίκτυο πρώτα · cache εκτός</text>
+<g class="n"><rect x="26" y="548" width="300" height="58" rx="12"/>
+<text class="t" x="40" y="569">Μελέτη</text>
+<text class="m" x="312" y="569" text-anchor="end">87</text>
+<text class="s" x="40" y="590">σελίδες · 24 εργαλεία</text>
 </g>
-<g class="n"><rect x="60" y="596" width="200" height="52" rx="12"/>
-<text class="t" x="74" y="618">Μελέτη</text>
-<text class="s" x="74" y="636">κεφάλαιο · φάρμακο · όρος</text>
+<g class="n"><rect x="360" y="548" width="300" height="58" rx="12"/>
+<text class="t" x="374" y="569">Εξάσκηση</text>
+<text class="m" x="646" y="569" text-anchor="end">561</text>
+<text class="s" x="374" y="590">ερωτήσεις · 5 εργαστήρια</text>
 </g>
-<g class="n"><rect x="380" y="596" width="200" height="52" rx="12"/>
-<text class="t" x="394" y="618">Εξάσκηση</text>
-<text class="s" x="394" y="636">247 αυτοελέγχου · 5 εργαστήρια</text>
+<g class="n"><rect x="26" y="674" width="634" height="58" rx="12"/>
+<text class="t" x="40" y="695">Ικανότητα, μνήμη, πρόβλεψη</text>
+<text class="m" x="646" y="695" text-anchor="end">Rasch · FSRS</text>
+<text class="s" x="40" y="716">θ ανά μάθημα · R(t)=0,9^(t/S) · πρόβλεψη σε 20 ερωτήσεις</text>
 </g>
-<g class="n"><rect x="380" y="690" width="200" height="52" rx="12"/>
-<text class="t" x="394" y="712">Εξετάσεις</text>
-<text class="s" x="394" y="730">314 ΕΟΠΠΕΠ · προσομοίωση</text>
+<text class="lb" x="264" y="111">απορρίπτεται</text>
+<text class="lb" x="510" y="233">επιστροφή για διόρθωση</text>
+<text class="lb" x="24" y="912">επόμενη κίνηση</text>
+</svg></div>
+<h2 class="kt-h2">Η εφαρμογή σε στρώσεις</h2>
+<div class="kt-stats"><div><b>283</b><span>αρχεία κώδικα</span></div><div><b>881</b><span>συνδέσεις</span></div><div><b>87</b><span>σελίδες</span></div><div><b>24</b><span>εργαλεία</span></div><div><b>18</b><span>υπηρεσίες</span></div><div><b>144</b><span>αρχεία δεδομένων</span></div><div><b>19</b><span>αρχεία test</span></div><div><b>8</b><span>workflows</span></div></div>
+<div class="arch-wrap"><svg class="arch" viewBox="0 0 660 862" role="img" aria-label="Η εφαρμογή σε στρώσεις: κέλυφος, σελίδες, φάκελοι της εφαρμογής, εργαλεία, κοινές υπηρεσίες, υπηρεσίες εκτός browser και δεδομένα." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ab3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker></defs>
+<path class="e" d="M330,116 L330,140" stroke="#0071e3" marker-end="url(#ab3)"/>
+<path class="e" d="M330,248 L330,272" stroke="#0071e3" marker-end="url(#ab3)"/>
+<path class="e" d="M330,350 L330,374" stroke="#0071e3" marker-end="url(#ab3)"/>
+<path class="e" d="M330,482 L330,506" stroke="#0071e3" marker-end="url(#ab3)"/>
+<path class="e" d="M330,614 L330,638" stroke="#0071e3" marker-end="url(#ab3)"/>
+<path class="e" d="M330,716 L330,740" stroke="#0071e3" marker-end="url(#ab3)"/>
+<g class="n"><rect x="8" y="8" width="644" height="108" rx="12"/>
+<text class="t" x="22" y="28">Κέλυφος</text>
+<text class="s" x="638" y="28" text-anchor="end">ένα σε κάθε σελίδα</text>
+<rect class="chip" x="22" y="48" width="79.2" height="24" rx="6"/>
+<text class="c" x="32" y="64">shell.js</text>
+<rect class="chip" x="108.2" y="48" width="116.2" height="24" rx="6"/>
+<text class="c" x="118.2" y="64">navigation.js</text>
+<rect class="chip" x="231.4" y="48" width="116.2" height="24" rx="6"/>
+<text class="c" x="241.4" y="64">theme-init.js</text>
+<rect class="chip" x="354.6" y="48" width="123.6" height="24" rx="6"/>
+<text class="c" x="364.6" y="64">theme-apply.js</text>
+<rect class="chip" x="485.2" y="48" width="57" height="24" rx="6"/>
+<text class="c" x="495.2" y="64">sw.js</text>
+<rect class="chip" x="22" y="78" width="94" height="24" rx="6"/>
+<text class="c" x="32" y="94">updates.js</text>
 </g>
-<g class="n"><rect x="60" y="690" width="200" height="52" rx="12"/>
-<text class="t" x="74" y="712">Μοντέλο</text>
-<text class="s" x="74" y="730">ικανότητα · μνήμη · πρόβλεψη</text>
+<g class="n"><rect x="8" y="140" width="644" height="108" rx="12"/>
+<text class="t" x="22" y="160">Σελίδες · 87</text>
+<text class="s" x="638" y="160" text-anchor="end">κάθε μία δημόσια διεύθυνση</text>
+<rect class="chip" x="22" y="180" width="57" height="24" rx="6"/>
+<text class="c" x="32" y="196">index</text>
+<rect class="chip" x="86" y="180" width="57" height="24" rx="6"/>
+<text class="c" x="96" y="196">study</text>
+<rect class="chip" x="150" y="180" width="79.2" height="24" rx="6"/>
+<text class="c" x="160" y="196">practice</text>
+<rect class="chip" x="236.2" y="180" width="57" height="24" rx="6"/>
+<text class="c" x="246.2" y="196">tools</text>
+<rect class="chip" x="300.2" y="180" width="101.4" height="24" rx="6"/>
+<text class="c" x="310.2" y="196">progress-v6</text>
+<rect class="chip" x="408.6" y="180" width="145.8" height="24" rx="6"/>
+<text class="c" x="418.6" y="196">saek-course-01…13</text>
+<rect class="chip" x="22" y="210" width="79.2" height="24" rx="6"/>
+<text class="c" x="32" y="226">+6 ακόμη</text>
 </g>
-<text class="lb" x="436" y="84">απορρίπτεται</text>
-<text class="lb" x="464" y="408">επιστροφή</text>
-<text class="lb" x="168" y="676">επόμενη κίνηση</text>
+<g class="n"><rect x="8" y="272" width="644" height="78" rx="12"/>
+<text class="t" x="22" y="292">app/ · 13 φάκελοι</text>
+<text class="s" x="638" y="292" text-anchor="end">τα scripts της εφαρμογής</text>
+<rect class="chip" x="22" y="312" width="57" height="24" rx="6"/>
+<text class="c" x="32" y="328">exams</text>
+<rect class="chip" x="86" y="312" width="57" height="24" rx="6"/>
+<text class="c" x="96" y="328">study</text>
+<rect class="chip" x="150" y="312" width="34.8" height="24" rx="6"/>
+<text class="c" x="160" y="328">ui</text>
+<rect class="chip" x="191.8" y="312" width="49.6" height="24" rx="6"/>
+<text class="c" x="201.8" y="328">home</text>
+<rect class="chip" x="248.4" y="312" width="57" height="24" rx="6"/>
+<text class="c" x="258.4" y="328">radio</text>
+<rect class="chip" x="312.4" y="312" width="64.4" height="24" rx="6"/>
+<text class="c" x="322.4" y="328">pharma</text>
+<rect class="chip" x="383.8" y="312" width="79.2" height="24" rx="6"/>
+<text class="c" x="393.8" y="328">+7 ακόμη</text>
+</g>
+<g class="n"><rect x="8" y="374" width="644" height="108" rx="12"/>
+<text class="t" x="22" y="394">tools/ · 24 εργαλεία</text>
+<text class="s" x="638" y="394" text-anchor="end">ανεξάρτητα, ένα ανά φάκελο</text>
+<rect class="chip" x="22" y="414" width="94" height="24" rx="6"/>
+<text class="c" x="32" y="430">anatomy-3d</text>
+<rect class="chip" x="123" y="414" width="131" height="24" rx="6"/>
+<text class="c" x="133" y="430">anatomy-library</text>
+<rect class="chip" x="261" y="414" width="71.8" height="24" rx="6"/>
+<text class="c" x="271" y="430">ecg-lab</text>
+<rect class="chip" x="339.8" y="414" width="94" height="24" rx="6"/>
+<text class="c" x="349.8" y="430">skills-lab</text>
+<rect class="chip" x="440.8" y="414" width="108.8" height="24" rx="6"/>
+<text class="c" x="450.8" y="430">handover-lab</text>
+<rect class="chip" x="22" y="444" width="101.4" height="24" rx="6"/>
+<text class="c" x="32" y="460">vital-signs</text>
+<rect class="chip" x="130.4" y="444" width="86.6" height="24" rx="6"/>
+<text class="c" x="140.4" y="460">+18 ακόμη</text>
+</g>
+<g class="n"><rect x="8" y="506" width="644" height="108" rx="12"/>
+<text class="t" x="22" y="526">services/ · 18 υπηρεσίες</text>
+<text class="s" x="638" y="526" text-anchor="end">κοινές, με μητρώο 29 εγγραφών</text>
+<rect class="chip" x="22" y="546" width="123.6" height="24" rx="6"/>
+<text class="c" x="32" y="562">learning-model</text>
+<rect class="chip" x="152.6" y="546" width="94" height="24" rx="6"/>
+<text class="c" x="162.6" y="562">study-plan</text>
+<rect class="chip" x="253.6" y="546" width="138.4" height="24" rx="6"/>
+<text class="c" x="263.6" y="562">study-navigation</text>
+<rect class="chip" x="399" y="546" width="79.2" height="24" rx="6"/>
+<text class="c" x="409" y="562">progress</text>
+<rect class="chip" x="485.2" y="546" width="57" height="24" rx="6"/>
+<text class="c" x="495.2" y="562">notes</text>
+<rect class="chip" x="549.2" y="546" width="49.6" height="24" rx="6"/>
+<text class="c" x="559.2" y="562">sync</text>
+<rect class="chip" x="22" y="576" width="86.6" height="24" rx="6"/>
+<text class="c" x="32" y="592">+12 ακόμη</text>
+</g>
+<g class="n"><rect x="8" y="638" width="644" height="78" rx="12"/>
+<text class="t" x="22" y="658">Εκτός browser</text>
+<text class="s" x="638" y="658" text-anchor="end">δικό τους deployment</text>
+<rect class="chip" x="22" y="678" width="175.4" height="24" rx="6"/>
+<text class="c" x="32" y="694">workers/answer-grader</text>
+<rect class="chip" x="204.4" y="678" width="160.6" height="24" rx="6"/>
+<text class="c" x="214.4" y="694">workers/radio-rooms</text>
+<rect class="chip" x="372" y="678" width="94" height="24" rx="6"/>
+<text class="c" x="382" y="694">functions/</text>
+</g>
+<g class="n"><rect x="8" y="740" width="644" height="108" rx="12"/>
+<text class="t" x="22" y="760">Δεδομένα · 144 αρχεία</text>
+<text class="s" x="638" y="760" text-anchor="end">ύλη, ερωτήσεις, φάρμακα, όροι</text>
+<rect class="chip" x="22" y="780" width="131" height="24" rx="6"/>
+<text class="c" x="32" y="796">saek-exams-bank</text>
+<rect class="chip" x="160" y="780" width="153.2" height="24" rx="6"/>
+<text class="c" x="170" y="796">official_questions</text>
+<rect class="chip" x="320.2" y="780" width="131" height="24" rx="6"/>
+<text class="c" x="330.2" y="796">farmaka-catalog</text>
+<rect class="chip" x="458.2" y="780" width="131" height="24" rx="6"/>
+<text class="c" x="468.2" y="796">medical-lexicon</text>
+<rect class="chip" x="22" y="810" width="94" height="24" rx="6"/>
+<text class="c" x="32" y="826">eoppep-sos</text>
+<rect class="chip" x="123" y="810" width="123.6" height="24" rx="6"/>
+<text class="c" x="133" y="826">seminar-tracks</text>
+<rect class="chip" x="253.6" y="810" width="79.2" height="24" rx="6"/>
+<text class="c" x="263.6" y="826">+1 ακόμη</text>
+</g>
 </svg></div>
 <h2 class="kt-h2">Τα μαθηματικά της μάθησης</h2>
 <div class="kt-math">
