@@ -9,9 +9,7 @@
 
 **[Άνοιξε την εφαρμογή](https://6d9757cmp5-creator.github.io/ekab-spoudi/)**
 
-> **Εκπαιδευτικό υλικό, όχι κλινική οδηγία.** Ανεξάρτητο βοήθημα μελέτης· δεν υποκαθιστά
-> επιχειρησιακό πρωτόκολλο, κατάρτιση ή ιατρική κρίση.
-
+> **Εκπαιδευτικό υλικό, όχι κλινική οδηγία.** Ανεξάρτητο βοήθημα μελέτης· 
 ## Περιεχόμενο
 
 | Ενότητα | |
@@ -45,7 +43,7 @@
 
 [ΕΚΑΒ](https://www.ekab.gr/) · [ΕΟΠΠΕΠ](https://www.eoppep.gr/) · [Υπουργείο Υγείας](https://www.moh.gov.gr/) · [ΕΟΦ](https://www.eof.gr/) · [ΦΕΚ](https://search.et.gr/el/simple-search/) · [ERC](https://www.erc.edu/science-research/guidelines/guidelines-2025) · [EMA](https://www.ema.europa.eu/) · [ECDC](https://www.ecdc.europa.eu/) · [Resuscitation Council UK](https://www.resus.org.uk/) · [NICE](https://www.nice.org.uk/guidance) · [AHA](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines) · [NIH](https://www.nih.gov/) · [MedlinePlus](https://medlineplus.gov/) · [CDC](https://www.cdc.gov/)
 
-Καταχωρισμένη πηγή δεν σημαίνει επαληθευμένο έγγραφο: ό,τι δεν έχει ελεγχθεί δηλώνεται.
+
 
 ## Άδεια χρήσης
 
@@ -94,18 +92,6 @@ flowchart TB
   RP --> M
 ```
 
-| | |
-| --- | --- |
-| **Έλεγχος πηγής** | `source-policy.mjs`: αποκλείει μη καταχωρισμένο εκδότη, ανακληθέν, preprint |
-| **Ανεξάρτητος έλεγχος** | χειροκίνητος· CRITICAL και HIGH μπλοκάρουν. Καμία αυτόματη σάρωση δεν γράφει σε μάθημα, μόνο σε ουρά |
-| **SOS** | 314 κρίσιμα σημεία, πηγή σε κάθε ένα, **καμία κλινική πιστοποίηση** |
-| **Πύλες CI** | 8 workflows και 19 αρχεία test. Κάθε σελίδα ανοίγει σε Chromium και WebKit, σε κινητό και υπολογιστή, σε σκούρο και ανοιχτό θέμα |
-| **Δημοσίευση** | GitHub Pages, δίκτυο πρώτα· cache μόνο εκτός σύνδεσης |
-| **Αξιολόγηση** | κρίνει το νόημα της απάντησης· δεν βαθμολογεί όταν δεν μπορεί με ασφάλεια |
-| **Μοντέλο μάθησης** | Ικανότητα θ με Rasch 1PL, βαρύτητα παλαιότητας `2^(−ημέρες/120)` και μερική συγκέντρωση ανά μάθημα· posterior ερώτησης Beta–Binomial· μνήμη `R(t)=0.9^(t/S)` τύπου FSRS· πρόβλεψη επιτυχίας σε εξέταση 20 ερωτήσεων |
 
-Το μοντέλο ελέγχεται με προσομοιωμένους μαθητές: ανάκτηση ικανότητας, calibration και backtest
-(`services/learning-model/model.test.mjs`). Οι εκτιμήσεις είναι εκπαιδευτικές, όχι βαθμονόμηση
-επίσημης εξέτασης.
 
 **[Άνοιξε το ΕΚΑΒ Σπουδή](https://6d9757cmp5-creator.github.io/ekab-spoudi/)**
