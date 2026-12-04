@@ -32,6 +32,8 @@ function init(){
  if(spot&&spot.style.display!=='none'&&document.querySelector('[data-ekab-back]'))spot.style.display='none';
  if(!backOnly&&!home&&!/manual\.html$/.test(location.pathname)&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='manual.html';(document.querySelector('footer')||root()).append(' ',a)}
  if(!backOnly&&!home&&!/legal\.html$/.test(location.pathname)&&!document.querySelector('.ekab-legal-link')){const a=make('a','ekab-manual-link ekab-legal-link','Όροι και απόρρητο');a.href='legal.html';(document.querySelector('footer')||root()).append(' ',a)}
+ // Πώς φτιάχνεται η ύλη και πώς ελέγχεται, δίπλα στους όρους (απόφαση χρήστη 04/12/2026).
+ if(!backOnly&&!home&&!/arxitektoniki\.html$/.test(location.pathname)&&!document.querySelector('.ekab-arch-link')){const a=make('a','ekab-manual-link ekab-arch-link','Αρχιτεκτονική');a.href='arxitektoniki.html';(document.querySelector('footer')||root()).append(' ',a)}
  // Anonymous statistics: asks once, loads only after a yes (services/analytics).
  if(!backOnly)import(new URL('services/analytics/analytics.mjs?v=5',site).href).then(m=>m.startAnalytics()).catch(()=>{});
  // Radio on every page (user decision 03/12/2026): the same launcher as on the home page.
