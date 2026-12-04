@@ -9,7 +9,7 @@
 
 **[Άνοιξε την εφαρμογή](https://6d9757cmp5-creator.github.io/ekab-spoudi/)**
 
-[Αρχιτεκτονική](https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html) — η διαδρομή της ύλης και τα μαθηματικά της μάθησης.
+[Αρχιτεκτονική](https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html)
 
 > **Εκπαιδευτικό υλικό, όχι κλινική οδηγία.** Ανεξάρτητο βοήθημα μελέτης· 
 ## Περιεχόμενο
