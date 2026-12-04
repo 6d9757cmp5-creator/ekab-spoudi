@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { isoWeek, updateText, tipText } from './post.mjs';
+import { isoWeek, updateText, tipText, weeklyChanges, DIGEST_MAX } from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const tips = JSON.parse(readFileSync(join(ROOT, 'tools', 'viber', 'tips.json'), 'utf8'));
@@ -73,4 +73,20 @@ test('nothing is posted when there is no note', () => {
   assert.equal(updateText({ version: '1.0.0', notes: '' }), '');
   assert.equal(updateText({ version: '1.0.0', announce: '   ' }), '');
   assert.equal(tipText([]), '');
+});
+
+test('the Monday list carries only the new small changes, short and without version numbers', () => {
+  const then = { notes: '1.0.1 — Παλιά αλλαγή.' };
+  const now = { notes: '1.0.1 — Παλιά αλλαγή.\n1.0.2 — Νέο κουμπί στο μενού. Και μια δεύτερη πρόταση.' };
+  assert.deepEqual(weeklyChanges(now, then), ['Νέο κουμπί στο μενού']);
+  const text = tipText(tips, 1, weeklyChanges(now, then));
+  assert.ok(text.includes('Μικρές αλλαγές της εβδομάδας'));
+  assert.ok(!text.includes('1.0.2'), 'a version number reached the group');
+  assert.ok(text.trim().endsWith('github.io/ekab-spoudi/'), 'the link is no longer last');
+});
+
+test('a quiet week adds nothing, and a busy one stops at the limit', () => {
+  assert.ok(!tipText(tips, 1, []).includes('Μικρές αλλαγές'));
+  const many = { notes: Array.from({ length: 20 }, (_, i) => `1.0.${i} — Αλλαγή ${i}.`).join('\n') };
+  assert.equal(weeklyChanges(many, { notes: '' }).length, DIGEST_MAX);
 });
