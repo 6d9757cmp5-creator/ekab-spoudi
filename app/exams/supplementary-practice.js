@@ -157,7 +157,7 @@
       if (saved) stats = cleanStats(JSON.parse(saved));
     } catch { $('restoreStatus').textContent = 'Δεν διαβάστηκε η προηγούμενη πρόοδος. Το αρχικό αρχείο αποθήκευσης δεν διαγράφηκε.'; }
     try {
-      const response = await fetch('supplementary_exercises.json');
+      const response = await fetch('../../supplementary_exercises.json');
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       if (!Array.isArray(data) || !data.length || data.some(q => !q.id || !q.category || !q.question ||
@@ -175,5 +175,5 @@
     }
   }
   init();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
 })();

@@ -1,5 +1,7 @@
 'use strict';
-const BANK_URL='official_questions.json', STORAGE='ekab-eoppep-official-v15';
+// Site paths, resolved against this script rather than the page that loads it.
+const BASE_APP=new URL('../../',document.currentScript?.src||location.href);
+const BANK_URL='../../official_questions.json', STORAGE='ekab-eoppep-official-v15';
 const $=selector=>document.querySelector(selector);
 let bank=[], state={}, pool=[], index=-1, shownAnswer=false;
 const additionalIds=new Set();
@@ -31,7 +33,7 @@ function renderReadySos(questionId){
 function loadReadySos(questionId){
  renderReadySos(questionId);
  if(eoppepSos)return;
- if(!eoppepSosPromise)eoppepSosPromise=fetch('eoppep-sos.json').then(r=>{if(!r.ok)throw Error('SOS HTTP '+r.status);return r.json()}).then(json=>{if(json.count!==314||json.items?.length!==314)throw Error('SOS inventory mismatch');eoppepSos=new Map(json.items.map(x=>[x.id,x]));return eoppepSos}).catch(err=>{eoppepSosPromise=null;console.warn('SOS',err);const host=$('#catalogReaderReadySos');if(host)host.textContent='Τα έτοιμα SOS δεν φορτώθηκαν. Δοκίμασε ενημέρωση της εφαρμογής.'});
+ if(!eoppepSosPromise)eoppepSosPromise=fetch(new URL('eoppep-sos.json',BASE_APP)).then(r=>{if(!r.ok)throw Error('SOS HTTP '+r.status);return r.json()}).then(json=>{if(json.count!==314||json.items?.length!==314)throw Error('SOS inventory mismatch');eoppepSos=new Map(json.items.map(x=>[x.id,x]));return eoppepSos}).catch(err=>{eoppepSosPromise=null;console.warn('SOS',err);const host=$('#catalogReaderReadySos');if(host)host.textContent='Τα έτοιμα SOS δεν φορτώθηκαν. Δοκίμασε ενημέρωση της εφαρμογής.'});
  eoppepSosPromise.then(()=>{if(catalogSelectedId===questionId)renderReadySos(questionId)});
 }
 
@@ -430,7 +432,7 @@ if ($('#export')) $('#export').onclick=()=>{let blob=new Blob([JSON.stringify({s
 async function init(){state=saved();try{const response=await fetch(BANK_URL);if(!response.ok)throw Error('HTTP '+response.status);bank=await response.json();if(bank.length!==314||bank.filter(q=>q.group==='A').length!==105||bank.filter(q=>q.group==='B').length!==209)throw Error('Ασυμφωνία πλήθους επίσημων θεμάτων.')}catch(err){console.error(err);$('.intro-note').textContent='Δεν φορτώθηκε η επίσημη τράπεζα. Ανέβασε όλα τα αρχεία αποσυμπιεσμένα στον ίδιο φάκελο GitHub Pages.';return}const routeMode=new URLSearchParams(location.search);
  if(routeMode.get('section')==='practice'&&routeMode.get('mode')==='exam'&&!routeMode.has('question')){
   try{
-   const response=await fetch('supplementary_exercises.json');if(!response.ok)throw Error('Supplementary bank HTTP '+response.status);
+   const response=await fetch(new URL('supplementary_exercises.json',BASE_APP));if(!response.ok)throw Error('Supplementary bank HTTP '+response.status);
    const extra=await response.json();if(!Array.isArray(extra)||extra.length!==121||extra.some(q=>!q.id||bank.some(o=>o.id===q.id)||!Array.isArray(q.options)||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length))throw Error('Supplementary inventory mismatch');
    for(const [i,q] of extra.entries()){additionalIds.add(q.id);bank.push({...q,supplementary:true,group:'S',number:i+1,studyTopic:q.category});}
    const qt=$('#qtypeField');if(qt)qt.hidden=false;const want=routeMode.get('type');if(['mixed','written','mcq'].includes(want))$('#qtype').value=want;

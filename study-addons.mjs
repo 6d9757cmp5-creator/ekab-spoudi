@@ -16,4 +16,4 @@ if (saekCourse) {
   document.head.append(css);
   void import('./atla/practice/saek-practice.mjs').catch(() => {});
 }
-if (saekCourse || page === 'theory.html') void import('./atla/practice/ecg-links.mjs').catch(() => {});
+if (saekCourse || page === 'pages/study/theory.html') void import('./atla/practice/ecg-links.mjs').catch(() => {});

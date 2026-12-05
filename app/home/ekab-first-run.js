@@ -25,7 +25,7 @@ function makeBrandLink(){
  document.querySelectorAll('header .brand').forEach(brand=>{
   if(brand.querySelector('.brand-home')||brand.closest('a'))return;
   const a=node('a','brand-home');
-  a.href='./index.html';
+  a.href='../../index.html';
   a.setAttribute('aria-label','ΕΚΑΒ Σπουδή — μετάβαση στην αρχική σελίδα');
   while(brand.firstChild)a.appendChild(brand.firstChild);
   brand.appendChild(a);

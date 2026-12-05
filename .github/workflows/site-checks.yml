@@ -57,7 +57,9 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund --ignore-scripts vnu-jar@26.11.28
           # radio-widget.html is an HTML fragment injected into index.html, not a standalone page.
-          pages=$(ls *.html | grep -Ev '^(pr6-images-preview|radio-widget)\.html$')
+          # The pages live in pages/<section>/ since 05/12/2026; index.html stays at the root.
+          # Third-party folders are skipped: their HTML is not ours to fix.
+          pages=$(find . -name '*.html' -not -path './node_modules/*' -not -path '*/vendor/*' -not -path '*/third_party/*' -not -path './ui-tools/*' | grep -Ev '(pr6-images-preview|radio-widget)\.html$')
           # ::details-content is valid CSS that this validator release does not know yet.
           java -jar node_modules/vnu-jar/build/dist/vnu.jar --errors-only --format gnu \
             --filterpattern '.*details-content.*' $pages ui-tools/anatomy-3d/index.html

@@ -1,4 +1,6 @@
 /* ΕΚΑΒ Σπουδή — source-attributed Greek medical reference images.
+// Site paths, resolved against this script rather than the page that loads it.
+const BASE_SAEK_REVIEWED_IMAGE_UI=new URL('../../',document.currentScript?.src||location.href);
    Loads only audited source selections. Does NOT mark these as independently medically certified.
    The 247-chapter review registry is saek-image-audit-2026.json.
 */
@@ -146,7 +148,7 @@ async function start(){
  const match=location.pathname.match(/saek-course-(\d{2})\.html$/);
  if(!match)return;
  try{
-  const response=await fetch('saek-image-audit-2026.json');
+  const response=await fetch(new URL('saek-image-audit-2026.json',BASE_SAEK_REVIEWED_IMAGE_UI));
   if(!response.ok)throw new Error('image audit unavailable');
   const registry=await response.json();
   const course=registry.courses.find(c=>String(c.course).padStart(2,'0')===match[1]);

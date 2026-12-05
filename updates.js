@@ -74,9 +74,9 @@ window.EkabUpdates={check,version:CURRENT};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 // Optional cloud setup never blocks the local app or update controls.
-import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
+import(new URL('appwrite-client.js?app=27.1.73', EKAB_UPDATES_BASE).href)
   .then(async ({ startAppwrite }) => {
-    try { const { initAccountUI } = await import(new URL('./account-ui.js?app=reset-all-27.1.325', new URL('./appwrite-client.js?app=27.1.73', document.baseURI)).href); initAccountUI(); }
+    try { const { initAccountUI } = await import(new URL('./account-ui.js?app=reset-all-27.1.325', new URL('appwrite-client.js?app=27.1.73', EKAB_UPDATES_BASE)).href); initAccountUI(); }
     finally { startAppwrite(); }
   })
   .catch(() => {
@@ -90,7 +90,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 (function(){
  if(document.querySelector('script[data-ekab-first-run]'))return;
  const s=document.createElement('script');
- s.src=new URL('./app/home/ekab-first-run.js',document.currentScript?.src||document.baseURI).href;
+ s.src=new URL('./app/home/ekab-first-run.js',EKAB_UPDATES_BASE).href;
  s.dataset.ekabFirstRun='1';
  s.defer=true;
  document.head.appendChild(s);
@@ -109,17 +109,17 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
   if(document.querySelector('script[src*="app/exams/saek-course-series.js"]'))return;
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';
-  stylesheet.href=new URL('./styles/saek-course-series.css?v=27.1.90',document.baseURI).href;
+  stylesheet.href=new URL('./styles/saek-course-series.css?v=27.1.90',EKAB_UPDATES_BASE).href;
   stylesheet.dataset.saekSeriesAuto='css';
   document.head.append(stylesheet);
 
   const config=document.createElement('script');
-  config.src=new URL('./app/exams/saek-videos.js?v=27.1.90',document.baseURI).href;
+  config.src=new URL('./app/exams/saek-videos.js?v=27.1.90',EKAB_UPDATES_BASE).href;
   config.dataset.saekSeriesAuto='config';
   config.onload=()=>{
    if(document.querySelector('script[src*="app/exams/saek-course-series.js"]'))return;
    const player=document.createElement('script');
-   player.src=new URL('./app/exams/saek-course-series.js?v=27.1.90',document.baseURI).href;
+   player.src=new URL('./app/exams/saek-course-series.js?v=27.1.90',EKAB_UPDATES_BASE).href;
    player.dataset.saekSeriesAuto='player';
    document.body.append(player);
   };
@@ -131,8 +131,8 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 
 /* Shared back button, mobile edge swipe and replacement user guide. */
 if(!document.querySelector('script[data-ekab-navigation]')){
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./styles/navigation.css?v=4',document.currentScript?.src||document.baseURI).href;document.head.append(css);
- const script=document.createElement('script');script.src=new URL('./navigation.js?v=20',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./styles/navigation.css?v=4',EKAB_UPDATES_BASE).href;document.head.append(css);
+ const script=document.createElement('script');script.src=new URL('./navigation.js?v=20',EKAB_UPDATES_BASE).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
 }
 
 /* Classroom image presentation mode. */

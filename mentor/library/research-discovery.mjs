@@ -75,7 +75,9 @@ export function searchResearch(catalog,query="",limit=20){
  return {total:found.length,rows:found.slice(0,Math.max(1,Math.min(25,Math.floor(Number(limit))||20)))};
 }
 /** Read-only GET. Any missing or mismatched snapshot hides the WHOLE research section. */
-export async function loadResearch({fetcher=globalThis.fetch,base="./"}={}){
+// The queue paths are site paths; the default base is the site root, not the page.
+const SITE_ROOT=new URL("../../",import.meta.url).href;
+export async function loadResearch({fetcher=globalThis.fetch,base=SITE_ROOT}={}){
  if(typeof fetcher!=="function")fail("fetch");
  const names=Object.keys(QUEUE_PATHS);
  const data=await Promise.all(names.map(async k=>{

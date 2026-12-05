@@ -26,12 +26,12 @@
  // Same five items, order and wording as the home page; each inner page lights up the section it belongs to.
  const items=[
   ['index.html','home','Σήμερα',[]],
-  ['study.html','book','Μελέτη',['study.html','saek.html',/^saek-course-/,'saek-images.html','theory.html','eoppep.html','practical_exam.html','written_exam.html','exam_focus.html','apantiseis.html','anatomia.html','fysiologia.html','ektimisi.html','diasostis.html','dimosia_ygeia.html','agglika.html','pdf-library.html','eclass.html','piges.html']],
-  ['saek-exams.html','target','Εξάσκηση',['practice.html','supplementary_practice.html','saek-exams.html']],
-  ['tools.html','tools','Εργαλεία',['tools.html','paramedic.html','protocols.html',/^mentor-/,'study-plan.html','farmaka.html','profession-law.html','contacts.html','search.html','seminar-prep.html','manual.html','repair.html',/^ui-tools\//,/^tools\//]],
-  ['progress-v6.html','progress','Πρόοδος',['progress-v6.html']]
+  ['pages/study/study.html','book','Μελέτη',['pages/study/study.html','pages/study/saek.html',/^saek-course-/,'pages/study/saek-images.html','pages/study/theory.html','pages/practice/eoppep.html','pages/practice/practical_exam.html','pages/practice/written_exam.html','pages/practice/exam_focus.html','pages/practice/apantiseis.html','pages/toolbox/anatomia.html','pages/study/fysiologia.html','pages/practice/ektimisi.html','pages/study/diasostis.html','pages/study/dimosia_ygeia.html','pages/study/agglika.html','pages/toolbox/pdf-library.html','pages/study/eclass.html','pages/study/piges.html']],
+  ['pages/practice/saek-exams.html','target','Εξάσκηση',['pages/practice/practice.html','pages/practice/supplementary_practice.html','pages/practice/saek-exams.html']],
+  ['pages/toolbox/tools.html','tools','Εργαλεία',['pages/toolbox/tools.html','pages/study/paramedic.html','pages/toolbox/protocols.html',/^mentor-/,'pages/study/study-plan.html','pages/toolbox/farmaka.html','pages/toolbox/profession-law.html','pages/toolbox/contacts.html','pages/toolbox/search.html','pages/practice/seminar-prep.html','pages/info/manual.html','repair.html',/^ui-tools\//,/^tools\//]],
+  ['pages/you/progress-v6.html','progress','Πρόοδος',['pages/you/progress-v6.html']]
  ];
- const section=new URLSearchParams(location.search);const practicePage=section.get('section')==='practice'||section.get('mode')==='exam'||['practice.html','saek-exams.html','practical_exam.html','supplementary_practice.html'].includes(page);const active=practicePage?items[2]:['study.html','seminar-prep.html'].includes(page)?items[1]:items.find(x=>x[3].some(v=>v instanceof RegExp?v.test(page):v===page));
+ const section=new URLSearchParams(location.search);const practicePage=section.get('section')==='practice'||section.get('mode')==='exam'||['pages/practice/practice.html','pages/practice/saek-exams.html','pages/practice/practical_exam.html','pages/practice/supplementary_practice.html'].includes(page);const active=practicePage?items[2]:['pages/study/study.html','pages/practice/seminar-prep.html'].includes(page)?items[1]:items.find(x=>x[3].some(v=>v instanceof RegExp?v.test(page):v===page));
  const shell=document.createElement('div');shell.className='v6-page-shell';
  const side=document.createElement('aside');side.className='v6-global-sidebar';side.setAttribute('aria-label','Πλοήγηση εφαρμογής');
  side.innerHTML='<a class="v6-shell-brand" href="index.html"><span class="v6-shell-brand-mark" aria-hidden="true">✚</span><span><b>ΕΚΑΒ Σπουδή</b><small>Προσωπικός χώρος μάθησης</small></span></a>'

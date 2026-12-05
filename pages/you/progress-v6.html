@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εσύ — ΕΚΑΒ Σπουδή</title>
+<link rel="icon" href="../../media/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../../styles/shell.css?v=68">
+</head>
+<body>
+<main class="b-main" id="main">
+ <div class="b-wrap b-you">
+  <p class="b-you-hello" id="youHello">Γεια σου</p>
+  <h1>Εσύ <button type="button" class="b-info" popovertarget="youInfo" aria-label="Πώς μετράται"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></h1>
+  <div class="b-tip" id="youInfo" popover><ul><li>Ό,τι βλέπεις εδώ έρχεται από τη μελέτη και την εξάσκησή σου σε αυτή τη συσκευή, και στις συσκευές σου αν έχεις συνδεθεί. Ενημερώνεται μόνο του.</li><li>Μετρώνται μόνο οι 314 επίσημες ερωτήσεις ΕΟΠΠΕΠ· οι 121 συμπληρωματικές και τα σεμινάρια έχουν ξεχωριστή πρόοδο.</li><li>Η ανάγνωση ή μία προσπάθεια δεν αποδεικνύει γνώση.</li></ul></div>
+
+  <div class="b-feature b-next"><span class="b-feature-text"><span class="b-next-l">Επόμενο βήμα</span><b id="nextTitle">Ετοιμάζεται…</b><span id="nextDescription"></span></span><a class="b-btn" id="nextLink" href="../study/study.html">Συνέχεια</a></div>
+
+
+  <div class="b-odds-head"><h2 class="b-lgroup-h b-you-h">Πιθανότητα επιτυχίας <button type="button" class="b-info" popovertarget="oddsInfo" aria-label="Πώς υπολογίζεται"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></h2>
+   <div class="b-pass" role="radiogroup" aria-label="Βάση επιτυχίας"><span>Βάση</span><button type="button" role="radio" aria-checked="false" data-pass="0.5">50%</button><button type="button" role="radio" aria-checked="false" data-pass="0.6">60%</button><button type="button" role="radio" aria-checked="false" data-pass="0.7">70%</button></div></div>
+  <div class="b-tip" id="oddsInfo" popover><ul>
+   <li><b>Ικανότητα θ</b> (μοντέλο Rasch): P(σωστή) = 1 / (1 + e<sup>−(θ − b)</sup>), b = δυσκολία ερώτησης. Το θ εκτιμάται από όλες τις απαντήσεις σου (Newton–Raphson, εκ των προτέρων N(0,1)), με τυπικό σφάλμα.</li>
+   <li><b>Κάθε ερώτηση</b> (Bayes): p = (σωστές + 2·P) / (προσπάθειες + 2) — οι δικές σου απαντήσεις μαζί με την πρόβλεψη από το θ.</li>
+   <li><b>Μνήμη τώρα</b> (καμπύλη λήθης): R = 0,9<sup>t/S</sup>· η σταθερότητα S μεγαλώνει ×2,5 με κάθε σωστή ανάκληση. Πιθανότητα τώρα = R·p + (1 − R)·σ(θ − b − 0,4).</li>
+   <li><b>Ύλη που δεν έχεις απαντήσει</b>: προβλέπεται από το θ με «ποινή μη-μελέτης» δ: σ(θ − b − δ), δ = 0,4 αν το κεφάλαιο/η ερώτηση έχει διαβαστεί, 1,5 αν δεν έχει ανοιχτεί.</li>
+   <li><b>Πιθανότητα επιτυχίας</b>: εξέταση 20 τυχαίων ερωτήσεων· ο βαθμός είναι άθροισμα Bernoulli, P(βαθμός ≥ βάση) από τη διωνυμική κατανομή, με ολοκλήρωση στην αβεβαιότητα του θ (Gauss–Hermite 7 σημείων).</li>
+   <li><b>Ανά μάθημα</b>: κάθε μάθημα έχει δικό του θ, που «τραβιέται» προς το συνολικό όσο λίγες είναι οι απαντήσεις του (ιεραρχικό μοντέλο, N(θ, 0,6²)). Οι πρόσφατες απαντήσεις μετράνε περισσότερο (βάρος 2<sup>−ηλικία/120 ημέρες</sup>).</li>
+   <li><b>Μνήμη από την ιστορία κάθε ερώτησης</b>: μετά από σωστή ανάκληση S ← S·(1,15 + 2,2·(1 − R)) — όσο πιο δύσκολα θυμήθηκες, τόσο πιο πολύ δυναμώνει· μετά από λάθος S ← 0,35·S. Ό,τι ξεχνάς επιστρέφει στο επίπεδο «διάβασα, δεν εξασκήθηκα», όχι στο μηδέν.</li>
+   <li><b>Ημέρα εξέτασης</b>: η μνήμη υπολογίζεται στην ημερομηνία της εξέτασης, με τον ρυθμό σου ή αν σταματήσεις τώρα· ο ρυθμός για 80% βρίσκεται με διχοτόμηση. Ο βαθμός είναι ακριβής διωνυμική κατανομή.</li>
+   <li><b>Ακρίβεια του μοντέλου</b>: κάθε απάντησή σου ΕΟΠΠΕΠ προβλέπεται μόνο από τις προηγούμενες και συγκρίνεται με ό,τι έγινε (Brier score) — πόσο καλύτερα από έναν απλό μέσο όρο. Ελέγχεται επίσης αυτόματα σε προσομοιωμένους φοιτητές.</li>
+   <li><b>Κατακτημένη</b>: p ≥ 80% και μνήμη ≥ 80%. Το διάστημα της αναμενόμενης βαθμολογίας είναι ±1 τυπικό σφάλμα του θ.</li>
+   <li>Εκπαιδευτική εκτίμηση από τις απαντήσεις σου σε αυτή τη συσκευή — όχι επίσημη βαθμολογία ή εγγύηση αποτελέσματος. Τη βάση της εξέτασής σου τη διαλέγεις πάνω δεξιά.</li></ul></div>
+  <div class="b-odds-grid"><article class="b-stat b-odds" id="oddsSaek"><div class="b-odds-top"><span class="b-stat-l">Εξετάσεις ΣΑΕΚ</span></div>
+     <div class="b-odds-main"><svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="b-ring-bg" cx="60" cy="60" r="52"/><circle class="b-ring-fg" id="ringSaek" cx="60" cy="60" r="52"/></svg>
+      <div class="b-odds-num"><strong id="passSaek">—</strong><span>πιθανότητα επιτυχίας</span></div></div>
+     <p class="b-odds-line" id="expSaek">Χρειάζονται λίγες απαντήσεις για εκτίμηση.</p>
+     <dl class="b-odds-kv">
+      <div><dt>Ικανότητα θ</dt><dd id="thetaSaek">—</dd></div>
+      <div><dt>Κάλυψη ύλης</dt><dd id="covSaek">—</dd></div>
+      <div><dt>Κατακτημένες</dt><dd id="mastSaek">—</dd></div>
+      <div><dt>Μνήμη τώρα</dt><dd id="memSaek">—</dd></div>
+     </dl>
+     <span class="b-odds-bars"><i id="barCovSaek" title="Κάλυψη"></i><i id="barMastSaek" title="Κατακτημένες"></i></span>
+    </article><article class="b-stat b-odds" id="oddsEop"><div class="b-odds-top"><span class="b-stat-l">Πιστοποίηση ΕΟΠΠΕΠ · θεωρία</span></div>
+     <div class="b-odds-main"><svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="b-ring-bg" cx="60" cy="60" r="52"/><circle class="b-ring-fg" id="ringEop" cx="60" cy="60" r="52"/></svg>
+      <div class="b-odds-num"><strong id="passEop">—</strong><span>πιθανότητα επιτυχίας</span></div></div>
+     <p class="b-odds-line" id="expEop">Χρειάζονται λίγες απαντήσεις για εκτίμηση.</p>
+     <dl class="b-odds-kv">
+      <div><dt>Ικανότητα θ</dt><dd id="thetaEop">—</dd></div>
+      <div><dt>Κάλυψη ύλης</dt><dd id="covEop">—</dd></div>
+      <div><dt>Κατακτημένες</dt><dd id="mastEop">—</dd></div>
+      <div><dt>Μνήμη τώρα</dt><dd id="memEop">—</dd></div>
+     </dl>
+     <span class="b-odds-bars"><i id="barCovEop" title="Κάλυψη"></i><i id="barMastEop" title="Κατακτημένες"></i></span>
+    </article></div>
+  <div class="b-now">
+   <article class="b-stat b-now-streak"><span class="b-stat-l">Σερί μελέτης</span><strong id="youStreak">0</strong><span class="b-stat-s" id="youStreakSub">ημέρες στη σειρά</span><span class="b-week" id="youWeek" role="group" aria-label="Αυτή την εβδομάδα"></span></article>
+   <a class="b-stat b-now-exam" id="youExam" href="../study/study-plan.html"><span class="b-stat-l">Εξέταση</span><strong id="youExamN">—</strong><span class="b-stat-s" id="youExamSub">Βάλε ημερομηνία εξέτασης</span></a>
+   <a class="b-stat b-now-queue" id="youQueueTile" href="../practice/saek-exams.html"><span class="b-stat-l">Αξιολόγηση AI</span><strong id="youQueue">0</strong><span class="b-stat-s" id="youQueueSub">όλες αξιολογημένες</span></a>
+  </div>
+
+  <h2 class="b-lgroup-h b-you-h">Πρόοδος</h2>
+  <div class="b-stats">
+   <article class="b-stat"><span class="b-stat-l">Μελέτη ΣΑΕΚ</span><strong id="saekRead">—</strong><span class="b-stat-s">κεφάλαια διαβασμένα</span><span class="b-stat-bar"><i id="saekBar" style="--pct:0%"></i></span></article>
+   <article class="b-stat"><span class="b-stat-l">Μελέτη ΕΟΠΠΕΠ</span><strong id="eopRead">—</strong><span class="b-stat-s">επίσημες ερωτήσεις διαβασμένες</span><span class="b-stat-bar"><i id="eopReadBar" style="--pct:0%"></i></span></article>
+   <article class="b-stat"><span class="b-stat-l">Εξάσκηση ΣΑΕΚ</span><strong id="saekAttempted">—</strong><span class="b-stat-s">ερωτήσεις που αξιολόγησες</span><span class="b-stat-bar"><i id="saekAttemptedBar" style="--pct:0%"></i></span></article>
+   <article class="b-stat"><span class="b-stat-l">Εξάσκηση ΕΟΠΠΕΠ</span><strong id="eopAttempted">—</strong><span class="b-stat-s">ερωτήσεις που αυτοαξιολόγησες</span><span class="b-stat-bar"><i id="eopAttemptedBar" style="--pct:0%"></i></span></article>
+  </div>
+
+  <h2 class="b-lgroup-h b-you-h">Λεπτομέρειες</h2>
+  <div class="b-details">
+   <article class="b-stat" id="youMemory"><span class="b-stat-l">Μνήμη</span><strong id="youMemPct">—</strong><span class="b-stat-s" id="youMemSub">μέση ανάκληση σήμερα</span><span class="b-hist" id="youMemHist" aria-hidden="true"></span><span class="b-stat-s" id="youMemLegend"></span></article>
+   <article class="b-stat" id="youTrend"><span class="b-stat-l">Τάση 14 ημερών</span><strong id="youTrendPct">—</strong><span class="b-stat-s" id="youTrendSub">σωστές απαντήσεις</span><svg class="b-spark" id="youSpark" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+   <article class="b-stat" id="youProjection"><span class="b-stat-l">Ημέρα εξέτασης</span><strong id="youProjPct">—</strong><span class="b-stat-s" id="youProjSub">Βάλε ημερομηνία στο Ημερολόγιο</span><span class="b-stat-bar"><i id="youProjBar" style="--pct:0%"></i></span><span class="b-stat-s b-need" id="youProjNeed"></span></article>
+   <article class="b-stat" id="youAccuracy"><span class="b-stat-l">Ακρίβεια του μοντέλου</span><strong id="youAccPct">—</strong><span class="b-stat-s" id="youAccSub"></span><span class="b-calib" id="youAccBins" aria-hidden="true"></span><span class="b-stat-s" id="youAccLegend"></span></article>
+   <article class="b-stat b-courses" id="youCourses"><span class="b-stat-l">Μαθήματα ΣΑΕΚ · από το πιο αδύναμο</span><ol class="b-course-bars" id="youCourseBars"></ol><a class="b-weak-go" id="youWeakGo" href="../practice/saek-exams.html" hidden>Επανάληψη αδύναμων</a><details class="b-more"><summary>Όλα τα μαθήματα</summary><ol class="b-course-bars" id="youCourseAll"></ol></details></article>
+   <article class="b-stat b-month-card"><span class="b-stat-l">Τελευταίες 4 εβδομάδες</span><span class="b-month" id="youMonth" aria-hidden="true"></span><span class="b-stat-s" id="youMonthSub"></span></article>
+   <a class="b-stat" id="youLast" href="../practice/saek-exams.html" hidden><span class="b-stat-l">Τελευταίο τεστ ΣΑΕΚ</span><span class="b-stat-s" id="youLastSub"></span><span class="b-score" id="youLastBar"></span><span class="b-stat-s" id="youLastLegend"></span></a>
+   <article class="b-stat" id="youRepeat" hidden><span class="b-stat-l">Για επανάληψη</span><a class="b-rep" id="youRepeatSaekRow" href="../practice/saek-exams.html"><strong id="youRepeatSaek">0</strong><span>ερωτήσεις ΣΑΕΚ με λάθη</span></a><a class="b-rep" id="youRepeatEopRow" href="../study/theory.html?mode=exam&amp;section=practice"><strong id="youRepeatEop">0</strong><span>ερωτήσεις ΕΟΠΠΕΠ θέλουν επανάληψη</span></a></article>
+  </div>
+
+  <div class="b-lists"><section class="b-lgroup" aria-label="Οργάνωση"><div class="b-glist">
+   <a href="../study/study-plan.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="b-li-t"><b>Ημερολόγιο εξετάσεων</b><span>Πλάνο ως την ημερομηνία εξέτασης</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../practice/practice.html?type=seminars"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span class="b-li-t"><b>Σεμινάρια</b><span>Η πρόοδος των σεμιναρίων</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../practice/global-standard.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="b-li-t"><b>Διεθνές πρότυπο</b><span>Beta · μαθήματα και ερωτήσεις από διεθνή πρότυπα</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../toolbox/leaderboard.html"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></span><span class="b-li-t"><b>Κατάταξη και ομάδες</b><span>Προαιρετικά, με ψευδώνυμο</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#" data-donate hidden><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg></span><span class="b-li-t"><b>Στήριξε την εφαρμογή</b><span>Κέρασέ με έναν εσπρέσο</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#" data-account-open role="button"><span class="b-li-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="b-li-t"><b>Λογαριασμός</b><span>Σύνδεση και συγχρονισμός συσκευών</span></span><svg class="b-li-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+  </div></section></div>
+
+  <h2 class="b-lgroup-h b-you-h">Ρυθμίσεις</h2>
+  <form class="b-form" id="youText" onsubmit="return false"><div class="b-fcard">
+   <div class="b-frow"><label for="textSize">Μέγεθος κειμένου</label><select id="textSize" data-seg><option value="m" data-s="Κανονικό">Κανονικό μέγεθος</option><option value="l" data-s="Μεγάλο">Μεγάλο μέγεθος</option><option value="xl" data-s="Πολύ μεγάλο">Πολύ μεγάλο μέγεθος</option></select></div>
+   <div class="b-frow"><label for="textDys">Κείμενο για δυσλεξία</label><select id="textDys" data-seg><option value="0" data-s="Όχι">Όχι</option><option value="1" data-s="Ναι">Ναι</option></select><p class="b-opt-help">Πιο ευανάγνωστη γραμματοσειρά (Verdana) με μεγαλύτερα κενά ανάμεσα σε γράμματα, λέξεις και γραμμές. Ισχύει σε όλη την εφαρμογή, σε αυτή τη συσκευή.</p></div>
+   <div class="b-frow" id="remRow"><label for="remHour">Υπενθύμιση μελέτης</label><select id="remHour"><option value="">Όχι</option><option value="8">08:00</option><option value="10">10:00</option><option value="12">12:00</option><option value="14">14:00</option><option value="16">16:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option></select><p class="b-opt-help" id="remHelp">Μία ειδοποίηση την ημέρα, την ώρα που διαλέγεις, για τις κάρτες που περιμένουν επανάληψη. Χωρίς λογαριασμό· κλείνει από εδώ ή από τις ρυθμίσεις της συσκευής. Στο iPhone χρειάζεται πρώτα «Προσθήκη στην οθόνη Αφετηρίας».</p></div>
+  </div></form>
+ </div>
+</main>
+<script src="../../app/ui/settings-form.js?v=3" defer></script>
+<script src="../../app/study/study-scheduler.js"></script>
+<script src="../../services/learning-model/model.js?v=4"></script>
+<script type="module">
+import {shell,store,applyText} from '../../shell.js?v=79';
+shell();
+// Εμφάνιση: text size and dyslexia-friendly text, kept on this device.
+{const size=document.getElementById('textSize'),dys=document.getElementById('textDys');let t={};try{t=JSON.parse(store.get('ekab.text.v1')||'{}')||{}}catch{}
+ size.value=t.size==='l'||t.size==='xl'?t.size:'m';dys.value=t.dys?'1':'0';
+ const save=()=>{t={size:size.value,dys:dys.value==='1'};store.set('ekab.text.v1',JSON.stringify(t));applyText(t)};
+ size.addEventListener('change',save);dys.addEventListener('change',save)}
+document.querySelector('[data-account-open]').addEventListener('click',e=>e.preventDefault());
+// Δωρεά: the row appears only when services/monetization holds the donation link.
+import('../../services/monetization/monetization.mjs?v=4').then(({linkDonate})=>linkDonate());
+// Daily study reminder by Web Push (services/community).
+{const sel=document.getElementById('remHour'),help=document.getElementById('remHelp'),text=help.textContent;
+ import('../../services/community/community.mjs?v=2').then(({reminder,setReminder,pushSupported})=>{
+  if(!pushSupported()){sel.disabled=true;help.textContent='Αυτός ο browser δεν δέχεται ειδοποιήσεις. Στο iPhone, πρόσθεσε πρώτα την εφαρμογή στην οθόνη Αφετηρίας.';return}
+  const r=reminder();sel.value=r?String(r.hour):'';
+  sel.addEventListener('change',async()=>{const before=reminder();sel.disabled=true;help.textContent=text;
+   try{await setReminder(sel.value===''?null:Number(sel.value))}catch(e){help.textContent=e.message;sel.value=before?String(before.hour):''}
+   sel.disabled=false})})}
+</script>
+<script type="module" src="../../progress-v6.mjs?v=20261204-1"></script>
+</body>
+</html>

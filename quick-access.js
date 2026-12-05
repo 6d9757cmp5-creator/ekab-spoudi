@@ -6,23 +6,23 @@
   if (!host) return;
 
   const catalog = [
-    ['calendar', 'study-plan.html', 'Ημερολόγιο εξετάσεων'],
-    ['seminars', 'study.html?type=seminars', 'Σεμινάρια'],
-    ['contacts', 'contacts.html', 'Επικοινωνία & AED'],
-    ['saek-study', 'study.html?type=saek', 'Μαθήματα ΣΑΕΚ'],
-    ['eoppep-study', 'study.html?type=eoppep', 'Ερωτήσεις ΕΟΠΠΕΠ'],
-    ['saek-images', 'saek-images.html', 'Εικόνες ΣΑΕΚ'],
-    ['saek-videos', 'saek-videos.html', 'Βίντεο ΣΑΕΚ'],
-    ['saek-practice', 'saek-exams.html', 'Εξετάσεις ΣΑΕΚ'],
-    ['eoppep-practice', 'theory.html?mode=exam&section=practice', 'Εξάσκηση ΕΟΠΠΕΠ'],
-    ['practical', 'practical_exam.html', 'Πρακτικό ΕΟΠΠΕΠ'],
-    ['study-map', 'study_map.html', 'Εγχειρίδιο μαθημάτων ΣΑΕΚ'],
-    ['skills', 'practice.html?type=skills', 'Εργαστήρια δεξιοτήτων'],
+    ['calendar', 'pages/study/study-plan.html', 'Ημερολόγιο εξετάσεων'],
+    ['seminars', 'pages/study/study.html?type=seminars', 'Σεμινάρια'],
+    ['contacts', 'pages/toolbox/contacts.html', 'Επικοινωνία & AED'],
+    ['saek-study', 'pages/study/study.html?type=saek', 'Μαθήματα ΣΑΕΚ'],
+    ['eoppep-study', 'pages/study/study.html?type=eoppep', 'Ερωτήσεις ΕΟΠΠΕΠ'],
+    ['saek-images', 'pages/study/saek-images.html', 'Εικόνες ΣΑΕΚ'],
+    ['saek-videos', 'pages/study/saek-videos.html', 'Βίντεο ΣΑΕΚ'],
+    ['saek-practice', 'pages/practice/saek-exams.html', 'Εξετάσεις ΣΑΕΚ'],
+    ['eoppep-practice', 'pages/study/theory.html?mode=exam&section=practice', 'Εξάσκηση ΕΟΠΠΕΠ'],
+    ['practical', 'pages/practice/practical_exam.html', 'Πρακτικό ΕΟΠΠΕΠ'],
+    ['study-map', 'pages/study/study_map.html', 'Εγχειρίδιο μαθημάτων ΣΑΕΚ'],
+    ['skills', 'pages/practice/practice.html?type=skills', 'Εργαστήρια δεξιοτήτων'],
     ['anatomy', 'ui-tools/anatomy-3d/index.html', '3D Ανατομία'],
-    ['pharmacology', 'farmaka.html', 'Φαρμακολογία'],
-    ['protocols', 'protocols.html', 'Θέματα επειγόντων'],
-    ['law', 'profession-law.html', 'Επάγγελμα & νομοθεσία'],
-    ['pdf', 'pdf-library.html', 'Βιβλιοθήκη PDF']
+    ['pharmacology', 'pages/toolbox/farmaka.html', 'Φαρμακολογία'],
+    ['protocols', 'pages/toolbox/protocols.html', 'Θέματα επειγόντων'],
+    ['law', 'pages/toolbox/profession-law.html', 'Επάγγελμα & νομοθεσία'],
+    ['pdf', 'pages/toolbox/pdf-library.html', 'Βιβλιοθήκη PDF']
   ];
   const byId = new Map(catalog.map(item => [item[0], item]));
   const pinsKey = 'ekab.quick-access.pins.v1';

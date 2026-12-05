@@ -1,4 +1,6 @@
 /* EΚΑΒ Σπουδή — local chapter-image gallery. Read-only; no publication/clinical approvals. */
+// Anchored at the site root once: paths in the data are site paths, not page paths.
+const SAEK_IMG_BASE=new URL('../../',document.currentScript?.src||location.href);
 (function(){
  'use strict';
  const $=id=>document.getElementById(id);
@@ -31,7 +33,7 @@
   }
  }
  function openLarge(entry){
-  large.src=entry.asset.localPath;
+  large.src=new URL(entry.asset.localPath,SAEK_IMG_BASE).href;
   large.alt=entry.asset.title||'Εκπαιδευτική εικόνα';
   $('imageLargeTitle').textContent=entry.asset.title||entry.assetId;
   $('imageLargeCaption').textContent=entry.asset.caption||'';
@@ -43,7 +45,7 @@
   const item=el('article',null,'saek-gallery-card');
   const imageButton=el('button',null,'saek-gallery-image-button');
   imageButton.type='button';imageButton.setAttribute('aria-label','Μεγέθυνση: '+(entry.asset.title||entry.assetId));
-  const image=el('img');image.src=entry.asset.localPath;image.loading='lazy';image.decoding='async';
+  const image=el('img');image.src=new URL(entry.asset.localPath,SAEK_IMG_BASE).href;image.loading='lazy';image.decoding='async';
   image.alt=(entry.asset.title||'Εικόνα')+'. '+(entry.asset.caption||'');
   imageButton.append(image);imageButton.addEventListener('click',()=>openLarge(entry));
   const body=el('div',null,'saek-gallery-card-body');
@@ -83,7 +85,7 @@
  async function load(){
   retry.hidden=true;status.textContent='Φόρτωση εικόνων…';
   try{
-   const response=await fetch('saek-image-audit-2026.json');
+   const response=await fetch(new URL('saek-image-audit-2026.json',SAEK_IMG_BASE));
    if(!response.ok)throw new Error('Δεν είναι διαθέσιμο το τοπικό μητρώο.');
    const data=await response.json();
    if(!Array.isArray(data.courses)||!data.assets||typeof data.assets!=='object')throw new Error('Μη έγκυρο μητρώο.');

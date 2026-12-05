@@ -8,8 +8,8 @@ import {ALL_TOPICS} from '../../app/study/protocols-data.mjs';
 
 const TOPICS=new Set(ALL_TOPICS.map(item=>item.id));
 const SOURCES=new Set([
-  'saek.html','eoppep.html','farmaka.html','seminar-prep.html',
-  'mentor-ecg.html','protocols.html','ui-tools/anatomy-3d/index.html'
+  'pages/study/saek.html','pages/practice/eoppep.html','pages/toolbox/farmaka.html','pages/practice/seminar-prep.html',
+  'pages/labs/mentor-ecg.html','pages/toolbox/protocols.html','ui-tools/anatomy-3d/index.html'
 ]);
 const COURSE=/^saek-course-(?:0[1-9]|1[0-9]|20)\.html$/;
 const tidy=(value,max)=>String(value??'').replace(/[\x00-\x1f\x7f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,max);
@@ -25,7 +25,7 @@ export function contextFromQuery(query){
   return {topic,from:validSource(q.get('from')),focus:safeFocus(q.get('focus')),...(chapter?{chapter}:{})};
 }
 export function makeJourneyUrl(page,{topic,from='',focus='',chapter=''},view=''){
-  if(page!=='mentor-lab.html')return '';
+  if(page!=='pages/labs/mentor-lab.html')return '';
   const id=validTopic(topic);
   if(!id)return '';
   const params=new URLSearchParams({topic:id});
@@ -38,11 +38,11 @@ export function makeJourneyUrl(page,{topic,from='',focus='',chapter=''},view='')
 }
 export function topicForSource(from){
   const source=validSource(from);
-  if(COURSE.test(source)||source==='saek.html')return 'saek';
+  if(COURSE.test(source)||source==='pages/study/saek.html')return 'saek';
   return {
-    'eoppep.html':'eoppep','farmaka.html':'pharmacy',
-    'seminar-prep.html':'seminars','mentor-ecg.html':'ecg',
-    'protocols.html':'trauma',
+    'pages/practice/eoppep.html':'eoppep','pages/toolbox/farmaka.html':'pharmacy',
+    'pages/practice/seminar-prep.html':'seminars','pages/labs/mentor-ecg.html':'ecg',
+    'pages/toolbox/protocols.html':'trauma',
     'ui-tools/anatomy-3d/index.html':'anatomy'
   }[source]||'';
 }

@@ -2,7 +2,7 @@
   "use strict";
   const script = document.currentScript;
   const base = new URL("./", script.src);
-  fetch(new URL("radio-widget.html?v=20261203-2", base), { cache: "force-cache" })
+  fetch(new URL("pages/toolbox/radio-widget.html?v=20261203-2", base), { cache: "force-cache" })
     .then((response) => {
       if (!response.ok) throw new Error("radio widget unavailable");
       return response.text();

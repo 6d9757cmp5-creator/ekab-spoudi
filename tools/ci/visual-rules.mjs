@@ -9,11 +9,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const base = process.argv[2] || 'http://127.0.0.1:8799';
 const write = process.argv.includes('--write');
-const PAGES = process.env.ONLY ? process.env.ONLY.split(',') : ['index.html', 'study.html', 'study.html?type=eoppep', 'practice.html', 'practice.html?type=skills', 'tools.html', 'progress-v6.html',
-  'saek.html', 'saek-course-01.html', 'eoppep.html', 'theory.html?view=catalog', 'theory.html?mode=exam&section=practice', 'practical_exam.html',
-  'seminar-prep.html?section=study', 'saek-exams.html', 'study_map.html', 'saek-videos.html', 'saek-images.html', 'eclass.html', 'pdf-library.html',
-  'farmaka.html', 'study-plan.html', 'contacts.html', 'profession-law.html', 'protocols.html', 'mentor-library.html', 'search.html',
-  'ui-tools/anatomy-3d/index.html', 'mentor-ecg.html', 'mentor-vitals.html', 'mentor-airway.html', 'mentor-auscultation.html', 'mentor-equipment.html', 'mentor-handover.html'];
+const PAGES = process.env.ONLY ? process.env.ONLY.split(',') : ['index.html', 'pages/study/study.html', 'pages/study/study.html?type=eoppep', 'pages/practice/practice.html', 'pages/practice/practice.html?type=skills', 'pages/toolbox/tools.html', 'pages/you/progress-v6.html',
+  'pages/study/saek.html', 'pages/study/saek-course-01.html', 'pages/practice/eoppep.html', 'pages/study/theory.html?view=catalog', 'pages/study/theory.html?mode=exam&section=practice', 'pages/practice/practical_exam.html',
+  'pages/practice/seminar-prep.html?section=study', 'pages/practice/saek-exams.html', 'pages/study/study_map.html', 'pages/study/saek-videos.html', 'pages/study/saek-images.html', 'pages/study/eclass.html', 'pages/toolbox/pdf-library.html',
+  'pages/toolbox/farmaka.html', 'pages/study/study-plan.html', 'pages/toolbox/contacts.html', 'pages/toolbox/profession-law.html', 'pages/toolbox/protocols.html', 'pages/labs/mentor-library.html', 'pages/toolbox/search.html',
+  'ui-tools/anatomy-3d/index.html', 'pages/labs/mentor-ecg.html', 'pages/labs/mentor-vitals.html', 'pages/labs/mentor-airway.html', 'pages/labs/mentor-auscultation.html', 'pages/labs/mentor-equipment.html', 'pages/labs/mentor-handover.html'];
 const RULES = {
   A1: 'Πάνω μπάρα ημιδιάφανη με θόλωμα, χωρίς σκιά', B1: 'Πλαϊνό μενού στο φόντο της σελίδας, χωρίς θόλωμα',
   B3: 'Τρέχουσα ενότητα: απαλό μπλε, ίδια παντού', G1: 'Κάτω μπάρα κινητού με θόλωμα',

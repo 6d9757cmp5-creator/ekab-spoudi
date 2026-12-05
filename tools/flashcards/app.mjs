@@ -75,7 +75,7 @@ document.addEventListener('keydown',e=>{
 });
 
 (async()=>{
- try{bank=(await (await fetch('saek-exams-bank.json',{cache:'force-cache'})).json()).items||[]}catch{bank=[]}
+ try{bank=(await (await fetch(new URL('../../saek-exams-bank.json',import.meta.url),{cache:'force-cache'})).json()).items||[]}catch{bank=[]}
  byId=new Map(bank.map(q=>[q.id,q]));
  if(!M||!bank.length){root.innerHTML='<p class="sim-wait">Οι κάρτες δεν φόρτωσαν. Δοκίμασε ξανά με σύνδεση.</p>';return}
  setup();

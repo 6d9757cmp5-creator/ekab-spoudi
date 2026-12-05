@@ -24,8 +24,8 @@ function choose(group,save=true){
  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.eopGroup===group)));
  el('eopGroupTitle').textContent=titles[group];
  const suffix=group==='all'?'':'&group='+group;
- el('eopRead').href='theory.html?view=catalog'+suffix;
- el('eopPractice').href='theory.html?mode=exam'+suffix;
+ el('eopRead').href='../../pages/study/theory.html?view=catalog'+suffix;
+ el('eopPractice').href='../../pages/study/theory.html?mode=exam'+suffix;
  if(save)try{localStorage.setItem(KEY,group)}catch{}
  paint();
 }

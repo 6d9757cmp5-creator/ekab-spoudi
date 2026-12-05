@@ -421,9 +421,9 @@ dialog{border-radius:26px}
 }
 
 /* Pharmacology as fourth first-class main area; responsive nav + readable dark study cards. */
-.nav:has(a[href="farmaka.html"]){grid-template-columns:repeat(4,minmax(0,1fr))}
-.nav:has(a[href="farmaka.html"]) a{min-width:0;overflow-wrap:anywhere}
-@media(max-width:580px){.nav:has(a[href="farmaka.html"]) a{font-size:.71rem;padding:10px 2px}}
+.nav:has(a[href="../pages/toolbox/farmaka.html"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+.nav:has(a[href="../pages/toolbox/farmaka.html"]) a{min-width:0;overflow-wrap:anywhere}
+@media(max-width:580px){.nav:has(a[href="../pages/toolbox/farmaka.html"]) a{font-size:.71rem;padding:10px 2px}}
 .ph-main{--panel:#fff}
 html[data-theme="dark"] .ph-main{--panel:#15291b}
 html[data-theme="dark"] .ph-main .ph-button:not(.secondary){background:#38854d;color:#fff}

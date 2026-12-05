@@ -1,4 +1,6 @@
 /* ΕΚΑΒ Σπουδή — SAEK adaptive exams. Dedicated local store; original lessons untouched. */
+// Site paths, resolved against this script rather than the page that loads it.
+const BASE_SAEK_EXAMS=new URL('../../',document.currentScript?.src||location.href);
 (function(){
 'use strict';
 const E=window.EkabSaekExamEngine,KEY='ekab.saek.exams.v1';
@@ -50,7 +52,7 @@ function makeStep(){
 // Multiple choice: the correct answer plus three plausible wrong options on the SAME topic, written for each
 // question and checked against its chapter (saek-exams-mcq.json). A question without them is asked as written.
 let MCQ={};
-fetch('saek-exams-mcq.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{MCQ=d&&typeof d==='object'?d:{}}).catch(()=>{});
+fetch(new URL('saek-exams-mcq.json',BASE_SAEK_EXAMS),{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{MCQ=d&&typeof d==='object'?d:{}}).catch(()=>{});
 const hasMcq=q=>Array.isArray(MCQ[q.id])&&MCQ[q.id].length===3;
 function mcqOptions(q){
  const all=[{text:q.answer,right:true},...MCQ[q.id].map(text=>({text,right:false}))];
@@ -282,7 +284,7 @@ function bind(){
 async function init(){
  bind();
  try{
-  const response=await fetch('saek-exams-bank.json',{cache:'no-cache'});
+  const response=await fetch(new URL('saek-exams-bank.json',BASE_SAEK_EXAMS),{cache:'no-cache'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   if(data?.version!==1||data.count!==247||!Array.isArray(data.items)||data.items.length!==247)throw Error('Μη έγκυρη τράπεζα');

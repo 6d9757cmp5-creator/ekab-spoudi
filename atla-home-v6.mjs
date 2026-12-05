@@ -3,7 +3,7 @@ import { choosePrimary } from './atla/learning/next-step.mjs';
 function routeFor(href){
  if(/^saek-course-(\d{2})\.html/.test(href)) return `course/${href.match(/^saek-course-(\d{2})/)[1]}`;
  if(href.startsWith('saek')) return 'library?type=saek';
- if(href.startsWith('theory.html')) return 'library?type=eoppep';
+ if(href.startsWith('pages/study/theory.html')) return 'library?type=eoppep';
  if(href.startsWith('eoppep')) return 'library?type=eoppep';
  return 'library';
 }

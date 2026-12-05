@@ -16,7 +16,9 @@ const json = (k, f) => { try { const v = JSON.parse(store.get(k) || 'null'); ret
 // Same item for everyone on a given day, different every day.
 const daily = n => { const d = new Date(); return (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % n; };
 const files = {};
-const load = f => files[f] ||= fetch(f).then(r => r.ok ? r.json() : null).catch(() => null);
+// Data files are site files; resolve them against this module, not the page.
+const DATA_ROOT = new URL('./', import.meta.url);
+const load = f => files[f] ||= fetch(new URL(f, DATA_ROOT)).then(r => r.ok ? r.json() : null).catch(() => null);
 
 function countTo(el, value) {
   const from = Number(el.dataset.n || 0);
@@ -87,14 +89,14 @@ const W = {
     html: () => head('pulse', 'Παλμός μελέτης') + '<span class="w-ring" role="img"><b>—</b></span><p class="w-sub"></p>',
     paint(el) {
       const a = weakestStudyArea(), ring = $('.w-ring', el);
-      if (!a) { ring.style.setProperty('--p', 0); $('b', ring).textContent = '—'; ring.setAttribute('aria-label', 'Χωρίς δεδομένα'); $('.w-sub', el).textContent = 'Απάντησε 3 ερωτήσεις σε μια ενότητα για να φανεί.'; el.href = './practice.html'; return; }
+      if (!a) { ring.style.setProperty('--p', 0); $('b', ring).textContent = '—'; ring.setAttribute('aria-label', 'Χωρίς δεδομένα'); $('.w-sub', el).textContent = 'Απάντησε 3 ερωτήσεις σε μια ενότητα για να φανεί.'; el.href = 'pages/practice/practice.html'; return; }
       requestAnimationFrame(() => ring.style.setProperty('--p', a.accuracy));
       $('b', ring).textContent = a.accuracy + '%'; ring.setAttribute('aria-label', `${a.accuracy}% σωστές στο πιο αδύναμο σημείο`);
-      $('.w-sub', el).textContent = `${a.label} · ${a.correct}/${a.attempts} σωστές`; el.href = './' + a.href;
+      $('.w-sub', el).textContent = `${a.label} · ${a.correct}/${a.attempts} σωστές`; el.href = '.' + a.href;
     } },
 
   cal: { icon: I.cal, group: 'study', title: 'Ημερολόγιο', desc: 'Ο μήνας με τις ημέρες μελέτης και τις εξετάσεις σου.', size: 'l', base: true,
-    html: () => head('cal', '<span class="w-month"></span>', '<a class="w-edit" href="./study-plan.html">Πρόγραμμα</a>') + '<div class="w-cal"></div><p class="w-next"></p>',
+    html: () => head('cal', '<span class="w-month"></span>', '<a class="w-edit" href="pages/study/study-plan.html">Πρόγραμμα</a>') + '<div class="w-cal"></div><p class="w-next"></p>',
     paint(el) {
       const studied = studyDays(), list = exams(), examOn = new Map(list.map(e => [e.date, EXAM_TYPES[e.type] || 'Εξέταση']));
       const now = new Date(), y = now.getFullYear(), m = now.getMonth(), count = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7;
@@ -108,7 +110,7 @@ const W = {
       $('.w-cal', el).innerHTML = cells;
       const up = nextExam(), next = $('.w-next', el);
       if (up) { const left = daysUntil(up.date); next.innerHTML = `<span class="w-dot exam"></span><span><b>${esc(EXAM_TYPES[up.type] || 'Εξέταση')}</b> ${left === 0 ? 'σήμερα' : left === 1 ? 'αύριο' : `σε ${left} ημέρες`}</span>`; }
-      else next.innerHTML = '<span class="w-dot"></span><span>Καμία εξέταση. <a href="./study-plan.html">Πρόσθεσε ημερομηνία</a></span>';
+      else next.innerHTML = '<span class="w-dot"></span><span>Καμία εξέταση. <a href="pages/study/study-plan.html">Πρόσθεσε ημερομηνία</a></span>';
     } },
 
   progress: { icon: I.ring, group: 'study', title: 'Πρόοδος ΣΑΕΚ', desc: 'Διαβασμένα κεφάλαια ανά εξάμηνο.', size: 'm', link: './saek.html',
@@ -123,7 +125,7 @@ const W = {
     } },
 
   today: { icon: I.list, group: 'study', title: 'Σημερινό πλάνο', desc: 'Τι μελετάς και τι επαναλαμβάνεις σήμερα, από το πρόγραμμα εξετάσεων.', size: 'm',
-    html: () => head('list', 'Σημερινό πλάνο', '<a class="w-edit" href="./study-plan.html">Όλο το πρόγραμμα</a>') + '<p class="w-sub w-today-sum"></p><ul class="w-items"></ul>',
+    html: () => head('list', 'Σημερινό πλάνο', '<a class="w-edit" href="pages/study/study-plan.html">Όλο το πρόγραμμα</a>') + '<p class="w-sub w-today-sum"></p><ul class="w-items"></ul>',
     async paint(el) {
       const up = exams().filter(e => daysUntil(e.date) >= 1).sort((a, b) => a.date.localeCompare(b.date))[0];
       const sum = $('.w-today-sum', el), ul = $('.w-items', el);
@@ -157,7 +159,7 @@ const W = {
     } },
 
   phones: { icon: I.phone, group: 'tools', title: 'Τηλέφωνα', desc: 'Οι αριθμοί που χρειάζεσαι γρήγορα: 166, 112, νοσοκομεία Ηρακλείου.', size: 'm', link: null,
-    html: () => head('phone', 'Τηλέφωνα', '<a class="w-edit" href="./contacts.html">Όλα</a>') + '<ul class="w-phones">' + [
+    html: () => head('phone', 'Τηλέφωνα', '<a class="w-edit" href="pages/toolbox/contacts.html">Όλα</a>') + '<ul class="w-phones">' + [
       ['166', 'ΕΚΑΒ', '166'], ['112', 'Έκτακτη ανάγκη', '112'], ['+302813402111', 'ΠΑΓΝΗ', '2813 402111'],
       ['+302813408000', 'Βενιζέλειο', '2813 408000'], ['+302810377210', 'ΕΚΑΒ Ηρακλείου (γραφεία)', '2810 377210']
     ].map(([t, n, d]) => `<li><a href="tel:${t}"><span>${n}</span><b>${d}</b></a></li>`).join('') + '</ul>',

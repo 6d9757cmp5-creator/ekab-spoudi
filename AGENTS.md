@@ -17,7 +17,8 @@
 
 | Φάκελος | Περιεχόμενο |
 | --- | --- |
-| ρίζα | Οι σελίδες, η πλοήγηση και τα 42 scripts που δεν μετακινούνται (βλ. παρακάτω) |
+| ρίζα | `index.html`, η πλοήγηση και τα scripts της εφαρμογής |
+| `pages/<ενότητα>/` | Οι υπόλοιπες 82 σελίδες: `study`, `practice`, `labs`, `toolbox`, `you`, `info` |
 | `app/<λειτουργία>/` | Τα scripts της εφαρμογής: exams, study, ui, home, radio, pharma, media, progress, mentor, seminars, tools, account, grading |
 | `styles/` | Τα φύλλα στυλ |
 | `media/` | Εικόνες |
@@ -50,6 +51,30 @@ const root = new URL('./', base).pathname;
 `theme-apply`, `theme-init`, `updates`, `v6-shell-loader`, `v6-shell`, `learning-surface`,
 `mentor-study-bridge`, `mentor-study-context`, `study-addons`, και για δικό του λόγο το `sw.js`.
 Κάθε δυναμική διαδρομή του repository ζει μέσα σε μία από αυτές, άρα συνεχίζει να λύνεται σωστά.
+
+**Καμία διαδρομή δεν λύνεται ως προς τη σελίδα.** Όταν κώδικας φορτώνει αρχείο, η βάση είναι το
+**site**, όχι η σελίδα που τον κάλεσε. Σωστό:
+
+```js
+const BASE = new URL('./', import.meta.url);                              // module
+const BASE = new URL('./', document.currentScript?.src || location.href); // κλασικό script
+el.src = new URL('styles/x.css?v=1', BASE).href;
+```
+
+Λάθος, και σπάει μόλις η σελίδα μπει σε φάκελο: `el.src = 'styles/x.css'`, `fetch('data.json')`,
+και οτιδήποτε με βάση `document.baseURI`, που είναι η **σελίδα**.
+
+Τρεις παγίδες που κόστισαν ώρες:
+
+- `document.currentScript` είναι **null μέσα σε callback**. Η βάση διαβάζεται **μία φορά**, όταν
+  φορτώνεται το script, όχι τη στιγμή της χρήσης.
+- Σε **κλασικό** script κάθε `const` στο ανώτατο επίπεδο είναι καθολικό. Δύο αρχεία με το ίδιο
+  όνομα βάσης δίνουν `Identifier has already been declared` και **σκοτώνουν ολόκληρο το αρχείο**.
+- Το `import.meta` δεν υπάρχει σε κλασικό script.
+
+Στις 5/12/2026 η κατηγορία βρέθηκε σε **19 σημεία**, με κορυφαία τους βοηθούς `add()` και `css()`
+του `shell.js`, που τροφοδοτούν κάθε σύγχρονη σελίδα. Η μετακίνηση δεν τα δημιούργησε· τα
+**αποκάλυψε**, περνώντας από 496 σφάλματα σε μηδέν.
 
 **Η πύλη πριν από κάθε μετακίνηση: 4xx σε πραγματικό browser.** Οι στατικοί έλεγχοι βλέπουν ότι το
 αρχείο υπάρχει, όχι ότι η διαδρομή λύνεται από εκεί που γράφτηκε. Ένα `import` που επιστρέφει 404

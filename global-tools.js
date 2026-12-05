@@ -37,14 +37,14 @@ async function loadGlossary(){
 }
 function entries(parts){
  const results=[];
- results.push({kind:'seminar',title:'PHTLS · Προετοιμασία τραύματος',subtitle:'Σεμινάρια · Προετοιμασία PHTLS',preview:'Εκπαιδευτικό πρόγραμμα μελέτης προνοσοκομειακής αντιμετώπισης τραύματος.',href:'seminar-prep.html',searchText:'PHTLS trauma trauma-preparation τραύμα προνοσοκομειακή αντιμετώπιση τραυματία σεμινάριο',keywords:'PHTLS σεμινάριο τραύμα trauma'});
+ results.push({kind:'seminar',title:'PHTLS · Προετοιμασία τραύματος',subtitle:'Σεμινάρια · Προετοιμασία PHTLS',preview:'Εκπαιδευτικό πρόγραμμα μελέτης προνοσοκομειακής αντιμετώπισης τραύματος.',href:'pages/practice/seminar-prep.html',searchText:'PHTLS trauma trauma-preparation τραύμα προνοσοκομειακή αντιμετώπιση τραυματία σεμινάριο',keywords:'PHTLS σεμινάριο τραύμα trauma'});
  for(let i=0;i<4;i++){
   for(const ch of parts[i]?.items||[]){
    results.push({kind:'saek',title:ch.chapterTitle,subtitle:'ΣΑΕΚ · '+ch.semester+'΄ εξάμηνο · '+ch.course,preview:ch.preview||'',href:ch.href,searchText:ch.searchText||'',keywords:ch.course+' '+ch.chapter+' '+ch.semester});
   }
  }
  for(const q of Array.isArray(parts[4])?parts[4]:[]){
-  results.push({kind:'eoppep',title:q.question,subtitle:'ΕΟΠΠΕΠ · Ομάδα '+q.group+' · '+q.number,preview:'Ενδεικτική απάντηση διαθέσιμη στο αναγνωστήριο',href:'theory.html?question='+encodeURIComponent(q.id),searchText:(q.answer||'').slice(0,3300),keywords:[q.id,q.number,q.group,q.studyTopic].join(' ')});
+  results.push({kind:'eoppep',title:q.question,subtitle:'ΕΟΠΠΕΠ · Ομάδα '+q.group+' · '+q.number,preview:'Ενδεικτική απάντηση διαθέσιμη στο αναγνωστήριο',href:'pages/study/theory.html?question='+encodeURIComponent(q.id),searchText:(q.answer||'').slice(0,3300),keywords:[q.id,q.number,q.group,q.studyTopic].join(' ')});
  }
  // 9: pharmacology cards (built from the drug catalog by tools/pharmacology/build-search.mjs).
  for(let i=5;i<=9;i++)for(const p of parts[i]?.items||[]){
@@ -116,13 +116,13 @@ window.EkabGlobalSearch={async query(query,category='Όλα'){
  if(category==='Μαθήματα')found=found.filter(item=>item.kind==='saek');
  else if(category==='Ερωτήσεις')found=found.filter(item=>item.kind==='eoppep');
  else if(category==='Σεμινάρια')found=found.filter(item=>item.kind==='seminar');
- else if(category==='Φάρμακα')found=found.filter(item=>item.href.startsWith('farmaka.html'));
- else if(category==='Εργαλεία')found=found.filter(item=>['practice','practical'].includes(item.kind)||(item.kind==='page'&&!item.href.startsWith('farmaka.html')));
+ else if(category==='Φάρμακα')found=found.filter(item=>item.href.startsWith('pages/toolbox/farmaka.html'));
+ else if(category==='Εργαλεία')found=found.filter(item=>['practice','practical'].includes(item.kind)||(item.kind==='page'&&!item.href.startsWith('pages/toolbox/farmaka.html')));
  return pickDiverse(found,30);
 },
 // Quick results in the top bar: a few per group, so one kind of result does not crowd out the rest.
 async groups(query,per=3){
- const found=find(query,await loadSearch()),drug=i=>String(i.href||'').startsWith('farmaka.html');
+ const found=find(query,await loadSearch()),drug=i=>String(i.href||'').startsWith('pages/toolbox/farmaka.html');
  return [['Μαθήματα',i=>['saek','seminar','practical'].includes(i.kind)],['Ερωτήσεις',i=>['eoppep','practice'].includes(i.kind)],
   ['Φάρμακα',drug],['Εργαλεία',i=>i.kind==='page'&&!drug(i)]]
   .map(([name,f])=>{const all=found.filter(f);return {name,total:all.length,items:all.slice(0,per),best:found.indexOf(all[0])}}).filter(g=>g.total)
@@ -174,16 +174,16 @@ function resultLink(item){
  return link;
 }
 // Where "← Πίσω" leads when the page was opened directly (no page of the app to go back to).
-const PARENT_PAGE=file=>/^saek-course-\d+\.html$/.test(file)||/^(saek-exams|saek-images|eclass|pdf-library|apantiseis|piges)\.html$/.test(file)?'saek.html'
- :/^(theory|practical_exam|written_exam|supplementary_practice|exam_focus|study_map)\.html$/.test(file)?'eoppep.html'
+const PARENT_PAGE=file=>/^saek-course-\d+\.html$/.test(file)||/^(saek-exams|saek-images|eclass|pdf-library|apantiseis|piges)\.html$/.test(file)?'pages/study/saek.html'
+ :/^(theory|practical_exam|written_exam|supplementary_practice|exam_focus|study_map)\.html$/.test(file)?'pages/practice/eoppep.html'
  :/^(anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika)\.html$/.test(file)?({anatomia:'01',fysiologia:'02',diasostis:'03',dimosia_ygeia:'04',ektimisi:'05',agglika:'06'})[file.replace('.html','')].replace(/^/,'saek-course-')+'.html'
- :/^mentor-[a-z-]+\.html$/.test(file)?'paramedic.html'
+ :/^mentor-[a-z-]+\.html$/.test(file)?'pages/study/paramedic.html'
  :'index.html';
 function installSectionNav(){
  const nav=document.querySelector('header.top .nav');if(!nav||nav.classList.contains('ekab-breadcrumb'))return;
  const file=location.pathname.split('/').pop()||'index.html';
  if(file==='index.html'){nav.remove();return}
- const names={'theory.html':'Θεωρία ΕΟΠΠΕΠ','practical_exam.html':'Πρακτικό ΕΟΠΠΕΠ','saek.html':'Κατάρτιση ΣΑΕΚ','farmaka.html':'Φαρμακολογία','search.html':'Αποτελέσματα αναζήτησης'};
+ const names={'pages/study/theory.html':'Θεωρία ΕΟΠΠΕΠ','pages/practice/practical_exam.html':'Πρακτικό ΕΟΠΠΕΠ','pages/study/saek.html':'Κατάρτιση ΣΑΕΚ','pages/toolbox/farmaka.html':'Φαρμακολογία','pages/toolbox/search.html':'Αποτελέσματα αναζήτησης'};
  const existing=nav.querySelector('a.active')?.textContent?.trim();
  const current=names[file]||(file.startsWith('saek-course-')?'Μάθημα ΣΑΕΚ':existing||'Εκπαιδευτικό υλικό');
  const home=el('a','ekab-home-back','← Πίσω');home.href=PARENT_PAGE(file);home.addEventListener('click',event=>{try{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin){event.preventDefault();history.back()}}catch{}});
@@ -219,7 +219,7 @@ function installSearch(){
  const results=el('div','saek-global-results');
  results.id='ekabGlobalResults';results.hidden=true;results.setAttribute('aria-live','polite');
  const all=el('a','saek-show-all','Πλήρης αναζήτηση · Όλα τα αποτελέσματα');
- all.href='search.html';
+ all.href='pages/toolbox/search.html';
  const glossaryAction=el('button','ekab-search-glossary','Ιατρικό λεξικό · Ελληνικά / English / Σύμβολα');
  glossaryAction.type='button';
  glossaryAction.setAttribute('aria-haspopup','dialog');
@@ -227,7 +227,7 @@ function installSearch(){
  glossaryAction.addEventListener('click',()=>{close();window.EkabOpenMedicalGlossary?.()});
  popup.append(bar,hint,input,filter,examples,results,all,glossaryAction);wrap.append(toggle,popup);utility.prepend(wrap);
  let pending=0,links=[],selected=-1;
- const pageLink=q=>{const params=new URLSearchParams();if(q)params.set('q',q);if(filter.value!=='all')params.set('type',filter.value);all.href='search.html'+(params.size?'?'+params.toString():'')};
+ const pageLink=q=>{const params=new URLSearchParams();if(q)params.set('q',q);if(filter.value!=='all')params.set('type',filter.value);all.href='pages/toolbox/search.html'+(params.size?'?'+params.toString():'')};
  const close=()=>{popup.hidden=true;toggle.setAttribute('aria-expanded','false');input.setAttribute('aria-expanded','false');results.hidden=true;links=[];selected=-1};
  const open=()=>{popup.hidden=false;toggle.setAttribute('aria-expanded','true');input.focus();if(input.value.trim())render()};
  toggle.addEventListener('click',()=>popup.hidden?open():close());
@@ -443,7 +443,7 @@ function showSearchPage(){
  }).catch(()=>results.replaceChildren(el('p','saek-result-empty','Δεν φορτώθηκε το ευρετήριο. Έλεγξε τη σύνδεση ή ενημέρωσε την εφαρμογή.')));
 }
 function showExtraExercise(){
- if(!location.pathname.endsWith('supplementary_practice.html'))return;
+ if(!location.pathname.endsWith('pages/practice/supplementary_practice.html'))return;
  const id=new URLSearchParams(location.search).get('exercise');
  if(!id||!/^[a-z0-9-]{2,65}$/i.test(id))return;
  fetchJson('supplementary_exercises.json').then(items=>{

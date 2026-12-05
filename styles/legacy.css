@@ -625,7 +625,7 @@ html.b-legacy main :is(#_,.b-info){width:28px!important;height:28px!important;ba
 html.b-legacy main :is(#_,.oral-mode) :is(span,strong){color:var(--ink)!important}
 html.b-legacy main :is(#_,.vs-readout) small,html.b-legacy main :is(#_,.vs-readout) span>small{color:#aeaeb2!important;opacity:1!important}
 html.b-legacy main :is(#_,.vs-monitor) :is(small,span){color:#c7c7cc}
-html.b-legacy main a[href$="mentor-ecg.html"]:is(#_,.b-linktext){background:var(--accent-soft)!important;color:var(--ink)!important}
+html.b-legacy main a[href$="../pages/labs/mentor-ecg.html"]:is(#_,.b-linktext){background:var(--accent-soft)!important;color:var(--ink)!important}
 html.b-legacy main :is(#_,.vs-readout) :is(small,span>small){color:#f2f2f7!important}
 /* seminar tests: show the seminar title above the test (the theory caption is hidden in practice mode) */
 html.b-legacy main.seminar-main:has(#seminarTheory[hidden]) :is(#_,.seminar-course-header){display:flex!important;margin:0 0 16px}
@@ -1021,8 +1021,8 @@ html.b-legacy.b-legacy.b-legacy body main h2.reader-title:not(.b-page-title){fon
 
 /* ---- Skills labs follow the page rules + lab guide (tools/lab-guide.mjs) ---------------------------------- */
 /* one navigation only: the cross-lab chips under the title and the old 'Επιστροφή' link go (Εξάσκηση has them) */
-html.b-legacy.b-legacy.b-legacy body main :is(.vs-hero-links,a[href^="paramedic.html"]){display:none!important}
-html.b-legacy.b-legacy.b-legacy body main p:has(>a[href^="paramedic.html"]:only-child){display:none!important}
+html.b-legacy.b-legacy.b-legacy body main :is(.vs-hero-links,a[href^="../pages/study/paramedic.html"]){display:none!important}
+html.b-legacy.b-legacy.b-legacy body main p:has(>a[href^="../pages/study/paramedic.html"]:only-child){display:none!important}
 /* cards: the page's solid card; no grey panels inside */
 html.b-legacy.b-legacy.b-legacy body main :is(.vs-panel,.vs-aside,.sl-card,.hl-card){border:1px solid transparent!important;border-radius:18px!important;color:var(--ink)!important;background:var(--g-fill) padding-box,var(--g-rim) border-box!important;box-shadow:var(--g-depth)!important}
 html.b-legacy.b-legacy.b-legacy body main :is(.vs-session,.sl-statements li,.sl-tf,.vs-step-nav){background:none!important;border:0!important;box-shadow:none!important}

@@ -120,4 +120,4 @@ function sources(){
 }
 form();sources();render();
 window.addEventListener('pageshow',render);
-fetch('official_questions.json').then(r=>r.json()).then(data=>{bank=Array.isArray(data)?data:data.questions||[];render()}).catch(()=>{$('plan-msg').textContent='Οι ερωτήσεις ΕΟΠΠΕΠ δεν φορτώθηκαν. Δοκίμασε ξανά με σύνδεση.'});
+fetch(new URL('../../official_questions.json',import.meta.url)).then(r=>r.json()).then(data=>{bank=Array.isArray(data)?data:data.questions||[];render()}).catch(()=>{$('plan-msg').textContent='Οι ερωτήσεις ΕΟΠΠΕΠ δεν φορτώθηκαν. Δοκίμασε ξανά με σύνδεση.'});

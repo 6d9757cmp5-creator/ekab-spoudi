@@ -50,7 +50,7 @@ function actionFor(entry){
   close();
   const update=document.getElementById('applyUpdate');
   if(update)update.click();
-  else location.href=new URL('index.html',ROOT).href;
+  else location.href=new URL('../index.html',ROOT).href;
  }};
  return null;
 }
@@ -131,7 +131,7 @@ async function checkUpdates(){
  const current=window.EkabUpdates?.version;
  if(!/^\d+\.\d+\.\d+$/.test(current||''))return;
  try{
-  const response=await fetch(new URL('version.json?bellcheck='+Date.now(),ROOT),{cache:'no-store'});
+  const response=await fetch(new URL('../version.json?bellcheck='+Date.now(),ROOT),{cache:'no-store'});
   if(!response.ok)return;
   const version=(await response.json()).version;
   if(!/^\d+\.\d+\.\d+$/.test(version||''))return;
@@ -181,7 +181,7 @@ function checkDue(){
 }
 function enableDue(){
  if(window.EkabStudyScheduler){checkDue();return;}
- const script=document.createElement('script');script.src=new URL('app/study/study-scheduler.js',ROOT).href;
+ const script=document.createElement('script');script.src=new URL('../app/study/study-scheduler.js',ROOT).href;
  script.addEventListener('load',checkDue,{once:true});document.head.append(script);
 }
 function monitorSync(){

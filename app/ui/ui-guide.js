@@ -4,10 +4,10 @@
 'use strict';
 const KEY='ekab.onboarding.seen.v1';
 const slides=[
- {icon:'📘',title:'Θεωρία ΕΟΠΠΕΠ',body:'Μελέτησε τις 314 ερωτήσεις, διάλεξε ομάδα και επανάλαβε όσες σε δυσκολεύουν.',target:'index.html'},
- {icon:'🩺',title:'Πρακτικό ΕΟΠΠΕΠ',body:'Βρες τα πρακτικά θέματα και προετοιμάσου για τις δεξιότητες της εξέτασης.',target:'practical_exam.html'},
- {icon:'🚑',title:'Κατάρτιση ΣΑΕΚ',body:'Διάλεξε εξάμηνο και μάθημα. Σε κάθε κεφάλαιο υπάρχουν εξηγήσεις και σημεία SOS.',target:'saek.html'},
- {icon:'💾',title:'Πρόοδος και υλικό',body:'Η πρόοδος αποθηκεύεται στη συσκευή σου. Από τη ΣΑΕΚ ανοίγεις eClass και «Τα PDF μου».',target:'saek.html'}
+ {icon:'📘',title:'Θεωρία ΕΟΠΠΕΠ',body:'Μελέτησε τις 314 ερωτήσεις, διάλεξε ομάδα και επανάλαβε όσες σε δυσκολεύουν.',target:'../../index.html'},
+ {icon:'🩺',title:'Πρακτικό ΕΟΠΠΕΠ',body:'Βρες τα πρακτικά θέματα και προετοιμάσου για τις δεξιότητες της εξέτασης.',target:'../../pages/practice/practical_exam.html'},
+ {icon:'🚑',title:'Κατάρτιση ΣΑΕΚ',body:'Διάλεξε εξάμηνο και μάθημα. Σε κάθε κεφάλαιο υπάρχουν εξηγήσεις και σημεία SOS.',target:'../../pages/study/saek.html'},
+ {icon:'💾',title:'Πρόοδος και υλικό',body:'Η πρόοδος αποθηκεύεται στη συσκευή σου. Από τη ΣΑΕΚ ανοίγεις eClass και «Τα PDF μου».',target:'../../pages/study/saek.html'}
 ];
 function element(tag,cls,text){
  const el=document.createElement(tag);
@@ -21,7 +21,7 @@ function addHomeLink(){
  document.querySelectorAll('header.top .brand').forEach(brand=>{
   if(brand.querySelector('.brand-home'))return;
   const a=element('a','brand-home');
-  a.href='index.html';
+  a.href='../../index.html';
   a.setAttribute('aria-label','ΕΚΑΒ Σπουδή — Μετάβαση στην αρχική σελίδα');
   a.title='Αρχική σελίδα';
   while(brand.firstChild)a.appendChild(brand.firstChild);

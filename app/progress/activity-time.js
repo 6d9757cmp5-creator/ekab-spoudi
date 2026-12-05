@@ -16,17 +16,17 @@ try{
   localStorage.setItem(DEVICE,device);
  }
 }catch{return}
-const page=location.pathname.split('/').pop()||'index.html';
+const page=location.pathname.split('/').pop()||'../../index.html';
 function locationScope(){
  if(/^saek-course-(0[1-9]|1\d|20)\.html$/.test(page))return ['saek','study'];
- if(page==='saek-exams.html')return ['saek','exam'];
- if(page==='theory.html'){
+ if(page==='../../pages/practice/saek-exams.html')return ['saek','exam'];
+ if(page==='../../pages/study/theory.html'){
   const exam=document.getElementById('examView');
   return ['eoppep',exam&&!exam.classList.contains('hidden')?'exam':'study'];
  }
- if(page==='eoppep.html')return null;
- if(page==='farmaka.html')return ['pharma','study'];
- if(page==='seminar-prep.html'){
+ if(page==='../../pages/practice/eoppep.html')return null;
+ if(page==='../../pages/toolbox/farmaka.html')return ['pharma','study'];
+ if(page==='../../pages/practice/seminar-prep.html'){
   const panel=document.getElementById('seminarCourse');
   if(!panel||panel.hidden)return null;
   const name=(document.getElementById('seminarCourseTitle')?.textContent||'').toUpperCase();

@@ -7,7 +7,7 @@
 import {choosePrimary} from './atla/learning/next-step.mjs';
 import {canonicalLearnerProfile} from './atla/student/profile.mjs';
 const page=location.pathname.split('/').pop()||'index.html';
-const isHome=page==='index.html',isSaek=page==='saek.html',isEop=page==='eoppep.html';
+const isHome=page==='index.html',isSaek=page==='pages/study/saek.html',isEop=page==='pages/practice/eoppep.html';
 if(isHome||isSaek||isEop){
  const main=document.querySelector('main');
  const anchor=main?.querySelector(isHome?'.home-tiles':'.hub-actions');

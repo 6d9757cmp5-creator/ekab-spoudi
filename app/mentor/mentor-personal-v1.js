@@ -3,16 +3,16 @@ const engine=window.MentorAdaptive;
 const $=id=>document.getElementById(id);
 const STORE='ekab.mentor.unified.v1';
 const ROUTES=Object.freeze({
- anatomy:'ui-tools/anatomy-3d/index.html',
- ecg:'mentor-ecg.html',
- resuscitation:'seminar-prep.html',
- trauma:'protocols.html',
- pharmacology:'farmaka.html',
- certification:'eoppep.html',
- triage:'practical_exam.html',
- equipment:'practical_exam.html',
- missions:'mentor-ecg.html',
- learning:'saek.html'
+ anatomy:'../../ui-tools/anatomy-3d/index.html',
+ ecg:'../../pages/labs/mentor-ecg.html',
+ resuscitation:'../../pages/practice/seminar-prep.html',
+ trauma:'../../pages/toolbox/protocols.html',
+ pharmacology:'../../pages/toolbox/farmaka.html',
+ certification:'../../pages/practice/eoppep.html',
+ triage:'../../pages/practice/practical_exam.html',
+ equipment:'../../pages/practice/practical_exam.html',
+ missions:'../../pages/labs/mentor-ecg.html',
+ learning:'../../pages/study/saek.html'
 });
 let memory=engine.newMemory();
 let current=null;
@@ -32,7 +32,7 @@ function render(){
  $('mentor-personal-studied').textContent=String(entries.filter(x=>x.visits>0).length);
  $('mentor-personal-due').textContent=String(entries.filter(x=>x.due&&x.due<=engine.todayString()).length);
  const a=$('mentor-personal-open');
- a.href=ROUTES[current.id]||'saek.html';
+ a.href=ROUTES[current.id]||'../../pages/study/saek.html';
  a.textContent='Άνοιξε: '+current.label;
 }
 function study(value){

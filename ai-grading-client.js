@@ -2,7 +2,8 @@
    The backend controls the reference; student content is always rendered as text, never HTML. */
 (function(){
 'use strict';
-const BASE=document.currentScript?.src||'';
+// Without a base the file name resolves against the page, which breaks in a subfolder.
+const BASE=document.currentScript?.src||location.href;
 /* "Where to read it": the checked source already recorded for each question in the site's data,
    never a guess. EOPPEP: source of the official answer; SAEK self-test: its chapter; old written: its reference. */
 const SOURCE_FILES={eoppep:'official_questions.json',saek:'saek-exams-bank.json',old_written:'old_type_written.json'};

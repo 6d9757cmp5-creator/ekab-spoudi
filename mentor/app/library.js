@@ -1,5 +1,6 @@
 /* Bibliography search: metadata only. No grading, storage, or clinical retrieval. */
 import {assertPublicCatalog,filterCatalog} from '../library/catalog-search.mjs';
+const SITE_ROOT=new URL('../../',import.meta.url);
 const status=document.getElementById('library-status');
 const counts=document.getElementById('source-counts');
 const list=document.getElementById('sources-list');
@@ -22,7 +23,7 @@ function sourceCard(item){
   return li;
 }
 try{
-  const response=await fetch('./mentor/library/source-index.json',{cache:'no-store'});
+  const response=await fetch(new URL('mentor/library/source-index.json',SITE_ROOT),{cache:'no-store'});
   if(!response.ok)throw new Error('Ο κατάλογος δεν είναι διαθέσιμος.');
   const data=await response.json();
   const sources=assertPublicCatalog(data);

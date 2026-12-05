@@ -4,7 +4,7 @@
 const KEY='ekab.study.resume.v1';
 const HISTORY='ekab.study.resume.history.v1';
 const DISMISSED='ekab.study.resume.dismissed.v1';
-const page=location.pathname.split('/').pop()||'index.html';
+const page=location.pathname.split('/').pop()||'../../index.html';
 const COURSE=/^saek-course-(0[1-9]|1[0-9]|20)\.html$/;
 const QUESTION=/^EOP-[AB]-\d{3}$/;
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -21,7 +21,7 @@ function destination(item){
  if(!item||typeof item!=='object')return null;
  if(item.kind==='seminar'&&['bls','pbls','ils','phtls','als'].includes(item.course)){
   const mode=item.mode==='practice'?'practice':'study';
-  return {href:'seminar-prep.html?section='+mode+'#'+item.course,label:'Σεμινάριο '+item.course.toUpperCase(),compact:item.course.toUpperCase()};
+  return {href:'../../pages/practice/seminar-prep.html?section='+mode+'#'+item.course,label:'Σεμινάριο '+item.course.toUpperCase(),compact:item.course.toUpperCase()};
  }
  if(item.kind==='saek'){
   const id=String(item.course||''),chapter=Number(item.chapter);
@@ -32,17 +32,17 @@ function destination(item){
  }
  if(item.kind==='eoppep'&&item.mode==='reader'&&QUESTION.test(item.question||'')){
   const id=item.question;
-  return {href:'theory.html?section=study&question='+encodeURIComponent(id),label:'ΕΟΠΠΕΠ · Ομάδα '+id[4]+' · Ερώτηση '+Number(id.slice(6)),
+  return {href:'../../pages/study/theory.html?section=study&question='+encodeURIComponent(id),label:'ΕΟΠΠΕΠ · Ομάδα '+id[4]+' · Ερώτηση '+Number(id.slice(6)),
    compact:'ΕΟΠΠΕΠ '+(id[4]==='A'?'Α':'Β')+' · Ερ. '+Number(id.slice(6))};
  }
  if(item.kind==='eoppep'&&item.mode==='exam'&&['A','B','all'].includes(item.group)){
   // Existing exam run is not persisted. Resume its setup, not a made-up exam state.
-  return {href:'theory.html?section=practice&mode=exam&group='+encodeURIComponent(item.group),
+  return {href:'../../pages/study/theory.html?section=practice&mode=exam&group='+encodeURIComponent(item.group),
    label:item.group==='all'?'ΕΟΠΠΕΠ · Εξάσκηση':'ΕΟΠΠΕΠ · Εξάσκηση Ομάδας '+item.group,
    compact:item.group==='all'?'ΕΟΠΠΕΠ · Εξάσκηση':'Εξάσκηση · Ομάδα '+(item.group==='A'?'Α':'Β')};
  }
  if(item.kind==='eoppep'&&item.mode==='catalog')
-  return {href:'theory.html?section=study&view=catalog',label:'ΕΟΠΠΕΠ · Θεωρία',compact:'ΕΟΠΠΕΠ · Θεωρία'};
+  return {href:'../../pages/study/theory.html?section=study&view=catalog',label:'ΕΟΠΠΕΠ · Θεωρία',compact:'ΕΟΠΠΕΠ · Θεωρία'};
  return null;
 }
 function entries(){
@@ -120,7 +120,7 @@ function saek(){
  new MutationObserver(record).observe(counter,{childList:true,characterData:true,subtree:true});
 }
 function eoppep(){
- if(page!=='theory.html')return;
+ if(page!=='../../pages/study/theory.html')return;
  function watch(id,mode){
   const el=document.getElementById(id);if(!el)return;
   function record(){
@@ -145,7 +145,7 @@ function init(){
   home();['pageshow','focus','storage','ekab:cloud-applied'].forEach(event=>window.addEventListener(event,home));
  }
  saek();eoppep();
- if(page==='seminar-prep.html'){
+ if(page==='../../pages/practice/seminar-prep.html'){
   const heading=document.getElementById('seminarCourseTitle');
   if(heading){const record=()=>{const course=location.hash.slice(1);if(['bls','pbls','ils','phtls','als'].includes(course)&&!document.getElementById('seminarCourse')?.hidden)save({kind:'seminar',course,mode:new URLSearchParams(location.search).get('section')==='practice'?'practice':'study',at:Date.now()});};new MutationObserver(record).observe(heading,{childList:true,characterData:true,subtree:true});record();}
  }

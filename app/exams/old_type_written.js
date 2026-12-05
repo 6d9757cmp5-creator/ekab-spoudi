@@ -1,4 +1,6 @@
 /* Seven old-style EOPPEP written questions. Existing manual progress remains
+// Site paths, resolved against this script rather than the page that loads it.
+const BASE_OLD_TYPE_WRITTEN=new URL('../../',document.currentScript?.src||location.href);
  * independent of optional, source-controlled AI feedback. */
 let items=[],current=null,seen=new Set(),stats={},aiBusy=false,attemptEpoch=0;
 const $=s=>document.querySelector(s);
@@ -82,7 +84,7 @@ $('#ai-grade').addEventListener('click',async()=>{
   if(epoch===attemptEpoch){$('#myanswer').disabled=false;$('#reveal').disabled=!$('#solution').hidden;$('#ai-grade').disabled=!$('#solution').hidden;}
  }
 });
-fetch('old_type_written.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
+fetch(new URL('old_type_written.json',BASE_OLD_TYPE_WRITTEN)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
  items=data;
  for(const c of [...new Set(items.map(x=>x.category))].sort()){
   const o=document.createElement('option');o.textContent=c;o.value=c;$('#category').append(o);

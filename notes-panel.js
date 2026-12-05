@@ -44,7 +44,7 @@ function privateRows(){
    const body=entry[field];
    if(typeof body!=='string'||!body.trim())continue;
    rows.push({id:'q:'+qid+':'+field,kind:'source',title:title+' — '+label,
-    body,source:'Προσωπικό · ΕΟΠΠΕΠ',href:'theory.html?question='+encodeURIComponent(qid),updatedAt:0});
+    body,source:'Προσωπικό · ΕΟΠΠΕΠ',href:'pages/study/theory.html?question='+encodeURIComponent(qid),updatedAt:0});
   }
  }
  const seminars=readJson(SEM_KEY);
@@ -89,7 +89,7 @@ function loadSos(){
     result.push({id:'eop-sos:'+item.id,kind:'sos',
       title:'Έτοιμα SOS · '+(item.id[4]==='A'?'Ομάδα Α':'Ομάδα Β')+' · Ερώτηση '+Number(item.id.slice(6)),
       body,source:'Εκπαιδευτικά SOS ΕΟΠΠΕΠ',
-      href:'theory.html?question='+encodeURIComponent(item.id),updatedAt:0});
+      href:'pages/study/theory.html?question='+encodeURIComponent(item.id),updatedAt:0});
    }
    return result;
   }).catch(error=>{sosPromise=null;throw error});

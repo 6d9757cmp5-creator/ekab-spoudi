@@ -7,10 +7,10 @@ const home=new URL('./index.html',site).pathname===location.pathname||site.pathn
 const backOnly=self?.hasAttribute('data-ekab-back-only');
 const root=()=>document.querySelector('main')||document.body;
 // Where "← Πίσω" leads when the page was opened directly (no page of the app to go back to).
-const PARENT_PAGE=file=>/^saek-course-\d+\.html$/.test(file)||/^(saek-exams|saek-images|eclass|pdf-library|apantiseis|piges)\.html$/.test(file)?'saek.html'
- :/^(theory|practical_exam|written_exam|supplementary_practice|exam_focus|study_map)\.html$/.test(file)?'eoppep.html'
+const PARENT_PAGE=file=>/^saek-course-\d+\.html$/.test(file)||/^(saek-exams|saek-images|eclass|pdf-library|apantiseis|piges)\.html$/.test(file)?'pages/study/saek.html'
+ :/^(theory|practical_exam|written_exam|supplementary_practice|exam_focus|study_map)\.html$/.test(file)?'pages/practice/eoppep.html'
  :/^(anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika)\.html$/.test(file)?({anatomia:'01',fysiologia:'02',diasostis:'03',dimosia_ygeia:'04',ektimisi:'05',agglika:'06'})[file.replace('.html','')].replace(/^/,'saek-course-')+'.html'
- :/^mentor-[a-z-]+\.html$/.test(file)?'paramedic.html'
+ :/^mentor-[a-z-]+\.html$/.test(file)?'pages/study/paramedic.html'
  :'index.html';
 function back(fallback){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return}}catch{}location.assign(new URL(fallback||PARENT_PAGE(location.pathname.split('/').pop()),site).href)}
 function make(tag,cls,label){const n=document.createElement(tag);n.className=cls;n.textContent=label;return n}
@@ -39,10 +39,10 @@ function init(){
    +':root[data-theme="dark"] :is(#_,.ekab-manual-link):is(#_,.ekab-manual-link){color:#0a84ff!important}'
    +'@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#_,.ekab-manual-link):is(#_,.ekab-manual-link){color:#0a84ff!important}}';
   document.head.append(st)}
- if(!backOnly&&!home&&!/manual\.html$/.test(location.pathname)&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='manual.html';(document.querySelector('footer')||root()).append(' ',a)}
- if(!backOnly&&!home&&!/legal\.html$/.test(location.pathname)&&!document.querySelector('.ekab-legal-link')){const a=make('a','ekab-manual-link ekab-legal-link','Όροι και απόρρητο');a.href='legal.html';(document.querySelector('footer')||root()).append(' ',a)}
+ if(!backOnly&&!home&&!/manual\.html$/.test(location.pathname)&&!document.querySelector('.ekab-manual-link')){const a=make('a','ekab-manual-link','ⓘ Οδηγός εφαρμογής');a.href='pages/info/manual.html';(document.querySelector('footer')||root()).append(' ',a)}
+ if(!backOnly&&!home&&!/legal\.html$/.test(location.pathname)&&!document.querySelector('.ekab-legal-link')){const a=make('a','ekab-manual-link ekab-legal-link','Όροι και απόρρητο');a.href='pages/info/legal.html';(document.querySelector('footer')||root()).append(' ',a)}
  // Πώς φτιάχνεται η ύλη και πώς ελέγχεται, δίπλα στους όρους (απόφαση χρήστη 04/12/2026).
- if(!backOnly&&!home&&!/arxitektoniki\.html$/.test(location.pathname)&&!document.querySelector('.ekab-arch-link')){const a=make('a','ekab-manual-link ekab-arch-link','Αρχιτεκτονική');a.href='arxitektoniki.html';(document.querySelector('footer')||root()).append(' ',a)}
+ if(!backOnly&&!home&&!/arxitektoniki\.html$/.test(location.pathname)&&!document.querySelector('.ekab-arch-link')){const a=make('a','ekab-manual-link ekab-arch-link','Αρχιτεκτονική');a.href='pages/info/arxitektoniki.html';(document.querySelector('footer')||root()).append(' ',a)}
  // Anonymous statistics: asks once, loads only after a yes (services/analytics).
  if(!backOnly)import(new URL('services/analytics/analytics.mjs?v=5',site).href).then(m=>m.startAnalytics()).catch(()=>{});
  // Radio on every page (user decision 03/12/2026): the same launcher as on the home page.
