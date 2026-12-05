@@ -1,6 +1,7 @@
 import { client, cloudFeatures } from './appwrite-client.js?app=27.1.68';
 import { Account } from './vendor/appwrite-29.1.0/account.js';
 import {STUDY_KEY,nextSchedule,localDayKey} from './services/recall/selector.mjs';
+const EKAB_ACCOUNT_BASE=new URL('./',document.currentScript?.src||location.href);
 
 const account = new Account(client);
 let user = null;
@@ -50,7 +51,7 @@ export function initAccountUI() {
     <p data-account-message></p>
     <button class="btn google-signin full" type="button" data-google-login><span class="google-mark" aria-hidden="true">G</span>Συνέχεια με Google</button>
     <button class="btn secondary full apple-signin" type="button" disabled aria-describedby="appleSoon">Συνέχεια με Apple <span id="appleSoon" class="soon-tag">Σύντομα</span></button>
-    <a class="btn secondary full" href="subscription.html">Συνδρομή</a>
+    <a class="btn secondary full" href="pages/you/subscription.html">Συνδρομή</a>
     <button class="btn secondary full" type="button" data-account-logout hidden>Αποσύνδεση</button>
     <button class="btn secondary full account-delete" type="button" data-account-delete hidden>Διαγραφή λογαριασμού</button>
     <section class="cloud-controls" data-cloud-controls hidden><h3>Συγχρονισμός συσκευών</h3>
@@ -246,7 +247,7 @@ export function initAccountUI() {
       const schemas=['ekab-official-progress-v15','ekab-official-progress-v16','ekab-official-progress-v17','ekab-official-progress-v18','ekab-official-progress-v19'];
       if(!schemas.includes(data.schema)||!data.progress||typeof data.progress!=='object'||Array.isArray(data.progress))
         throw Error('Δεν αναγνωρίστηκε αρχείο προόδου v15–v19.');
-      const bankResponse=await fetch('official_questions.json');
+      const bankResponse=await fetch(new URL('official_questions.json',EKAB_ACCOUNT_BASE).href);
       if(!bankResponse.ok)throw Error('Δεν φορτώθηκε η τράπεζα ΕΟΠΠΕΠ.');
       const ids=new Set((await bankResponse.json()).map(q=>q.id));
       const clean={};

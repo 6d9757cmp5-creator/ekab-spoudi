@@ -4,6 +4,7 @@
    Read-only: nothing here writes grades, notes or progress. Updates live when data changes in another tab,
    after a cloud sync, and when the page comes back into view. */
 import { canonicalLearnerProfile } from './atla/student/profile.mjs';
+const PROGRESS_BASE=new URL('../',import.meta.url);
 import { parseExams, nextExam, daysUntil, EXAM_TYPES } from './services/study-plan/plan.mjs';
 
 const $ = id => document.getElementById(id);
@@ -53,7 +54,7 @@ function render() {
   } else {
     $('nextTitle').textContent = 'Ξεκίνα από ένα μάθημα';
     $('nextDescription').textContent = 'Δεν υπάρχει ακόμη πρόοδος σε αυτή τη συσκευή.';
-    link.href = 'study.html'; link.textContent = 'Μελέτη';
+    link.href = 'pages/study/study.html'; link.textContent = 'Μελέτη';
   }
 
   /* streak + this week */
@@ -195,7 +196,7 @@ function spark(svg, days) {
 async function renderModel() {
   if (!M) return;
   for (const b of document.querySelectorAll('[data-pass]')) b.setAttribute('aria-checked', String(Number(b.dataset.pass) === passRatio()));
-  if (!saekBank) { try { saekBank = (await (await fetch('saek-exams-bank.json')).json()).items || []; } catch { saekBank = []; } }
+  if (!saekBank) { try { saekBank = (await (await fetch(new URL('saek-exams-bank.json',PROGRESS_BASE).href)).json()).items || []; } catch { saekBank = []; } }
   const saekStore = json('ekab.saek.exams.v1', {}) || {}, eopStore = json('ekab-eoppep-official-v15', {}) || {};
   const readSet = new Set(); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = /^ekab\.saek\.read\.v1\.(\d\d)\.(\d+)$/.exec(k || ''); if (m && localStorage.getItem(k) === '1') readSet.add(m[1] + '.' + m[2]); } } catch {}
   const sItems = M.saekItems(saekBank, saekStore.history || {}, readSet), eItems = M.eoppepItems(eopIds, eopStore);
