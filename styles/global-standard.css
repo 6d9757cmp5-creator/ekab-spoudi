@@ -155,3 +155,13 @@
 /* locked level in the lessons list */
 .gs-lvl.gs-locked{opacity:.72}
 .gs-lock-note{margin:6px 0 2px;color:var(--ink-2);font-size:14px}
+
+/* master key: a quiet teacher unlock at the foot of the lessons list */
+.gs-master{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:26px 0 0}
+.gs-master-toggle{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.gs-master-toggle:hover{color:var(--accent)}
+.gs-master-form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gs-master-msg{margin:0;color:#d70015;font-size:14px}
+:root[data-theme="dark"] .gs-master-msg{color:#ff453a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-master-msg{color:#ff453a}}
+.gs-master-on{margin:26px 0 0;color:var(--muted);font-size:14px}
