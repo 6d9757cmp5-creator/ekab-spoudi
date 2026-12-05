@@ -14,9 +14,9 @@ const LICENCES=/^(CC0|Public domain|CC BY(-SA)? [0-9.]+( [a-z]+)?|ODC-By 1\.0)$/
 test('the three labs load, have 5, 5 and 4 subsections and are linked from Δεξιότητες',()=>{
  assert.deepEqual(IDS.map(id=>LABS[id].topics.length),[5,5,4]);
  // The old hub (paramedic.html) now forwards to Εξάσκηση › Δεξιότητες, which links every lab; topics are chosen inside the lab.
- const hub=read('../../practice.html');
+ const hub=read('../../pages/practice/practice.html');
  for(const id of IDS)assert.ok(hub.includes(`mentor-${id}.html`),`${id} linked from Εξάσκηση › Δεξιότητες`);
- assert.match(read('../../paramedic.html'),/practice\.html\?type=skills/,'old hub forwards to Δεξιότητες');
+ assert.match(read('../../pages/study/paramedic.html'),/practice\.html\?type=skills/,'old hub forwards to Δεξιότητες');
  for(const id of IDS)for(const t of LABS[id].topics)assert.ok(t.exercises.length>=2,`${id}/${t.id} has at least two exercises`);
 });
 

@@ -5,7 +5,7 @@
 import { chromium } from 'playwright';
 const base = (process.argv[2] || 'http://127.0.0.1:8799').replace(/\/$/, '');
 const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
-const seen = new Set(), queue = ['index.html','study.html','practice.html','tools.html','progress-v6.html'], found = [], perPath = {};
+const seen = new Set(), queue = ['index.html','pages/study/study.html','pages/practice/practice.html','pages/toolbox/tools.html','pages/you/progress-v6.html'], found = [], perPath = {};
 const variantKey = p => p.replace(/=[^&]*/g, '=');
 const allow = p => { const base = p.split('?')[0], k = variantKey(p); perPath[base] ||= new Set(); if (perPath[base].has(k)) return false; if (perPath[base].size >= 4) return false; perPath[base].add(k); return true; };
 const norm = href => { try { const u = new URL(href, base + '/'); if (u.origin !== new URL(base).origin) return null; let p = u.pathname.slice(1) || 'index.html'; if (p.endsWith('/')) p += 'index.html'; if (!/\.html$/.test(p)) return null; return p + (u.search || ''); } catch { return null; } };

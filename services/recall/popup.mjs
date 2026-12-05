@@ -60,7 +60,7 @@ function boot(){
   if(cache.has(target.id))return cache.get(target.id);
   let doc;
   const thisPage=location.pathname.split('/').pop();
-  const path='saek-course-'+target.course+'.html';
+  const path=new URL('pages/study/saek-course-'+target.course+'.html',new URL('../../',import.meta.url)).href;
   if(thisPage===path)doc=document;
   else{
    const url=new URL(path,ROOT);

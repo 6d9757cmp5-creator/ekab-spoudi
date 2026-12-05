@@ -28,6 +28,6 @@ async function run() {
   box.hidden = false;
   box.querySelector('#nb-name').textContent = best.name;
   box.querySelector('#nb-gain').textContent = '+' + Math.max(1, Math.round(best.gain * 100)) + '%';
-  box.href = `saek-course-${best.c}.html#lesson-${next}`;
+  box.href = new URL(`pages/study/saek-course-${best.c}.html#lesson-${next}`, new URL('../../', import.meta.url)).href;
 }
 run().catch(() => { if (box) box.hidden = true; });

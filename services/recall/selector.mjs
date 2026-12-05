@@ -19,7 +19,7 @@ export function completedChapters(entries){
 }
 export function safeRoute(path,search=''){
  const name=String(path).split('/').pop()||'index.html';
- if(name==='theory.html'||name==='practical_exam.html'||name==='saek-exams.html')return false;
+ if(name==='pages/study/theory.html'||name==='pages/practice/practical_exam.html'||name==='pages/practice/saek-exams.html')return false;
  if(/(?:\?|&)mode=exam(?:&|$)/.test(search))return false;
  return /^(index|saek|eoppep|farmaka|seminar-prep|protocols|mentor-ecg|mentor-next|mentor-lab|tools)\.html$/.test(name)||COURSE.test(name);
 }

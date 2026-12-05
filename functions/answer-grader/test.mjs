@@ -228,8 +228,8 @@ test('uncorroborated partial or incorrect model verdict becomes ungraded rather 
  assert.equal(cautiouslyCheckGrade({...grade,verdict:'incorrect',criticalError:true,missingPoints:[]}).verdict,'incorrect');
 });
 test('all optional written assessment surfaces invoke the same safe client',()=>{
- const html=readFileSync(new URL('../../written_exam.html',import.meta.url),'utf8');
- const oral=readFileSync(new URL('../../mentor-oral.html',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../../pages/practice/written_exam.html',import.meta.url),'utf8');
+ const oral=readFileSync(new URL('../../pages/labs/mentor-oral.html',import.meta.url),'utf8');
  const script=readFileSync(new URL('../../app/exams/old_type_written.js',import.meta.url),'utf8');
  const oralScript=readFileSync(new URL('../../mentor/app/oral.js',import.meta.url),'utf8');
  // The two old pages now forward to the unified EOPPEP test (written topics are B133–B143 of the 314).

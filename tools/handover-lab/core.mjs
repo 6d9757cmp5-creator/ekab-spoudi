@@ -17,16 +17,16 @@ export const TOPICS=freeze([
 ]);
 
 export const SOURCES=freeze([
- {topic:'capture',label:'ΣΑΕΚ 07 · Καταγραφή χρόνων και μεταβολών',href:'saek-course-07.html#lesson-10'},
- {topic:'capture',label:'ΣΑΕΚ 18 · Παράδοση πολυτραυματία (μάρτυρες ≠ επιβεβαιωμένα ευρήματα)',href:'saek-course-18.html#lesson-12'},
- {topic:'dispatch',label:'ΣΑΕΚ 07 · Κλειστός κύκλος επικοινωνίας',href:'saek-course-07.html#lesson-9'},
- {topic:'prealert',label:'ΣΑΕΚ 13 · Επικοινωνία με ΤΕΠ πριν την άφιξη',href:'saek-course-13.html#lesson-11'},
+ {topic:'capture',label:'ΣΑΕΚ 07 · Καταγραφή χρόνων και μεταβολών',href:'pages/study/saek-course-07.html#lesson-10'},
+ {topic:'capture',label:'ΣΑΕΚ 18 · Παράδοση πολυτραυματία (μάρτυρες ≠ επιβεβαιωμένα ευρήματα)',href:'pages/study/saek-course-18.html#lesson-12'},
+ {topic:'dispatch',label:'ΣΑΕΚ 07 · Κλειστός κύκλος επικοινωνίας',href:'pages/study/saek-course-07.html#lesson-9'},
+ {topic:'prealert',label:'ΣΑΕΚ 13 · Επικοινωνία με ΤΕΠ πριν την άφιξη',href:'pages/study/saek-course-13.html#lesson-11'},
  {topic:'structure',label:'Οδηγός ΕΟΠΠΕΠ · Ε6 Ομάδα και συνεργασία (SBAR, ATMIST)',href:'original.pdf#page=69'},
- {topic:'structure',label:'ΣΑΕΚ 18 · MIST στην παράδοση πολυτραυματία',href:'saek-course-18.html#lesson-12'},
- {topic:'record',label:'ΣΑΕΚ 08 · Καλή πρακτική τεκμηρίωσης',href:'saek-course-08.html#lesson-11'},
- {topic:'record',label:'ΣΑΕΚ 19 · Αναφορές και καταγραφή διακομιδής',href:'saek-course-19.html#lesson-13'},
- {topic:'transfer',label:'ΣΑΕΚ 19 · Ασφαλής παράδοση και μεταβίβαση ευθύνης',href:'saek-course-19.html#lesson-12'},
- {topic:'transfer',label:'ΣΑΕΚ 20 · Παράδοση από ασθενοφόρο σε ΤΕΠ',href:'saek-course-20.html#lesson-7'}
+ {topic:'structure',label:'ΣΑΕΚ 18 · MIST στην παράδοση πολυτραυματία',href:'pages/study/saek-course-18.html#lesson-12'},
+ {topic:'record',label:'ΣΑΕΚ 08 · Καλή πρακτική τεκμηρίωσης',href:'pages/study/saek-course-08.html#lesson-11'},
+ {topic:'record',label:'ΣΑΕΚ 19 · Αναφορές και καταγραφή διακομιδής',href:'pages/study/saek-course-19.html#lesson-13'},
+ {topic:'transfer',label:'ΣΑΕΚ 19 · Ασφαλής παράδοση και μεταβίβαση ευθύνης',href:'pages/study/saek-course-19.html#lesson-12'},
+ {topic:'transfer',label:'ΣΑΕΚ 20 · Παράδοση από ασθενοφόρο σε ΤΕΠ',href:'pages/study/saek-course-20.html#lesson-7'}
 ]);
 
 /** Θέσεις της δομής ATMIST (Οδηγός ΕΟΠΠΕΠ Ε6) και η επιλογή «δεν μπαίνει». */

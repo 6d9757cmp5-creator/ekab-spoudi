@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { chooseFocus } from './home-focus.mjs';
-const resume = { kind: 'Συνέχισε από εκεί που έμεινες', title: 'Ανατομία · Κεφάλαιο 2', href: 'saek-course-01.html#lesson-2' };
+const resume = { kind: 'Συνέχισε από εκεί που έμεινες', title: 'Ανατομία · Κεφάλαιο 2', href: 'pages/study/saek-course-01.html#lesson-2' };
 assert.equal(chooseFocus({ resume }).reason, 'resume', 'new or quiet student: the lesson');
 assert.equal(chooseFocus({ resume, dueCards: 4 }).reason, 'resume', 'a few cards do not push the lesson aside');
-assert.equal(chooseFocus({ resume, dueCards: 12 }).href, 'flashcards.html');
-assert.equal(chooseFocus({ resume, rec: { source: 'historical-errors', label: 'Λάθη ΣΑΕΚ', href: 'flashcards.html' } }).reason, 'historical-errors');
+assert.equal(chooseFocus({ resume, dueCards: 12 }).href, 'pages/practice/flashcards.html');
+assert.equal(chooseFocus({ resume, rec: { source: 'historical-errors', label: 'Λάθη ΣΑΕΚ', href: 'pages/practice/flashcards.html' } }).reason, 'historical-errors');
 assert.equal(chooseFocus({ resume, rec: { source: 'resume', label: 'x', href: 'y' } }).reason, 'resume');
 const exam = { type: 'saek', label: 'Εξετάσεις ΣΑΕΚ', days: 5 };
-assert.equal(chooseFocus({ resume, dueCards: 30, exam }).href, 'exam-sim.html?type=saek', 'an exam close at hand comes first');
+assert.equal(chooseFocus({ resume, dueCards: 30, exam }).href, 'pages/practice/exam-sim.html?type=saek', 'an exam close at hand comes first');
 assert.equal(chooseFocus({ resume, exam: { ...exam, days: 40 } }).reason, 'resume', 'a far exam does not');
 assert.equal(chooseFocus({ resume, exam: { ...exam, days: 1 } }).kind, 'Η εξέταση είναι αύριο');
 console.log('home focus OK');
