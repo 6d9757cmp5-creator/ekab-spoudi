@@ -1,4 +1,5 @@
 import { SAEK_COURSES } from './services/study-plan/plan.mjs';
+const HUBS_BASE=new URL('../',import.meta.url);
 
 const mode = document.body.dataset.learningMode;
 const params = new URLSearchParams(location.search);
@@ -17,7 +18,7 @@ const link = (text, href) => { const n = node('a', text, 'btn secondary'); n.hre
 let seriesReady = null;
 function loadSeries() {
   if (window.EKAB_COURSE_VIDEO_SERIES) return Promise.resolve();
-  return seriesReady ||= new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = 'app/exams/saek-videos.js'; s.onload = resolve; s.onerror = reject; document.head.append(s); });
+  return seriesReady ||= new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = new URL('app/exams/saek-videos.js',HUBS_BASE).href; s.onload = resolve; s.onerror = reject; document.head.append(s); });
 }
 function introDialog() {
   let d = document.getElementById('course-intro-dialog');
@@ -48,7 +49,7 @@ content.replaceChildren();
 const cross = document.getElementById('learning-crosslink');
 function crossLink(courses = '') {
   const destination = study && type !== 'seminars' ?
-    (type === 'saek' ? 'saek-exams.html' : 'theory.html?mode=exam&section=practice') :
+    (type === 'saek' ? 'pages/practice/saek-exams.html' : 'pages/study/theory.html?mode=exam&section=practice') :
     other + '.html?type=' + type + (courses ? '&courses=' + encodeURIComponent(courses) : '');
   cross.replaceChildren(link(study ? 'Πήγαινε στην εξάσκηση αυτής της ενότητας' : 'Πήγαινε στη μελέτη αυτής της ενότητας',
     destination));
@@ -59,7 +60,7 @@ if (type === 'saek') {
   content.append(node('h2', study ? 'Μαθήματα ΣΑΕΚ' : 'Εξάσκηση ΣΑΕΚ'));
   if (!study) {
     content.append(node('p', 'Διάλεξε εξάμηνο, μάθημα, αριθμό ερωτήσεων και δυσκολία στην επόμενη σελίδα.'),
-      link('Άνοιγμα εξετάσεων ΣΑΕΚ', 'saek-exams.html'));
+      link('Άνοιγμα εξετάσεων ΣΑΕΚ', 'pages/practice/saek-exams.html'));
   } else {
     const label = node('label', 'Εξάμηνο'); label.htmlFor = 'hub-semester';
     const select = node('select'); select.id = 'hub-semester';
@@ -81,18 +82,18 @@ if (type === 'saek') {
 } else if (type === 'eoppep') {
   content.append(node('h2', '314 επίσημες ερωτήσεις ΕΟΠΠΕΠ'), node('p', '105 γενικές και 209 ειδικές ερωτήσεις.'));
   if (study) {
-    content.append(link('Άνοιγμα καταλόγου και απαντήσεων', 'theory.html?view=catalog&section=study'));
+    content.append(link('Άνοιγμα καταλόγου και απαντήσεων', 'pages/study/theory.html?view=catalog&section=study'));
   } else {
     const label = node('label', 'Ερωτήσεις εξάσκησης'); label.htmlFor = 'eoppep-bank';
     const bank = node('select'); bank.id = 'eoppep-bank';
     for (const [value, title] of [['official', 'Μόνο οι 314 επίσημες'], ['all', 'Όλες: 314 επίσημες + 121 συμπληρωματικές (435)']]) {
       const option = node('option', title); option.value = value; bank.append(option);
     }
-    const start = link('Έναρξη εξάσκησης', 'theory.html?mode=exam&section=practice'); start.id = 'eoppep-start';
-    bank.addEventListener('change', () => { start.href = 'theory.html?mode=exam&section=practice' + (bank.value === 'all' ? '&bank=all' : ''); });
+    const start = link('Έναρξη εξάσκησης', 'pages/study/theory.html?mode=exam&section=practice'); start.id = 'eoppep-start';
+    bank.addEventListener('change', () => { start.href = 'pages/study/theory.html?mode=exam&section=practice' + (bank.value === 'all' ? '&bank=all' : ''); });
     content.append(label, bank, node('p', 'Οι συμπληρωματικές ασκήσεις επισημαίνονται ξεχωριστά και δεν προσμετρώνται στην επίσημη πρόοδο.'), start,
-      link('Πρακτικό μέρος ΕΟΠΠΕΠ', 'practical_exam.html'), link('Θέματα ανάπτυξης', 'written_exam.html'),
-      link('Πρόσθετες ασκήσεις', 'supplementary_practice.html'), link('Εξεταστική προετοιμασία', 'exam_focus.html'));
+      link('Πρακτικό μέρος ΕΟΠΠΕΠ', 'pages/practice/practical_exam.html'), link('Θέματα ανάπτυξης', 'pages/practice/written_exam.html'),
+      link('Πρόσθετες ασκήσεις', 'pages/practice/supplementary_practice.html'), link('Εξεταστική προετοιμασία', 'pages/practice/exam_focus.html'));
   }
 } else {
   content.append(node('h2', 'Ποια σεμινάρια θέλεις;'), node('p', 'Επίλεξε ένα ή περισσότερα.'));
@@ -107,7 +108,7 @@ if (type === 'saek') {
     for (const [id, name] of names.filter(([id]) => selected.has(id))) {
       const card = node('article', null, 'learning-course');
       card.append(node('h3', name), link(study ? 'Μελέτη ' + name : 'Τεστ και διαγωνίσματα ' + name,
-        'seminar-prep.html?section=' + mode + '#' + id)); list.append(card);
+        'pages/practice/seminar-prep.html?section=' + mode + '#' + id)); list.append(card);
     }
   }
   for (const [id, name] of names) {

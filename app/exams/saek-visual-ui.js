@@ -1,4 +1,6 @@
 /* Shared SAEK lesson header and visual layout. Does not alter lesson progress. */
+// Anchored once at the top: currentScript is null inside the blocks below.
+const EKAB_SAEK_VISUAL_BASE=new URL('./',document.currentScript?.src||location.href);
 (function(){
 'use strict';
 const title=document.querySelector('h2.reader-title');
@@ -32,7 +34,7 @@ document.querySelectorAll('img.course-diagram').forEach(img=>{
 /* Load license-attributed source figures selected in the four-semester visual audit. */
 (function(){
  const s=document.createElement('script');
- s.src='app/exams/saek-reviewed-image-ui.js?v=20261029-clean';
+ s.src=new URL('saek-reviewed-image-ui.js?v=20261029-clean',EKAB_SAEK_VISUAL_BASE).href;
  s.async=true;
  document.head.appendChild(s);
 })();

@@ -1,4 +1,5 @@
 /* EKAB Σπουδή — safe, user-initiated PWA updates. */
+const EKAB_UPDATES_BASE=new URL('./',document.currentScript?.src||location.href);
 (function(){'use strict';
 const CURRENT='27.1.310', $=id=>document.getElementById(id);
 let registration=null,remoteVersion=null,applying=false;
@@ -6,29 +7,29 @@ const CHECK_INTERVAL_MS=60000;let lastNotice='';
 
 /* Shared tools load across public pages without duplicating headers or altering saved progress. */
 if(!document.querySelector('link[data-ekab-global-tools]')){
- const style=document.createElement('link');style.rel='stylesheet';style.href='styles/global-tools.css?v=27.1.130';style.dataset.ekabGlobalTools='';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('styles/global-tools.css?v=27.1.130',EKAB_UPDATES_BASE).href;style.dataset.ekabGlobalTools='';document.head.append(style);
 }
 if(!document.querySelector('script[data-ekab-global-tools]')){
- const script=document.createElement('script');script.src='global-tools.js?v=27.1.132';script.dataset.ekabGlobalTools='';document.head.append(script);
+ const script=document.createElement('script');script.src=new URL('global-tools.js?v=27.1.132',EKAB_UPDATES_BASE).href;script.dataset.ekabGlobalTools='';document.head.append(script);
 }
 
 /* Independent floating notebook: private notes and SOS only, never global search. */
 if(!document.querySelector('script[data-ekab-notes-panel]')){
- const css=document.createElement('link');css.rel='stylesheet';css.href='styles/notes-panel.css?v=27.1.177';css.dataset.ekabNotesPanel='css';document.head.append(css);
- const script=document.createElement('script');script.type='module';script.src='notes-panel.js?v=27.1.128';
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('styles/notes-panel.css?v=27.1.177',EKAB_UPDATES_BASE).href;css.dataset.ekabNotesPanel='css';document.head.append(css);
+ const script=document.createElement('script');script.type='module';script.src=new URL('notes-panel.js?v=27.1.128',EKAB_UPDATES_BASE).href;
  script.dataset.ekabNotesPanel='js';document.head.append(script);
 }
 
 /* Focus-aware time recording runs only on educational pages. */
 if(!document.querySelector('script[data-ekab-activity-time]')){
- const s=document.createElement('script');s.src='app/progress/activity-time.js?v=27.1.105';
+ const s=document.createElement('script');s.src=new URL('app/progress/activity-time.js?v=27.1.105',EKAB_UPDATES_BASE).href;
  s.defer=true;s.dataset.ekabActivityTime='1';document.head.append(s);
 }
 
 /* Ensure progress export/restore is available from Account on every page. */
 if(!window.EkabProgress && !Array.from(document.scripts).some(node=>node.src.includes('/progress.js'))){
  const progressScript=document.createElement('script');
- progressScript.src='app/progress/progress.js?v=27.1.83';
+ progressScript.src=new URL('app/progress/progress.js?v=27.1.83',EKAB_UPDATES_BASE).href;
  progressScript.dataset.ekabSharedProgress='1';
  document.head.append(progressScript);
 }
@@ -135,4 +136,4 @@ if(!document.querySelector('script[data-ekab-navigation]')){
 }
 
 /* Classroom image presentation mode. */
-if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src='app/media/classroom-images.js?v=2';s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}
+if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src=new URL('app/media/classroom-images.js?v=2',EKAB_UPDATES_BASE).href;s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}

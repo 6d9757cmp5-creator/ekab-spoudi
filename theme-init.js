@@ -1,7 +1,9 @@
 /* Text settings (Εσύ › Εμφάνιση): size and an easier-to-read text for dyslexia, applied before the page paints. */
 (function(){try{const t=JSON.parse(localStorage.getItem('ekab.text.v1')||'{}'),r=document.documentElement;if(t.size==='l'||t.size==='xl')r.dataset.text=t.size;if(t.dys)r.classList.add('ekab-dys')}catch(e){}})();
 /* Resolves a site file relative to this script, so pages in subfolders load the same shared files. */
-function ekabAt(p){const s=document.currentScript;return s&&s.src?new URL(p,s.src).href:p;}
+// document.currentScript is null inside a callback, so the base is captured once here.
+const EKAB_BASE=(document.currentScript&&document.currentScript.src)||location.href;
+function ekabAt(p){return new URL(p,EKAB_BASE).href;}
 /* Pages in the new shell skip the old V6 shell and side menu entirely (no second shell, no flash). */
 (function(){const base=document.currentScript?.src||location.href,root=new URL('./',base).pathname,file=location.pathname.startsWith(root)?location.pathname.slice(root.length):location.pathname.split('/').pop()||'';window.__ekabNewShell=/^(saek-course-\d\d|saek|saek-videos|saek-images|anatomia|fysiologia|diasostis|dimosia_ygeia|ektimisi|agglika|theory|practical_exam|written_exam|exam_focus|study_map|apantiseis|eoppep|seminar-prep|profession-law|mentor-library|pdf-library|piges|eclass|manual|legal|ui-tools\/anatomy-3d\/index|saek-exams|supplementary_practice|mentor-oral|mentor-airway|mentor-vitals|mentor-auscultation|mentor-equipment|mentor-handover|mentor-media-credits|farmaka|protocols|contacts|mentor-ecg|study-plan|repair|search|subscription|exam-sim|flashcards|algorithms|leaderboard).html$/.test(file)})();
 (function(){if(window.__ekabNewShell)return;document.documentElement.dataset.sidebarBeta='true';const script=document.createElement('script');script.src=ekabAt('sidebar-beta.js?v=20261127-5');document.head.appendChild(script)})();
