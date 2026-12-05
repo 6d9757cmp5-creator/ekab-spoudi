@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles/shell.css?v=68">
-<link rel="stylesheet" href="styles/global-standard.css?v=4">
+<link rel="stylesheet" href="styles/global-standard.css?v=5">
 </head>
 <body>
 <main class="b-main" id="main">
@@ -40,6 +40,13 @@ const VIT={hr:'Καρδ. σφ.',bp:'Αρτ. πίεση',rr:'Αναπνοές',sp
 const $=id=>document.getElementById(id);
 const TABS=['learn','exam'];
 let DATA=null;
+
+/* Master key (user request): a personal convenience unlock for all levels. NOT real security —
+   this file is public on GitHub Pages, so the code is readable in source and the gate only hides
+   locked lessons, it protects no private data. */
+const GS_MASTER_CODE='1996@';
+function gsMaster(){try{return localStorage.getItem('ekab.gs.master')==='1'}catch(e){return false}}
+function gsUnlocked(){if(gsMaster())return DATA.levels.length-1;let u=0;try{u=+(localStorage.getItem('ekab.gs.unlocked')||0)||0}catch(e){}return u}
 
 function showTab(id,push){
  for(const t of TABS){const on=t===id;$('tab-'+t).setAttribute('aria-selected',String(on));$('tab-'+t).tabIndex=on?0:-1;$(t).hidden=!on}
@@ -182,7 +189,7 @@ function runQuiz(root,questions,opts){
 /* ---- Μαθήματα: level list + lesson reader (hash #L1-01) ---- */
 function renderLearnList(){
  const root=$('learn');root.innerHTML='';
- let unlocked=0;try{unlocked=+(localStorage.getItem('ekab.gs.unlocked')||0)||0;}catch(e){}
+ const unlocked=gsUnlocked();
  DATA.levels.forEach((lv,i)=>{
   const locked=i>unlocked;
   const sec=document.createElement('section');sec.className='b-lgroup gs-lvl'+(locked?' gs-locked':'');
@@ -205,12 +212,40 @@ function renderLearnList(){
   });
   sec.append(list);root.append(sec);
  });
+ renderMaster(root);
+}
+/* Master-key control at the foot of the lessons list. */
+function renderMaster(root){
+ if(gsMaster()){
+  const on=document.createElement('p');on.className='gs-master-on';
+  on.textContent='Κλειδί εκπαιδευτή ενεργό — όλα τα επίπεδα ξεκλείδωτα.';
+  const off=document.createElement('button');off.type='button';off.className='gs-master-toggle';off.textContent='Κλείδωμα ξανά';
+  off.addEventListener('click',()=>{try{localStorage.removeItem('ekab.gs.master');}catch(e){}renderLearnList();});
+  root.append(on,off);return;
+ }
+ const m=document.createElement('section');m.className='gs-master';
+ const tog=document.createElement('button');tog.type='button';tog.className='gs-master-toggle';
+ tog.setAttribute('aria-expanded','false');tog.textContent='Κλειδί εκπαιδευτή';
+ const form=document.createElement('div');form.className='gs-master-form';form.hidden=true;
+ const inp=document.createElement('input');inp.type='password';inp.className='gs-num';inp.placeholder='Κωδικός';
+ inp.autocomplete='off';inp.setAttribute('aria-label','Κωδικός εκπαιδευτή');
+ const go=document.createElement('button');go.type='button';go.className='b-btn';go.textContent='Ξεκλείδωμα';
+ const msg=document.createElement('p');msg.className='gs-master-msg';msg.setAttribute('role','alert');msg.hidden=true;
+ tog.addEventListener('click',()=>{form.hidden=!form.hidden;tog.setAttribute('aria-expanded',String(!form.hidden));if(!form.hidden)inp.focus();});
+ const submit=()=>{
+  if(inp.value===GS_MASTER_CODE){try{localStorage.setItem('ekab.gs.master','1');}catch(e){}renderLearnList();}
+  else{msg.hidden=false;msg.textContent='Λάθος κωδικός.';inp.select();}
+ };
+ go.addEventListener('click',submit);
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
+ inp.addEventListener('input',()=>{msg.hidden=true;});
+ form.append(inp,go);m.append(tog,form,msg);root.append(m);
 }
 function findLesson(id){for(const lv of DATA.levels)for(const l of lv.lessons)if(l.id===id)return {l,lv};return null}
 function renderReader(id){
  const hit=findLesson(id);if(!hit){location.hash='';return}
  const {l,lv}=hit,root=$('learn');
- let unlocked=0;try{unlocked=+(localStorage.getItem('ekab.gs.unlocked')||0)||0;}catch(e){}
+ const unlocked=gsUnlocked();
  if(DATA.levels.indexOf(lv)>unlocked){location.hash='';renderLearnList();return}
  root.innerHTML='';
  const back=document.createElement('a');back.className='b-back-in';back.href='#';
