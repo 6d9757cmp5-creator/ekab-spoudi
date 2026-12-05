@@ -11,9 +11,8 @@
   position: relative;
   height: min(72vh, 620px);
   min-height: 360px;
-  border: 1px solid rgba(0, 0, 0, .06);
   border-radius: 14px;
-  background: #ffffff;
+  background: transparent;
   overflow: hidden;
 }
 .a3-stage canvas { display: block; width: 100%; height: 100%; }
@@ -99,7 +98,6 @@
 .a3-links span { color: #6e6e73; }
 .a3-hint { margin: 10px 0 0; font-size: 13px; color: #6e6e73; }
 
-:root[data-theme="dark"] .a3-stage,
 :root[data-theme="dark"] .a3-pop,
 :root[data-theme="dark"] .a3-card { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
 :root[data-theme="dark"] .a3-btn { background: rgba(118, 118, 128, .24); color: #f5f5f7; }
@@ -118,8 +116,7 @@
 :root[data-theme="dark"] .a3-active { background: #0a84ff; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .a3-stage,
-  :root:not([data-theme="light"]) .a3-pop,
+    :root:not([data-theme="light"]) .a3-pop,
   :root:not([data-theme="light"]) .a3-card { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
   :root:not([data-theme="light"]) .a3-btn { background: rgba(118, 118, 128, .24); color: #f5f5f7; }
   :root:not([data-theme="light"]) .a3-btn.a3-on { background: #0a84ff; color: #fff; }
@@ -140,4 +137,22 @@
 @media (max-width: 640px) {
   .a3-stage { height: 62vh; min-height: 320px; }
   .a3-btn { flex: 1 1 auto; }
+}
+
+/* Οι τύποι μέσα στην κάρτα του κόμβου. */
+.a3-math { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 6px 0 0; }
+.a3-math figure { margin: 0; padding: 10px 12px; background: rgba(118, 118, 128, .12); border-radius: 12px; }
+.a3-math figcaption { font-size: 13px; color: #6e6e73; margin-bottom: 6px; }
+.a3-math p { margin: 0 0 6px; font-size: 15px; line-height: 1.5; color: #1d1d1f; }
+.a3-math code { font: 400 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.a3-math .a3-mnote { margin: 0; font-size: 13px; line-height: 1.45; color: #6e6e73; }
+:root[data-theme="dark"] .a3-math figure { background: rgba(118, 118, 128, .24); }
+:root[data-theme="dark"] .a3-math p { color: #f5f5f7; }
+:root[data-theme="dark"] .a3-math figcaption,
+:root[data-theme="dark"] .a3-math .a3-mnote { color: #98989d; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .a3-math figure { background: rgba(118, 118, 128, .24); }
+  :root:not([data-theme="light"]) .a3-math p { color: #f5f5f7; }
+  :root:not([data-theme="light"]) .a3-math figcaption,
+  :root:not([data-theme="light"]) .a3-math .a3-mnote { color: #98989d; }
 }
