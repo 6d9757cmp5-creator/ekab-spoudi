@@ -49,7 +49,7 @@ try{
   for(const id of ['airway','equipment','auscultation']){
    const L=lab(id);
    for(const t of L.topics){
-    await page.goto(`${base}/mentor-${id}.html?topic=${t.id}`,{waitUntil:'load',timeout:45000});
+    await page.goto(`${base}/pages/labs/mentor-${id}.html?topic=${t.id}`,{waitUntil:'load',timeout:45000});
     await page.waitForSelector('body[data-ready]',{state:'attached',timeout:30000});
     // The app shell keeps the page hidden until its styles are in; act only on the visible page.
     await page.waitForFunction(()=>getComputedStyle(document.body).visibility!=='hidden',null,{timeout:15000});
@@ -75,11 +75,11 @@ try{
   }
 
   // Licences live on their own page.
-  await page.goto(`${base}/mentor-media-credits.html`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
+  await page.goto(`${base}/pages/labs/mentor-media-credits.html`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
   assert.ok((await page.locator('#credits li').count())>=30,'licences listed');
 
   // A wrong answer is reported with the right one.
-  await page.goto(`${base}/mentor-airway.html?topic=oxygen`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
+  await page.goto(`${base}/pages/labs/mentor-airway.html?topic=oxygen`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
   const tf=page.locator('.sl-ex[data-exercise="o2-safety"]');
   await page.waitForFunction(()=>window.EkabLabGuide,null,{timeout:10000}).catch(()=>{});await page.evaluate(id=>window.EkabLabGuide?.show(id),'o2-safety');
   await tf.locator('input[name="o2-safety-2"][value="true"]').check();await press(tf.locator('.sl-check'));
@@ -87,7 +87,7 @@ try{
   assert.match(await tf.locator('.sl-rows').textContent(),/καύση/);
 
   // Sound: graph computed from the file, saturation measured, audio plays and the marker moves.
-  await page.goto(`${base}/mentor-auscultation.html?topic=technical`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
+  await page.goto(`${base}/pages/labs/mentor-auscultation.html?topic=technical`,{waitUntil:'load'});await page.waitForSelector('body[data-ready]',{state:'attached'});
   const first=page.locator('.sl-sound:has(audio[data-file$="noisy-1.wav"])');await page.waitForFunction(()=>window.EkabLabGuide,null,{timeout:10000}).catch(()=>{});await page.evaluate(id=>window.EkabLabGuide?.show(id),await first.evaluate(e=>e.closest('.sl-ex')?.dataset.exercise||''));await first.scrollIntoViewIfNeeded();
   await first.locator('.sl-sound-info[data-clipped]').waitFor({state:'attached',timeout:20000});
   assert.ok(Number(await first.locator('.sl-sound-info').getAttribute('data-clipped'))>0.001,'noisy recording shows saturation');
@@ -112,7 +112,7 @@ try{
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
   await context.addInitScript(()=>{try{localStorage.setItem('ekab.theme.v1','dark')}catch{}});
   const page=await context.newPage();
-  for(const url of ['mentor-airway.html?topic=bvm','mentor-equipment.html?topic=shift','mentor-auscultation.html?topic=heart','mentor-handover.html','mentor-vitals.html','mentor-media-credits.html']){
+  for(const url of ['pages/labs/mentor-airway.html?topic=bvm','pages/labs/mentor-equipment.html?topic=shift','pages/labs/mentor-auscultation.html?topic=heart','pages/labs/mentor-handover.html','pages/labs/mentor-vitals.html','pages/labs/mentor-media-credits.html']){
    await page.goto(`${base}/${url}`,{waitUntil:'load'});await page.waitForTimeout(600);
    const light=await page.evaluate(()=>{
     const lum=c=>{const m=c.match(/[\d.]+/g);if(!m||(m[3]!==undefined&&+m[3]===0))return null;const [r,g,b]=m.map(Number);return (0.2126*r+0.7152*g+0.0722*b)/255;};

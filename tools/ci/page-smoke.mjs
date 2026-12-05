@@ -8,7 +8,18 @@ import {readdirSync} from 'node:fs';
 import {chromium} from 'playwright';
 const base=(process.argv[2]||'http://127.0.0.1:8799').replace(/\/$/,'');
 const skip=/^(pr6-images-preview|oauth-callback)\.html$/;
-const pages=[...readdirSync('.').filter(f=>f.endsWith('.html')&&!skip.test(f)),'ui-tools/anatomy-3d/index.html'];
+// Οι σελίδες ζουν σε pages/<ενότητα>/ από 5/12/2026· η σάρωση κατεβαίνει στο δέντρο.
+const SKIP_DIRS=new Set(['node_modules','vendor','third_party','.git','.claude','media','assets','styles']);
+function walk(dir,rel=''){
+ const out=[];
+ for(const e of readdirSync(dir,{withFileTypes:true})){
+  if(e.name.startsWith('.')||SKIP_DIRS.has(e.name))continue;
+  if(e.isDirectory())out.push(...walk(dir+'/'+e.name,rel+e.name+'/'));
+  else if(e.name.endsWith('.html')&&!skip.test(e.name))out.push(rel+e.name);
+ }
+ return out;
+}
+const pages=[...walk('.'),'ui-tools/anatomy-3d/index.html'];
 const browser=await chromium.launch();
 const failures=[];
 for(const [i,page] of pages.entries()){
