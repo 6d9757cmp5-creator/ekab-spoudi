@@ -9,24 +9,11 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles/shell.css?v=68">
+<link rel="stylesheet" href="styles/architecture-3d.css?v=1">
 <style id="arch-style">
 .kt-lead{max-width:62ch;color:#6e6e73;font-size:15px;line-height:1.55;margin:.2rem 0 1rem}
 .kt-h2{font-size:19px;margin:26px 0 10px;color:#1d1d1f}
 .kt-foot{color:#6e6e73;font-size:13px;margin:16px 0 4px;max-width:62ch}
-.arch-wrap{overflow-x:auto;margin:0 0 22px;padding-bottom:4px}
-.arch{display:block;width:100%;max-width:1450px;min-width:1100px;height:auto;overflow:visible}
-.arch .band{fill:none;stroke:none}
-.arch .n rect{fill:#fff;stroke:rgba(0,0,0,.12);stroke-width:1}
-.arch .n-out rect{fill:rgba(118,118,128,.12);stroke:rgba(0,0,0,.08)}
-.arch .chip{fill:rgba(118,118,128,.12);stroke:none}
-.arch .e{fill:none;stroke-width:1.6}
-.arch .t2{font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#1d1d1f}
-.arch .s{font:400 11px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#6e6e73}
-.arch .lb{font:400 11px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#6e6e73}
-.arch .c{font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1d1d1f}
-.arch .m{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#0071e3}
-.arch .ph-n{font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#0071e3}
-.arch .ph-l{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#6e6e73;letter-spacing:.04em}
 .kt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:0 0 18px}
 .kt-stats div{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:12px 14px}
 .kt-stats b{display:block;font-size:26px;line-height:1.1;color:#1d1d1f;letter-spacing:-.02em}
@@ -50,12 +37,6 @@
 :root[data-theme="dark"] .kt-note{color:#98989d!important}
 :root[data-theme="dark"] .kt-stats div,:root[data-theme="dark"] .kt-math figure,:root[data-theme="dark"] .man-card{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
 :root[data-theme="dark"] .man-card summary,:root[data-theme="dark"] .man-card ol{color:#f5f5f7}
-:root[data-theme="dark"] .arch .band{fill:none}
-:root[data-theme="dark"] .arch .n rect{fill:#1c1c1e;stroke:rgba(255,255,255,.14)}
-:root[data-theme="dark"] .arch .n-out rect,:root[data-theme="dark"] .arch .chip{fill:rgba(118,118,128,.24)}
-:root[data-theme="dark"] .arch .t,:root[data-theme="dark"] .arch .c{fill:#f5f5f7}
-:root[data-theme="dark"] .arch .s,:root[data-theme="dark"] .arch .lb,:root[data-theme="dark"] .arch .ph-l{fill:#98989d}
-:root[data-theme="dark"] .arch .m,:root[data-theme="dark"] .arch .ph-n{fill:#0a84ff}
 :root[data-theme="dark"] .man-card code,:root[data-theme="dark"] .kt-math code{background:rgba(118,118,128,.24)}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]) .kt-h2,:root:not([data-theme="light"]) .kt-stats b,:root:not([data-theme="light"]) .kt-math p{color:#f5f5f7}
@@ -63,12 +44,6 @@
 :root:not([data-theme="light"]) .kt-note{color:#98989d!important}
 :root:not([data-theme="light"]) .kt-stats div,:root:not([data-theme="light"]) .kt-math figure,:root:not([data-theme="light"]) .man-card{background:#1c1c1e;border-color:rgba(255,255,255,.06);box-shadow:none}
 :root:not([data-theme="light"]) .man-card summary,:root:not([data-theme="light"]) .man-card ol{color:#f5f5f7}
-:root:not([data-theme="light"]) .arch .band{fill:none}
-:root:not([data-theme="light"]) .arch .n rect{fill:#1c1c1e;stroke:rgba(255,255,255,.14)}
-:root:not([data-theme="light"]) .arch .n-out rect,:root:not([data-theme="light"]) .arch .chip{fill:rgba(118,118,128,.24)}
-:root:not([data-theme="light"]) .arch .t,:root:not([data-theme="light"]) .arch .c{fill:#f5f5f7}
-:root:not([data-theme="light"]) .arch .s,:root:not([data-theme="light"]) .arch .lb,:root:not([data-theme="light"]) .arch .ph-l{fill:#98989d}
-:root:not([data-theme="light"]) .arch .m,:root:not([data-theme="light"]) .arch .ph-n{fill:#0a84ff}
 :root:not([data-theme="light"]) .man-card code,:root:not([data-theme="light"]) .kt-math code{background:rgba(118,118,128,.24)}
 }
 </style></head>
@@ -76,275 +51,8 @@
 <main class="b-main" id="main">
 <h1>Αρχιτεκτονική</h1>
 
-<p class="kt-lead">Η διαδρομή κάθε θέματος, από την πηγή μέχρι την οθόνη του μαθητή. Μπλε η κύρια ροή, κόκκινο η απόρριψη και η επιστροφή για διόρθωση.</p>
-<div class="arch-wrap"><svg class="arch" viewBox="0 0 1450 544" role="img" aria-label="Ολόκληρη η αλυσίδα: πηγές, έλεγχος, ύλη, πύλες ελέγχου, εφαρμογή και ο κύκλος του μαθητή με το μοντέλο μάθησης." xmlns="http://www.w3.org/2000/svg">
-<defs>
-<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker>
-<marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c7362f"/></marker>
-</defs>
-<path class="e" d="M101,86 L101,100" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M101,156 L101,170" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M192,198 L205,198 L205,58 L218,58" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M309,86 L309,100" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M309,156 L309,170" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M400,128 L413,128 L413,58 L426,58" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M400,128 L413,128 L413,128 L426,128" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M400,128 L413,128 L413,198 L426,198" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M400,198 L413,198 L413,338 L426,338" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M400,198 L413,198 L413,408 L426,408" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M517,86 L517,100" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M517,156 L517,170" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M517,226 L517,240" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M517,296 L517,310" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M517,366 L517,380" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M608,58 L621,58 L621,58 L634,58" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M608,128 L621,128 L621,128 L634,128" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M608,268 L621,268 L621,128 L634,128" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M608,198 L621,198 L621,338 L634,338" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M608,338 L621,338 L621,268 L634,268" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M608,408 L621,408 L621,268 L634,268" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M816,198 L725,198 L725,268 L634,268" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M816,58 L829,58 L829,198 L842,198" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M816,128 L829,128 L829,198 L842,198" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M816,338 L829,338 L829,198 L842,198" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M816,198 L829,198 L829,338 L842,338" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M816,268 L829,268 L829,338 L842,338" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M933,86 L933,100" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M933,156 L933,170" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M933,226 L933,240" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M933,296 L933,310" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1024,198 L1037,198 L1037,58 L1050,58" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1024,338 L1037,338 L1037,58 L1050,58" stroke="#c7362f" marker-end="url(#fr)"/>
-<path class="e" d="M1141,86 L1141,100" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1141,156 L1141,170" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1141,226 L1141,240" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1141,296 L1141,310" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1232,128 L1245,128 L1245,58 L1258,58" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1232,198 L1245,198 L1245,128 L1258,128" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1232,338 L1245,338 L1245,268 L1258,268" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1349,86 L1349,100" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1349,156 L1349,170" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1349,226 L1349,240" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1349,296 L1349,310" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1440,338 L1444,338 L1444,32 L1349,32" stroke="#0071e3" stroke-dasharray="5 4" marker-end="url(#fb)"/>
-<path class="e" d="M933,366 L933,380" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M933,436 L933,450" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1024,408 L1037,408 L1037,58 L1050,58" stroke="#c7362f" marker-end="url(#fr)"/>
-<path class="e" d="M1024,478 L1037,478 L1037,58 L1050,58" stroke="#c7362f" marker-end="url(#fr)"/>
-<path class="e" d="M1141,366 L1141,380" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1141,436 L1141,450" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1232,478 L1245,478 L1245,58 L1258,58" stroke="#c7362f" stroke-dasharray="5 4" marker-end="url(#fr)"/>
-<path class="e" d="M1440,198 L1349,198 L1349,408 L1258,408" stroke="#c7362f" marker-end="url(#fr)"/>
-<path class="e" d="M1440,268 L1349,268 L1349,478 L1258,478" stroke="#0071e3" marker-end="url(#fb)"/>
-<path class="e" d="M1258,408 L1246,408 L1246,68 L1258,68" stroke="#c7362f" stroke-dasharray="5 4" marker-end="url(#fr)"/>
-<path class="e" d="M1258,478 L1240,478 L1240,128 L1258,128" stroke="#0071e3" stroke-dasharray="5 4" marker-end="url(#fb)"/>
-<text class="ph-n" x="10" y="18">01</text>
-<text class="ph-l" x="34" y="18">Πηγή</text>
-<text class="ph-n" x="218" y="18">02</text>
-<text class="ph-l" x="242" y="18">Έλεγχος</text>
-<text class="ph-n" x="426" y="18">03</text>
-<text class="ph-l" x="450" y="18">Ύλη</text>
-<text class="ph-n" x="634" y="18">04</text>
-<text class="ph-l" x="658" y="18">Εξάσκηση</text>
-<text class="ph-n" x="842" y="18">05</text>
-<text class="ph-l" x="866" y="18">Πύλες</text>
-<text class="ph-n" x="1050" y="18">06</text>
-<text class="ph-l" x="1074" y="18">Εφαρμογή</text>
-<text class="ph-n" x="1258" y="18">07</text>
-<text class="ph-l" x="1282" y="18">Μαθητής</text>
-<g class="n"><rect x="10" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="21" y="50">Επίσημοι φορείς</text>
-<text class="m" x="181" y="69" text-anchor="end">14</text>
-<text class="s" x="21" y="69">ΕΚΑΒ · ERC · AHA</text>
-</g>
-<g class="n"><rect x="10" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="21" y="120">Βιβλία</text>
-<text class="m" x="181" y="139" text-anchor="end">10</text>
-<text class="s" x="21" y="139">CC BY 4.0 · sha256</text>
-</g>
-<g class="n"><rect x="10" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="21" y="190">Φίλτρο πηγών</text>
-<text class="m" x="181" y="209" text-anchor="end">policy</text>
-<text class="s" x="21" y="209">κόβει ανακληθέν</text>
-</g>
-<g class="n"><rect x="218" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="229" y="50">Ουρά υποψηφίων</text>
-<text class="m" x="389" y="69" text-anchor="end">scan</text>
-<text class="s" x="229" y="69">ποτέ σε μάθημα</text>
-</g>
-<g class="n"><rect x="218" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="229" y="120">Ανεξάρτητος έλεγχος</text>
-<text class="m" x="389" y="139" text-anchor="end">CRITICAL</text>
-<text class="s" x="229" y="139">HIGH σταματούν</text>
-</g>
-<g class="n"><rect x="218" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="229" y="190">Σώμα κειμένων</text>
-<text class="m" x="389" y="209" text-anchor="end">4.746</text>
-<text class="s" x="229" y="209">εγγραφές · 14 MB</text>
-</g>
-<g class="n"><rect x="426" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="437" y="50">ΣΑΕΚ</text>
-<text class="m" x="597" y="69" text-anchor="end">247</text>
-<text class="s" x="437" y="69">κεφάλαια · 20 μαθήματα</text>
-</g>
-<g class="n"><rect x="426" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="437" y="120">ΕΟΠΠΕΠ</text>
-<text class="m" x="597" y="139" text-anchor="end">314</text>
-<text class="s" x="437" y="139">θεωρητικές ερωτήσεις</text>
-</g>
-<g class="n"><rect x="426" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="437" y="190">Σεμινάρια</text>
-<text class="m" x="597" y="209" text-anchor="end">5</text>
-<text class="s" x="437" y="209">BLS · PBLS · ILS · PHTLS</text>
-</g>
-<g class="n"><rect x="426" y="240" width="182" height="56" rx="11"/>
-<text class="t2" x="437" y="260">Κρίσιμα σημεία</text>
-<text class="m" x="597" y="279" text-anchor="end">314</text>
-<text class="s" x="437" y="279">πηγή σε κάθε ένα</text>
-</g>
-<g class="n"><rect x="426" y="310" width="182" height="56" rx="11"/>
-<text class="t2" x="437" y="330">Φάρμακα και όροι</text>
-<text class="m" x="597" y="349" text-anchor="end">70+203</text>
-<text class="s" x="437" y="349">11 πηγές οδηγιών</text>
-</g>
-<g class="n"><rect x="426" y="380" width="182" height="56" rx="11"/>
-<text class="t2" x="437" y="400">Ανατομία 3D</text>
-<text class="m" x="597" y="419" text-anchor="end">473</text>
-<text class="s" x="437" y="419">μοντέλα σώματος</text>
-</g>
-<g class="n"><rect x="634" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="645" y="50">Αυτοέλεγχος ΣΑΕΚ</text>
-<text class="m" x="805" y="69" text-anchor="end">247</text>
-<text class="s" x="645" y="69">ανά κεφάλαιο</text>
-</g>
-<g class="n"><rect x="634" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="645" y="120">Προσομοίωση</text>
-<text class="m" x="805" y="139" text-anchor="end">ΕΟΠΠΕΠ</text>
-<text class="s" x="645" y="139">μικτές δοκιμασίες</text>
-</g>
-<g class="n"><rect x="634" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="645" y="190">Εργαστήρια</text>
-<text class="m" x="805" y="209" text-anchor="end">5</text>
-<text class="s" x="645" y="209">ΗΚΓ · ακρόαση · αεραγωγός</text>
-</g>
-<g class="n"><rect x="634" y="240" width="182" height="56" rx="11"/>
-<text class="t2" x="645" y="260">Εργαλεία</text>
-<text class="m" x="805" y="279" text-anchor="end">24</text>
-<text class="s" x="645" y="279">ένα ανά φάκελο</text>
-</g>
-<g class="n"><rect x="634" y="310" width="182" height="56" rx="11"/>
-<text class="t2" x="645" y="330">Κλινικά σενάρια</text>
-<text class="m" x="805" y="349" text-anchor="end">ανά</text>
-<text class="s" x="645" y="349">πρόγραμμα σεμιναρίου</text>
-</g>
-<g class="n"><rect x="842" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="50">root-guard</text>
-<text class="m" x="1013" y="69" text-anchor="end">77</text>
-<text class="s" x="853" y="69">τι επιτρέπεται στη ρίζα</text>
-</g>
-<g class="n"><rect x="842" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="120">registry-check</text>
-<text class="m" x="1013" y="139" text-anchor="end">29</text>
-<text class="s" x="853" y="139">εγγραφές μητρώου</text>
-</g>
-<g class="n"><rect x="842" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="190">site-checks</text>
-<text class="m" x="1013" y="209" text-anchor="end">1.557</text>
-<text class="s" x="853" y="209">σύνδεσμοι, 87 σελίδες</text>
-</g>
-<g class="n"><rect x="842" y="240" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="260">W3C και εμφάνιση</text>
-<text class="m" x="1013" y="279" text-anchor="end">15</text>
-<text class="s" x="853" y="279">σε 4 συνδυασμούς</text>
-</g>
-<g class="n"><rect x="842" y="310" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="330">Browser και test</text>
-<text class="m" x="1013" y="349" text-anchor="end">19</text>
-<text class="s" x="853" y="349">αρχεία test · 4xx = 0</text>
-</g>
-<g class="n"><rect x="842" y="380" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="400">Φράχτης απορρήτου</text>
-<text class="m" x="1013" y="419" text-anchor="end">commit</text>
-<text class="s" x="853" y="419">κλειδιά και email</text>
-</g>
-<g class="n"><rect x="842" y="450" width="182" height="56" rx="11"/>
-<text class="t2" x="853" y="470">Προστασία ώθησης</text>
-<text class="m" x="1013" y="489" text-anchor="end">GitHub</text>
-<text class="s" x="853" y="489">μυστικά στο push</text>
-</g>
-<g class="n"><rect x="1050" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="50">Δημοσίευση</text>
-<text class="m" x="1221" y="69" text-anchor="end">Pages</text>
-<text class="s" x="1061" y="69">δίκτυο πρώτα</text>
-</g>
-<g class="n"><rect x="1050" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="120">Κέλυφος</text>
-<text class="m" x="1221" y="139" text-anchor="end">87</text>
-<text class="s" x="1061" y="139">σελίδες, ίδιο μενού</text>
-</g>
-<g class="n"><rect x="1050" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="190">app/</text>
-<text class="m" x="1221" y="209" text-anchor="end">13</text>
-<text class="s" x="1061" y="209">φάκελοι λειτουργίας</text>
-</g>
-<g class="n"><rect x="1050" y="240" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="260">tools/</text>
-<text class="m" x="1221" y="279" text-anchor="end">24</text>
-<text class="s" x="1061" y="279">ανεξάρτητα εργαλεία</text>
-</g>
-<g class="n"><rect x="1050" y="310" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="330">services/</text>
-<text class="m" x="1221" y="349" text-anchor="end">18</text>
-<text class="s" x="1061" y="349">κοινές υπηρεσίες</text>
-</g>
-<g class="n"><rect x="1050" y="380" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="400">Service worker</text>
-<text class="m" x="1221" y="419" text-anchor="end">no-cache</text>
-<text class="s" x="1061" y="419">σβήνει παλιές</text>
-</g>
-<g class="n"><rect x="1050" y="450" width="182" height="56" rx="11"/>
-<text class="t2" x="1061" y="470">Αναίρεση</text>
-<text class="m" x="1221" y="489" text-anchor="end">revert</text>
-<text class="s" x="1061" y="489">κόκκινο ζωντανά</text>
-</g>
-<g class="n"><rect x="1258" y="30" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="50">Μελέτη</text>
-<text class="m" x="1429" y="69" text-anchor="end">—</text>
-<text class="s" x="1269" y="69">κεφάλαιο και φάρμακο</text>
-</g>
-<g class="n"><rect x="1258" y="100" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="120">Εξάσκηση</text>
-<text class="m" x="1429" y="139" text-anchor="end">5</text>
-<text class="s" x="1269" y="139">εργαστήρια</text>
-</g>
-<g class="n"><rect x="1258" y="170" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="190">Απάντηση ανάπτυξης</text>
-<text class="m" x="1429" y="209" text-anchor="end">AI</text>
-<text class="s" x="1269" y="209">2 μοντέλα στο worker</text>
-</g>
-<g class="n"><rect x="1258" y="240" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="260">Μοντέλο μάθησης</text>
-<text class="m" x="1429" y="279" text-anchor="end">Rasch</text>
-<text class="s" x="1269" y="279">θ · μνήμη FSRS</text>
-</g>
-<g class="n"><rect x="1258" y="310" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="330">Επόμενη κίνηση</text>
-<text class="m" x="1429" y="349" text-anchor="end">Δ</text>
-<text class="s" x="1269" y="349">κέρδος σε 20 ερωτ.</text>
-</g>
-<g class="n"><rect x="1258" y="380" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="400">Χωρίς βαθμό</text>
-<text class="m" x="1429" y="419" text-anchor="end">αβέβαιη</text>
-<text class="s" x="1269" y="419">μένει η δική σου</text>
-</g>
-<g class="n"><rect x="1258" y="450" width="182" height="56" rx="11"/>
-<text class="t2" x="1269" y="470">Στοχευμένη επανάληψη</text>
-<text class="m" x="1429" y="489" text-anchor="end">FSRS</text>
-<text class="s" x="1269" y="489">τα λάθη γυρίζουν</text>
-</g>
-<text class="lb" x="12" y="536">κόκκινο: γύρισε πίσω για διόρθωση</text>
-<text class="lb" x="1300" y="26">επόμενη κίνηση</text>
-</svg></div>
+<p class="kt-lead">Η διαδρομή κάθε θέματος, από την πηγή μέχρι την οθόνη του μαθητή, σε ζωντανό τρισδιάστατο μοντέλο: επτά επίπεδα, οι πραγματικές συνδέσεις και η κατάσταση κάθε υποσυστήματος.</p>
+<div class="a3" id="arch3d"><p class="a3-hint">Φορτώνει το τρισδιάστατο μοντέλο.</p></div>
 <h2 class="kt-h2">Τα μαθηματικά της μάθησης</h2>
 <div class="kt-math">
 <figure><figcaption>Ικανότητα — Rasch 1PL</figcaption>
@@ -433,6 +141,12 @@ calibration και backtest.</p></figure>
 <script type="module">
 import {shell} from './shell.js?v=79';
 shell();
+import('./app/ui/architecture-3d.mjs?v=1')
+ .then(m => m.start(document.getElementById('arch3d')))
+ .catch(() => {
+  const host = document.getElementById('arch3d');
+  if (host) host.innerHTML = '<p class="a3-hint">Το τρισδιάστατο μοντέλο δεν φόρτωσε. Τα στάδια περιγράφονται αναλυτικά πιο κάτω.</p>';
+ });
 </script>
 </body>
 </html>
