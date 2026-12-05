@@ -1,9 +1,10 @@
 /* Ζωντανό τρισδιάστατο μοντέλο της αρχιτεκτονικής της ΕΚΑΒ Σπουδή.
 
    Τι κάνει: χτίζει τον γράφο του architecture-graph.mjs σε WebGL (three.js 0.180,
-   η ίδια έκδοση που χρησιμοποιεί η 3D ανατομία), με ελεύθερη περιστροφή, zoom, pan,
-   επιλογή κόμβου, απομόνωση, επίπεδα, επαναφορά, αργή αυτόματη περιστροφή στην ηρεμία
-   και κινούμενο παλμό πάνω σε κάθε σύνδεση.
+   η ίδια έκδοση που χρησιμοποιεί η 3D ανατομία). Κάθε υποσύστημα είναι μια κάρτα
+   στον χώρο, πάνω από τον κόμβο του· ελεύθερη περιστροφή, zoom, pan, επιλογή,
+   απομόνωση, επίπεδα, επαναφορά, αργή αυτόματη περιστροφή στην ηρεμία και
+   κινούμενος παλμός πάνω σε κάθε σύνδεση.
 
    Τι δεν κάνει: δεν μιλά στο backend της εφαρμογής, δεν διαβάζει δεδομένα μαθητή και
    δεν γράφει πουθενά. Είναι αναπαράσταση — ο παλμός κινείται και προς τις δύο
@@ -11,22 +12,21 @@
    της σύνδεσης («μονόδρομη» ή «αμφίδρομη στον κώδικα»).
 */
 
-import { PHASES, NODES, EDGES, STATUS, EDGE_KINDS } from './architecture-graph.mjs?v=1';
+import { PHASES, NODES, EDGES, STATUS, EDGE_KINDS } from './architecture-graph.mjs?v=2';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 const RAD = Math.PI / 180;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* Χρώματα ανά κατάσταση· ανοιχτό και σκούρο θέμα. */
+/* Χρώματα ανά θέμα, στις τιμές των κανόνων εμφάνισης. */
 const PALETTE = {
   light: {
-    page:0xf5f5f7, node:0xffffff, line:0xc7c7cc, text:'#1d1d1f', dim:'#6e6e73',
-    card:'#ffffff', ring:0xd1d1d6,
+    page:0xf5f5f7, card:'#ffffff', line:0xc7c7cc, ring:0xd8d8dc,
+    text:'#1d1d1f', dim:'#6e6e73', edge:'rgba(0,0,0,.10)',
     status:{ active:0x0071e3, manual:0x6e6e73, code:0xff9f0a, beta:0x30b0c7, retired:0xaeaeb2, gap:0xff3b30 }
   },
   dark: {
-    page:0x000000, node:0x1c1c1e, line:0x48484a, text:'#f5f5f7', dim:'#98989d',
-    card:'#1c1c1e', ring:0x3a3a3c,
+    page:0x000000, card:'#1c1c1e', line:0x48484a, ring:0x3a3a3c,
+    text:'#f5f5f7', dim:'#98989d', edge:'rgba(255,255,255,.14)',
     status:{ active:0x0a84ff, manual:0x98989d, code:0xff9f0a, beta:0x40c8e0, retired:0x636366, gap:0xff453a }
   }
 };
@@ -40,11 +40,13 @@ function darkNow(){
   return matchMedia('(prefers-color-scheme: dark)').matches;
 }
 const theme = () => PALETTE[darkNow() ? 'dark' : 'light'];
+const hex = v => '#' + v.toString(16).padStart(6, '0');
 
 const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
 const neighbours = new Map(NODES.map(n => [n.id, new Set()]));
 for (const e of EDGES) { neighbours.get(e.f)?.add(e.t); neighbours.get(e.t)?.add(e.f); }
 const phaseOf = Object.fromEntries(PHASES.map(p => [p.id, p]));
+const linksOf = id => EDGES.filter(e => e.f === id || e.t === id);
 
 /* Θέση κάθε κόμβου: δίσκος ανά φάση, γωνία από τα δεδομένα. */
 function position(node){
@@ -54,34 +56,88 @@ function position(node){
   return { x:Math.sin(a) * ph.r, y:ph.y, z:Math.cos(a) * ph.r };
 }
 
-/* --- Κείμενο σε texture, για τις ετικέτες των κόμβων ---
-   Δύο εκδόσεις ανά κόμβο: σύντομη από μακριά, πλήρης από κοντά, ώστε η
-   συνολική εικόνα να μένει ευανάγνωστη με 36 κόμβους. */
-function labelTexture(THREE, node, colors, full){
-  const W = 512, H = full ? 168 : 72, cv = document.createElement('canvas');
+/* --- Οι κάρτες των κόμβων, ζωγραφισμένες σε canvas --- */
+const CARD_W = 560;
+function roundRect(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function wrap(g, text, max){
+  const words = text.split(' '), lines = [];
+  let line = '';
+  for (const w of words) {
+    const next = line ? line + ' ' + w : w;
+    if (g.measureText(next).width > max && line) { lines.push(line); line = w; } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 2);
+}
+
+function cardTexture(THREE, node, colors, full){
+  const W = CARD_W, H = full ? 260 : 150;
+  const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
+  const accent = hex(colors.status[node.status]);
+  const pad = 34;
+
   g.clearRect(0, 0, W, H);
-  g.textAlign = 'center';
-  const accent = '#' + colors.status[node.status].toString(16).padStart(6, '0');
-  if (!full) {
-    g.fillStyle = colors.text;
-    g.font = '600 42px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
-    g.fillText(node.label, W / 2, 52, W - 16);
-  } else {
-    g.fillStyle = colors.text;
-    g.font = '600 40px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
-    g.fillText(node.label, W / 2, 50, W - 24);
-    g.fillStyle = accent;
-    g.font = '700 34px ui-monospace,SFMono-Regular,Menlo,monospace';
-    g.fillText(node.metric, W / 2, 98, W - 24);
-    g.fillStyle = colors.dim;
+  roundRect(g, 6, 6, W - 12, H - 12, 30);
+  g.fillStyle = colors.card;
+  g.fill();
+  g.lineWidth = 2;
+  g.strokeStyle = colors.edge;
+  g.stroke();
+
+  /* Λωρίδα κατάστασης στην αριστερή ακμή. */
+  g.save();
+  roundRect(g, 6, 6, W - 12, H - 12, 30);
+  g.clip();
+  g.fillStyle = accent;
+  g.globalAlpha = node.status === 'retired' ? 0.45 : 1;
+  g.fillRect(6, 6, 12, H - 12);
+  g.restore();
+
+  g.textAlign = 'left';
+  g.fillStyle = colors.text;
+  g.font = '600 42px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
+  const lines = wrap(g, node.label, W - pad * 2 - 10);
+  let y = lines.length > 1 ? 68 : 86;
+  for (const l of lines) { g.fillText(l, pad, y); y += 48; }
+
+  g.font = '700 36px ui-monospace,SFMono-Regular,Menlo,monospace';
+  g.fillStyle = accent;
+  g.fillText(node.metric, pad, lines.length > 1 ? 150 : 140, W - pad * 2);
+
+  if (full) {
     g.font = '400 28px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
-    g.fillText(node.sub, W / 2, 140, W - 20);
+    g.fillStyle = colors.dim;
+    const subs = wrap(g, node.sub, W - pad * 2);
+    let sy = 200;
+    for (const s of subs) { g.fillText(s, pad, sy); sy += 34; }
   }
+
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 2;
+  t.anisotropy = 4;
+  return t;
+}
+
+function outlineTexture(THREE, colors){
+  const W = CARD_W, H = 260, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  roundRect(g, 4, 4, W - 8, H - 8, 32);
+  g.lineWidth = 10;
+  g.strokeStyle = hex(colors.status.active);
+  g.stroke();
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
 
@@ -90,7 +146,7 @@ function phaseTexture(THREE, phase, colors){
   cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
   g.textAlign = 'left';
-  g.fillStyle = '#' + colors.status.active.toString(16).padStart(6, '0');
+  g.fillStyle = hex(colors.status.active);
   g.font = '700 46px ui-monospace,SFMono-Regular,Menlo,monospace';
   g.fillText(phase.n, 8, 56);
   g.fillStyle = colors.dim;
@@ -126,7 +182,7 @@ function buildUI(host){
   help.className = 'a3-pop a3-help';
   help.hidden = true;
   help.innerHTML =
-    `<p>Περιστροφή: σύρε με το ποντίκι ή με ένα δάχτυλο. Zoom: ροδέλα ή δύο δάχτυλα. Μετακίνηση: δύο δάχτυλα, ή σύρε με δεξί πλήκτρο. Πάτησε κόμβο για τα στοιχεία του.</p>` +
+    `<p>Περιστροφή: σύρε με το ποντίκι ή με ένα δάχτυλο. Zoom: ροδέλα ή δύο δάχτυλα. Μετακίνηση: δύο δάχτυλα, ή σύρε με δεξί πλήκτρο. Πάτησε κάρτα για τα στοιχεία, τις εξαρτήσεις και, όπου υπάρχουν, τους τύπους του υποσυστήματος.</p>` +
     `<p class="a3-legend">` + Object.entries(STATUS).map(([k, v]) =>
       `<span><i class="a3-dot a3-${k}"></i>${v.name} — ${v.hint}</span>`).join('') + `</p>` +
     `<p class="a3-legend">` + Object.entries(EDGE_KINDS).map(([k, v]) =>
@@ -139,88 +195,105 @@ function buildUI(host){
 
   const hint = document.createElement('p');
   hint.className = 'a3-hint';
-  hint.textContent = 'Πάτησε έναν κόμβο για τα στοιχεία του.';
+  hint.textContent = 'Πάτησε μια κάρτα για τα στοιχεία της.';
 
   host.append(canvasWrap, bar, layers, help, card, hint);
   return { canvasWrap, bar, layers, help, card, hint };
 }
 
-function cardHTML(node){
+export function cardHTML(node){
   const st = STATUS[node.status];
-  const links = EDGES.filter(e => e.f === node.id || e.t === node.id).map(e => {
+  const links = linksOf(node.id).map(e => {
     const other = e.f === node.id ? byId[e.t] : byId[e.f];
     const arrow = e.k === 'gap' ? '⇢' : (e.dir === 'both' ? '↔' : (e.f === node.id ? '→' : '←'));
     return `<li><b>${arrow} ${other.label}</b><span>${EDGE_KINDS[e.k]}${e.dir === 'both' ? ' · αμφίδρομη στον κώδικα' : ' · μονόδρομη'}. ${e.note}</span></li>`;
   }).join('');
+  const math = (node.math || []).map(m =>
+    `<figure><figcaption>${m.t}</figcaption><p><code>${m.f}</code></p><p class="a3-mnote">${m.d}</p></figure>`).join('');
   return `<div class="a3-ch"><h3>${node.label}</h3><button type="button" class="a3-x" data-act="close" aria-label="Κλείσιμο">×</button></div>
     <p class="a3-st"><i class="a3-dot a3-${node.status}"></i>${st.name} — ${st.hint}</p>
     <p class="a3-in">${node.info}</p>
     <ul class="a3-facts">${node.facts.map(f => `<li>${f}</li>`).join('')}</ul>
-    <h4>Συνδέσεις και εξαρτήσεις (${EDGES.filter(e => e.f === node.id || e.t === node.id).length})</h4>
+    ${math ? `<h4>Οι τύποι</h4><div class="a3-math">${math}</div>` : ''}
+    <h4>Συνδέσεις και εξαρτήσεις (${linksOf(node.id).length})</h4>
     <ul class="a3-links">${links}</ul>`;
 }
 
+/* Μία δεύτερη προσπάθεια: ένα χαμένο αίτημα στο CDN δεν αφήνει τη σελίδα χωρίς μοντέλο. */
+async function load(){
+  try { return await import(THREE_URL); }
+  catch { await new Promise(r => setTimeout(r, 900)); return import(THREE_URL); }
+}
+
 export async function start(host){
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ui = buildUI(host);
   let THREE;
   try {
-    THREE = await import(THREE_URL);
+    THREE = await load();
   } catch {
     host.classList.add('a3-fail');
-    ui.hint.textContent = 'Το τρισδιάστατο μοντέλο δεν φόρτωσε (δεν ήταν διαθέσιμη η βιβλιοθήκη γραφικών). Τα στάδια περιγράφονται αναλυτικά πιο κάτω στη σελίδα.';
+    ui.hint.textContent = 'Το τρισδιάστατο μοντέλο δεν φόρτωσε: δεν ήταν διαθέσιμη η βιβλιοθήκη γραφικών. Δοκίμασε ξανά με σύνδεση στο διαδίκτυο.';
     return;
   }
 
   let colors = theme();
   const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(colors.page, 110, 320);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 900);
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
   } catch {
     host.classList.add('a3-fail');
-    ui.hint.textContent = 'Ο browser δεν έδωσε WebGL, άρα το τρισδιάστατο μοντέλο δεν μπορεί να σχεδιαστεί εδώ. Τα στάδια περιγράφονται αναλυτικά πιο κάτω στη σελίδα.';
+    ui.hint.textContent = 'Ο browser δεν έδωσε WebGL, άρα το τρισδιάστατο μοντέλο δεν μπορεί να σχεδιαστεί εδώ.';
     return;
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   ui.canvasWrap.append(renderer.domElement);
   renderer.domElement.setAttribute('aria-label', 'Τρισδιάστατο μοντέλο της αρχιτεκτονικής');
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x666a72, 1.25));
-  const sun = new THREE.DirectionalLight(0xffffff, 0.75);
-  sun.position.set(18, 30, 24);
-  scene.add(sun);
-
-  /* --- Κόμβοι --- */
-  const nodeGeo = new THREE.BoxGeometry(3.5, 1.5, 1.5);
-  const coreGeo = new THREE.IcosahedronGeometry(2.5, 1);
-  const materials = {};
+  /* --- Κόμβοι: ένας μικρός στερεός δείκτης και μια κάρτα από πάνω --- */
+  const markerGeo = new THREE.OctahedronGeometry(0.7, 0);
+  const coreGeo = new THREE.IcosahedronGeometry(2.1, 1);
+  const planeGeo = new THREE.PlaneGeometry(1, 1);
+  const markerMat = {};
   for (const key of Object.keys(STATUS)) {
-    materials[key] = new THREE.MeshStandardMaterial({
-      color: colors.status[key], roughness:0.45, metalness:0.05,
-      transparent:true, opacity: key === 'retired' ? 0.45 : 1
+    markerMat[key] = new THREE.MeshBasicMaterial({
+      color: colors.status[key], transparent:true, opacity: key === 'retired' ? 0.5 : 1
     });
   }
-  const meshes = [], labels = [], rings = [], phaseLabels = [];
+
+  const CARD = { w: 12.2, hFull: 5.7, hShort: 3.3 };
+  const markers = [], cards = [], rings = [], phaseLabels = [];
   for (const n of NODES) {
     const p = position(n);
-    const mesh = new THREE.Mesh(n.core ? coreGeo : nodeGeo, materials[n.status]);
-    mesh.position.set(p.x, p.y, p.z);
-    mesh.userData.node = n;
-    scene.add(mesh);
-    meshes.push(mesh);
+    const marker = new THREE.Mesh(n.core ? coreGeo : markerGeo, markerMat[n.status]);
+    marker.position.set(p.x, p.y, p.z);
+    marker.userData.node = n;
+    scene.add(marker);
+    markers.push(marker);
 
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: labelTexture(THREE, n, colors, false), transparent:true, depthWrite:false, depthTest:true
+    const card = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({
+      map: cardTexture(THREE, n, colors, false), transparent:true, alphaTest:0.4, side:THREE.DoubleSide
     }));
-    sprite.userData.full = false;
-    sprite.userData.tex = { c: sprite.material.map, f: labelTexture(THREE, n, colors, true) };
-    sprite.scale.set(15, 2.1, 1);
-    sprite.position.set(p.x, p.y + (n.core ? 4.4 : 2.4), p.z);
-    sprite.userData.node = n;
-    scene.add(sprite);
-    labels.push(sprite);
+    card.userData.node = n;
+    card.userData.full = false;
+    card.userData.tex = { c: card.material.map, f: cardTexture(THREE, n, colors, true) };
+    card.userData.base = n.core ? 1.25 : 1;
+    card.position.set(p.x, p.y + (n.core ? 5.2 : 3.4), p.z);
+    card.scale.set(CARD.w, CARD.hShort, 1);
+    scene.add(card);
+    cards.push(card);
   }
+
+  /* Περίγραμμα του επιλεγμένου: ένα και μόνο, μετακινείται στην κάρτα του. */
+  const outline = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({
+    map: outlineTexture(THREE, colors), transparent:true, depthTest:false, side:THREE.DoubleSide
+  }));
+  outline.visible = false;
+  outline.renderOrder = 2;
+  scene.add(outline);
 
   /* --- Οι δίσκοι των φάσεων και οι ετικέτες τους --- */
   for (const ph of PHASES) {
@@ -231,18 +304,16 @@ export async function start(host){
     }
     const ring = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: colors.ring, transparent:true, opacity:0.5 })
+      new THREE.LineBasicMaterial({ color: colors.ring, transparent:true, opacity:0.55 })
     );
-    ring.userData.phase = ph.id;
     scene.add(ring);
     rings.push(ring);
 
     const tag = new THREE.Sprite(new THREE.SpriteMaterial({
       map: phaseTexture(THREE, ph, colors), transparent:true, depthWrite:false, depthTest:false
     }));
-    tag.scale.set(9.5, 2.4, 1);
-    tag.position.set(-ph.r - 5.5, ph.y, 0);
-    tag.userData.phase = ph.id;
+    tag.scale.set(10, 2.5, 1);
+    tag.position.set(-ph.r - 7, ph.y, 0);
     scene.add(tag);
     phaseLabels.push(tag);
   }
@@ -257,21 +328,20 @@ export async function start(host){
     const mid = av.clone().add(bv).multiplyScalar(0.5);
     const out = new THREE.Vector3(mid.x, 0, mid.z);
     if (out.lengthSq() < 0.001) out.set(1, 0, 0);
-    mid.add(out.normalize().multiplyScalar(av.distanceTo(bv) * 0.12));
+    mid.add(out.normalize().multiplyScalar(av.distanceTo(bv) * 0.14));
     const curve = new THREE.QuadraticBezierCurve3(av, mid, bv);
     const pts = curve.getPoints(SAMPLES);
 
     const dashed = e.k === 'gap' || e.k === 'control';
     const colorFor = e.k === 'gap' ? colors.status.gap : (e.k === 'flow' ? colors.status.active : colors.line);
     const material = dashed
-      ? new THREE.LineDashedMaterial({ color: colorFor, dashSize:0.9, gapSize:0.7, transparent:true, opacity: e.k === 'gap' ? 0.95 : 0.65 })
+      ? new THREE.LineDashedMaterial({ color: colorFor, dashSize:0.9, gapSize:0.7, transparent:true, opacity: e.k === 'gap' ? 0.95 : 0.5 })
       : new THREE.LineBasicMaterial({ color: colorFor, transparent:true, opacity: e.k === 'flow' ? 0.55 : 0.4 });
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), material);
     if (dashed) line.computeLineDistances();
     scene.add(line);
 
-    const obj = { e, curve, line, material, phase:Math.random(), pulse: e.k !== 'gap', index: pulsePos.length / 3 };
-    edgeObjects.push(obj);
+    edgeObjects.push({ e, curve, line, material, phase:Math.random(), pulse: e.k !== 'gap', index: pulsePos.length / 3 });
     pulsePos.push(0, 0, 0);
     pulseCol.push(PULSE_FROM.r, PULSE_FROM.g, PULSE_FROM.b);
   }
@@ -280,7 +350,7 @@ export async function start(host){
   pulseGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pulsePos), 3));
   pulseGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pulseCol), 3));
   const pulses = new THREE.Points(pulseGeo, new THREE.PointsMaterial({
-    size:1.5, vertexColors:true, sizeAttenuation:true, transparent:true, opacity:0.95, depthWrite:false
+    size:1.6, vertexColors:true, sizeAttenuation:true, transparent:true, opacity:0.95, depthWrite:false
   }));
   scene.add(pulses);
 
@@ -288,16 +358,14 @@ export async function start(host){
   const view = { az: 0.72, pol: 1.14, dist: 118, target: new THREE.Vector3(0, 0, 0) };
   const want = { az: view.az, pol: view.pol, dist: view.dist, target: view.target.clone() };
   const HOME = { az: 0.72, pol: 1.14, dist: 118, y: 0 };
-  const DETAIL = 78;   // κάτω από αυτή την απόσταση οι ετικέτες δείχνουν και τα στοιχεία
+  const DETAIL = 84;   // κάτω από αυτή την απόσταση οι κάρτες δείχνουν και τη δεύτερη γραμμή
 
-  /* Σύντομη ετικέτα από μακριά, πλήρης από κοντά. */
-  function labelDetail(full){
-    for (const sprite of labels) {
-      if (sprite.userData.full === full) continue;
-      sprite.userData.full = full;
-      sprite.material.map = full ? sprite.userData.tex.f : sprite.userData.tex.c;
-      sprite.material.needsUpdate = true;
-      sprite.scale.set(15, full ? 4.9 : 2.1, 1);
+  function cardDetail(full){
+    for (const card of cards) {
+      if (card.userData.full === full) continue;
+      card.userData.full = full;
+      card.material.map = full ? card.userData.tex.f : card.userData.tex.c;
+      card.material.needsUpdate = true;
     }
   }
 
@@ -311,6 +379,7 @@ export async function start(host){
     camera.lookAt(view.target);
   }
 
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   let lastTouch = performance.now(), userMoved = false;
   const touched = () => { lastTouch = performance.now(); userMoved = true; };
 
@@ -385,8 +454,6 @@ export async function start(host){
     want.target.z = clamp(want.target.z, -40, 40);
   }
 
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
   /* --- Επιλογή κόμβου --- */
   const ray = new THREE.Raycaster();
   let selected = null, isolated = false;
@@ -398,10 +465,7 @@ export async function start(host){
       -((cy - rect.top) / rect.height) * 2 + 1
     );
     ray.setFromCamera(pointer, camera);
-    /* Πρώτα το ίδιο το σχήμα του κόμβου· η ετικέτα πιάνεται μόνο αν δεν πατήθηκε σχήμα,
-       ώστε μια ετικέτα που περνά μπροστά από άλλον κόμβο να μην κλέβει το πάτημα. */
-    let hits = ray.intersectObjects(meshes.filter(m => m.visible), false);
-    if (!hits.length) hits = ray.intersectObjects(labels.filter(l => l.visible), false);
+    const hits = ray.intersectObjects([...cards, ...markers].filter(o => o.visible), false);
     select(hits.length ? hits[0].object.userData.node : null);
   }
 
@@ -410,6 +474,7 @@ export async function start(host){
     ui.bar.querySelector('[data-act="isolate"]').disabled = !node;
     if (!node) {
       ui.card.hidden = true;
+      outline.visible = false;
       if (isolated) { isolated = false; applyVisibility(); }
       highlight();
       return;
@@ -426,14 +491,22 @@ export async function start(host){
   }
 
   function highlight(){
-    for (const m of meshes) {
+    for (const card of cards) {
+      const n = card.userData.node;
+      const near = selected && (n.id === selected.id || neighbours.get(selected.id).has(n.id));
+      const k = card.userData.base * (selected ? (n.id === selected.id ? 1.3 : (near ? 1.05 : 0.8)) : 1);
+      card.userData.k = k;
+      card.material.opacity = selected && !near ? 0.35 : 1;
+      card.material.transparent = true;
+    }
+    for (const m of markers) {
       const n = m.userData.node;
-      const on = selected && (n.id === selected.id || neighbours.get(selected.id).has(n.id));
-      m.scale.setScalar(selected ? (n.id === selected.id ? 1.35 : (on ? 1.1 : 0.85)) : 1);
+      const near = selected && (n.id === selected.id || neighbours.get(selected.id).has(n.id));
+      m.scale.setScalar(selected ? (n.id === selected.id ? 1.6 : (near ? 1.1 : 0.7)) : 1);
     }
     for (const o of edgeObjects) {
       const on = !selected || o.e.f === selected.id || o.e.t === selected.id;
-      o.material.opacity = on ? (o.e.k === 'flow' || o.e.k === 'gap' ? 0.9 : 0.6) : 0.12;
+      o.material.opacity = on ? (o.e.k === 'gap' ? 0.95 : (o.e.k === 'flow' ? 0.65 : 0.45)) : 0.1;
     }
   }
 
@@ -443,26 +516,20 @@ export async function start(host){
 
   function visibleNode(n){
     if (hiddenPhases.has(n.p)) return false;
-    if (cyclePhase !== null) {
-      const order = PHASES.findIndex(p => p.id === n.p);
-      if (order > cyclePhase) return false;
-    }
+    if (cyclePhase !== null && PHASES.findIndex(p => p.id === n.p) > cyclePhase) return false;
     if (isolated && selected) return n.id === selected.id || neighbours.get(selected.id).has(n.id);
     return true;
   }
 
   function applyVisibility(){
-    for (let i = 0; i < meshes.length; i++) {
+    for (let i = 0; i < NODES.length; i++) {
       const on = visibleNode(NODES[i]);
-      meshes[i].visible = on;
-      labels[i].visible = on;
+      markers[i].visible = on;
+      cards[i].visible = on;
     }
-    for (const o of edgeObjects) {
-      o.line.visible = visibleNode(byId[o.e.f]) && visibleNode(byId[o.e.t]);
-    }
+    for (const o of edgeObjects) o.line.visible = visibleNode(byId[o.e.f]) && visibleNode(byId[o.e.t]);
     for (let i = 0; i < rings.length; i++) {
-      const ph = PHASES[i];
-      const on = !hiddenPhases.has(ph.id) && (cyclePhase === null || i <= cyclePhase);
+      const on = !hiddenPhases.has(PHASES[i].id) && (cyclePhase === null || i <= cyclePhase);
       rings[i].visible = on && !isolated;
       phaseLabels[i].visible = on && !isolated;
     }
@@ -492,7 +559,7 @@ export async function start(host){
       if (cyclePhase === null) {
         clearInterval(cycleTimer);
         btn.classList.remove('a3-on');
-        ui.hint.textContent = 'Πάτησε έναν κόμβο για τα στοιχεία του.';
+        ui.hint.textContent = 'Πάτησε μια κάρτα για τα στοιχεία της.';
         setTimeout(applyVisibility, 40);
       }
     }
@@ -507,7 +574,7 @@ export async function start(host){
       for (const cb of ui.layers.querySelectorAll('input')) cb.checked = true;
       want.az = HOME.az; want.pol = HOME.pol; want.dist = HOME.dist; want.target.set(0, HOME.y, 0);
       select(null); applyVisibility();
-      ui.hint.textContent = 'Πάτησε έναν κόμβο για τα στοιχεία του.';
+      ui.hint.textContent = 'Πάτησε μια κάρτα για τα στοιχεία της.';
     } else if (act === 'isolate') {
       if (!selected) return;
       isolated = !isolated;
@@ -550,21 +617,25 @@ export async function start(host){
   new ResizeObserver(resize).observe(ui.canvasWrap);
   resize();
 
-  /* --- Θέμα: ξαναχτίζονται χρώματα και ετικέτες --- */
+  /* --- Θέμα: ξαναχτίζονται χρώματα και κάρτες --- */
   function repaint(){
     colors = theme();
-    for (const key of Object.keys(materials)) materials[key].color.setHex(colors.status[key]);
-    for (let i = 0; i < labels.length; i++) {
-      const sprite = labels[i];
-      sprite.userData.tex.c.dispose();
-      sprite.userData.tex.f.dispose();
-      sprite.userData.tex = {
-        c: labelTexture(THREE, NODES[i], colors, false),
-        f: labelTexture(THREE, NODES[i], colors, true)
+    scene.fog.color.setHex(colors.page);
+    for (const key of Object.keys(markerMat)) markerMat[key].color.setHex(colors.status[key]);
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      card.userData.tex.c.dispose();
+      card.userData.tex.f.dispose();
+      card.userData.tex = {
+        c: cardTexture(THREE, NODES[i], colors, false),
+        f: cardTexture(THREE, NODES[i], colors, true)
       };
-      sprite.material.map = sprite.userData.full ? sprite.userData.tex.f : sprite.userData.tex.c;
-      sprite.material.needsUpdate = true;
+      card.material.map = card.userData.full ? card.userData.tex.f : card.userData.tex.c;
+      card.material.needsUpdate = true;
     }
+    outline.material.map.dispose();
+    outline.material.map = outlineTexture(THREE, colors);
+    outline.material.needsUpdate = true;
     for (let i = 0; i < phaseLabels.length; i++) {
       phaseLabels[i].material.map.dispose();
       phaseLabels[i].material.map = phaseTexture(THREE, PHASES[i], colors);
@@ -604,7 +675,25 @@ export async function start(host){
     view.dist += (want.dist - view.dist) * k;
     view.target.lerp(want.target, k);
     placeCamera();
-    labelDetail(view.dist < DETAIL);
+
+    const full = view.dist < DETAIL;
+    cardDetail(full);
+    const h = full ? CARD.hFull : CARD.hShort;
+    /* Σταθερό μέγεθος στην οθόνη: μια κάρτα μακριά δεν γίνεται δυσανάγνωστη
+       και μια κοντινή δεν καταπίνει τη σκηνή. */
+    for (const card of cards) {
+      card.quaternion.copy(camera.quaternion);
+      const d = camera.position.distanceTo(card.position);
+      const s = (card.userData.k ?? card.userData.base) * clamp(d / 95, 0.62, 1.5);
+      card.scale.set(CARD.w * s, h * s, 1);
+    }
+    if (selected) {
+      const card = cards[NODES.findIndex(n => n.id === selected.id)];
+      outline.visible = card.visible;
+      outline.position.copy(card.position);
+      outline.quaternion.copy(camera.quaternion);
+      outline.scale.set(card.scale.x * 1.06, card.scale.y * 1.08, 1);
+    }
 
     if (!reduced.matches) {
       const pos = pulseGeo.getAttribute('position');
