@@ -1,3 +1,4 @@
+import {VIBER_COMMUNITY} from './services/community/viber-link.mjs?v=1';
 /* Shared shell for the beta pages: top bar with search, side navigation (drawer on phones), theme.
    Reading progress uses the same keys as the course pages, so both views show the same chapters as read. */
 export const COURSES=[
@@ -121,7 +122,7 @@ export function shell(current,opts={}){
  <div class="b-search" role="search">${svg('search')}<label class="sr-only" for="b-q">Αναζήτηση σε όλη την εφαρμογή</label>
   <input id="b-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Αναζήτηση σε όλη την εφαρμογή" autocomplete="off" aria-controls="b-res" aria-expanded="false">
   <kbd class="b-kbd" aria-hidden="true">Ctrl K</kbd><button class="b-search-cancel" type="button">Άκυρο</button><ul class="b-results" id="b-res" role="listbox" hidden></ul></div>
- <div class="b-tools"><button class="b-icon b-search-btn" type="button" aria-label="Αναζήτηση">${svg('search')}</button><button class="b-icon" type="button" data-theme-toggle></button><a class="b-icon b-group" data-viber-community href="#" target="_blank" rel="noopener noreferrer" aria-label="Η ομάδα μαθητών στο Viber" title="Ομάδα στο Viber" hidden>${svg('chat')}</a></div>`;
+ <div class="b-tools"><button class="b-icon b-search-btn" type="button" aria-label="Αναζήτηση">${svg('search')}</button><button class="b-icon" type="button" data-theme-toggle></button><a class="b-icon b-group" data-viber-community href="${VIBER_COMMUNITY}" target="_blank" rel="noopener noreferrer" aria-label="Η ομάδα μαθητών στο Viber" title="Ομάδα στο Viber">${svg('chat')}</a></div>`;
  const side=document.createElement('nav');side.className='b-side';side.id='b-side';side.setAttribute('aria-label','Κύριο μενού');
  const sec=current||((here==='theory.html'&&/mode=exam/.test(location.search))||(here==='seminar-prep.html'&&/section=practice/.test(location.search))?'practice.html':SECTION[here])||(/^saek-course-\d\d\.html$/.test(here)?'study.html':here);
  // The five section pages need no back button (the menu and tab bar are there).
@@ -162,11 +163,6 @@ export function shell(current,opts={}){
   top.querySelector('.b-brand').after(back);document.documentElement.classList.add('b-has-back');
  }
  document.body.prepend(top,side,backdrop);document.body.append(tabs);
- // Ομάδα στο Viber: the invite link lives in one file, so the button stays hidden until that file
- // carries it. ROOT resolves the import from a page in any folder, not only from the root.
- import(new URL('services/community/community.mjs?v=2',ROOT).href)
-  .then(({linkCommunity})=>{if(!linkCommunity(top.querySelector('[data-viber-community]')))top.querySelector('[data-viber-community]')?.remove()})
-  .catch(()=>top.querySelector('[data-viber-community]')?.remove());
  if(!opts.legacy)features();
 
  // Phone drawer

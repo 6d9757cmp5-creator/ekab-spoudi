@@ -46,6 +46,10 @@
    </a>
    <a class="b-nextbest" id="next-best" href="#" hidden><span>Πιο χρήσιμο τώρα: <b id="nb-name"></b></span><span class="b-nextbest-gain"><b id="nb-gain"></b> πιθανότητα επιτυχίας ΣΑΕΚ</span></a>
   </section>
+  <div class="b-row">
+   <button class="b-btn ghost" type="button" data-open-site-rating>Αξιολόγηση</button>
+   <span class="b-lead" data-site-rating-status role="status" hidden></span>
+  </div>
   <dialog class="b-sheet" id="widgets-sheet" aria-labelledby="ws-h">
    <div class="ws-head"><h2 id="ws-h">Widget αρχικής</h2><button class="b-btn" type="button" data-close>Τέλος</button></div>
    <h3>Στην αρχική</h3>
@@ -104,7 +108,7 @@ addEventListener('storage',paint);addEventListener('pageshow',paint);
 </script>
 <script type="module" src="home-widgets.js?v=11"></script>
 <script type="module" src="services/report/weekly.mjs?v=1"></script>
-<script type="module" src="app/home/site-rating.mjs?v=2"></script>
+<script type="module" src="app/home/site-rating.mjs?v=3"></script>
 <script src="./app/radio/shift-presence.js?v=20261204-1" defer></script>
 <script src="./app/radio/radio-config.js?v=20261122-1" defer></script>
 <script src="./radio-widget-loader.js?v=20261203-2" defer></script>

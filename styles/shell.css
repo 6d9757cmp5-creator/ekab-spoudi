@@ -1298,3 +1298,18 @@ html main .b-you :is(#_,.b-form){margin:0 0 24px!important}
 /* Narrow phones: the radio sits in the top bar on every page, so the back button keeps only its chevron
    (its aria-label still names the section). */
 @media (max-width:430px){.b-has-back .b-back span{display:none}.b-has-back .b-back{min-width:44px;justify-content:center;padding:0 8px}}
+
+
+/* Mobile toolbar: stable tap targets even when notifications and radio finish loading. */
+@media (max-width:720px){
+ .b-top{gap:4px;padding-inline:6px}
+ .b-top .b-tools{flex:0 0 auto;gap:2px}
+ .b-top .b-tools>.b-icon:not(.radio-launch){flex:0 0 44px}
+ .b-has-back .b-top .b-back{flex:0 1 auto;min-width:0;overflow:hidden}
+ .b-has-back .b-top .b-back svg{flex:none}
+ .b-has-back .b-top .b-back span{min-width:0}
+ .b-top .b-tools .radio-launch{flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important}
+}
+@media (max-width:350px){
+ .b-top{gap:0;padding-inline:2px}
+}
