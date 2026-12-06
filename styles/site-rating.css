@@ -1,0 +1,49 @@
+
+:host{color-scheme:dark;--bg:#000000;--panel:#1c1c1e;--text:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,.06);--control:rgba(118,118,128,.24);--blue:#0a84ff;--actiontext:#ffffff;--shadow:none;--trust:#30d158;--radius:16px;--radius-in:10px}
+:host([data-theme="light"]){color-scheme:light;--bg:#f5f5f7;--panel:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.06);--control:rgba(118,118,128,.12);--blue:#0071e3;--actiontext:#ffffff;--shadow:0 1px 3px rgba(0,0,0,.06);--trust:#217735}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{display:grid;place-items:center;align-content:center;gap:10px;min-height:75vh;padding:16px}
+button{color:inherit;background:var(--control);font:inherit;border:0;border-radius:var(--radius-in);min-height:44px;min-width:44px;padding:8px 13px;cursor:pointer;touch-action:manipulation}
+button:active:not(:disabled){scale:.98}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+dialog{background:var(--panel);color:var(--text);width:min(374px,calc(100% - 24px));max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:var(--radius);padding:21px 20px 14px;box-shadow:var(--shadow);overflow:auto;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.22)}
+.head{position:relative;padding:6px 26px 0}
+h1{font-size:clamp(1.22rem,5.75vw,1.42rem);line-height:1.16;letter-spacing:-.02em;margin:0;font-weight:700}
+.close{position:absolute;right:-9px;top:-11px;font-size:1rem;font-weight:400;border-radius:50%;background:transparent;color:var(--muted)}
+.close:hover,.close:focus-visible{background:var(--control);color:var(--text)}
+.question{font-size:.84rem;margin:6px 0 0;color:var(--muted)}
+.stars{width:min(100%,274px);display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:3px;margin:14px auto 2px}
+.star{padding:0;background:transparent;display:grid;place-items:center;color:var(--muted)}
+.icon{width:24px;height:24px;stroke:currentColor;fill:transparent;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.star .icon{width:clamp(24px,8vw,29px);height:clamp(24px,8vw,29px)}
+.star.selected,.heart[aria-pressed=true]{color:var(--text)}
+.star.selected .icon,.heart[aria-pressed=true] .icon{fill:currentColor}
+.stats{font-size:clamp(.65rem,3.1vw,.77rem);margin:2px 0 0;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
+.heart{background:transparent;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.81rem;font-weight:550;padding:5px 14px}
+.heart .icon{width:17px;height:17px}
+.submit,.open{background:var(--blue);color:var(--actiontext);font-weight:600}
+.submit{width:100%;margin-top:4px;font-size:15px;min-height:44px}
+:host(:not([data-theme="light"])) :is(.submit,.open){font-size:19px;font-weight:700}
+.submit:disabled{background:var(--control);color:var(--muted);cursor:default}
+.trust-word{margin:11px 0 0;font-size:.76rem;font-weight:650;color:var(--trust)}
+.trust-pass{min-height:1.35em;margin:1px 0 0;color:var(--muted);font-size:.70rem}
+.trust-pass[data-result="passed"]{color:var(--trust);font-weight:620}
+.confirmation{position:relative;text-align:center;margin:14px 0 5px}
+.success-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--text);border:1px solid var(--line);background:var(--control)}
+.success-mark .icon{width:15px;height:15px}
+.done{margin:7px 0 2px;font-weight:650;line-height:1.2}
+.pop,.stagger{animation:tap-response .20s ease-out both}
+.stagger{animation-delay:var(--delay,0ms)}
+.celebrate .success-mark{animation:tap-response .20s ease-out both}
+.heart[aria-disabled=true]{cursor:default}
+dialog[open] .heart[aria-pressed=false] .icon{animation:heartbeat 1.24s ease-in-out infinite;transform-origin:center}
+@keyframes heartbeat{0%,30%,100%{transform:scale(1)}13%{transform:scale(1.34)}38%{transform:scale(1.24)}62%{transform:scale(1)}}
+@keyframes tap-response{0%,100%{transform:scale(1)}45%{transform:scale(1.10)}}
+@media (max-width:330px){dialog{padding-inline:15px}.head{padding-inline:24px}.close{right:-7px}.stars{gap:1px}}
+@media (prefers-reduced-motion:reduce){*,*::backdrop{animation:none!important;transition:none!important}button:active:not(:disabled){scale:1}}
+
+.rating-error{min-height:0;margin:6px 0 0;color:var(--muted);font-size:.77rem}
+.rating-error:empty{display:none}

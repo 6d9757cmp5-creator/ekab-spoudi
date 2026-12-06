@@ -10,6 +10,8 @@ import { EXTRA_GRADING_REFERENCES } from '../../../functions/answer-grader/extra
 import { SEMANTIC_GRADING_POLICY, cautiouslyCheckGrade } from '../../../functions/answer-grader/semantic-grading-policy.mjs';
 import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/answer-grader/source-completeness.mjs';
 import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety-contrast-guard.mjs';
+import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
+export { SiteRatings };
 import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders, topFew } from './community.js';
 import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
@@ -448,6 +450,10 @@ async fetch(request,env){
   if(!env.APPWRITE_API_KEY)return reply({error:'unavailable'},503,origin);
   let who;try{who=await authenticate(jwt,env)}catch{who=null}
   if(!who)return reply({error:'Απαιτείται σύνδεση λογαριασμού'},401,origin);
+  if(env.SITE_RATINGS){
+   try{const [,status]=await forwardSiteRating(env,who,'delete');if(status!==200)throw Error();}
+   catch{return reply({error:'Η διαγραφή αξιολογήσεων δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},503,origin);}
+  }
   const endpoint=env.APPWRITE_ENDPOINT||'https://fra.cloud.appwrite.io/v1';
   const r=await fetch(endpoint+'/users/'+encodeURIComponent(who.id),{method:'DELETE',signal:AbortSignal.timeout(8000),
    headers:{'X-Appwrite-Project':env.APPWRITE_PROJECT_ID||'6ade83ec00260198ae34','X-Appwrite-Key':env.APPWRITE_API_KEY}}).catch(()=>null);
@@ -455,6 +461,15 @@ async fetch(request,env){
  }
  // Community: daily reminder by push (no account) and the opt-in leaderboard with study groups (account).
  const path=new URL(request.url).pathname.replace(/\/+$/,'');
+ if(path==='/site-rating/status'||path==='/site-rating/rate'||path==='/site-rating/like'){
+   let who;try{who=await authenticate(jwt,env)}catch{who=null}
+   if(!who)return reply({error:'Απαιτείται σύνδεση λογαριασμού'},401,origin);
+   const action=path.split('/').pop();
+   let score;
+   if(action==='rate'){try{score=(await request.json())?.score}catch{return reply({error:'Μη έγκυρη αξιολόγηση'},400,origin);}}
+   try{const [data,status]=await forwardSiteRating(env,who,action,score);return reply(data,status,origin);}
+   catch{return reply({error:'Η αξιολόγηση δεν αποθηκεύτηκε.'},503,origin);}
+ }
  if(/^\/(push|lb)\//.test(path)){
   const kv=env.GRADES&&typeof env.GRADES.list==='function'?env.GRADES:null;
   if(!kv)return reply({error:'Η υπηρεσία δεν είναι διαθέσιμη αυτή τη στιγμή.'},503,origin);

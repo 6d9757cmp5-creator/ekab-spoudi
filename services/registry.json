@@ -1,8 +1,20 @@
 {
   "schema": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "description": "Source-backed ownership registry. owner-mapped means existing implementation remains at a historical path; it is NOT a completed move or verification of clinical correctness.",
   "entries": [
+    {
+      "id": "site-rating",
+      "kind": "service",
+      "status": "canonical",
+      "owner": "app/home",
+      "implementation": [
+        "app/home/site-rating.mjs",
+        "app/home/site-rating-markup.mjs",
+        "styles/site-rating.css",
+        "workers/answer-grader/src/site-ratings.mjs"
+      ]
+    },
     {
       "id": "anatomy-3d",
       "kind": "tool",

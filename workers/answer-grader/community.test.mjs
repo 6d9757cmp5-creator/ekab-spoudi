@@ -1,3 +1,4 @@
+import "./site-ratings.test.mjs";
 // Leaderboard, study groups and the push reminder, against an in-memory stand-in for Workers KV.
 import assert from 'node:assert/strict';
 import {generateKeyPairSync} from 'node:crypto';
