@@ -605,7 +605,7 @@ function mountBell(){
  const tools=document.querySelector('.b-top .b-tools');if(!tools||tools.querySelector('.b-bell'))return;
  const b=document.createElement('button');b.type='button';b.className='b-icon b-bell';b.innerHTML=BELL+'<span class="b-bell-n" hidden></span>';
  b.addEventListener('click',openBell);
- tools.insertBefore(b,tools.querySelector('[data-theme-toggle]'));paintBell();
+ tools.insertBefore(b,tools.querySelector('#radioLaunch')||tools.querySelector('[data-theme-toggle]'));paintBell();
 }
 addEventListener('storage',e=>{if(e.key===NOTICES)paintBell()});
 /* In-app reminders, at most one of each kind: the exam countdown 7, 3 and 1 days before and on the day
