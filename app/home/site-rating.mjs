@@ -11,7 +11,7 @@ async function request(action,score){
  const response=await fetch(WORKER+action,{method:'POST',
   headers:{'Content-Type':'application/json','X-Appwrite-JWT':jwt},
   body:JSON.stringify(action==='rate'?{score}:{}), cache:'no-store',signal:AbortSignal.timeout(8000)});
- if(!response.ok){if(response.status===401)jwt=null;throw new Error('unavailable');}
+ if(!response.ok){if(response.status===401)jwt=null;throw new Error(response.status===401?'login-required':'unavailable');}
  return response.json();
 }
 const fmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -42,10 +42,13 @@ function paintTrust(pass, request=fetch, schedule=setTimeout, cancel=clearTimeou
  void refresh();
  return ()=>{closed=true;if(timer!==undefined)cancel(timer);};
 }
-export async function showSiteRating(api=request){
+export async function showSiteRating(api=request,{manual=false,opener,onError=()=>{}}={}){
+ if(document.querySelector('[data-site-rating]'))return;
  let snapshot;
- try{snapshot=await api('status');}catch{return;}
- if(!snapshot||snapshot.rating!==null||typeof snapshot.liked!=='boolean'||document.querySelector('[data-site-rating]'))return;
+ try{snapshot=await api('status');}catch(e){if(manual)onError(e);return;}
+ if(!snapshot||typeof snapshot.liked!=='boolean'||document.querySelector('[data-site-rating]'))return;
+ const initialVoted=Number.isInteger(snapshot.rating)&&snapshot.rating>=1&&snapshot.rating<=5;
+ if(initialVoted&&!manual)return;
  // Do not open over another dialog already on-screen.
  for(let i=0;i<20&&document.querySelector('dialog[open]');i++)await wait(250);
  if(document.querySelector('dialog[open]')||document.querySelector('[data-site-rating]'))return;
@@ -67,7 +70,8 @@ export async function showSiteRating(api=request){
   like=get('like'),close=get('close'),feedback=get('rating-error');
  const theme=()=>{host.dataset.theme=document.documentElement.dataset.theme==='light'?'light':'dark'};
  const observer=new MutationObserver(theme);observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});theme();
- let selected=0,busy=false,voted=false,liked=snapshot.liked,totals=null,closeTimer;
+ let selected=initialVoted?snapshot.rating:0,busy=false,voted=initialVoted,liked=snapshot.liked,totals=initialVoted?snapshot.totals:null,closeTimer;
+ if(initialVoted)thanks.textContent='Η αξιολόγησή σου: '+formatScore(snapshot.rating);
  const buttons=Array.from({length:5},(_,i)=>{
   const button=document.createElement('button');button.type='button';button.className='star';button.setAttribute('role','radio');
   button.setAttribute('aria-label',(i+1)+(i===0?' αστέρι':' αστέρια'));button.innerHTML=starSVG;
@@ -89,7 +93,7 @@ export async function showSiteRating(api=request){
   buttons.forEach((b,i)=>{b.setAttribute('aria-checked',String(i===selected-1));b.classList.toggle('selected',i<selected);b.tabIndex=i===Math.max(0,selected-1)?0:-1;});
   ratings.hidden=voted;get('question').hidden=voted;submit.hidden=voted;submit.disabled=!selected||busy||voted;
   get('confirmation').hidden=!voted;
-  stats.textContent=totals&&totals.ratings>0?fmt.format(totals.average)+'/5 · '+integer.format(totals.ratings)+' αξιολογήσεις · '+integer.format(totals.likes)+' likes':'';
+  stats.textContent=totals&&totals.ratings>0?fmt.format(totals.average)+'/5 · '+integer.format(totals.ratings)+' '+(totals.ratings===1?'αξιολόγηση':'αξιολογήσεις')+' · '+integer.format(totals.likes)+' '+(totals.likes===1?'like':'likes'):'';
   like.setAttribute('aria-pressed',String(liked));like.setAttribute('aria-disabled',String(liked||busy));
  }
  async function mutate(action){
@@ -108,9 +112,28 @@ export async function showSiteRating(api=request){
  form.addEventListener('submit',e=>{e.preventDefault();if(!voted&&selected)void mutate('rate');});
  let stopTrust=()=>{};
  close.addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{clearTimeout(closeTimer);stopTrust();observer.disconnect();host.remove();},{once:true});
- paint();dialog.showModal();buttons[0].focus();stopTrust=paintTrust(get('trust-pass'));
- closeTimer=setTimeout(()=>{if(dialog.open)close.hidden=false;},7000);
+ dialog.addEventListener('close',()=>{clearTimeout(closeTimer);stopTrust();observer.disconnect();host.remove();opener?.focus();},{once:true});
+ paint();close.hidden=!manual;dialog.showModal();
+ (initialVoted?thanks:buttons[0]).focus();stopTrust=paintTrust(get('trust-pass'));
+ if(!manual)closeTimer=setTimeout(()=>{if(dialog.open)close.hidden=false;},7000);
 }
-function boot(){let signedIn=false;try{signedIn=localStorage.getItem('ekab.account.session-hint')==='yes';}catch{}if(signedIn||new URLSearchParams(location.search).get('login')==='success')void showSiteRating();}
+function formatScore(value){return integer.format(value)+'/5';}
+function boot(){
+ const trigger=document.querySelector('[data-open-site-rating]');
+ const status=document.querySelector('[data-site-rating-status]');
+ let signedIn=false;try{signedIn=localStorage.getItem('ekab.account.session-hint')==='yes';}catch{}
+ if(new URLSearchParams(location.search).get('login')==='success')signedIn=true;
+ if(trigger){trigger.addEventListener('click',async()=>{
+   if(trigger.disabled)return;
+   if(status){status.hidden=true;status.textContent='';}
+   trigger.disabled=true;
+   try{await showSiteRating(request,{manual:true,opener:trigger,onError:e=>{
+    if(!status)return;
+    const needsLogin=e?.code===401||e?.message==='login-required';
+    status.textContent=needsLogin?'Συνδέσου στον λογαριασμό σου για να αξιολογήσεις.':'Η αξιολόγηση δεν είναι διαθέσιμη αυτή τη στιγμή.';
+    status.hidden=false;
+   }});}finally{trigger.disabled=false;}
+ });}
+ if(signedIn)void showSiteRating();
+}
 boot();
