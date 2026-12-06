@@ -17,19 +17,30 @@ async function request(action,score){
 const fmt=new Intl.NumberFormat('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const integer=new Intl.NumberFormat('el-GR');
 const starSVG='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1z"/></svg>';
-function paintTrust(pass){
+function paintTrust(pass, request=fetch, schedule=setTimeout, cancel=clearTimeout){
  const repo='https://api.github.com/repos/6d9757cmp5-creator/ekab-spoudi/actions/workflows/';
- Promise.all([415153773,425307430,395408247].map(async id=>{
-  const r=await fetch(repo+id+'/runs?branch=main&per_page=1',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6500)});
-  if(!r.ok)throw Error();
-  const run=(await r.json()).workflow_runs?.[0];
-  if(run?.head_branch!=='main')throw Error();
-  return run;
- })).then(runs=>{
-  const passing=runs.every(r=>r.status==='completed'&&r.conclusion==='success');
-  pass.dataset.result=passing?'passed':'pending';
-  pass.textContent=passing?'Pass':runs.some(r=>r.status==='completed'&&r.conclusion!=='success')?'Δεν πέρασαν όλοι':'Εκκρεμεί';
- }).catch(()=>{pass.textContent='Μη διαθέσιμο';});
+ let closed=false,timer,attempt=0;
+ const set=(state,text)=>{pass.dataset.result=state;pass.textContent=text;};
+ async function refresh(){
+  attempt++;
+  try{
+   const runs=await Promise.all([415153773,425307430,395408247].map(async id=>{
+    const r=await request(repo+id+'/runs?branch=main&per_page=1',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6500)});
+    if(!r.ok)throw Error();
+    const run=(await r.json()).workflow_runs?.[0];
+    if(run?.head_branch!=='main')throw Error();
+    return run;
+   }));
+   if(closed)return;
+   if(runs.every(r=>r.status==='completed'&&r.conclusion==='success')){set('passed','Pass');return;}
+   if(runs.some(r=>r.status==='completed'&&r.conclusion!=='success')){set('failed','Δεν πέρασαν όλοι');return;}
+   set('pending','Οι έλεγχοι GitHub τρέχουν…');
+   if(attempt<5)timer=schedule(refresh,60000);
+  }catch{if(!closed)set('unknown','Το GitHub δεν απάντησε');}
+ }
+ set('loading','Έλεγχος από GitHub…');
+ void refresh();
+ return ()=>{closed=true;if(timer!==undefined)cancel(timer);};
 }
 export async function showSiteRating(api=request){
  let snapshot;
@@ -95,9 +106,10 @@ export async function showSiteRating(api=request){
  }
  like.addEventListener('click',()=>{if(!liked)void mutate('like');});
  form.addEventListener('submit',e=>{e.preventDefault();if(!voted&&selected)void mutate('rate');});
+ let stopTrust=()=>{};
  close.addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{clearTimeout(closeTimer);observer.disconnect();host.remove();},{once:true});
- paint();dialog.showModal();buttons[0].focus();paintTrust(get('trust-pass'));
+ dialog.addEventListener('close',()=>{clearTimeout(closeTimer);stopTrust();observer.disconnect();host.remove();},{once:true});
+ paint();dialog.showModal();buttons[0].focus();stopTrust=paintTrust(get('trust-pass'));
  closeTimer=setTimeout(()=>{if(dialog.open)close.hidden=false;},7000);
 }
 function boot(){let signedIn=false;try{signedIn=localStorage.getItem('ekab.account.session-hint')==='yes';}catch{}if(signedIn||new URLSearchParams(location.search).get('login')==='success')void showSiteRating();}
