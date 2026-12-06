@@ -4,6 +4,8 @@
   "compatibility_date": "2026-10-28",
   "workers_dev": true,
   "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "SITE_RATINGS", "class_name": "SiteRatings" }] },
+  "migrations": [{ "tag": "site-ratings-v1", "new_sqlite_classes": ["SiteRatings"] }],
   // Shared grade memory: the same answer to the same question keeps the same grade (namespace id is not a secret).
   "kv_namespaces": [{ "binding": "GRADES", "id": "5c3b95a325df4cd9b78ac6904acfb259" }],
   "observability": { "enabled": true },
