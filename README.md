@@ -21,16 +21,14 @@
 
 <p align="center"><a href="site/pages/source/project/arxitektoniki.html" title="Κάλυψη παραπομπών, όχι πλήρης επιστημονική επικύρωση"><img src="https://img.shields.io/badge/%CE%8E%CE%BB%CE%B7-%E2%9C%93%20PASS-238636?style=flat-square" alt="Ύλη: κάλυψη παραπομπών στα κρίσιμα σημεία" /></a></p>
 
-## Αρχιτεκτονική
+##  [ Αρχιτεκτονική ](site/pages/source/project/arxitektoniki.html)  
 
 **Πηγές → Έλεγχος → Ύλη → Εφαρμογή → Πύλες ελέγχου → Δημοσίευση → Μαθητής**
 
-Το [μοντέλο αρχιτεκτονικής στον κώδικα](site/pages/source/project/arxitektoniki.html) αποτυπώνει τη διαδρομή της ύλης σε επτά επίπεδα.
+αποτυπώνει τη διαδρομή της ύλης 
 
 Εκπαιδευτικό υλικό, όχι κλινική οδηγία.
 
 <p align="center">
-  <a href="LICENSE">Όροι χρήσης</a>
-  ·
-  <a href="SECURITY.md">Ασφάλεια και αναφορές</a>
-</p>
+  
+ 
