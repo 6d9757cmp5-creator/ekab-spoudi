@@ -20,7 +20,12 @@
 
 **Πηγές → Έλεγχος → Ύλη → Εφαρμογή → Πύλες ελέγχου → Δημοσίευση → Μαθητής**
 
-Το [μοντέλο αρχιτεκτονικής στον κώδικα](site/pages/source/project/arxitektoniki.html) αποτυπώνει τη διαδρομή της ύλης σε επτά επίπεδα.
+<p align="center">
+  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html">
+    <img src=".github/brand/architecture-preview.svg" width="720" alt="Σχηματική μικρογραφία των επτά επιπέδων της αρχιτεκτονικής" />
+    <br><strong>Άνοιξε το μοντέλο αρχιτεκτονικής 3D</strong>
+  </a>
+</p>
 
 Εκπαιδευτικό υλικό, όχι κλινική οδηγία.
 
