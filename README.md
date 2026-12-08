@@ -11,20 +11,16 @@
   <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml"><img src="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml/badge.svg?branch=main" alt="Έλεγχοι εργαλείου ΗΚΓ" /></a>
 </p>
 
-<p align="center"><strong>Για όσους σπουδάζουν και όσους δουλεύουν στην προνοσοκομειακή φροντίδα.</strong><br>
-Δωρεάν, ανεξάρτητο βοήθημα για μελέτη, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.</p>
+<p align="center"><strong>Μελέτη και επανάληψη στην προνοσοκομειακή φροντίδα</strong><br>
+Δωρεάν, ανεξάρτητο εκπαιδευτικό βοήθημα για σπουδαστές και εν ενεργεία διασώστες.</p>
 
-<p align="center">
-  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/eoppep.html"><strong>Προετοιμασία ΕΟΠΠΕΠ</strong></a>
-  ·
-  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/practice.html?type=skills"><strong>Επανάληψη δεξιοτήτων</strong></a>
-</p>
+Προετοιμασία για τις εξετάσεις ΕΟΠΠΕΠ, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.
 
 ## Αρχιτεκτονική
 
 **Πηγές → Έλεγχος → Ύλη → Εφαρμογή → Πύλες ελέγχου → Δημοσίευση → Μαθητής**
 
-Το [διαδραστικό μοντέλο 3D](https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html) δείχνει πώς συνδέονται τα επτά επίπεδα, από τις πηγές της ύλης έως τη μελέτη και την εξάσκηση.
+Το [μοντέλο αρχιτεκτονικής στον κώδικα](site/pages/source/project/arxitektoniki.html) αποτυπώνει τη διαδρομή της ύλης σε επτά επίπεδα.
 
 Εκπαιδευτικό υλικό, όχι κλινική οδηγία.
 
