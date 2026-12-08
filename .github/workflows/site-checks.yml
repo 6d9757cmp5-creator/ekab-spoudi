@@ -106,7 +106,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Materialize public URL layout
-        run: node site/tools/ci/prepare-site.mjs "$RUNNER_TEMP/ekab-preview/ekab-spoudi"
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          node site/tools/ci/prepare-site.mjs "$RUNNER_TEMP/ekab-preview/ekab-spoudi"
       - name: Answer every exercise on phone and desktop width
         working-directory: ${{ runner.temp }}/ekab-preview/ekab-spoudi
         run: |
