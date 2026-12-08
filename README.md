@@ -20,7 +20,7 @@
 
 Προετοιμασία για τις εξετάσεις ΕΟΠΠΕΠ, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.
 
-<p align="center">✅</p>
+<p align="center"><strong><a href="site/pages/source/project/arxitektoniki.html#L64-L68" title="Έλεγχος κάλυψης παραπομπών στα κρίσιμα σημεία">Ύλη PASS ✅</a></strong></p>
 
 ## Αρχιτεκτονική
 
