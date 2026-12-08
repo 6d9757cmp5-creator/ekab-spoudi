@@ -1,14 +1,14 @@
 name: Deploy answer grader
-# Deploys the AI answer grader (workers/answer-grader) when its code or rubrics change, and gives it the
+# Deploys the AI answer grader (site/workers/answer-grader) when its code or rubrics change, and gives it the
 # free-provider keys already stored for ATLA, so grading falls back to Groq, Gemini or OpenRouter when
 # the Workers AI models are busy. Dashboard variables are kept (keep_vars in wrangler.jsonc).
 on:
   push:
     branches: [main]
     paths:
-      - 'workers/answer-grader/**'
-      - 'functions/answer-grader/**'
-      - 'tools/exam-sim/practical.json'
+      - 'site/workers/answer-grader/**'
+      - 'site/functions/answer-grader/**'
+      - 'site/tools/exam-sim/practical.json'
       - '.github/workflows/deploy-answer-grader.yml'
   workflow_dispatch:
 permissions:
@@ -18,6 +18,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # The initial source-tree migration must not deploy backends or notify users.
+    if: (github.ref == 'refs/heads/main') && (github.event_name != 'push' || github.event.before != 'bb61bfb6f355c00b3bf548f3700a43982058d899')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,18 +28,18 @@ jobs:
         with:
           node-version: '22'
       - name: Grader tests
-        working-directory: functions/answer-grader
+        working-directory: site/functions/answer-grader
         run: node test.mjs
       - name: Free daily AI limit tests
-        working-directory: workers/answer-grader
+        working-directory: site/workers/answer-grader
         run: node quota.test.mjs
       - name: Leaderboard, groups and push reminder tests
-        working-directory: workers/answer-grader
+        working-directory: site/workers/answer-grader
         run: node community.test.mjs
       - name: Shared grade memory (Workers KV)
         # The same answer to the same question keeps the same grade for everyone. The KV namespace is created
         # once and bound here; if the token cannot manage KV, the Worker still deploys and grades without memory.
-        working-directory: workers/answer-grader
+        working-directory: site/workers/answer-grader
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -47,10 +49,10 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: workers/answer-grader
+          workingDirectory: site/workers/answer-grader
           wranglerVersion: "4.20.0"
       - name: Free-provider keys
-        working-directory: workers/answer-grader
+        working-directory: site/workers/answer-grader
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

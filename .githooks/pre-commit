@@ -5,4 +5,4 @@
 # not a directory, and writing to .git/<name> there fails with ENOTDIR.
 set -e
 report_dir=$(git rev-parse --git-path hygiene-precommit)
-exec node tools/ci/repository-hygiene.mjs --staged --report-dir "$report_dir"
+exec node site/tools/ci/repository-hygiene.mjs --staged --report-dir "$report_dir"

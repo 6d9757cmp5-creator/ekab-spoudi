@@ -3,14 +3,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'workers/radio-rooms/**'
-      - 'app/radio/radio-config.js'
-      - 'radio.css'
-      - 'radio-channels.css'
-      - 'radio-widget.html'
-      - 'radio-widget-loader.js'
-      - 'app/radio/radio.js'
-      - 'app/radio/radio-channels.js'
+      - 'site/workers/radio-rooms/**'
+      - 'site/app/radio/radio-config.js'
+      - 'site/styles/radio.css'
+      - 'site/styles/radio-channels.css'
+      - 'site/pages/source/tools/radio-widget.html'
+      - 'site/radio-widget-loader.js'
+      - 'site/app/radio/radio.js'
+      - 'site/app/radio/radio-channels.js'
       - '.github/workflows/deploy-radio-rooms.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +20,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # The initial source-tree migration must not deploy backends or notify users.
+    if: (github.ref == 'refs/heads/main') && (github.event_name != 'push' || github.event.before != 'bb61bfb6f355c00b3bf548f3700a43982058d899')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,13 +30,13 @@ jobs:
         with:
           node-version: '22'
       - name: Check Worker syntax
-        run: node --input-type=module --check < workers/radio-rooms/src/index.js
+        run: node --input-type=module --check < site/workers/radio-rooms/src/index.js
       - name: Deploy Worker
         uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65 # v3.14.1
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: workers/radio-rooms
+          workingDirectory: site/workers/radio-rooms
           wranglerVersion: '4.20.0'
       - name: Smoke check
         run: |

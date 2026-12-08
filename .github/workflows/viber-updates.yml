@@ -7,11 +7,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'version.json'
-      - 'official_questions.json'
-      - 'medical-terms.json'
-      - 'tools/exam-sim/practical.json'
-      - 'tools/viber/**'
+      - 'site/version.json'
+      - 'site/official_questions.json'
+      - 'site/medical-terms.json'
+      - 'site/tools/exam-sim/practical.json'
+      - 'site/tools/viber/**'
       - '.github/workflows/viber-updates.yml'
   schedule:
     # Monday 07:00 UTC, which is 09:00 in Greece in winter and 10:00 in summer.
@@ -34,6 +34,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   post:
+    # The initial source-tree migration must not deploy backends or notify users.
+    if: (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) && (github.event_name != 'push' || github.event.before != 'bb61bfb6f355c00b3bf548f3700a43982058d899')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -47,7 +49,7 @@ jobs:
         if: github.event_name == 'schedule' || inputs.mode == 'tip'
         run: git fetch --quiet --shallow-since="$(date -u -d '9 days ago' +%F)" origin "${{ github.ref_name }}" || true
       - name: The text is well formed before anything is sent
-        run: node --test tools/viber/post.test.mjs tools/viber/faq.test.mjs
+        run: node --test site/tools/viber/post.test.mjs site/tools/viber/faq.test.mjs
       - name: Post
         env:
           VIBER_CHANNEL_TOKEN: ${{ secrets.VIBER_CHANNEL_TOKEN }}
@@ -59,11 +61,11 @@ jobs:
             # release; any other watched push is new content, and "content" says nothing at all
             # unless a watched file actually grew.
             if [ "${{ github.event_name }}" = "schedule" ]; then mode=tip
-            elif git diff --name-only HEAD~1 HEAD | grep -qx 'version.json'; then mode=update
+            elif git diff --name-only HEAD~1 HEAD | grep -qx 'site/version.json'; then mode=update
             else mode=content; fi
           fi
           if [ "$dry" = "true" ]; then
-            node tools/viber/post.mjs "$mode" --dry-run
+            node site/tools/viber/post.mjs "$mode" --dry-run
           else
-            node tools/viber/post.mjs "$mode"
+            node site/tools/viber/post.mjs "$mode"
           fi

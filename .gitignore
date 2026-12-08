@@ -20,3 +20,8 @@ tools/atla-ai/build/
 tools/atla-ai/eval/summary.json
 # Output of tools/ci/repository-hygiene.mjs; the workflow publishes it to its own branch.
 automation-reports/
+
+# Built anatomy meshes are deliberate, tracked runtime assets.
+!site/tools/anatomy-3d/resources/bp3d40/atlases/bp3d40/build/
+!site/tools/anatomy-3d/resources/bp3d40/atlases/bp3d40/build/index.json
+!site/tools/anatomy-3d/resources/bp3d40/atlases/bp3d40/build/meshes.bin

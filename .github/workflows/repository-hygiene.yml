@@ -39,16 +39,16 @@ jobs:
         with:
           node-version: '22'
       - name: Scanner unit tests
-        run: node --test tools/ci/repository-hygiene.test.mjs
+        run: node --test site/tools/ci/repository-hygiene.test.mjs
       - name: Scan repository and changed lines
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            node tools/ci/repository-hygiene.mjs --diff-base "$BASE_SHA"
+            node site/tools/ci/repository-hygiene.mjs --diff-base "$BASE_SHA"
           else
-            node tools/ci/repository-hygiene.mjs
+            node site/tools/ci/repository-hygiene.mjs
           fi
       - name: Upload sanitized review folder
         if: always()
@@ -61,7 +61,7 @@ jobs:
 
   publish-report-branch:
     # Only the trusted main branch may publish a report. Never run untrusted PR code with write access.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: scan
     runs-on: ubuntu-latest
     permissions:
@@ -75,7 +75,7 @@ jobs:
         with:
           node-version: '22'
       - name: Generate sanitized report
-        run: node tools/ci/repository-hygiene.mjs
+        run: node site/tools/ci/repository-hygiene.mjs
       - name: Update separate report branch (never main)
         shell: bash
         run: |
