@@ -1,15 +1,14 @@
 <p align="center">
-  <img src=".github/brand/ekab-spoudi.svg" width="112" height="112" alt="" />
+  <img src=".github/brand/ekab-spoudi.svg" width="96" height="96" alt="Βιβλίο και παλμός" />
+  <img src=".github/brand/ekab-prehospital.svg" width="96" height="96" alt="Προνοσοκομειακή φροντίδα στην Ελλάδα" />
 </p>
 
 <h1 align="center">ΕΚΑΒ Σπουδή</h1>
 
 <p align="center">
-  <strong>PASS</strong> ·
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111606933/job/147637842316">HTML</a> ·
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111606933/job/147637841996">Σύνδεσμοι</a> ·
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111607000">Έλεγχος απορρήτου</a> ·
-  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/">🔒 HTTPS</a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48109255519"><img src="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/pages/pages-build-deployment/badge.svg?branch=rollback%2Fpages-27.1.335" alt="GitHub Pages" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/repository-hygiene.yml"><img src="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/repository-hygiene.yml/badge.svg?branch=main" alt="Έλεγχος απορρήτου" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml"><img src="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml/badge.svg?branch=main" alt="Έλεγχοι εργαλείου ΗΚΓ" /></a>
 </p>
 
 <p align="center"><strong>Από τη θεωρία στην πράξη του διασώστη.</strong><br>
