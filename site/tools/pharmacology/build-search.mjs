@@ -5,6 +5,7 @@
  * The search shows name, category and mechanism only; doses stay on the drug card itself.
  */
 import {readFileSync,writeFileSync} from 'node:fs';
+import {assetInputUrl} from '../ci/asset-layout.mjs';
 const ASSIGN='window.EKAB_PHARMA=';
 // The catalogue is a single assignment of a JSON object, so it is parsed rather than run.
 // Executing a data file to read it gives the file the power to do anything the build can;
@@ -24,7 +25,7 @@ export function searchItems(medicines=catalog()){
   searchText:[m.name,m.english,m.category,m.mechanism].join(' '),keywords:'φάρμακο φαρμακολογία '+m.english}));
 }
 if(import.meta.url===`file:///${process.argv[1]?.replace(/\\/g,'/').replace(/^\//,'')}`){
- const out=new URL('../../farmaka-search.json',import.meta.url);
+ const out=assetInputUrl(new URL('../../',import.meta.url),'farmaka-search.json');
  writeFileSync(out,JSON.stringify({items:searchItems()})+'\n');
  console.log('farmaka-search.json:',searchItems().length,'drugs');
 }

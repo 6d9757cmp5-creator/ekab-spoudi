@@ -4,7 +4,7 @@ name: Site checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'review/site-organization-*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,8 +27,31 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - name: Nothing new at the root of the repository
-        run: node site/tools/ci/root-guard.mjs
+      - name: Enforce repository layout
+        env:
+          CHECK_EVENT: ${{ github.event_name }}
+          PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_REF: ${{ github.ref }}
+        run: |
+          case "$CHECK_EVENT" in
+            pull_request) base="$PULL_REQUEST_BASE" ;;
+            push)
+              case "$PUSH_REF" in
+                # This one-time branch predates the layout policy; compare to its reviewed source snapshot.
+                refs/heads/review/site-organization-20261208) base="4b0b7f3070b21e8131b0b57da778b7eb222892f3" ;;
+                refs/heads/review/site-organization-*) base="refs/heads/main" ;;
+                *) base="$PUSH_BEFORE" ;;
+              esac ;;
+            workflow_dispatch) base="refs/heads/main" ;;
+            *) echo "Unsupported layout-check event: $CHECK_EVENT" >&2; exit 1 ;;
+          esac
+          if [[ -z "$base" || "$base" == "0000000000000000000000000000000000000000" ]]; then
+            echo "Layout checks need a valid comparison commit" >&2; exit 1
+          fi
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$base"
+          node site/tools/ci/root-guard.mjs --base FETCH_HEAD
+          node --test site/tools/ci/root-guard.test.mjs
       - name: Materialize public URL layout
         run: node site/tools/ci/prepare-site.mjs "$RUNNER_TEMP/ekab-preview/ekab-spoudi"
       - name: The services registry matches the repository

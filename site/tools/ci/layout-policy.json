@@ -1,0 +1,43 @@
+{
+  "rootFiles": {
+    ".gitignore": "Repository-wide tracking exclusions.",
+    ".sonarcloud.properties": "Repository-wide analysis configuration.",
+    "LICENSE": "Repository license discovery.",
+    "README.md": "Repository landing documentation.",
+    "SECURITY.md": "Repository security policy discovery."
+  },
+  "rootGroups": {
+    ".githooks": "Versioned Git client hooks.",
+    ".github": "GitHub workflows, contribution policy, and repository presentation assets.",
+    "site": "Source tree, content and tools for the application."
+  },
+  "siteFiles": {
+    "_config.yml": "Site build settings consumed from the source root.",
+    "medical-terms.json": "Exact data path used by the production Viber workflow.",
+    "official_questions.json": "Exact question-bank path used by the production Viber workflow.",
+    "old_type_written.json": "Exact source path read by the grading deployment validation.",
+    "radio-widget-loader.js": "Exact source path watched by the production radio automation.",
+    "version.json": "Exact source path watched by the release notification automation."
+  },
+  "siteGroups": {
+    ".well-known": "Standardized public machine-discovery paths.",
+    "app": "Feature-owned client code and UI.",
+    "assets": "Packaged dependencies and application resources with existing asset URLs.",
+    "atla": "Components of the structured learning surface.",
+    "content": "Curriculum, references, content-policy records and structured learning data.",
+    "docs": "Technical documentation, evidence and published educational review records.",
+    "functions": "Independent backend and serverless entry points.",
+    "global-standard": "Materials for the international educational review program.",
+    "media": "Published educational media and distributed resource files.",
+    "mentor": "Mentoring surface and teaching resources.",
+    "pages": "Source pages by learner section and routes to their public URLs.",
+    "services": "Cross-feature capabilities with an explicit service registry.",
+    "styles": "Site-wide design tokens and styles shared across surfaces.",
+    "third_party": "Externally sourced material, licenses and attribution.",
+    "tools": "Independent tools and maintenance or quality checks, grouped by function.",
+    "ui-components": "Reusable UI component entry points.",
+    "ui-tools": "Independently delivered interactive educational surfaces.",
+    "vendor": "Unmodified or packaged third-party libraries.",
+    "workers": "Background client workers and their worker-specific runtime code."
+  }
+}

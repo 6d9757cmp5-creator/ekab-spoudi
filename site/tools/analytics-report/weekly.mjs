@@ -10,6 +10,7 @@
  */
 import {readFileSync,existsSync} from 'node:fs';
 import {createSign} from 'node:crypto';
+import {assetInputUrl} from '../ci/asset-layout.mjs';
 
 export const DIMENSIONS=[['q_id','Ερώτηση'],['verdict','Αποτέλεσμα'],['source','Πηγή'],['exam_type','Τύπος εξέτασης'],
  ['course','Μάθημα ΣΑΕΚ'],['lab_id','Εργαστήριο'],['reason','Κάρτα αρχικής'],['scenario','Σενάριο πρακτικού']];
@@ -51,10 +52,10 @@ export function hardest(list,{min=5,top=20}={}){
  return [...by.values()].filter(x=>x.n>=min).map(x=>({...x,rate:x.wrong/x.n})).sort((a,b)=>b.rate-a.rate||b.n-a.n).slice(0,top);
 }
 
-function questionText(root='.'){
+export function questionText(root=new URL('../../',import.meta.url)){
  const map=new Map(),cut=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,110);
- try{for(const q of JSON.parse(readFileSync(root+'/official_questions.json','utf8')))map.set(String(q.id),cut(q.question))}catch{}
- try{for(const q of JSON.parse(readFileSync(root+'/saek-exams-bank.json','utf8')).items)map.set(String(q.id),cut((q.course?q.course+' · ':'')+q.question))}catch{}
+ try{for(const q of JSON.parse(readFileSync(assetInputUrl(root,'official_questions.json'),'utf8')))map.set(String(q.id),cut(q.question))}catch{}
+ try{for(const q of JSON.parse(readFileSync(assetInputUrl(root,'saek-exams-bank.json'),'utf8')).items)map.set(String(q.id),cut((q.course?q.course+' · ':'')+q.question))}catch{}
  return map;
 }
 const pct=x=>Math.round(x*100)+'%';
@@ -97,7 +98,7 @@ async function main(){
   home:hm.map(r=>({reason:r.d[0],n:r.m[0]})).sort((a,b)=>b.n-a.n),
   labs:lb.filter(r=>r.m[0]>=3).map(r=>({lab:r.d[0],n:r.m[0],avg:r.m[1]/r.m[0]})).sort((a,b)=>a.avg-b.avg).slice(0,10),
   lessons:ls.map(r=>({course:r.d[0],n:r.m[0]})).sort((a,b)=>b.n-a.n)};
- const text=markdown(data,questionText('.'));
+ const text=markdown(data,questionText());
  if(dry||!gh){console.log(text);return}
  const r=await fetch(`https://api.github.com/repos/${repo}/issues`,{method:'POST',headers:{Authorization:'Bearer '+gh,Accept:'application/vnd.github+json','User-Agent':'ekab-spoudi-report'},
   body:JSON.stringify({title:'Εβδομαδιαία αναφορά μελέτης '+data.to,body:text,labels:['αναφορά μελέτης']})});

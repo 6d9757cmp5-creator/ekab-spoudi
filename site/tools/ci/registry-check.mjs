@@ -10,8 +10,11 @@
    Run: node tools/ci/registry-check.mjs
 */
 import { readFileSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join, resolve, sep } from 'node:path';
+
+import { assetInputUrl } from './asset-layout.mjs';
+import { PAGE_SOURCE, readPageRoutes } from './page-layout.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE = join(ROOT, 'services', 'registry.json');
@@ -27,6 +30,8 @@ export function check(file = FILE, root = ROOT) {
   if (!Array.isArray(data.entries)) return ['services/registry.json has no entries array'];
 
   const seen = new Set();
+  const rootUrl = pathToFileURL(resolve(root) + sep);
+  const pages = new Set(existsSync(join(root, PAGE_SOURCE)) ? readPageRoutes(root).map(r => r.publicPath) : []);
   for (const e of data.entries) {
     const id = e.id || '(entry with no id)';
     if (seen.has(id)) problems.push(id + ' appears twice');
@@ -40,7 +45,8 @@ export function check(file = FILE, root = ROOT) {
       problems.push(id + ' owner does not exist: ' + e.owner);
     }
     for (const impl of e.implementation || []) {
-      if (!existsSync(join(root, impl))) problems.push(id + ' implementation does not exist: ' + impl);
+      const target = assetInputUrl(rootUrl, impl);
+      if (!pages.has(impl) && !existsSync(target)) problems.push(id + ' implementation does not exist: ' + impl);
     }
   }
   return problems;
