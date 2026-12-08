@@ -11,19 +11,19 @@
   <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml"><img src="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml/badge.svg?branch=main" alt="Έλεγχοι εργαλείου ΗΚΓ" /></a>
 </p>
 
-<p align="center"><strong>Από τη θεωρία στην πράξη του διασώστη.</strong><br>
-Δωρεάν, ανεξάρτητο βοήθημα μελέτης για τη ΣΑΕΚ ΕΚΑΒ και τις εξετάσεις ΕΟΠΠΕΠ.</p>
+<p align="center"><strong>Για όσους σπουδάζουν και όσους δουλεύουν στην προνοσοκομειακή φροντίδα.</strong><br>
+Δωρεάν, ανεξάρτητο βοήθημα για μελέτη, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.</p>
 
 <p align="center">
-  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/"><strong>Άνοιξε την εφαρμογή</strong></a>
+  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/eoppep.html"><strong>Προετοιμασία ΕΟΠΠΕΠ</strong></a>
   ·
-  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html"><strong>Δες την αρχιτεκτονική 3D</strong></a>
+  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/practice.html?type=skills"><strong>Επανάληψη δεξιοτήτων</strong></a>
 </p>
 
 ## Αρχιτεκτονική
 
 **Πηγές → Έλεγχος → Ύλη → Εφαρμογή → Πύλες ελέγχου → Δημοσίευση → Μαθητής**
 
-Το διαδραστικό μοντέλο δείχνει πώς συνδέονται τα επτά επίπεδα, από τις πηγές της ύλης έως τη μελέτη και την εξάσκηση.
+Το [διαδραστικό μοντέλο 3D](https://6d9757cmp5-creator.github.io/ekab-spoudi/arxitektoniki.html) δείχνει πώς συνδέονται τα επτά επίπεδα, από τις πηγές της ύλης έως τη μελέτη και την εξάσκηση.
 
 Εκπαιδευτικό υλικό, όχι κλινική οδηγία. [Άδεια χρήσης](LICENSE).
