@@ -20,10 +20,11 @@
   <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111606933/job/147637842720"><img src="https://img.shields.io/badge/%CE%A0%CE%B1%CF%81%CE%AC%CE%B4%CE%BF%CF%83%CE%B7%20%CE%B1%CF%83%CE%B8%CE%B5%CE%BD%CE%BF%CF%8D%CF%82-PASS-brightgreen?style=flat-square" alt="Παράδοση ασθενούς: επιτυχής λειτουργικός έλεγχος σε Chromium" /></a>
   <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48130670406/job/147705680144"><img src="https://img.shields.io/badge/%CE%91%CE%BA%CF%81%CF%8C%CE%B1%CF%83%CE%B7%20%CE%BA%CE%B1%CE%B9%20%CE%B4%CE%B5%CE%BE%CE%B9%CF%8C%CF%84%CE%B7%CF%84%CE%B5%CF%82-PASS-brightgreen?style=flat-square" alt="Ακρόαση, Αεραγωγός και Εξοπλισμός: επιτυχής λειτουργικός έλεγχος σε WebKit" /></a>
 </p>
-<p align="center"><sub>Ζωτικά σημεία, παράδοση και δεξιότητες: <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111606933/job/147637842720">Chromium</a> · Ακρόαση, αεραγωγός, εξοπλισμός: και σε <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48130670406/job/147705680144">WebKit</a>. Τα PASS παραπέμπουν στις επαληθευμένες εκτελέσεις.</sub></p>
+
 
 <p align="center"><strong>Μελέτη και επανάληψη στην προνοσοκομειακή φροντίδα</strong><br>
 Δωρεάν, ανεξάρτητο εκπαιδευτικό βοήθημα για σπουδαστές και εν ενεργεία διασώστες.</p>
+
 
 Προετοιμασία για τις εξετάσεις ΕΟΠΠΕΠ, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.
 
