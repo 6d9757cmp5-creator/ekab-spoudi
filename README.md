@@ -6,22 +6,20 @@
 <h1 align="center">ΕΚΑΒ Σπουδή</h1>
 
 <p align="center">
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48109255519"><img width="150" height="24" src="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/pages/pages-build-deployment/badge.svg?branch=rollback%2Fpages-27.1.335" alt="GitHub Pages" /></a>
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/site-checks.yml"><img width="150" height="24" src="https://img.shields.io/github/actions/workflow/status/6d9757cmp5-creator/ekab-spoudi/site-checks.yml?branch=main&amp;label=Tests&amp;style=flat-square" alt="Tests: κατάσταση ελέγχου" /></a>
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/repository-hygiene.yml"><img width="150" height="24" src="https://img.shields.io/github/actions/workflow/status/6d9757cmp5-creator/ekab-spoudi/repository-hygiene.yml?branch=main&amp;label=Privacy&amp;style=flat-square" alt="Privacy: κατάσταση ελέγχου" /></a>
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml"><img width="150" height="24" src="https://img.shields.io/github/actions/workflow/status/6d9757cmp5-creator/ekab-spoudi/ecg-generator-checks.yml?branch=main&amp;label=ECG&amp;style=flat-square" alt="ECG: κατάσταση ελέγχου" /></a>
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48126778518/job/147691817630"><img width="150" height="24" src=".github/brand/check-html.svg" alt="HTML: προηγούμενος επιτυχής έλεγχος" /></a>
-  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48126778518/job/147691818482"><img width="150" height="24" src=".github/brand/check-links.svg" alt="Σύνδεσμοι: προηγούμενος επιτυχής έλεγχος" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48122448156"><img src="https://img.shields.io/badge/Pages-PASS-238636?style=flat-square" alt="Pages: τελευταίος επαληθευμένος επιτυχής έλεγχος" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/site-checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/6d9757cmp5-creator/ekab-spoudi/site-checks.yml?branch=main&amp;label=Tests&amp;style=flat-square" alt="Tests: κατάσταση ελέγχου" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/repository-hygiene.yml"><img src="https://img.shields.io/github/actions/workflow/status/6d9757cmp5-creator/ekab-spoudi/repository-hygiene.yml?branch=main&amp;label=Privacy&amp;style=flat-square" alt="Privacy: κατάσταση ελέγχου" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/workflows/ecg-generator-checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/6d9757cmp5-creator/ekab-spoudi/ecg-generator-checks.yml?branch=main&amp;label=ECG&amp;style=flat-square" alt="ECG: κατάσταση ελέγχου" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48126778518/job/147691817630"><img src="https://img.shields.io/badge/HTML-PASS-238636?style=flat-square" alt="HTML: τελευταίος επαληθευμένος επιτυχής έλεγχος" /></a>
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48126778518/job/147691818482"><img src="https://img.shields.io/badge/%CE%A3%CF%8D%CE%BD%CE%B4%CE%B5%CF%83%CE%BC%CE%BF%CE%B9-PASS-238636?style=flat-square" alt="Σύνδεσμοι: τελευταίος επαληθευμένος επιτυχής έλεγχος" /></a>
 </p>
-
-
 
 <p align="center"><strong>Μελέτη και επανάληψη στην προνοσοκομειακή φροντίδα</strong><br>
 Δωρεάν, ανεξάρτητο εκπαιδευτικό βοήθημα για σπουδαστές και εν ενεργεία διασώστες.</p>
 
 Προετοιμασία για τις εξετάσεις ΕΟΠΠΕΠ, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.
 
-<p align="center"><a href="site/pages/source/project/arxitektoniki.html" title="Κάλυψη παραπομπών, όχι πλήρης επιστημονική επικύρωση"><img width="150" height="24" src="https://img.shields.io/badge/%CE%8E%CE%BB%CE%B7-%E2%9C%93%20PASS-238636?style=flat-square" alt="Ύλη: κάλυψη παραπομπών στα κρίσιμα σημεία" /></a></p>
+<p align="center"><a href="site/pages/source/project/arxitektoniki.html" title="Κάλυψη παραπομπών, όχι πλήρης επιστημονική επικύρωση"><img src="https://img.shields.io/badge/%CE%8E%CE%BB%CE%B7-%E2%9C%93%20PASS-238636?style=flat-square" alt="Ύλη: κάλυψη παραπομπών στα κρίσιμα σημεία" /></a></p>
 
 ## Αρχιτεκτονική
 
