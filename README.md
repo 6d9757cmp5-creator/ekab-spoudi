@@ -4,6 +4,14 @@
 
 <h1 align="center">ΕΚΑΒ Σπουδή</h1>
 
+<p align="center">
+  <strong>PASS</strong> ·
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111606933/job/147637842316">HTML</a> ·
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111606933/job/147637841996">Σύνδεσμοι</a> ·
+  <a href="https://github.com/6d9757cmp5-creator/ekab-spoudi/actions/runs/48111607000">Έλεγχος απορρήτου</a> ·
+  <a href="https://6d9757cmp5-creator.github.io/ekab-spoudi/">🔒 HTTPS</a>
+</p>
+
 <p align="center"><strong>Από τη θεωρία στην πράξη του διασώστη.</strong><br>
 Δωρεάν, ανεξάρτητο βοήθημα μελέτης για τη ΣΑΕΚ ΕΚΑΒ και τις εξετάσεις ΕΟΠΠΕΠ.</p>
 
