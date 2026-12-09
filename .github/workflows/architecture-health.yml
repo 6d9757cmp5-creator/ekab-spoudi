@@ -37,7 +37,7 @@ jobs:
             if (data?.sections && Number.isFinite(Date.parse(data.checkedAt))) {
               const sections = {};
               for (const id of ['saek', 'eoppep', 'eoppep_practical', 'seminar', 'seminar_case', 'old_written', 'mentor_oral']) {
-                if (['available', 'unavailable'].includes(data.sections[id])) sections[id] = data.sections[id];
+                if (['available', 'unavailable', 'inconclusive'].includes(data.sections[id])) sections[id] = data.sections[id];
               }
               report.grading = { checkedAt: new Date(data.checkedAt).toISOString(), sections };
             }

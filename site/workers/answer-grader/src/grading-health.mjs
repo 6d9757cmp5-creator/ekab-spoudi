@@ -16,8 +16,15 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
     sections[section] = 'unavailable';
     try {
       const reference = await findReference(sample);
-      const result = await gradeAnswer(reference, reference.reference, env);
-      if (['correct', 'partial', 'incorrect'].includes(result.verdict)) sections[section] = 'available';
+      // Retry an unconfirmed positive control once before reporting the outcome.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const result = await gradeAnswer(reference, reference.reference, env).catch(() => null);
+        if (result?.verdict === 'correct') {
+          sections[section] = 'available';
+          break;
+        }
+        if (result) sections[section] = 'inconclusive';
+      }
     } catch {
       // The public report intentionally has no exception messages or provider details.
     }

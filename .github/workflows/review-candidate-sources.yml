@@ -1,0 +1,52 @@
+name: Review candidate sources
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: candidate-source-review
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Discover and publish pending candidates
+        run: |
+          queue=site/tools/anatomy-library/knowledge-refresh/queue
+          branch=refs/heads/source-review-queue
+          files=(last-scan.json pending-pubmed.json source-health.json)
+          parent=()
+          if git ls-remote --exit-code origin "$branch"; then
+            git fetch --no-tags --depth=1 origin "$branch"
+            parent=(-p FETCH_HEAD)
+            for name in "${files[@]}"; do git show "FETCH_HEAD:$name" > "$queue/$name"; done
+          else
+            remote_status=$?
+            if [[ "$remote_status" != 2 ]]; then exit "$remote_status"; fi
+          fi
+          node site/tools/anatomy-library/knowledge-refresh/scan.mjs
+          node -e 'const r=require("./"+process.argv[1]); if (!Array.isArray(r.items) || r.items.some(x=>x.status!=="pending-review")) process.exitCode=1' "$queue/pending-pubmed.json"
+          export GIT_AUTHOR_NAME='github-actions[bot]'
+          export GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          tree=$(
+            for name in "${files[@]}"; do
+              blob=$(git hash-object -w "$queue/$name")
+              printf '100644 blob %s\t%s\n' "$blob" "$name"
+            done | git mktree
+          )
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update pending source review queue')
+          git push origin "${commit}:$branch"
