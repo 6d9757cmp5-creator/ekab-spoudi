@@ -23,7 +23,7 @@ on:
       mode:
         description: What to send
         type: choice
-        options: [check, quiz, tip, release, content, commands]
+        options: [check, quiz, tip, release, content, commands, describe-topics]
         default: check
       dry_run:
         description: Print the text without sending it

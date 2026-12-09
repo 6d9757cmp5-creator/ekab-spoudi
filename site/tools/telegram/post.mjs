@@ -227,6 +227,17 @@ export const BOT_COMMANDS = Object.freeze([
   { command: 'help', description: 'Πώς είναι οργανωμένη η ομάδα' },
 ]);
 
+/* Telegram δεν έχει ξεχωριστή «περιγραφή» ανά υποενότητα (topic) — μόνο όνομα και εικονίδιο. Η πιο κοντινή
+   πραγματική ισοδυναμία είναι ένα καρφιτσωμένο μήνυμα στην κορυφή κάθε υποενότητας, δικό της, αντί για την
+   ενιαία περιγραφή της ομάδας που φαίνεται ίδια παντού. Κείμενο γραμμένο με το χέρι, ένα ανά υποενότητα. */
+export const TOPIC_DESCRIPTIONS = Object.freeze({
+  announcements: 'Νέες ενότητες και εργαλεία της εφαρμογής, μικρότερες αλλαγές, η συμβουλή της Δευτέρας και η κατάταξη της Κυριακής. Γράφει μόνο η εφαρμογή.',
+  quiz: 'Μία ερώτηση από την τράπεζα αυτοελέγχου της ΣΑΕΚ κάθε απόγευμα, τις περισσότερες μέρες ως κουίζ και κάποιες ως quick-card με κρυμμένη απάντηση, με το κεφάλαιο για διάβασμα. Γράφει μόνο η εφαρμογή.',
+  disputes: 'Ό,τι δεν κατάλαβες: ανατομία, φυσιολογία, πρωτόκολλα, μαθήματα ΣΑΕΚ, εξετάσεις ΕΟΠΠΕΠ, πρακτικές δεξιότητες, ή κάτι δεν δουλεύει στην εφαρμογή. Εκπαιδευτικό υλικό, δεν αντικαθιστά τα επίσημα πρωτόκολλα του ΕΚΑΒ.',
+  examsAndPractical: 'Ημερομηνίες και ωράρια εξετάσεων ΣΑΕΚ, ΕΟΠΠΕΠ και πρακτικών ασκήσεων. Γράφει μόνο διαχειριστής, με το χέρι.',
+  general: 'Γνωριμίες, ομάδες μελέτης και ό,τι άλλο δεν έχει δική του υποενότητα.',
+});
+
 /* ---------- Telegram ---------- */
 
 function api(token) {
@@ -246,7 +257,7 @@ function api(token) {
 async function main() {
   const [mode] = process.argv.slice(2).filter(a => !a.startsWith('--'));
   const dry = process.argv.includes('--dry-run');
-  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands'];
+  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands', 'describe-topics'];
   if (!modes.includes(mode)) {
     console.error(`Usage: node tools/telegram/post.mjs <${modes.join('|')}> [--dry-run]`);
     process.exit(2);
@@ -286,6 +297,21 @@ async function main() {
     console.log('μυστικό της επιλογής σου αντί για <SECRET>):');
     console.log('curl -X POST "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url="https://ekab-spoudi-answer-grader.<υποτομέας>.workers.dev/telegram-bot" -d secret_token="<SECRET>"');
     console.log('και η ίδια τιμή <SECRET> να μπει ως secret TELEGRAM_WEBHOOK_SECRET στο Worker answer-grader.');
+    return;
+  }
+
+  // Καρφιτσώνει στην κορυφή κάθε υποενότητας το δικό της κείμενο (TOPIC_DESCRIPTIONS), ώστε να μη δείχνουν
+  // όλες την ίδια, ενιαία περιγραφή της ομάδας. Χειροκίνητο, καμία προγραμματισμένη επανάληψη: κάθε
+  // εκτέλεση στέλνει νέο μήνυμα και το καρφιτσώνει, άρα τρέχει ξανά μόνο όταν αλλάξει το κείμενο.
+  if (mode === 'describe-topics') {
+    for (const [key, text] of Object.entries(TOPIC_DESCRIPTIONS)) {
+      if (!topics[key]) { console.log(`describe-topics: no topic number for ${key} in topics.json, skipped`); continue; }
+      say(`describe-topics ${key}`, text);
+      if (dry || !ready) continue;
+      const posted = await call('sendMessage', { chat_id: channel, message_thread_id: topics[key], text });
+      await call('pinChatMessage', { chat_id: channel, message_id: posted.message_id, disable_notification: true });
+      console.log(`describe-topics: pinned in ${key}`);
+    }
     return;
   }
 
