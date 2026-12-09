@@ -10,7 +10,7 @@ for l in (src/'_config.yml').read_text().splitlines():
  if not l or l.lstrip().startswith('#'):continue
  if not l[0].isspace():in_exclude=(l.strip()=='exclude:');continue
  if in_exclude and l.lstrip().startswith('- '):skips.append(l.lstrip()[2:].strip("'\x22").rstrip('/'))
-skips+=['_config.yml','automation-reports','node_modules']
+skips+=['_config.yml','automation-reports','node_modules','app/ui/architecture-routes.liquid']
 def excluded(path):
  if any(part.startswith('.') for part in path.split('/')) and not (path=='.well-known' or path.startswith('.well-known/')):return True
  return any(path==ex or path.startswith(ex+'/') or fnmatch.fnmatch(path,ex) for ex in skips)
