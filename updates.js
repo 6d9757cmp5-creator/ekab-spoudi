@@ -1,5 +1,48 @@
+(()=>{
+'use strict';
 /* EKAB Σπουδή — safe, user-initiated PWA updates. */
-const EKAB_UPDATES_BASE=new URL('./',document.currentScript?.src||location.href);
+// The published entry is updates.js at the application root. The source path
+// is also recognized for local maintenance. Neither uses the document's base tag.
+const EKAB_UPDATES_BASE=(()=>{
+ const script=document.currentScript;
+ if(!script?.src)return null;
+ const source=new URL(script.src);
+ if(source.protocol!==location.protocol||source.origin!==location.origin||source.host!==location.host)return null;
+ if(!['https:','http:','file:'].includes(source.protocol))return null;
+ const suffix=source.pathname.endsWith('/app/ui/updates.js')?'/app/ui/updates.js':'/updates.js';
+ if(!source.pathname.endsWith(suffix))return null;
+ source.pathname=source.pathname.slice(0,-suffix.length)+'/';
+ source.search='';
+ source.hash='';
+ return source;
+})();
+const EKAB_UPDATE_ASSETS=Object.freeze({
+ globalStyle:'styles/global-tools.css?v=27.1.130',
+ globalTools:'global-tools.js?v=27.1.132',
+ notesStyle:'styles/notes-panel.css?v=27.1.177',
+ notes:'notes-panel.js?v=27.1.128',
+ activity:'app/progress/activity-time.js?v=27.1.105',
+ progress:'app/progress/progress.js?v=27.1.83',
+ cloud:'appwrite-client.js?app=27.1.73',
+ account:'account-ui.js?app=reset-all-27.1.325',
+ firstRun:'app/home/ekab-first-run.js',
+ courseStyle:'styles/saek-course-series.css?v=27.1.90',
+ courseConfig:'app/exams/saek-videos.js?v=27.1.90',
+ coursePlayer:'app/exams/saek-course-series.js?v=27.1.90',
+ navigationStyle:'styles/navigation.css?v=4',
+ navigation:'navigation.js?v=20',
+ classroomImages:'app/media/classroom-images.js?v=2'
+});
+function ekabUpdateAsset(name){
+ const base=EKAB_UPDATES_BASE;
+ if(!base||!Object.hasOwn(EKAB_UPDATE_ASSETS,name))throw new Error('Unrecognized application asset');
+ const target=new URL(EKAB_UPDATE_ASSETS[name],base);
+ if(target.origin!==base.origin||target.protocol!==base.protocol||!target.pathname.startsWith(base.pathname)){
+  throw new Error('Application asset outside its allowed path');
+ }
+ return target.href;
+}
+if(EKAB_UPDATES_BASE){
 (function(){'use strict';
 const CURRENT='27.1.310', $=id=>document.getElementById(id);
 let registration=null,remoteVersion=null,applying=false;
@@ -7,29 +50,29 @@ const CHECK_INTERVAL_MS=60000;let lastNotice='';
 
 /* Shared tools load across public pages without duplicating headers or altering saved progress. */
 if(!document.querySelector('link[data-ekab-global-tools]')){
- const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('styles/global-tools.css?v=27.1.130',EKAB_UPDATES_BASE).href;style.dataset.ekabGlobalTools='';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href=ekabUpdateAsset('globalStyle');style.dataset.ekabGlobalTools='';document.head.append(style);
 }
 if(!document.querySelector('script[data-ekab-global-tools]')){
- const script=document.createElement('script');script.src=new URL('global-tools.js?v=27.1.132',EKAB_UPDATES_BASE).href;script.dataset.ekabGlobalTools='';document.head.append(script);
+ const script=document.createElement('script');script.src=ekabUpdateAsset('globalTools');script.dataset.ekabGlobalTools='';document.head.append(script);
 }
 
 /* Independent floating notebook: private notes and SOS only, never global search. */
 if(!document.querySelector('script[data-ekab-notes-panel]')){
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('styles/notes-panel.css?v=27.1.177',EKAB_UPDATES_BASE).href;css.dataset.ekabNotesPanel='css';document.head.append(css);
- const script=document.createElement('script');script.type='module';script.src=new URL('notes-panel.js?v=27.1.128',EKAB_UPDATES_BASE).href;
+ const css=document.createElement('link');css.rel='stylesheet';css.href=ekabUpdateAsset('notesStyle');css.dataset.ekabNotesPanel='css';document.head.append(css);
+ const script=document.createElement('script');script.type='module';script.src=ekabUpdateAsset('notes');
  script.dataset.ekabNotesPanel='js';document.head.append(script);
 }
 
 /* Focus-aware time recording runs only on educational pages. */
 if(!document.querySelector('script[data-ekab-activity-time]')){
- const s=document.createElement('script');s.src=new URL('app/progress/activity-time.js?v=27.1.105',EKAB_UPDATES_BASE).href;
+ const s=document.createElement('script');s.src=ekabUpdateAsset('activity');
  s.defer=true;s.dataset.ekabActivityTime='1';document.head.append(s);
 }
 
 /* Ensure progress export/restore is available from Account on every page. */
 if(!window.EkabProgress && !Array.from(document.scripts).some(node=>node.src.includes('/progress.js'))){
  const progressScript=document.createElement('script');
- progressScript.src=new URL('app/progress/progress.js?v=27.1.83',EKAB_UPDATES_BASE).href;
+ progressScript.src=ekabUpdateAsset('progress');
  progressScript.dataset.ekabSharedProgress='1';
  document.head.append(progressScript);
 }
@@ -74,9 +117,9 @@ window.EkabUpdates={check,version:CURRENT};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 // Optional cloud setup never blocks the local app or update controls.
-import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
+import(ekabUpdateAsset('cloud'))
   .then(async ({ startAppwrite }) => {
-    try { const { initAccountUI } = await import(new URL('./account-ui.js?app=reset-all-27.1.325', new URL('./appwrite-client.js?app=27.1.73', document.baseURI)).href); initAccountUI(); }
+    try { const { initAccountUI } = await import(ekabUpdateAsset('account')); initAccountUI(); }
     finally { startAppwrite(); }
   })
   .catch(() => {
@@ -90,7 +133,7 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 (function(){
  if(document.querySelector('script[data-ekab-first-run]'))return;
  const s=document.createElement('script');
- s.src=new URL('./app/home/ekab-first-run.js',document.currentScript?.src||document.baseURI).href;
+ s.src=ekabUpdateAsset('firstRun');
  s.dataset.ekabFirstRun='1';
  s.defer=true;
  document.head.appendChild(s);
@@ -109,17 +152,17 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
   if(document.querySelector('script[src*="app/exams/saek-course-series.js"]'))return;
   const stylesheet=document.createElement('link');
   stylesheet.rel='stylesheet';
-  stylesheet.href=new URL('./styles/saek-course-series.css?v=27.1.90',document.baseURI).href;
+  stylesheet.href=ekabUpdateAsset('courseStyle');
   stylesheet.dataset.saekSeriesAuto='css';
   document.head.append(stylesheet);
 
   const config=document.createElement('script');
-  config.src=new URL('./app/exams/saek-videos.js?v=27.1.90',document.baseURI).href;
+  config.src=ekabUpdateAsset('courseConfig');
   config.dataset.saekSeriesAuto='config';
   config.onload=()=>{
    if(document.querySelector('script[src*="app/exams/saek-course-series.js"]'))return;
    const player=document.createElement('script');
-   player.src=new URL('./app/exams/saek-course-series.js?v=27.1.90',document.baseURI).href;
+   player.src=ekabUpdateAsset('coursePlayer');
    player.dataset.saekSeriesAuto='player';
    document.body.append(player);
   };
@@ -131,9 +174,11 @@ import(new URL('./appwrite-client.js?app=27.1.73', document.baseURI).href)
 
 /* Shared back button, mobile edge swipe and replacement user guide. */
 if(!document.querySelector('script[data-ekab-navigation]')){
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./styles/navigation.css?v=4',document.currentScript?.src||document.baseURI).href;document.head.append(css);
- const script=document.createElement('script');script.src=new URL('./navigation.js?v=20',document.currentScript?.src||document.baseURI).href;script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=ekabUpdateAsset('navigationStyle');document.head.append(css);
+ const script=document.createElement('script');script.src=ekabUpdateAsset('navigation');script.defer=true;script.dataset.ekabNavigation='';document.head.append(script);
 }
 
 /* Classroom image presentation mode. */
-if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src=new URL('app/media/classroom-images.js?v=2',EKAB_UPDATES_BASE).href;s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}
+if(!document.querySelector('script[data-ekab-classroom-images]')){const s=document.createElement('script');s.src=ekabUpdateAsset('classroomImages');s.defer=true;s.dataset.ekabClassroomImages='';document.head.append(s)}
+}
+})();
