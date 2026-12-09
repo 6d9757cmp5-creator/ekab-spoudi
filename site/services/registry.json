@@ -302,16 +302,6 @@
       ]
     },
     {
-      "id": "faq",
-      "kind": "service",
-      "status": "canonical",
-      "owner": "services/faq",
-      "implementation": [
-        "services/faq/faq.json",
-        "workers/answer-grader/src/index.js"
-      ]
-    },
-    {
       "id": "global-standard",
       "kind": "module",
       "status": "beta",
