@@ -36,6 +36,10 @@ function judgements(points, count) {
   }
   return status;
 }
+// True when the model judged every key point, so the verdict comes from the fixed rule and not from the model.
+export function judgedEveryPoint(points, count) {
+  return !count || judgements(points, count).size === count;
+}
 export function decideVerdict(points, count, criticalError, modelVerdict, level = 3) {
   if (modelVerdict === 'uncertain') return 'uncertain';
   if (criticalError) return 'incorrect';

@@ -354,6 +354,11 @@ test('one grading rule for every model: verdict from key points, same answer sam
  assert.equal(decideVerdict([{point:1,status:'present'}],2,false,'partial'),'partial');
  assert.equal(decideVerdict(all,2,false,'uncertain'),'uncertain');
  assert.equal(normaliseAnswer('Η Κερκίδα, και η ωλένη!'),normaliseAnswer('η κερκιδα και  η ωλενη'));
+ const {judgedEveryPoint}=await import('./consistent-grading.mjs');
+ assert.equal(judgedEveryPoint(all,2),true);
+ assert.equal(judgedEveryPoint([{point:1,status:'present'}],2),false);
+ assert.equal(judgedEveryPoint([{point:1,status:'present'},{point:2,status:'maybe'}],2),false);
+ assert.equal(judgedEveryPoint(undefined,0),true);
 });
 
 test('grading is adaptive: lenient for beginners, complete answers required for advanced students',async()=>{
