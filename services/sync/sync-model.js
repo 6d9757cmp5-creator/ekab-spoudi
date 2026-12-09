@@ -64,8 +64,12 @@ function combineExamHistory(left, right, add = false) {
   return result;
 }
 
-function examTotals(exam) {
+function trackedExamTotals(exam) {
   return Object.values(exam.devices).reduce((total, device) => combineExamHistory(total, device, true), exam.baseline);
+}
+
+function examTotals(exam) {
+  return combineExamHistory(trackedExamTotals(exam), exam.legacyFloor ?? {});
 }
 
 function examDelta(current, previous) {
@@ -85,13 +89,11 @@ function mergeExam(a, b) {
   for (const [device, history] of Object.entries(other?.devices ?? {})) {
     devices[device] = combineExamHistory(devices[device] ?? {}, history);
   }
-  let baseline = combineExamHistory(tracked.baseline, other?.baseline ?? {});
-  if (!other) {
-    // Older clients expose cumulative totals. Recover only the excess; their individual
-    // attempts cannot be distinguished from totals already observed by this client.
-    baseline = combineExamHistory(baseline, examDelta(legacy.v, examTotals({ baseline, devices })), true);
-  }
-  const exam = { baseline, devices };
+  const baseline = combineExamHistory(tracked.baseline, other?.baseline ?? {});
+  // An old cumulative value is a floor, not another set of independent attempts.
+  // Keeping it separate makes the result independent of snapshot delivery order.
+  const legacyFloor = combineExamHistory(tracked.legacyFloor ?? {}, other?.legacyFloor ?? (other ? {} : legacy.v));
+  const exam = { baseline, devices, legacyFloor };
   return { v: examTotals(exam), exam };
 }
 
@@ -164,7 +166,9 @@ export function captureEdits(entries, previous, observed, device, now=Date.now()
       // to the device that made them, including two devices starting from that total.
       const prior = old?.exam ?? { baseline: old?.v ?? previous[key] ?? value, devices: {} };
       const delta = examDelta(value, old ? (previous[key] ?? old.v ?? {}) : (previous[key] ?? value));
-      const exam = { baseline: prior.baseline, devices: { ...prior.devices,
+      const baseline = combineExamHistory(prior.baseline,
+        examDelta(prior.legacyFloor ?? {}, trackedExamTotals(prior)), true);
+      const exam = { ...prior, baseline, devices: { ...prior.devices,
         [device]: combineExamHistory(prior.devices[device] ?? {}, delta, true) } };
       next[key] = { ...next[key], v: examTotals(exam), exam };
     }
@@ -182,6 +186,7 @@ export function validateManifest(data,userId) {
     if (e.exam !== undefined) {
       const exam = e.exam;
       if (key !== examKey || !exam || !exam.baseline || !validValue(examKey, exam.baseline) ||
+          (exam.legacyFloor !== undefined && (!exam.legacyFloor || !validValue(examKey, exam.legacyFloor))) ||
           !exam.devices || typeof exam.devices !== 'object' || Array.isArray(exam.devices) ||
           !Object.entries(exam.devices).every(([device, history]) =>
             Object.hasOwn(e.clock, device) && history && validValue(examKey, history)) ||
