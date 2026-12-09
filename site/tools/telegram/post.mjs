@@ -210,9 +210,9 @@ async function main() {
     if (!token) return console.log('Λείπει το secret TELEGRAM_BOT_TOKEN.');
     if (!channel) return console.log('Λείπει το secret TELEGRAM_CHANNEL, π.χ. @ekab_spoudi.');
     const me = await call('getMe');
-    console.log(`Bot: @${me.username}`);
+    console.log(me.is_bot ? 'Bot: το token είναι έγκυρο.' : 'Το token δεν ανήκει σε bot.');
     const admin = await call('getChatMember', { chat_id: channel, user_id: me.id });
-    console.log(`Κανάλι ${channel}: ${admin.status === 'administrator' && admin.can_post_messages ? 'διαχειριστής με δικαίωμα δημοσίευσης' : 'ΔΕΝ είναι διαχειριστής με δικαίωμα δημοσίευσης'}`);
+    console.log(`Κανάλι: ${admin.status === 'administrator' && admin.can_post_messages ? 'διαχειριστής με δικαίωμα δημοσίευσης' : 'ΔΕΝ είναι διαχειριστής με δικαίωμα δημοσίευσης'}`);
     const group = await discussion(call, channel);
     if (!group) return console.log('Το κανάλι δεν έχει συνδεδεμένη ομάδα συζήτησης, άρα δεν υπάρχουν σχόλια.');
     const inGroup = await call('getChatMember', { chat_id: group, user_id: me.id });
