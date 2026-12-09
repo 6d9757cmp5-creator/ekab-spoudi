@@ -78,17 +78,15 @@ export async function setReminder(hour) {
  save(REMINDER, { hour });
 }
 
-/* The Viber community «ΕΚΑΒ Σπουδή»: release notes, the tip of the week and where students talk.
-   The invite link is handed out by Viber itself and cannot be derived from the account, so it lives
-   here as the one place to write it. While it is empty the row stays hidden, the same way the
-   statistics stay silent until a measurement id exists. */
-import {VIBER_COMMUNITY} from './viber-link.mjs?v=1';
-export {VIBER_COMMUNITY};
+/* The Telegram channel «ΕΚΑΒ Σπουδή»: release notes, the tip of the week and the question of the day.
+   Its public link lives in telegram-link.mjs as the one place to write it. */
+import {COMMUNITY_URL} from './telegram-link.mjs?v=1';
+export {COMMUNITY_URL};
 
 /** Shows the community row once a link exists, and does nothing at all while it does not. */
-export function linkCommunity(row = document.querySelector('[data-viber-community]')) {
- if (!row || !VIBER_COMMUNITY) return false;
- row.href = VIBER_COMMUNITY;
+export function linkCommunity(row = document.querySelector('[data-community]')) {
+ if (!row || !COMMUNITY_URL) return false;
+ row.href = COMMUNITY_URL;
  row.removeAttribute('hidden');
  return true;
 }

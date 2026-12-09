@@ -283,7 +283,7 @@
       "owner": "services/community",
       "implementation": [
         "services/community/community.mjs",
-        "services/community/viber-link.mjs",
+        "services/community/telegram-link.mjs",
         "leaderboard.html",
         "tools/leaderboard/app.mjs",
         "workers/answer-grader/src/community.js"
