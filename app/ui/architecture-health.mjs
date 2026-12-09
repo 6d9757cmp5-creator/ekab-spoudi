@@ -133,7 +133,7 @@ export function describeGradingHealth(report, now = Date.now()) {
   return Object.entries(gradingLabels).map(([id, label]) => {
     const state = recent ? report.sections?.[id] : undefined;
     return { label, state: state === 'available' ? 'Λειτουργεί'
-      : state === 'unavailable' ? 'Η δοκιμή απέτυχε' : 'Δεν επιβεβαιώθηκε' };
+      : state === 'unavailable' ? 'Η δοκιμή απέτυχε' : state === 'inconclusive' ? 'Χρειάζεται επανέλεγχο' : 'Δεν επιβεβαιώθηκε' };
   });
 }
 
@@ -150,10 +150,19 @@ export function mountArchitectureHealth(section) {
     if (Date.now() - gradingChecked > 60000) {
       gradingChecked = Date.now();
       try {
-        const response = await fetch('https://raw.githubusercontent.com/6d9757cmp5-creator/ekab-spoudi/refs/heads/architecture-status/architecture-status.json', {
-          cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000),
-        });
-        if (response.ok) grading = (await response.json()).grading ?? null;
+        const options = { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) };
+        const live = location.origin === 'https://6d9757cmp5-creator.github.io'
+          ? await fetch('https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/grading-health', options).catch(() => null)
+          : null;
+        const latest = live?.ok ? await live.json().catch(() => null) : null;
+        if (latest?.checkedAt) grading = latest;
+        else {
+          const snapshot = await fetch('https://raw.githubusercontent.com/6d9757cmp5-creator/ekab-spoudi/refs/heads/architecture-status/architecture-status.json', {
+            ...options, signal: AbortSignal.timeout(8000),
+          });
+          const saved = snapshot.ok ? (await snapshot.json()).grading : null;
+          if (saved?.checkedAt && (!grading || Date.parse(saved.checkedAt) > Date.parse(grading.checkedAt))) grading = saved;
+        }
       } catch {
         // The last observation remains usable until it expires.
       }
@@ -219,7 +228,7 @@ export function mountArchitectureHealth(section) {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && (!report || Date.now() - Date.parse(report.checkedAt) > 60000)) run();
   });
-  setInterval(() => { if (!document.hidden) run(); }, 60000);
+  setInterval(() => { if (!document.hidden) { loadGrading(); run(); } }, 60000);
   loadGrading();
   run();
 }

@@ -2,7 +2,8 @@
    The backend controls the reference; student content is always rendered as text, never HTML. */
 (function(){
 'use strict';
-const BASE=document.currentScript?.src||'';
+const SCRIPT=document.currentScript?.src||'';
+const BASE=SCRIPT&&new URL(SCRIPT).pathname.includes('/app/grading/')?new URL('../../',SCRIPT).href:SCRIPT;
 /* "Where to read it": the checked source already recorded for each question in the site's data,
    never a guess. EOPPEP: source of the official answer; SAEK self-test: its chapter; old written: its reference. */
 const SOURCE_FILES={eoppep:'official_questions.json',saek:'saek-exams-bank.json',old_written:'old_type_written.json'};
@@ -21,7 +22,21 @@ async function studySource(section,id){
   return {label:q.answerReference||q.answerUrl,href:q.answerUrl,external:true};
  return null;
 }
-const withSource=async(input,result)=>({...result,studySource:await studySource(input?.section,input?.questionId).catch(()=>null)});
+const checkedStatuses=new Set(['documented_source_check','educational_content_corrected_source_checked_2026_10_29']);
+async function checkedSource(section,id){
+ if(section!=='eoppep'||!id)return null;
+ const file='eoppep-sos.json';
+ sourceCache[file]??=fetch(BASE?new URL(file,BASE).href:file).then(r=>r.ok?r.json():null).catch(()=>null);
+ const entry=(await sourceCache[file])?.items?.find(item=>item.id===id);
+ if(!entry||!checkedStatuses.has(entry.auditStatus)||!/^https:\/\//.test(entry.sourceUrl||''))return null;
+ const url=new URL(entry.sourceUrl);
+ return { href:url.href, label:'Διασταυρωμένη εκπαιδευτική πηγή · '+url.hostname };
+}
+const withSource=async(input,result)=>{
+ const section=input?.section,id=input?.questionId;
+ const checked=await checkedSource(section,id).catch(()=>null);
+ return {...result,studySource:checked??await studySource(section,id).catch(()=>null)};
+};
 const labels={correct:'Σωστή',partial:'Μερικώς σωστή',incorrect:'Χρειάζεται διόρθωση',uncertain:'Απαιτεί επανέλεγχο'};
 const allowed=new Set(Object.keys(labels));
 const AI_LIMIT_MESSAGE="Μικρό διάλειμμα από την αξιολόγηση. Οι διαθέσιμες αξιολογήσεις έχουν φτάσει προσωρινά στο όριό τους. Είναι μια καλή ευκαιρία να κάνεις μια επανάληψη στη θεωρία σου και να επιστρέψεις αργότερα για νέα προσπάθεια. Η απάντησή σου παραμένει αποθηκευμένη και δεν έχει βαθμολογηθεί.";
