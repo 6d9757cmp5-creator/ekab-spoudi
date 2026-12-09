@@ -12,7 +12,7 @@ permalink: /progress-v6.html
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="styles/shell.css?v=68">
+<link rel="stylesheet" href="styles/shell.css?v=69">
 </head>
 <body>
 <main class="b-main" id="main">
@@ -103,7 +103,7 @@ permalink: /progress-v6.html
 <script src="app/study/study-scheduler.js"></script>
 <script src="services/learning-model/model.js?v=4"></script>
 <script type="module">
-import {shell,store,applyText} from './shell.js?v=20261208-3';
+import {shell,store,applyText} from './shell.js?v=20261209-1';
 shell();
 // Εμφάνιση: text size and dyslexia-friendly text, kept on this device.
 {const size=document.getElementById('textSize'),dys=document.getElementById('textDys');let t={};try{t=JSON.parse(store.get('ekab.text.v1')||'{}')||{}}catch{}
@@ -115,7 +115,7 @@ document.querySelector('[data-account-open]').addEventListener('click',e=>e.prev
 import('./services/monetization/monetization.mjs?v=4').then(({linkDonate})=>linkDonate());
 // Daily study reminder by Web Push (services/community).
 {const sel=document.getElementById('remHour'),help=document.getElementById('remHelp'),text=help.textContent;
- import('./services/community/community.mjs?v=2').then(({reminder,setReminder,pushSupported})=>{
+ import('./services/community/community.mjs?v=3').then(({reminder,setReminder,pushSupported})=>{
   if(!pushSupported()){sel.disabled=true;help.textContent='Αυτός ο browser δεν δέχεται ειδοποιήσεις. Στο iPhone, πρόσθεσε πρώτα την εφαρμογή στην οθόνη Αφετηρίας.';return}
   const r=reminder();sel.value=r?String(r.hour):'';
   sel.addEventListener('change',async()=>{const before=reminder();sel.disabled=true;help.textContent=text;
