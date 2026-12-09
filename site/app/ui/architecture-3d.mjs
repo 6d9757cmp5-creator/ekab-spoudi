@@ -234,7 +234,7 @@ export function summaryHTML(health, facts){
   const entries = Object.entries(health || {}).filter(([id]) => byId[id]);
   if (!entries.length) return '<p>Έλεγχος λειτουργίας σε εξέλιξη…</p>';
   const source = facts?.checkedAt
-    ? `<p class="a3-sum-u">Στοιχεία από τον κώδικα${facts.version ? ' · έκδοση ' + esc(facts.version) : ''} · μέτρηση ${esc(new Date(facts.checkedAt).toLocaleString('el-GR', { day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' }))}. Ανανεώνεται μόνο του.</p>`
+    ? `<p class="a3-sum-u">Στοιχεία από τον κώδικα${facts.version ? ' · έκδοση ' + esc(facts.version) : ''} · μέτρηση ${esc(new Date(facts.checkedAt).toLocaleString('el-GR', { day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' }))} · ανανεώνεται μόνο του</p>`
     : '';
   const bad = entries.filter(([, h]) => h.state === 'error');
   const ok = entries.filter(([, h]) => h.state === 'ok').length;
@@ -286,7 +286,7 @@ export async function start(host){
   /* Αριθμοί και καταστάσεις από τον κώδικα (στιγμιότυπο του main). Υπερισχύουν των
      τιμών του γράφου, που μένουν μόνο ως αρχική τιμή μέχρι να έρθει το στιγμιότυπο. */
   let facts = host.archFacts || null;
-  const view = n => ({ ...n, ...(facts?.nodes?.[n.id] || {}) });
+  const shown = n => ({ ...n, ...(facts?.nodes?.[n.id] || {}) });
   let onHealth = () => {};
   const showSummary = () => { ui.summary.innerHTML = summaryHTML(health, facts); };
   host.addEventListener('architecture:facts', ev => { facts = ev.detail || null; });
@@ -333,7 +333,7 @@ export async function start(host){
   }
   /* Κόμβος με πρόβλημα: κόκκινος δείκτης, ανεξάρτητα από το είδος του. */
   const errorMat = new THREE.MeshBasicMaterial({ color: colors.health.error });
-  const markerFor = n => health[n.id]?.state === 'error' ? errorMat : markerMat[view(n).status];
+  const markerFor = n => health[n.id]?.state === 'error' ? errorMat : markerMat[shown(n).status];
 
   const CARD = { w: 12.2, hFull: 5.7, hShort: 3.3 };
   const markers = [], cards = [], rings = [], phaseLabels = [];
@@ -346,11 +346,11 @@ export async function start(host){
     markers.push(marker);
 
     const card = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({
-      map: cardTexture(THREE, view(n), colors, false, health[n.id]), transparent:true, alphaTest:0.4, side:THREE.DoubleSide
+      map: cardTexture(THREE, shown(n), colors, false, health[n.id]), transparent:true, alphaTest:0.4, side:THREE.DoubleSide
     }));
     card.userData.node = n;
     card.userData.full = false;
-    card.userData.tex = { c: card.material.map, f: cardTexture(THREE, view(n), colors, true, health[n.id]) };
+    card.userData.tex = { c: card.material.map, f: cardTexture(THREE, shown(n), colors, true, health[n.id]) };
     card.userData.live = JSON.stringify([health[n.id] || null, facts?.nodes?.[n.id] || null]);
     card.userData.base = n.core ? 1.25 : 1;
     card.position.set(p.x, p.y + (n.core ? 5.2 : 3.4), p.z);
@@ -551,7 +551,7 @@ export async function start(host){
       highlight();
       return;
     }
-    ui.card.innerHTML = cardHTML(view(node), health[node.id]);
+    ui.card.innerHTML = cardHTML(shown(node), health[node.id]);
     host.dispatchEvent(new Event('architecture:selection'));
     ui.card.hidden = false;
     ui.card.scrollTop = 0;
@@ -649,8 +649,8 @@ export async function start(host){
       card.userData.tex.c.dispose();
       card.userData.tex.f.dispose();
       card.userData.tex = {
-        c: cardTexture(THREE, view(n), colors, false, health[n.id]),
-        f: cardTexture(THREE, view(n), colors, true, health[n.id])
+        c: cardTexture(THREE, shown(n), colors, false, health[n.id]),
+        f: cardTexture(THREE, shown(n), colors, true, health[n.id])
       };
       card.material.map = card.userData.full ? card.userData.tex.f : card.userData.tex.c;
       card.material.needsUpdate = true;
@@ -658,7 +658,7 @@ export async function start(host){
     if (selected) {
       const line = ui.card.querySelector('[data-health-node]');
       const fresh = document.createElement('div');
-      fresh.innerHTML = cardHTML(view(selected), health[selected.id]);
+      fresh.innerHTML = cardHTML(shown(selected), health[selected.id]);
       const next = fresh.querySelector('[data-health-node]');
       if (line && next) line.replaceWith(next);
     }
@@ -734,8 +734,8 @@ export async function start(host){
       card.userData.tex.c.dispose();
       card.userData.tex.f.dispose();
       card.userData.tex = {
-        c: cardTexture(THREE, view(NODES[i]), colors, false, health[NODES[i].id]),
-        f: cardTexture(THREE, view(NODES[i]), colors, true, health[NODES[i].id])
+        c: cardTexture(THREE, shown(NODES[i]), colors, false, health[NODES[i].id]),
+        f: cardTexture(THREE, shown(NODES[i]), colors, true, health[NODES[i].id])
       };
       card.material.map = card.userData.full ? card.userData.tex.f : card.userData.tex.c;
       card.material.needsUpdate = true;

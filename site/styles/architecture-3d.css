@@ -76,7 +76,7 @@
 .a3-h-ok { background: #34c759; }
 .a3-h-error { background: #ff3b30; }
 .a3-h-unknown { background: #aeaeb2; }
-.a3-st-err { color: #d70015; }
+.a3-st.a3-st-err { color: #d70015; }
 
 /* Η σύνοψη πάνω από το μοντέλο. */
 .a3-sum {
@@ -150,7 +150,7 @@
 :root[data-theme="dark"] .a3-h-ok { background: #30d158; }
 :root[data-theme="dark"] .a3-h-error { background: #ff453a; }
 :root[data-theme="dark"] .a3-h-unknown { background: #636366; }
-:root[data-theme="dark"] .a3-st-err { color: #ff6961; }
+:root[data-theme="dark"] .a3-st.a3-st-err { color: #ff6961; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .a3-sum { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
@@ -161,7 +161,7 @@
   :root:not([data-theme="light"]) .a3-h-ok { background: #30d158; }
   :root:not([data-theme="light"]) .a3-h-error { background: #ff453a; }
   :root:not([data-theme="light"]) .a3-h-unknown { background: #636366; }
-  :root:not([data-theme="light"]) .a3-st-err { color: #ff6961; }
+  :root:not([data-theme="light"]) .a3-st.a3-st-err { color: #ff6961; }
     :root:not([data-theme="light"]) .a3-pop,
   :root:not([data-theme="light"]) .a3-card { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
   :root:not([data-theme="light"]) .a3-btn { background: rgba(118, 118, 128, .24); color: #f5f5f7; }
