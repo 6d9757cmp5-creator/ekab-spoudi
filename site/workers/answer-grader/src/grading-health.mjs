@@ -94,7 +94,8 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
   if (Object.keys(failures).length) console.warn('Synthetic grading check incomplete', failures);
   const report = { checkedAt: new Date().toISOString(), sections: Object.fromEntries(results) };
   await env.GRADES.put(statusKey, JSON.stringify(report), { expirationTtl: 86400 });
-  return report;
+  // Only the authenticated forced probe receives the fixed diagnostic codes.
+  return force ? { ...report, diagnostics: failures } : report;
 }
 
 export async function mayRunGradingHealth(request, env) {

@@ -18,9 +18,12 @@ test('only correct passes; public results and private diagnostics do not include
       if (sample === 'exception') throw new Error('test provider error contents');
       return { verdict: sample, text: 'sample answer content' };
     }, true);
-  assert.deepEqual(Object.keys(report), ['checkedAt', 'sections']);
+  assert.deepEqual(Object.keys(report), ['checkedAt', 'sections', 'diagnostics']);
   assert.deepEqual(report.sections, { correct: 'available', partial: 'inconclusive', incorrect: 'inconclusive', uncertain: 'inconclusive', empty: 'unavailable', exception: 'unavailable' });
-  assert.deepEqual(await env.GRADES.get(), report);
+  const { diagnostics, ...publicReport } = report;
+  assert.deepEqual(await env.GRADES.get(), publicReport);
+  assert.equal(Object.hasOwn(await env.GRADES.get(), 'diagnostics'), false);
+  assert.deepEqual(diagnostics, warn.mock.calls[0].arguments[1]);
   assert.deepEqual(warn.mock.calls.map(x => x.arguments), [['Synthetic grading check incomplete', { partial: 'inconclusive', incorrect: 'inconclusive', uncertain: 'inconclusive', empty: 'reference_unavailable', exception: 'grading_unavailable' }]]);
 });
 
@@ -40,7 +43,10 @@ test('section deadline aborts waiting and does not retry or publish a late corre
   release({ verdict: 'correct' });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(attempts, 1);
-  assert.deepEqual(await env.GRADES.get(), report);
+  const { diagnostics, ...publicReport } = report;
+  assert.deepEqual(await env.GRADES.get(), publicReport);
+  assert.equal(Object.hasOwn(await env.GRADES.get(), 'diagnostics'), false);
+  assert.deepEqual(diagnostics, warn.mock.calls[0].arguments[1]);
 });
 
 test('an earlier inconclusive result survives a timeout on the retry', async t => {
