@@ -4,7 +4,7 @@
 
 ## Τι εκτελείται
 
-- [GitHub Actions workflow](../../../../../.github/workflows/review-candidate-sources.yml): `schedule: 17 2 * * *` (02:17 UTC· περίπου 04:17 χειμώνα / 05:17 καλοκαίρι στην Ελλάδα). Υπάρχει και **Run workflow** για χειροκίνητο έλεγχο.
+- [GitHub Actions workflow](../../../../.github/workflows/review-candidate-sources.yml): `schedule: 17 2 * * *` (02:17 UTC· περίπου 04:17 χειμώνα / 05:17 καλοκαίρι στην Ελλάδα). Υπάρχει και **Run workflow** για χειροκίνητο έλεγχο.
 - [`scan.mjs`](scan.mjs): Node 22, χωρίς npm εξαρτήσεις, χωρίς κανένα κλειδί LLM, χωρίς εκτέλεση ή εγκατάσταση άγνωστου κώδικα.
 - [`watchlist.json`](watchlist.json): 35 πρόσθετες παλαιότερα καταγραμμένες βιβλιογραφικές/επιστημονικές αναφορές. [`global-official-sources.json`](global-official-sources.json): 5 διεθνή επιστημονικά κέντρα **WHO, AHA, ILCOR, Cochrane, ECDC**. Ελέγχονται επίσης τα υπάρχοντα μητρώα του `main`, με αποδιπλοποίηση URLs και αυστηρό φίλτρο [`source-policy.mjs`](source-policy.mjs).
 - Έλεγχος `HEAD` στα δηλωμένα HTTPS URLs εντός allowlist. Αλλαγμένο `ETag` ή `Last-Modified` σημαίνει **πιθανή αλλαγή σελίδας**, **όχι** αποδεδειγμένα νέα ιατρική γνώση.
