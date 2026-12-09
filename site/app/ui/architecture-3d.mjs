@@ -12,26 +12,31 @@
    της σύνδεσης («μονόδρομη» ή «αμφίδρομη στον κώδικα»).
 */
 
-import { PHASES, NODES, EDGES, STATUS, EDGE_KINDS } from './architecture-graph.mjs?v=20261209-grading';
+import { PHASES, NODES, EDGES, STATUS, HEALTH, EDGE_KINDS } from './architecture-graph.mjs?v=20261209-live-health';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 const RAD = Math.PI / 180;
 
-/* Χρώματα ανά θέμα, στις τιμές των κανόνων εμφάνισης. */
+/* Χρώματα ανά θέμα, στις τιμές των κανόνων εμφάνισης.
+   Το κόκκινο κρατιέται μόνο για ζωντανό πρόβλημα (health.error). Ό,τι δεν υπάρχει ακόμη
+   είναι γκρι διακεκομμένο, ώστε να μη μοιάζει με βλάβη. */
 const PALETTE = {
   light: {
     page:0xf5f5f7, card:'#ffffff', line:0xc7c7cc, ring:0xd8d8dc,
     text:'#1d1d1f', dim:'#6e6e73', edge:'rgba(0,0,0,.10)',
-    status:{ active:0x0071e3, manual:0x6e6e73, code:0xff9f0a, beta:0x30b0c7, retired:0xaeaeb2, gap:0xff3b30 }
+    status:{ active:0x0071e3, manual:0x6e6e73, code:0xff9f0a, beta:0x30b0c7, retired:0xaeaeb2, gap:0x8e8e93 },
+    health:{ ok:0x34c759, error:0xff3b30, unknown:0xaeaeb2 }
   },
   dark: {
     page:0x000000, card:'#1c1c1e', line:0x48484a, ring:0x3a3a3c,
     text:'#f5f5f7', dim:'#98989d', edge:'rgba(255,255,255,.14)',
-    status:{ active:0x0a84ff, manual:0x98989d, code:0xff9f0a, beta:0x40c8e0, retired:0x636366, gap:0xff453a }
+    status:{ active:0x0a84ff, manual:0x98989d, code:0xff9f0a, beta:0x40c8e0, retired:0x636366, gap:0x8e8e93 },
+    health:{ ok:0x30d158, error:0xff453a, unknown:0x636366 }
   }
 };
-const PULSE_FROM = { r:0.18, g:0.78, b:0.35 };   // πράσινο στην αφετηρία
-const PULSE_TO   = { r:1.00, g:0.23, b:0.19 };   // κόκκινο στον προορισμό
+/* Ο παλμός δείχνει ροή, όχι κατάσταση: μένει στους τόνους του μπλε. */
+const PULSE_FROM = { r:0.00, g:0.44, b:0.89 };
+const PULSE_TO   = { r:0.39, g:0.82, b:1.00 };
 
 function darkNow(){
   const set = document.documentElement.getAttribute('data-theme');
@@ -78,21 +83,31 @@ function wrap(g, text, max){
   return lines.slice(0, 2);
 }
 
-function cardTexture(THREE, node, colors, full){
+function cardTexture(THREE, node, colors, full, health){
   const W = CARD_W, H = full ? 260 : 150;
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
   const accent = hex(colors.status[node.status]);
   const pad = 34;
+  const live = health && HEALTH[health.state] ? health.state : null;
 
   g.clearRect(0, 0, W, H);
   roundRect(g, 6, 6, W - 12, H - 12, 30);
   g.fillStyle = colors.card;
   g.fill();
-  g.lineWidth = 2;
-  g.strokeStyle = colors.edge;
+  /* Πρόβλημα: κόκκινο περίγραμμα σε όλη την κάρτα, για να φαίνεται από μακριά. */
+  g.lineWidth = live === 'error' ? 10 : 2;
+  g.strokeStyle = live === 'error' ? hex(colors.health.error) : colors.edge;
   g.stroke();
+
+  /* Ζωντανή ένδειξη: κουκκίδα πάνω δεξιά (πράσινο, κόκκινο ή γκρι). */
+  if (live) {
+    g.beginPath();
+    g.arc(W - 44, 44, 15, 0, Math.PI * 2);
+    g.fillStyle = hex(colors.health[live]);
+    g.fill();
+  }
 
   /* Λωρίδα κατάστασης στην αριστερή ακμή. */
   g.save();
@@ -106,7 +121,7 @@ function cardTexture(THREE, node, colors, full){
   g.textAlign = 'left';
   g.fillStyle = colors.text;
   g.font = '600 42px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
-  const lines = wrap(g, node.label, W - pad * 2 - 10);
+  const lines = wrap(g, node.label, W - pad * 2 - (live ? 50 : 10));
   let y = lines.length > 1 ? 68 : 86;
   for (const l of lines) { g.fillText(l, pad, y); y += 48; }
 
@@ -116,8 +131,9 @@ function cardTexture(THREE, node, colors, full){
 
   if (full) {
     g.font = '400 28px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
-    g.fillStyle = colors.dim;
-    const subs = wrap(g, node.sub, W - pad * 2);
+    g.fillStyle = live === 'error' ? hex(colors.health.error) : colors.dim;
+    /* Με πρόβλημα, η δεύτερη γραμμή λέει τι χάλασε αντί για την περιγραφή. */
+    const subs = wrap(g, live === 'error' ? health.text : node.sub, W - pad * 2);
     let sy = 200;
     for (const s of subs) { g.fillText(s, pad, sy); sy += 34; }
   }
@@ -183,11 +199,21 @@ function buildUI(host){
   help.hidden = true;
   help.innerHTML =
     `<p>Περιστροφή: σύρε με το ποντίκι ή με ένα δάχτυλο. Zoom: ροδέλα ή δύο δάχτυλα. Μετακίνηση: δύο δάχτυλα, ή σύρε με δεξί πλήκτρο. Πάτησε κάρτα για τα στοιχεία, τις εξαρτήσεις και, όπου υπάρχουν, τους τύπους του υποσυστήματος.</p>` +
+    `<p>Κουκκίδα πάνω δεξιά στην κάρτα: ζωντανός έλεγχος, ανανεώνεται κάθε λεπτό.</p>` +
+    `<p class="a3-legend">` + Object.entries(HEALTH).map(([k, v]) =>
+      `<span><i class="a3-dot a3-h-${k}"></i>${v.name} — ${v.hint}</span>`).join('') + `</p>` +
+    `<p>Χρώμα στην αριστερή άκρη της κάρτας: τι είναι το κάθε μέρος.</p>` +
     `<p class="a3-legend">` + Object.entries(STATUS).map(([k, v]) =>
       `<span><i class="a3-dot a3-${k}"></i>${v.name} — ${v.hint}</span>`).join('') + `</p>` +
     `<p class="a3-legend">` + Object.entries(EDGE_KINDS).map(([k, v]) =>
       `<span><i class="a3-dash a3-e-${k}"></i>${v}</span>`).join('') + `</p>` +
-    `<p>Ο παλμός κινείται πράσινο προς κόκκινο και επιστρέφει. Είναι οπτική αναπαράσταση της ροής, όχι απόδειξη αμφίδρομης επικοινωνίας: η πραγματική κατεύθυνση γράφεται σε κάθε σύνδεση.</p>`;
+    `<p>Ο μπλε παλμός δείχνει τη ροή. Η πραγματική κατεύθυνση γράφεται σε κάθε σύνδεση.</p>`;
+
+  /* Σύνοψη με μια ματιά: τι έχει πρόβλημα τώρα. Πατώντας ένα όνομα ανοίγει ο κόμβος. */
+  const summary = document.createElement('div');
+  summary.className = 'a3-sum';
+  summary.setAttribute('role', 'status');
+  summary.innerHTML = '<p>Έλεγχος λειτουργίας σε εξέλιξη…</p>';
 
   const card = document.createElement('div');
   card.className = 'a3-card';
@@ -197,12 +223,35 @@ function buildUI(host){
   hint.className = 'a3-hint';
   hint.textContent = 'Πάτησε μια κάρτα για τα στοιχεία της.';
 
-  host.append(canvasWrap, bar, layers, help, card, hint);
-  return { canvasWrap, bar, layers, help, card, hint };
+  host.append(summary, canvasWrap, bar, layers, help, card, hint);
+  return { summary, canvasWrap, bar, layers, help, card, hint };
 }
 
-export function cardHTML(node){
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+
+/* Η γραμμή σύνοψης πάνω από το μοντέλο. */
+export function summaryHTML(health, facts){
+  const entries = Object.entries(health || {}).filter(([id]) => byId[id]);
+  if (!entries.length) return '<p>Έλεγχος λειτουργίας σε εξέλιξη…</p>';
+  const source = facts?.checkedAt
+    ? `<p class="a3-sum-u">Στοιχεία από τον κώδικα${facts.version ? ' · έκδοση ' + esc(facts.version) : ''} · μέτρηση ${esc(new Date(facts.checkedAt).toLocaleString('el-GR', { day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' }))}. Ανανεώνεται μόνο του.</p>`
+    : '';
+  const bad = entries.filter(([, h]) => h.state === 'error');
+  const ok = entries.filter(([, h]) => h.state === 'ok').length;
+  const unknown = entries.filter(([, h]) => h.state === 'unknown');
+  const pick = ([id, h]) => `<button type="button" class="a3-pick" data-node="${esc(id)}"><i class="a3-dot a3-h-${esc(h.state)}"></i>${esc(byId[id].label)}</button>`;
+  const head = bad.length
+    ? `<p class="a3-sum-h"><i class="a3-dot a3-h-error"></i>${bad.length === 1 ? '1 μέρος έχει πρόβλημα' : bad.length + ' μέρη έχουν πρόβλημα'} · ${ok} λειτουργούν</p>`
+    : `<p class="a3-sum-h"><i class="a3-dot a3-h-ok"></i>Λειτουργούν όλα όσα ελέγχονται (${ok})</p>`;
+  return head +
+    (bad.length ? `<div class="a3-picks">${bad.map(pick).join('')}</div>` : '') +
+    (unknown.length ? `<p class="a3-sum-u">Χωρίς επιβεβαίωση: ${unknown.map(([id]) => esc(byId[id].label)).join(', ')}.</p>` : '') +
+    source;
+}
+
+export function cardHTML(node, health){
   const st = STATUS[node.status];
+  const live = health && HEALTH[health.state];
   const links = linksOf(node.id).map(e => {
     const other = e.f === node.id ? byId[e.t] : byId[e.f];
     const arrow = e.k === 'gap' ? '⇢' : (e.dir === 'both' ? '↔' : (e.f === node.id ? '→' : '←'));
@@ -212,7 +261,9 @@ export function cardHTML(node){
     `<figure><figcaption>${m.t}</figcaption><p><code>${m.f}</code></p><p class="a3-mnote">${m.d}</p></figure>`).join('');
   return `<div class="a3-ch"><h3>${node.label}</h3><button type="button" class="a3-x" data-act="close" aria-label="Κλείσιμο">×</button></div>
     <p class="a3-st"><i class="a3-dot a3-${node.status}"></i>${st.name} — ${st.hint}</p>
-    <p class="a3-st" data-health-node="${node.id}">Δημόσιος έλεγχος σε αναμονή.</p>
+    <p class="a3-st${health?.state === 'error' ? ' a3-st-err' : ''}" data-health-node="${node.id}">${live
+      ? `<i class="a3-dot a3-h-${health.state}"></i>${live.name} — ${esc(health.text)}`
+      : 'Δεν υπάρχει ζωντανός έλεγχος για αυτό το μέρος.'}</p>
     <p class="a3-in">${node.info}</p>
     <ul class="a3-facts">${node.facts.map(f => `<li>${f}</li>`).join('')}</ul>
     ${math ? `<h4>Οι τύποι</h4><div class="a3-math">${math}</div>` : ''}
@@ -229,6 +280,22 @@ async function load(){
 export async function start(host){
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ui = buildUI(host);
+  /* Ζωντανή κατάσταση ανά κόμβο, από τον έλεγχο της σελίδας. Η σύνοψη δουλεύει ακόμη
+     κι αν δεν φορτώσουν τα γραφικά. */
+  let health = host.archHealth || {};
+  /* Αριθμοί και καταστάσεις από τον κώδικα (στιγμιότυπο του main). Υπερισχύουν των
+     τιμών του γράφου, που μένουν μόνο ως αρχική τιμή μέχρι να έρθει το στιγμιότυπο. */
+  let facts = host.archFacts || null;
+  const view = n => ({ ...n, ...(facts?.nodes?.[n.id] || {}) });
+  let onHealth = () => {};
+  const showSummary = () => { ui.summary.innerHTML = summaryHTML(health, facts); };
+  host.addEventListener('architecture:facts', ev => { facts = ev.detail || null; });
+  host.addEventListener('architecture:health', ev => {
+    health = ev.detail || {};
+    showSummary();
+    onHealth();
+  });
+  showSummary();
   let THREE;
   try {
     THREE = await load();
@@ -264,23 +331,27 @@ export async function start(host){
       color: colors.status[key], transparent:true, opacity: key === 'retired' ? 0.5 : 1
     });
   }
+  /* Κόμβος με πρόβλημα: κόκκινος δείκτης, ανεξάρτητα από το είδος του. */
+  const errorMat = new THREE.MeshBasicMaterial({ color: colors.health.error });
+  const markerFor = n => health[n.id]?.state === 'error' ? errorMat : markerMat[view(n).status];
 
   const CARD = { w: 12.2, hFull: 5.7, hShort: 3.3 };
   const markers = [], cards = [], rings = [], phaseLabels = [];
   for (const n of NODES) {
     const p = position(n);
-    const marker = new THREE.Mesh(n.core ? coreGeo : markerGeo, markerMat[n.status]);
+    const marker = new THREE.Mesh(n.core ? coreGeo : markerGeo, markerFor(n));
     marker.position.set(p.x, p.y, p.z);
     marker.userData.node = n;
     scene.add(marker);
     markers.push(marker);
 
     const card = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({
-      map: cardTexture(THREE, n, colors, false), transparent:true, alphaTest:0.4, side:THREE.DoubleSide
+      map: cardTexture(THREE, view(n), colors, false, health[n.id]), transparent:true, alphaTest:0.4, side:THREE.DoubleSide
     }));
     card.userData.node = n;
     card.userData.full = false;
-    card.userData.tex = { c: card.material.map, f: cardTexture(THREE, n, colors, true) };
+    card.userData.tex = { c: card.material.map, f: cardTexture(THREE, view(n), colors, true, health[n.id]) };
+    card.userData.live = JSON.stringify([health[n.id] || null, facts?.nodes?.[n.id] || null]);
     card.userData.base = n.core ? 1.25 : 1;
     card.position.set(p.x, p.y + (n.core ? 5.2 : 3.4), p.z);
     card.scale.set(CARD.w, CARD.hShort, 1);
@@ -480,7 +551,7 @@ export async function start(host){
       highlight();
       return;
     }
-    ui.card.innerHTML = cardHTML(node);
+    ui.card.innerHTML = cardHTML(view(node), health[node.id]);
     host.dispatchEvent(new Event('architecture:selection'));
     ui.card.hidden = false;
     ui.card.scrollTop = 0;
@@ -567,7 +638,40 @@ export async function start(host){
     }
   }
 
+  /* Νέα ζωντανή κατάσταση: ξαναζωγραφίζονται μόνο οι κάρτες που άλλαξαν. */
+  onHealth = () => {
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i], n = NODES[i];
+      markers[i].material = markerFor(n);
+      const live = JSON.stringify([health[n.id] || null, facts?.nodes?.[n.id] || null]);
+      if (card.userData.live === live) continue;
+      card.userData.live = live;
+      card.userData.tex.c.dispose();
+      card.userData.tex.f.dispose();
+      card.userData.tex = {
+        c: cardTexture(THREE, view(n), colors, false, health[n.id]),
+        f: cardTexture(THREE, view(n), colors, true, health[n.id])
+      };
+      card.material.map = card.userData.full ? card.userData.tex.f : card.userData.tex.c;
+      card.material.needsUpdate = true;
+    }
+    if (selected) {
+      const line = ui.card.querySelector('[data-health-node]');
+      const fresh = document.createElement('div');
+      fresh.innerHTML = cardHTML(view(selected), health[selected.id]);
+      const next = fresh.querySelector('[data-health-node]');
+      if (line && next) line.replaceWith(next);
+    }
+  };
+  onHealth();
+
   host.addEventListener('click', ev => {
+    const pickBtn = ev.target.closest('.a3-pick');
+    if (pickBtn && byId[pickBtn.dataset.node]) {
+      select(byId[pickBtn.dataset.node]);
+      ui.canvasWrap.scrollIntoView({ block:'nearest' });
+      return;
+    }
     const act = ev.target.closest('[data-act]')?.dataset.act;
     touched();
     if (act === 'reset') {
@@ -624,13 +728,14 @@ export async function start(host){
     colors = theme();
     scene.fog.color.setHex(colors.page);
     for (const key of Object.keys(markerMat)) markerMat[key].color.setHex(colors.status[key]);
+    errorMat.color.setHex(colors.health.error);
     for (let i = 0; i < cards.length; i++) {
       const card = cards[i];
       card.userData.tex.c.dispose();
       card.userData.tex.f.dispose();
       card.userData.tex = {
-        c: cardTexture(THREE, NODES[i], colors, false),
-        f: cardTexture(THREE, NODES[i], colors, true)
+        c: cardTexture(THREE, view(NODES[i]), colors, false, health[NODES[i].id]),
+        f: cardTexture(THREE, view(NODES[i]), colors, true, health[NODES[i].id])
       };
       card.material.map = card.userData.full ? card.userData.tex.f : card.userData.tex.c;
       card.material.needsUpdate = true;

@@ -64,12 +64,40 @@
 .a3-code { background: #ff9f0a; }
 .a3-beta { background: #30b0c7; }
 .a3-retired { background: #aeaeb2; }
-.a3-gap { background: #ff3b30; }
+.a3-gap { background: #8e8e93; }
 .a3-dash { flex: none; width: 22px; height: 0; border-top: 2px solid #6e6e73; }
 .a3-e-flow { border-top-color: #0071e3; }
 .a3-e-data { border-top-color: #6e6e73; }
 .a3-e-control { border-top-style: dashed; border-top-color: #6e6e73; }
-.a3-e-gap { border-top-style: dashed; border-top-color: #ff3b30; }
+.a3-e-gap { border-top-style: dashed; border-top-color: #8e8e93; }
+
+/* Ζωντανή κατάσταση: χρώμα κατάστασης, όπως οι μπάρες προόδου (κανόνας εμφάνισης 7).
+   Το κόκκινο σημαίνει μόνο «πρόβλημα τώρα». */
+.a3-h-ok { background: #34c759; }
+.a3-h-error { background: #ff3b30; }
+.a3-h-unknown { background: #aeaeb2; }
+.a3-st-err { color: #d70015; }
+
+/* Η σύνοψη πάνω από το μοντέλο. */
+.a3-sum {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, .06);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+.a3-sum p { margin: 0; font-size: 15px; line-height: 1.45; color: #1d1d1f; }
+.a3-sum-h { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.a3-sum .a3-sum-u { margin-top: 6px; font-size: 13px; color: #6e6e73; }
+.a3-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.a3-pick {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px;
+  background: rgba(118, 118, 128, .12); color: #1d1d1f;
+  font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; cursor: pointer;
+}
+.a3-pick:active { transform: scale(.97); }
 
 .a3-card {
   margin: 10px 0 0;
@@ -114,8 +142,26 @@
 :root[data-theme="dark"] .a3-hint { color: #98989d; }
 :root[data-theme="dark"] .a3-e-flow { border-top-color: #0a84ff; }
 :root[data-theme="dark"] .a3-active { background: #0a84ff; }
+:root[data-theme="dark"] .a3-sum { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
+:root[data-theme="dark"] .a3-sum p,
+:root[data-theme="dark"] .a3-pick { color: #f5f5f7; }
+:root[data-theme="dark"] .a3-sum .a3-sum-u { color: #98989d; }
+:root[data-theme="dark"] .a3-pick { background: rgba(118, 118, 128, .24); }
+:root[data-theme="dark"] .a3-h-ok { background: #30d158; }
+:root[data-theme="dark"] .a3-h-error { background: #ff453a; }
+:root[data-theme="dark"] .a3-h-unknown { background: #636366; }
+:root[data-theme="dark"] .a3-st-err { color: #ff6961; }
 
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .a3-sum { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
+  :root:not([data-theme="light"]) .a3-sum p,
+  :root:not([data-theme="light"]) .a3-pick { color: #f5f5f7; }
+  :root:not([data-theme="light"]) .a3-sum .a3-sum-u { color: #98989d; }
+  :root:not([data-theme="light"]) .a3-pick { background: rgba(118, 118, 128, .24); }
+  :root:not([data-theme="light"]) .a3-h-ok { background: #30d158; }
+  :root:not([data-theme="light"]) .a3-h-error { background: #ff453a; }
+  :root:not([data-theme="light"]) .a3-h-unknown { background: #636366; }
+  :root:not([data-theme="light"]) .a3-st-err { color: #ff6961; }
     :root:not([data-theme="light"]) .a3-pop,
   :root:not([data-theme="light"]) .a3-card { background: #1c1c1e; border-color: rgba(255, 255, 255, .06); box-shadow: none; }
   :root:not([data-theme="light"]) .a3-btn { background: rgba(118, 118, 128, .24); color: #f5f5f7; }

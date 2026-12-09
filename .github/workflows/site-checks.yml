@@ -52,6 +52,7 @@ jobs:
           git fetch --no-tags --depth=1 --filter=blob:none origin "$base"
           node site/tools/ci/root-guard.mjs --base FETCH_HEAD
           node --test site/tools/ci/root-guard.test.mjs
+          node --test site/tools/ci/architecture-facts.test.mjs
       - name: Materialize public URL layout
         run: node site/tools/ci/prepare-site.mjs "$RUNNER_TEMP/ekab-preview/ekab-spoudi"
       - name: The services registry matches the repository
