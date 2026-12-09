@@ -10,6 +10,14 @@ const find = () => {
   try { return (JSON.parse(wrangler('kv namespace list')).find(n => n.title === TITLE) || {}).id || ''; } catch { return ''; }
 };
 
+// Already bound in wrangler.jsonc: nothing to look up. Listing namespaces needs a wider token
+// permission than using one, so a lookup here only produced a false "not available" warning.
+const bound = readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8').match(/"binding":\s*"GRADES",\s*"id":\s*"([0-9a-f]{32})"/);
+if (bound) {
+  console.log('Grade memory bound (KV namespace set in wrangler.jsonc).');
+  process.exit(0);
+}
+
 let id = find();
 if (!id) { try { wrangler(`kv namespace create ${TITLE}`); } catch {} id = find(); }
 if (!id) {
