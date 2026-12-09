@@ -1,0 +1,57 @@
+name: Architecture health
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '12,27,42,57 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: architecture-health
+  cancel-in-progress: false
+
+jobs:
+  public-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check deployed routes
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          import { checkArchitecture } from './site/app/ui/architecture-health.mjs';
+          const report = await checkArchitecture('https://6d9757cmp5-creator.github.io/ekab-spoudi/');
+          writeFileSync('architecture-status.json', JSON.stringify(report, null, 2) + '\n');
+          JS
+      - name: Publish latest JSON snapshot
+        run: |
+          export GIT_AUTHOR_NAME='github-actions[bot]'
+          export GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          snapshot_ref=refs/heads/architecture-status
+          parent=()
+          if git ls-remote --exit-code origin "$snapshot_ref"; then
+            git fetch --no-tags --depth=1 origin "$snapshot_ref"
+            parent=(-p FETCH_HEAD)
+          else
+            remote_status=$?
+            if [[ "$remote_status" != 2 ]]; then exit "$remote_status"; fi
+          fi
+          blob=$(git hash-object -w architecture-status.json)
+          tree=$(printf '100644 blob %s\tarchitecture-status.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update architecture health snapshot')
+          git push origin "${commit}:$snapshot_ref"
+      - name: Signal unhealthy public routes
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          const { results } = JSON.parse(readFileSync('architecture-status.json'));
+          for (const result of results) console.log(result.state, result.status ?? result.reason, result.url);
+          if (results.some(result => result.state !== 'ok')) process.exitCode = 1;
+          JS

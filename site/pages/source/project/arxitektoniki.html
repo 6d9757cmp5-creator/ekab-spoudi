@@ -42,6 +42,10 @@ permalink: /arxitektoniki.html
 :root:not([data-theme="light"]) .man-card summary,:root:not([data-theme="light"]) .man-card ol{color:#f5f5f7}
 :root:not([data-theme="light"]) .man-card code{background:rgba(118,118,128,.24)}
 }
+.arch-health { margin-block: 1.25rem; }
+.arch-health ul { columns: 2 17rem; padding-inline-start: 1.4rem; }
+.arch-health li { break-inside: avoid; margin-block: .3rem; }
+.arch-health button, .arch-health a[download] { margin-inline-end: .75rem; }
 </style></head>
 <body>
 <main class="b-main" id="main">
@@ -49,6 +53,14 @@ permalink: /arxitektoniki.html
 
 <p class="kt-lead">Η διαδρομή κάθε θέματος, από την πηγή μέχρι την οθόνη του μαθητή, σε ζωντανό τρισδιάστατο μοντέλο: επτά επίπεδα, οι πραγματικές συνδέσεις και η κατάσταση κάθε υποσυστήματος.</p>
 <div class="a3" id="arch3d"><p class="a3-hint">Φορτώνει το τρισδιάστατο μοντέλο.</p></div>
+<section class="arch-health" id="architecture-health" aria-labelledby="architecture-health-title">
+<h2 class="kt-h2" id="architecture-health-title">Ζωντανή κατάσταση εφαρμογής</h2>
+<p class="kt-lead">Ελέγχονται οι δημόσιες διευθύνσεις κατά το άνοιγμα και κάθε λεπτό όσο βλέπεις τη σελίδα. Σύνδεση, συγχρονισμός και αξιολόγηση χρειάζονται ξεχωριστή δοκιμή.</p>
+<p role="status">Αναμονή ελέγχου…</p>
+<button type="button">Έλεγχος τώρα</button>
+<a download="architecture-status.json" hidden>Λήψη JSON</a>
+<ul></ul>
+</section>
 <h2 class="kt-h2">Κάθε στάδιο αναλυτικά</h2>
 <div class="man-list">
 <details class="man-card"><summary>Οι πηγές και το φίλτρο</summary><ol>
@@ -108,12 +120,16 @@ permalink: /arxitektoniki.html
 <script type="module">
 import {shell} from './shell.js?v=20261208-3';
 shell();
-import('./app/ui/architecture-3d.mjs?v=20261208-2')
+import('./app/ui/architecture-3d.mjs?v=20261209-health')
  .then(m => m.start(document.getElementById('arch3d')))
  .catch(() => {
   const host = document.getElementById('arch3d');
   if (host) host.innerHTML = '<p class="a3-hint">Το τρισδιάστατο μοντέλο δεν φόρτωσε. Τα στάδια περιγράφονται αναλυτικά πιο κάτω.</p>';
  });
+</script>
+<script type="module">
+import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=1';
+mountArchitectureHealth(document.getElementById('architecture-health'));
 </script>
 </body>
 </html>

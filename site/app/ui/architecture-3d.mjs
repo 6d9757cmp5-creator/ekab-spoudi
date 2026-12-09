@@ -212,6 +212,7 @@ export function cardHTML(node){
     `<figure><figcaption>${m.t}</figcaption><p><code>${m.f}</code></p><p class="a3-mnote">${m.d}</p></figure>`).join('');
   return `<div class="a3-ch"><h3>${node.label}</h3><button type="button" class="a3-x" data-act="close" aria-label="Κλείσιμο">×</button></div>
     <p class="a3-st"><i class="a3-dot a3-${node.status}"></i>${st.name} — ${st.hint}</p>
+    <p class="a3-st" data-health-node="${node.id}">Δημόσιος έλεγχος σε αναμονή.</p>
     <p class="a3-in">${node.info}</p>
     <ul class="a3-facts">${node.facts.map(f => `<li>${f}</li>`).join('')}</ul>
     ${math ? `<h4>Οι τύποι</h4><div class="a3-math">${math}</div>` : ''}
@@ -480,6 +481,7 @@ export async function start(host){
       return;
     }
     ui.card.innerHTML = cardHTML(node);
+    host.dispatchEvent(new Event('architecture:selection'));
     ui.card.hidden = false;
     ui.card.scrollTop = 0;
     const p = position(node);
