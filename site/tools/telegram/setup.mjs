@@ -167,6 +167,9 @@ async function main() {
   }
   console.log(`--- welcome, ${WELCOME.length} characters ---\n${WELCOME}`);
   await step('welcome pinned in General', async () => {
+    // Already pinned (by a run or by hand): nothing is sent again.
+    const pinned = (await call('getChat', { chat_id: chat })).pinned_message;
+    if (pinned && String(pinned.text || '').startsWith(WELCOME.split('\n')[0])) return 'already pinned';
     const sent = await call('sendMessage', { chat_id: chat, text: WELCOME, link_preview_options: { is_disabled: true },
       reply_markup: { inline_keyboard: [[{ text: 'Άνοιγμα της εφαρμογής', url: SITE }]] } });
     await call('pinChatMessage', { chat_id: chat, message_id: sent.message_id, disable_notification: true });
