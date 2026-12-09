@@ -90,7 +90,13 @@ jobs:
           token=$(openssl rand -hex 32)
           echo "::add-mask::$token"
           printf '%s' "$token" | npx --yes wrangler@4.20.0 secret put GRADING_HEALTH_TOKEN
-          curl --silent --show-error --fail --max-time 180 --output "$RUNNER_TEMP/grading-health.json" \
-            -X POST -H "Authorization: Bearer $token" \
-            https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/grading-health
+          status=
+          for attempt in 1 2 3 4 5 6; do
+            status=$(curl --silent --show-error --max-time 180 --output "$RUNNER_TEMP/grading-health.json" --write-out '%{http_code}' \
+              -X POST -H "Authorization: Bearer $token" \
+              https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/grading-health)
+            if [ "$status" != 403 ]; then break; fi
+            sleep 5
+          done
+          if [ "$status" != 200 ]; then echo "Synthetic probe HTTP $status"; exit 1; fi
           node -e 'const r=require(process.argv[1]); const states=Object.values(r.sections); console.log(states.filter(s=>s==="available").length+"/"+states.length+" grading sections passed."); if(states.length!==7 || states.some(s=>s!=="available")) process.exitCode=1' "$RUNNER_TEMP/grading-health.json"
