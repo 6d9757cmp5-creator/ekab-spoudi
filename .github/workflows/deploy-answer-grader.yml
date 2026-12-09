@@ -79,10 +79,17 @@ jobs:
           # Each key is copied into the Worker only if it exists as a repository secret.
           # Pairs are "repository secret name:Worker secret name". They differ for the
           # reports token because GitHub refuses any secret name starting with GITHUB_.
-          for pair in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN; do
-            name="${pair%%:*}"; target="${pair#*:}"
-            if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx --yes wrangler@4.20.0 secret put "$target"; else echo "$target: not set, skipped"; fi
+          # All keys go in one request: one call per key made Cloudflare refuse some of them (code 10013).
+          # The file holds the values only for this step and is removed whatever the result.
+          file="$RUNNER_TEMP/worker-secrets.json"
+          trap 'rm -f "$file"' EXIT
+          PAIRS="GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN" \
+            node -e 'const out={};for(const pair of process.env.PAIRS.split(" ")){const [name,target=name]=pair.split(":");if(process.env[name])out[target]=process.env[name];else console.log(target+": not set, skipped")}require("fs").writeFileSync(process.argv[1],JSON.stringify(out),{mode:0o600})' "$file"
+          for attempt in 1 2 3 4; do
+            if npx --yes wrangler@4.20.0 secret bulk "$file"; then exit 0; fi
+            echo "Secret upload attempt $attempt failed; retrying"; sleep $((attempt * 15))
           done
+          exit 1
       - name: Smoke test
         run: |
           url=https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/
@@ -101,7 +108,11 @@ jobs:
         run: |
           token=$(openssl rand -hex 32)
           echo "::add-mask::$token"
-          printf '%s' "$token" | npx --yes wrangler@4.20.0 secret put GRADING_HEALTH_TOKEN
+          for attempt in 1 2 3 4; do
+            if printf '%s' "$token" | npx --yes wrangler@4.20.0 secret put GRADING_HEALTH_TOKEN; then break; fi
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            echo "Token upload attempt $attempt failed; retrying"; sleep $((attempt * 15))
+          done
           status=
           for attempt in 1 2 3 4 5 6; do
             status=$(curl --silent --show-error --max-time 180 --output "$RUNNER_TEMP/grading-health.json" --write-out '%{http_code}' \
