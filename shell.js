@@ -133,7 +133,7 @@ export function shell(current,opts={}){
  let parent=PARENT[here]||(/^saek-course-\d\d\.html$/.test(here)?['saek.html','ΣΑΕΚ']:null)||(()=>{const s=SECTION[here]||current;const n=NAV.find(([h])=>h===s);return n?[n[0],n[2]]:null})();
  const item=([href,ic,label])=>`<a href="${at(href)}"${href===sec?' aria-current="page"':''}>${svg(ic)}${label}</a>`;
  side.innerHTML=NAV.map(item).join('')+
-  `<div class="b-side-sub"><a href="${at('global-standard.html')}"${here==='global-standard.html'?' aria-current="page"':''}>${svg('globe')}<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;font-weight:600;color:var(--muted)">beta.test</span>Διεθνές πρότυπο</span></a><a href="${at('study-plan.html')}"${here==='study-plan.html'?' aria-current="page"':''}>${svg('cal')}Ημερολόγιο εξετάσεων</a><button type="button" class="b-side-btn" data-account-open>${svg('user')}Λογαριασμός</button></div>`+
+  `<div class="b-side-sub"><a href="${at('global-standard.html')}"${here==='global-standard.html'?' aria-current="page"':''}>${svg('globe')}Διεθνές πρότυπο</a><a href="${at('study-plan.html')}"${here==='study-plan.html'?' aria-current="page"':''}>${svg('cal')}Ημερολόγιο εξετάσεων</a><button type="button" class="b-side-btn" data-account-open>${svg('user')}Λογαριασμός</button></div>`+
   '';
  // Phone: the five sections as a tab bar at the bottom, within reach of the thumb.
  const tabs=document.createElement('nav');tabs.className='b-tabbar';tabs.setAttribute('aria-label','Ενότητες');
