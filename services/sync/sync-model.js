@@ -47,6 +47,54 @@ export function validValue(key, value) {
 }
 function joinClock(a,b) { const c={...a};for(const [k,v] of Object.entries(b))c[k]=Math.max(c[k]||0,v);return c; }
 function dominates(a,b) { return Object.entries(b).every(([k,v])=>(a[k]||0)>=v); }
+const examKey = 'x:saek-exams';
+const gradeFields = ['correct', 'partial', 'incorrect'];
+
+function combineExamHistory(left, right, add = false) {
+  const result = { ...left };
+  for (const [id, value] of Object.entries(right)) {
+    const current = result[id];
+    result[id] = current ? {
+      ...Object.fromEntries(gradeFields.map(field => [field, add
+        ? Math.min(100000, current[field] + value[field])
+        : Math.max(current[field], value[field])])),
+      lastAt: Math.max(current.lastAt, value.lastAt),
+    } : value;
+  }
+  return result;
+}
+
+function examTotals(exam) {
+  return Object.values(exam.devices).reduce((total, device) => combineExamHistory(total, device, true), exam.baseline);
+}
+
+function examDelta(current, previous) {
+  return Object.fromEntries(Object.entries(current).flatMap(([id, value]) => {
+    const delta = Object.fromEntries(gradeFields.map(field =>
+      [field, Math.max(0, value[field] - (previous[id]?.[field] ?? 0))]));
+    return gradeFields.some(field => delta[field]) ? [[id, { ...delta, lastAt: value.lastAt }]] : [];
+  }));
+}
+
+function mergeExam(a, b) {
+  if (!a.exam && !b.exam) return { v: combineExamHistory(a.v, b.v) };
+  const tracked = a.exam ?? b.exam;
+  const other = a.exam && b.exam ? b.exam : null;
+  const legacy = a.exam ? b : a;
+  const devices = { ...tracked.devices };
+  for (const [device, history] of Object.entries(other?.devices ?? {})) {
+    devices[device] = combineExamHistory(devices[device] ?? {}, history);
+  }
+  let baseline = combineExamHistory(tracked.baseline, other?.baseline ?? {});
+  if (!other) {
+    // Older clients expose cumulative totals. Recover only the excess; their individual
+    // attempts cannot be distinguished from totals already observed by this client.
+    baseline = combineExamHistory(baseline, examDelta(legacy.v, examTotals({ baseline, devices })), true);
+  }
+  const exam = { baseline, devices };
+  return { v: examTotals(exam), exam };
+}
+
 export function mergeEntry(key,a,b) {
   if (!a) return b;if(!b)return a;
   const retired=[...new Set([...(a.retired||[]),...(b.retired||[])])].sort();
@@ -64,20 +112,10 @@ export function mergeEntry(key,a,b) {
     const preferred=(a.v>=b.v)?a:b;
     return {...preferred,v:Math.max(a.v,b.v),clock:joinClock(a.clock,b.clock),retired};
   }
-  // Merge exam answers by question ID; preserve the larger observed counters.
-  if(key==='x:saek-exams'&&a.v!==null&&b.v!==null){
-    const history={...a.v};
-    for(const [id,h] of Object.entries(b.v)){
-      const old=history[id];
-      history[id]=old?{
-        correct:Math.max(old.correct,h.correct),
-        partial:Math.max(old.partial,h.partial),
-        incorrect:Math.max(old.incorrect,h.incorrect),
-        lastAt:Math.max(old.lastAt,h.lastAt)
-      }:h;
-    }
-    const preferred=a.at>=b.at?a:b;
-    return {v:history,clock:joinClock(a.clock,b.clock),at:Math.max(a.at,b.at),writer:preferred.writer,retired};
+  if (key === examKey && a.v !== null && b.v !== null) {
+    const preferred = a.at > b.at || a.at === b.at && a.writer >= b.writer ? a : b;
+    return { ...mergeExam(a, b), clock: joinClock(a.clock, b.clock),
+      at: Math.max(a.at, b.at), writer: preferred.writer, retired };
   }
   if(ad&&!bd)return {...a,retired};if(bd&&!ad)return {...b,retired};
   const winner=a.at>b.at || a.at===b.at&&(a.writer>b.writer||a.writer===b.writer&&stable(a.v)>stable(b.v))?a:b;
@@ -121,6 +159,15 @@ export function captureEdits(entries, previous, observed, device, now=Date.now()
     const old=entries[key],clock={...(old?.clock||{})};clock[device]=(clock[device]||0)+1;
     const retired=[...new Set([...(old?.retired||[]),...(key.startsWith('p:')&&old?.v?.fileId&&old.v.fileId!==value?.fileId?[old.v.fileId]:[])])];
     next[key]={v:value,clock,at:now,writer:device,retired};
+    if (key === examKey && value !== null) {
+      // The first import preserves legacy totals. Subsequent changes are attributed
+      // to the device that made them, including two devices starting from that total.
+      const prior = old?.exam ?? { baseline: old?.v ?? previous[key] ?? value, devices: {} };
+      const delta = examDelta(value, old ? (previous[key] ?? old.v ?? {}) : (previous[key] ?? value));
+      const exam = { baseline: prior.baseline, devices: { ...prior.devices,
+        [device]: combineExamHistory(prior.devices[device] ?? {}, delta, true) } };
+      next[key] = { ...next[key], v: examTotals(exam), exam };
+    }
   }
   return next;
 }
@@ -132,6 +179,14 @@ export function validateManifest(data,userId) {
   for(const [key,e] of Object.entries(data.entries)) {
     if(!e||!validValue(key,e.v)||!e.clock||typeof e.clock!=='object'||Array.isArray(e.clock)||Object.keys(e.clock).length>100||!Object.keys(e.clock).length||!Number.isFinite(e.at)||e.at<0||!/^[a-f0-9]{32}$/.test(e.writer||'')||!Array.isArray(e.retired||[])||(e.retired||[]).length>2000)throw new Error('invalid-cloud-data');
     for(const [d,n]of Object.entries(e.clock))if(!/^[a-f0-9]{32}$/.test(d)||!Number.isSafeInteger(n)||n<1)throw new Error('invalid-cloud-data');
+    if (e.exam !== undefined) {
+      const exam = e.exam;
+      if (key !== examKey || !exam || !exam.baseline || !validValue(examKey, exam.baseline) ||
+          !exam.devices || typeof exam.devices !== 'object' || Array.isArray(exam.devices) ||
+          !Object.entries(exam.devices).every(([device, history]) =>
+            Object.hasOwn(e.clock, device) && history && validValue(examKey, history)) ||
+          stable(e.v) !== stable(examTotals(exam))) throw new Error('invalid-cloud-data');
+    }
     if((e.retired||[]).some(x=>!fileId(x)))throw new Error('invalid-cloud-data');
   }
   return data;
