@@ -25,6 +25,14 @@ for folder,dirs,entries in os.walk(src):
   dest=out/r;dest.parent.mkdir(parents=True,exist_ok=True)
   shutil.copyfile(f,dest)
   size+=f.stat().st_size;files+=1
+# A static review bundle bypasses Jekyll, so regenerate its catalog from the copied pages.
+routes = sorted('/' + path.relative_to(out).as_posix() for path in out.rglob('*.html'))
+catalog = out / 'architecture-routes.json'
+catalog_existed = catalog.is_file()
+size -= catalog.stat().st_size if catalog_existed else 0
+catalog.write_text(json.dumps({'routes': routes}, ensure_ascii=False) + '\n', encoding='utf-8')
+size += catalog.stat().st_size
+files += int(not catalog_existed)
 (out/'.nojekyll').touch()
 if size>1_000_000_000: raise RuntimeError('Over GitHub Pages published-site size limit')
 assert (out/'.well-known/tdmrep.json').is_file()

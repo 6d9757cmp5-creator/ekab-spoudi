@@ -51,7 +51,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs';
-          const { results } = JSON.parse(readFileSync('architecture-status.json'));
+          const { inventory, results } = JSON.parse(readFileSync('architecture-status.json'));
           for (const result of results) console.log(result.state, result.status ?? result.reason, result.url);
-          if (results.some(result => result.state !== 'ok')) process.exitCode = 1;
+          if (inventory.state !== 'ok' || results.some(result => result.state !== 'ok')) process.exitCode = 1;
           JS
