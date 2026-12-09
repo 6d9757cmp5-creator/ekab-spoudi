@@ -26,6 +26,16 @@ const folders = dir => existsSync(dir)
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const length = value => Array.isArray(value) ? value.length : Object.keys(value || {}).length;
 
+/* Book excerpts for grading: approved ones are in use, pending ones await human review. */
+function passageCounts(path) {
+  const records = existsSync(path) ? json(path).records : [];
+  const list = Array.isArray(records) ? records : [];
+  return {
+    approvedPassages: list.filter(record => record.decision === 'approved-for-grading').length,
+    pendingPassages: list.filter(record => record.decision === 'pending').length,
+  };
+}
+
 /* root: η ρίζα του αποθετηρίου. */
 export function collectFacts(root = '.') {
   const site = join(root, 'site');
@@ -57,6 +67,7 @@ export function collectFacts(root = '.') {
       eoppepQuestions: questions ? length(json(questions)) : 0,
       saekCourses: courses.length,
       saekChapters: chapters,
+      ...passageCounts(join(site, 'functions/answer-grader/book-passage-reviews.json')),
     },
     scheduled: {
       sourceScan: scheduled(/knowledge-refresh\/scan\.mjs/),
