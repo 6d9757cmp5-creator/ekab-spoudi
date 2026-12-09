@@ -1,5 +1,10 @@
 name: Review candidate sources
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/review-candidate-sources.yml'
+      - 'site/tools/anatomy-library/knowledge-refresh/*.mjs'
   schedule:
     - cron: '17 2 * * *'
   workflow_dispatch:
