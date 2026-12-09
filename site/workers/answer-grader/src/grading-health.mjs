@@ -86,6 +86,9 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
               if (error?.message === 'health_provider_timeout' || error?.message === 'health_binding_busy' || error?.name === 'TimeoutError') reason = 'provider_timeout';
               else if (reason !== 'provider_timeout' && error?.message === 'all_ai_limits') reason = 'provider_limit';
             }
+            // Every provider already failed outright: an immediate second round would only spend
+            // the free daily allowance that students need. A timeout or an inconclusive grade may retry.
+            if (state !== 'inconclusive' && reason !== 'provider_timeout') break;
           }
         }
         return [state, reason, attempts];

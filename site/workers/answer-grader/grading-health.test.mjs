@@ -98,7 +98,20 @@ test('provider attempts reported by the grader reach the private probe only', as
       throw new Error('free_unavailable');
     }, true);
   assert.deepEqual(report.providers, { s: ['binding_gemma:invalid_json', 'groq:http_429'] });
+  assert.equal(report.diagnostics.s, 'grading_unavailable');
   assert.equal(Object.hasOwn(await env.GRADES.get(), 'providers'), false);
+});
+
+test('an outright failure of every provider is not retried at once', async t => {
+  const env = storage();
+  t.mock.method(console, 'warn', () => {});
+  let calls = 0;
+  const report = await checkGradingHealth(env, { s: {} }, () => ({ reference: 'x' }), async () => {
+    calls++;
+    throw new Error('all_ai_limits');
+  }, true);
+  assert.equal(calls, 1);
+  assert.equal(report.diagnostics.s, 'provider_limit');
 });
 
 test('only a provided health signal cancels a provider early', async t => {
