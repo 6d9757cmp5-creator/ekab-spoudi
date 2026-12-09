@@ -24,7 +24,8 @@ const gradingSamples = {
   mentor_oral: { section:'mentor_oral', questionId:EXTRA_GRADING_REFERENCES.find(item => item.section === 'mentor_oral')?.id },
 };
 
-const checkGradeSections = (env, force) => checkGradingHealth(env, gradingSamples, findReference, gradeAnswer, force);
+const checkGradeSections = (env, force) => checkGradingHealth(env, gradingSamples, findReference,
+  (reference, answer, bindings, health) => gradeAnswer(reference, answer, bindings, 1, health), force);
 import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders, topFew } from './community.js';
 import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
@@ -204,7 +205,7 @@ function validateGrade(data){
   safetyNote:cleanText(data.safetyNote,500)
  };
 }
-async function gradeAnswer(question,answer,env,level=1){
+async function gradeAnswer(question,answer,env,level=1,health){
  // Workers AI first (free): the grading model, then the larger model ATLA also used; then the free
  // providers whose keys are configured (Groq, Gemini, OpenRouter), so a busy model does not stop grading.
  const providers=[...(env.AI?[{id:'cloudflare_binding',model:'@cf/google/gemma-4-26b-a4b-it'},
@@ -217,12 +218,19 @@ async function gradeAnswer(question,answer,env,level=1){
  // This is a bounded, short-lived per-process cache, not a durable cross-instance guarantee.
  let failure='free_unavailable';
  let allLimitFailures=providers.length>0;
+ let healthProviderTimeout=false;
  for(const provider of providers){
+  health?.signal.throwIfAborted();
   try{
-   const raw=provider.id==='cloudflare_binding'
-    ? await env.AI.run(provider.model,{messages,temperature:0,max_tokens:1800,
-       chat_template_kwargs:{enable_thinking:false}})
-    : await requestFreeGrade(provider,messages);
+   let raw;
+   if(provider.id==='cloudflare_binding'){
+    const run=()=>env.AI.run(provider.model,{messages,temperature:0,max_tokens:1800,
+       chat_template_kwargs:{enable_thinking:false}});
+    raw=health?await health.runBinding(run,health.signal):await run();
+   }else{
+    raw=await requestFreeGrade(provider,messages,health?.signal);
+   }
+   health?.signal.throwIfAborted();
    const content=raw?.choices?.[0]?.message?.content??raw?.response??raw;
    const parsed=typeof content==='string'?JSON.parse(content):content;
    if(parsed&&typeof parsed==='object')parsed.verdict=decideVerdict(parsed.points,points.length,parsed.criticalError===true,parsed.verdict,level);
@@ -234,6 +242,8 @@ async function gradeAnswer(question,answer,env,level=1){
    console.log('AI grading provider:',provider.id);const steps=question.maxPoints&&Array.isArray(parsed?.points)?points.map((_,i)=>{const p=parsed.points.find(x=>x&&x.point===i+1);return ['present','missing','wrong'].includes(p?.status)?p.status:'missing'}):undefined;
    return {...graded,level,toPerfect,steps,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
   }catch(err){
+   health?.signal.throwIfAborted();
+   if(health&&(err?.message==='health_provider_timeout'||err?.message==='health_binding_busy'||err?.name==='TimeoutError'))healthProviderTimeout=true;
    // Limits/credits (429/402) are distinct from bad configuration, network errors,
    // or invalid model output. Never tell the student all AIs are exhausted unless
    // every configured, attempted provider failed specifically with a limit status.
@@ -243,6 +253,7 @@ async function gradeAnswer(question,answer,env,level=1){
   }
  }
  if(allLimitFailures)throw new Error('all_ai_limits');
+ if(healthProviderTimeout)throw new Error('health_provider_timeout');
  throw new Error(failure);
 }
 
