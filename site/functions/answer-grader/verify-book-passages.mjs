@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,8 @@ import archive from '../../tools/anatomy-library/knowledge-base/full-books/archi
 import { bundledPassageIndex } from './book-passage-gate.mjs';
 
 const root = new URL('../../tools/anatomy-library/knowledge-base/full-books/complete/', import.meta.url);
+// pdftotext from a fixed install location (Ubuntu runner, Git for Windows), never looked up through PATH.
+const PDFTOTEXT = ['/usr/bin/pdftotext', 'C:/Program Files/Git/ucrt64/bin/pdftotext.exe'].find(path => existsSync(path));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const normalize = value => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
 
@@ -41,7 +44,8 @@ async function archivedPdf(record) {
 async function readArchivedPage(record) {
   const page = String(record.page);
   const pdf = await archivedPdf(record);
-  const result = spawnSync('pdftotext', ['-f', page, '-l', page, '-enc', 'UTF-8', '-', '-'], {
+  if (!PDFTOTEXT) throw new Error('pdftotext not found in a fixed install location');
+  const result = spawnSync(PDFTOTEXT, ['-f', page, '-l', page, '-enc', 'UTF-8', '-', '-'], {
     input: pdf, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024, timeout: 30000,
   });
   if (result.status !== 0 || result.error) throw new Error('Could not extract declared PDF page');
