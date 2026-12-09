@@ -90,6 +90,16 @@ jobs:
             echo "Secret upload attempt $attempt failed; retrying"; sleep $((attempt * 15))
           done
           exit 1
+      - name: Gemini models this key can use
+        # Names only (no key, no quota data), so a retired model shows up as a clear 404 cause.
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "Gemini key not set"; exit 0; fi
+          curl --silent --max-time 30 -H "x-goog-api-key: $GEMINI_API_KEY" \
+            'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000' |
+            node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(!r.models){console.log("models list HTTP error:",r.error?.code);return}console.log(r.models.filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/flash/.test(m.name)).map(m=>m.name.replace("models/","")).join("\n"))})'
       - name: Smoke test
         run: |
           url=https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/

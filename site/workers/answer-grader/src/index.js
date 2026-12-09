@@ -217,7 +217,8 @@ function providerFailureCode(provider,err){
  else if(err instanceof SyntaxError)code='invalid_json';
  else if(message==='Invalid AI response'||message==='Incomplete result')code='invalid_output';
  else if(message==='unsupported_bls_pulse_requirement')code='pulse_guard';
- else if(/^\d{4}:|AiError|InferenceUpstream|capacity|overloaded/i.test(message))code='binding_error';
+ else if(/^\d{4}:/.test(message))code='binding_'+message.slice(0,4);
+ else if(/AiError|InferenceUpstream|capacity|overloaded|neurons|allocation/i.test(message))code=/neurons|allocation/i.test(message)?'binding_daily_limit':'binding_error';
  return name+':'+code;
 }
 async function gradeAnswer(question,answer,env,level=1,health){
