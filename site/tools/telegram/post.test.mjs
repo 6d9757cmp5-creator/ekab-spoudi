@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
   isoWeek, announceText, changesText, tipText, quizPool, quizOfDay, quizMeta, flashcardOfDay,
-  introOfDay, decoratedQuestion, flashcardText, statsText, LIMITS, SITE,
+  introOfDay, decoratedQuestion, labelledQuestion, trueFalseOfDay, mistakeOfDay, flashcardText, statsText,
+  LIMITS, SITE,
 } from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -134,6 +135,58 @@ test('the flashcard message hides the answer behind a spoiler and escapes HTML',
   assert.ok(text.includes(f.question) || text.length <= LIMITS.question, 'the question is missing');
   const withAmpersand = flashcardText({ ...f, answer: 'A & B < C' }, meta, 20001);
   assert.ok(withAmpersand.includes('A &amp; B &lt; C'));
+});
+
+test('the true/false pick is always one real answer against one real wrong option, never a rewritten statement', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  const places = new Set();
+  for (let day = 20000; day < 20000 + 40; day++) {
+    const q = trueFalseOfDay(pool, day);
+    const item = pool.find(i => i.id === q.id);
+    assert.equal(q.options.length, 2);
+    assert.equal(q.options[q.correct], item.answer, `${q.id}: the marked answer is not the bank's answer`);
+    const other = q.options[1 - q.correct];
+    assert.ok(item.wrong.includes(other), `${q.id}: "${other}" is not one of the bank's own wrong options`);
+    assert.ok(q.explanation.length <= LIMITS.explanation);
+    places.add(q.correct);
+  }
+  assert.ok(places.size === 2, 'the real answer always lands in the same slot');
+});
+
+test('true/false never picks the same item the quiz or flashcard already used that day', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  for (let day = 20000; day < 20000 + pool.length; day++) {
+    const q = quizOfDay(pool, day);
+    const f = flashcardOfDay(pool, day);
+    const tf = trueFalseOfDay(pool, day);
+    assert.notEqual(tf.id, q.id, `day ${day}: true/false repeated the quiz's own question`);
+    assert.notEqual(tf.id, f.id, `day ${day}: true/false repeated the flashcard's own question`);
+  }
+});
+
+test('"find the mistake" always marks one of the quiz\'s own wrong options, and explains the real answer', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  for (let day = 20000; day < 20000 + 40; day++) {
+    const q = mistakeOfDay(pool, day);
+    const item = pool.find(i => i.id === q.id);
+    assert.equal(q.options.length, 4);
+    assert.ok(item.wrong.includes(q.options[q.correct]), `${q.id}: the marked "mistake" is not one of the bank's own wrong options`);
+    assert.notEqual(q.options[q.correct], item.answer, `${q.id}: the real answer was marked as the mistake`);
+    assert.ok(q.explanation.includes(item.answer.replace(/[.·]$/, '')), `${q.id}: the explanation does not name the real answer`);
+    assert.ok(q.explanation.length <= LIMITS.explanation);
+  }
+});
+
+test('labelledQuestion uses the given label instead of the rotating intro, and still respects the limit', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  const q = quizOfDay(pool, 20000);
+  const meta = quizMeta(pool, q);
+  const text = labelledQuestion('Βρες το λάθος', q, meta);
+  assert.ok(text.startsWith('Βρες το λάθος —'));
+  assert.ok(text.includes(q.question));
+  assert.ok(text.length <= LIMITS.question);
+  const longQuestion = 'Ε'.repeat(LIMITS.question);
+  assert.equal(labelledQuestion('Βρες το λάθος', { question: longQuestion, difficulty: 2 }, { position: 1, total: 1 }), longQuestion);
 });
 
 test('stats after the quiz read back only real numbers, and say nothing when nobody voted', () => {
