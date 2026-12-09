@@ -48,6 +48,9 @@ jobs:
       - name: Leaderboard, groups and push reminder tests
         working-directory: site/workers/answer-grader
         run: node community.test.mjs
+      - name: Telegram bot command replies
+        working-directory: site/workers/answer-grader
+        run: node telegram-bot.test.mjs
       - name: Shared grade memory (Workers KV)
         # The same answer to the same question keeps the same grade for everyone. The KV namespace is created
         # once and bound here; if the token cannot manage KV, the Worker still deploys and grades without memory.
@@ -75,6 +78,7 @@ jobs:
           ISSUES_REPORT_TOKEN: ${{ secrets.ISSUES_REPORT_TOKEN }}
           APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
         run: |
           # Each key is copied into the Worker only if it exists as a repository secret.
           # Pairs are "repository secret name:Worker secret name". They differ for the
@@ -83,7 +87,7 @@ jobs:
           # The file holds the values only for this step and is removed whatever the result.
           file="$RUNNER_TEMP/worker-secrets.json"
           trap 'rm -f "$file"' EXIT
-          PAIRS="GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN" \
+          PAIRS="GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_WEBHOOK_SECRET" \
             node -e 'const out={};for(const pair of process.env.PAIRS.split(" ")){const [name,target=name]=pair.split(":");if(process.env[name])out[target]=process.env[name];else console.log(target+": not set, skipped")}require("fs").writeFileSync(process.argv[1],JSON.stringify(out),{mode:0o600})' "$file"
           for attempt in 1 2 3 4; do
             if npx --yes wrangler@4.20.0 secret bulk "$file"; then exit 0; fi
