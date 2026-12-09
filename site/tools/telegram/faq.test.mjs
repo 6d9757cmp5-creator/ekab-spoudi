@@ -1,6 +1,6 @@
-/* The answers the group gets are checked here, because a Viber post cannot be edited or deleted.
+/* The app FAQ answers and the counted content lines are checked here.
 
-   Run: node --test tools/viber/faq.test.mjs
+   Run: node --test tools/telegram/faq.test.mjs
 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ import { countIn, contentText } from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const faq = JSON.parse(readFileSync(join(ROOT, 'services', 'faq', 'faq.json'), 'utf8'));
-const watch = JSON.parse(readFileSync(join(ROOT, 'tools', 'viber', 'content-watch.json'), 'utf8'));
+const watch = JSON.parse(readFileSync(join(ROOT, 'tools', 'telegram', 'content-watch.json'), 'utf8'));
 
 /** The same folding the Worker uses, so a test passing here means the Worker matches. */
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/gu, '')

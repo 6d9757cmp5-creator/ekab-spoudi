@@ -13,8 +13,8 @@
   },
   "siteFiles": {
     "_config.yml": "Site build settings consumed from the source root.",
-    "medical-terms.json": "Exact data path used by the production Viber workflow.",
-    "official_questions.json": "Exact question-bank path used by the production Viber workflow.",
+    "medical-terms.json": "Exact data path used by the production Telegram workflow.",
+    "official_questions.json": "Exact question-bank path used by the production Telegram workflow.",
     "old_type_written.json": "Exact source path read by the grading deployment validation.",
     "radio-widget-loader.js": "Exact source path watched by the production radio automation.",
     "version.json": "Exact source path watched by the release notification automation."
