@@ -219,6 +219,12 @@ export function liveFacts(snapshot) {
   set('eoppep', n(c.eoppepQuestions));
   set('sos', n(c.eoppepQuestions));
   set('saek', n(c.saekChapters), n(c.saekCourses) && 'κεφάλαια · ' + n(c.saekCourses) + ' μαθήματα');
+  if (Number.isInteger(c.approvedPassages)) {
+    const waiting = Number.isInteger(c.pendingPassages) && c.pendingPassages > 0 ? ' · ' + c.pendingPassages.toLocaleString('el-GR') + ' σε έλεγχο' : '';
+    nodes.retrieval = c.approvedPassages > 0
+      ? { status: 'active', metric: c.approvedPassages.toLocaleString('el-GR'), sub: 'εγκεκριμένα, σε χρήση' + waiting }
+      : { status: 'code', metric: '0', sub: 'εγκεκριμένα' + waiting };
+  }
   if (typeof facts.scheduled?.sourceScan === 'boolean') {
     nodes['src-scan'] = facts.scheduled.sourceScan
       ? { status: 'active', metric: 'σάρωση', sub: 'προγραμματισμένη, αυτόματη' }

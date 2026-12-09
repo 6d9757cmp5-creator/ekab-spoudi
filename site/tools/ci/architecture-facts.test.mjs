@@ -9,8 +9,10 @@ const repository = fileURLToPath(new URL('../../../', import.meta.url));
 
 test('facts are measured from the code and carry no paths or names', () => {
   const facts = collectFacts(repository);
+  // Book excerpts may honestly be zero while they await human review; every other count is positive.
+  const mayBeZero = new Set(['approvedPassages', 'pendingPassages']);
   for (const [key, value] of Object.entries(facts.counts)) {
-    assert.ok(Number.isInteger(value) && value > 0, key + ' is a positive count');
+    assert.ok(Number.isInteger(value) && (value > 0 || (mayBeZero.has(key) && value === 0)), key + ' is a count');
   }
   assert.equal(typeof facts.scheduled.sourceScan, 'boolean');
   assert.doesNotMatch(JSON.stringify(facts), /[\\/]|\.m?js|\.json|\.html|@/);
@@ -20,6 +22,12 @@ test('every live fact points at a node of the graph', () => {
   const ids = new Set(NODES.map(node => node.id));
   const facts = liveFacts({ checkedAt: '2026-12-09T00:00:00Z', facts: collectFacts(repository) });
   for (const id of Object.keys(facts.nodes)) assert.ok(ids.has(id), id);
+});
+
+test('book excerpts switch the node on only when one is approved', () => {
+  const node = counts => liveFacts({ checkedAt: '2026-12-09T00:00:00Z', facts: { counts } }).nodes.retrieval;
+  assert.deepEqual(node({ approvedPassages: 0, pendingPassages: 1 }), { status: 'code', metric: '0', sub: 'εγκεκριμένα · 1 σε έλεγχο' });
+  assert.deepEqual(node({ approvedPassages: 3, pendingPassages: 0 }), { status: 'active', metric: '3', sub: 'εγκεκριμένα, σε χρήση' });
 });
 
 test('routes, grading and gates become one state per node', () => {

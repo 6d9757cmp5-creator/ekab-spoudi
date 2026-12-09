@@ -61,7 +61,7 @@ permalink: /arxitektoniki.html
 <script type="module">
 import {shell} from './shell.js?v=20261209-1';
 shell();
-import('./app/ui/architecture-3d.mjs?v=20261209-live-health')
+import('./app/ui/architecture-3d.mjs?v=20261209-book-evidence')
  .then(m => m.start(document.getElementById('arch3d')))
  .catch(() => {
   const host = document.getElementById('arch3d');
@@ -69,7 +69,7 @@ import('./app/ui/architecture-3d.mjs?v=20261209-live-health')
  });
 </script>
 <script type="module">
-import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-live-health';
+import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-book-evidence';
 mountArchitectureHealth(document.getElementById('architecture-health'));
 </script>
 </body>

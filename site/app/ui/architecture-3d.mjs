@@ -12,7 +12,7 @@
    της σύνδεσης («μονόδρομη» ή «αμφίδρομη στον κώδικα»).
 */
 
-import { PHASES, NODES, EDGES, STATUS, HEALTH, EDGE_KINDS } from './architecture-graph.mjs?v=20261209-live-health';
+import { PHASES, NODES, EDGES, STATUS, HEALTH, EDGE_KINDS } from './architecture-graph.mjs?v=20261209-book-evidence';
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 const RAD = Math.PI / 180;
