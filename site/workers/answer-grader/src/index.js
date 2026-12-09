@@ -327,8 +327,8 @@ async function useFreeQuota(user,count,env){
  try{await kv.put(key,String(used+count),{expirationTtl:60*60*48})}catch{}
  return {ok:true,used:used+count,limit:FREE_DAILY};
 }
-// ——— Telegram channel «ΕΚΑΒ Σπουδή» ———
-/* The week's standings in the Telegram channel, Sunday at 18:00 Greek time. The cron runs hourly, so the
+// ——— Telegram group «ΕΚΑΒ Σπουδή» ———
+/* The week's standings in the Ανακοινώσεις topic of the Telegram group (TELEGRAM_THREAD), Sunday at 18:00 Greek time. The cron runs hourly, so the
    hour is checked here. Only nicknames and points go out: the board is pseudonymous, and a real name
    appears only if a student typed their own name as their nickname.
 
@@ -353,7 +353,7 @@ async function telegramBoard(env){
   'https://6d9757cmp5-creator.github.io/ekab-spoudi/leaderboard.html';
  const r=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/sendMessage',{method:'POST',
   signal:AbortSignal.timeout(8000),headers:{'content-type':'application/json'},
-  body:JSON.stringify({chat_id:env.TELEGRAM_CHANNEL,text:text.slice(0,4096)})});
+  body:JSON.stringify({chat_id:env.TELEGRAM_CHANNEL,message_thread_id:Number(env.TELEGRAM_THREAD)||undefined,text:text.slice(0,4096)})});
  if(r.ok)try{await kv.put(key,'1',{expirationTtl:60*60*48})}catch{}
 }
 

@@ -1,13 +1,12 @@
-/* Posts to the ΕΚΑΒ Σπουδή Telegram channel.
+/* Posts to the ΕΚΑΒ Σπουδή Telegram group, a forum with topics (topics.json has their numbers).
 
    What goes where:
-   - release  A new hand-written "announce" in version.json becomes a channel post, and its copy in the
-              linked discussion group is pinned there. New lines of "notes" without a new announce go as
-              a comment under that pinned announcement, never as a post of their own.
-   - content  A watched content file grew: one channel post with the number measured in the file.
-   - tip      Monday: the tip of the week from tips.json.
-   - quiz     Every day: one quiz question from the ΣΑΕΚ self-check bank, with the chapter to read.
-   - check    Says what the setup still lacks: token, channel, discussion group, admin rights.
+   - release  A new hand-written "announce" in version.json, or else the new lines of "notes" as a short
+              list of small changes: the Ανακοινώσεις topic.
+   - content  A watched content file grew: one line with the number measured in the file, Ανακοινώσεις.
+   - tip      Monday: the tip of the week from tips.json, Ανακοινώσεις.
+   - quiz     Every day: one quiz question from the ΣΑΕΚ self-check bank, Ερώτηση της ημέρας.
+   - check    Says what the setup still lacks: token, group, topics, admin rights.
 
    Two deliberate limits (PROJECT_STANDARDS.md, sections 4 and 10):
    - Nothing here writes educational content. Tips are written and reviewed by hand, quiz questions come
@@ -15,7 +14,7 @@
    - Every number that goes out is counted in the data at the moment of sending, never retyped.
 
    The token lives only in the environment, TELEGRAM_BOT_TOKEN, with the channel in TELEGRAM_CHANNEL
-   (for example @ekab_spoudi). Without them this exits 0 and posts nothing.
+   (@ekab_spoudi). Without them this exits 0 and posts nothing.
 
    Run:
      node tools/telegram/post.mjs release --dry-run
@@ -165,32 +164,6 @@ function api(token) {
   };
 }
 
-/** The discussion group linked to the channel: where comments live. */
-async function discussion(call, channel) {
-  const chat = await call('getChat', { chat_id: channel });
-  return chat.linked_chat_id || null;
-}
-
-/* After a channel post, Telegram forwards a copy to the discussion group; comments are replies to that
-   copy. It is pinned there, so a later run finds it again with getChat and no stored state. */
-async function pinDiscussionCopy(call, group, postId) {
-  let offset;
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const updates = await call('getUpdates', { offset, timeout: 5, allowed_updates: ['message'] });
-    for (const u of updates) {
-      offset = u.update_id + 1;
-      const m = u.message;
-      const from = m && (m.forward_origin?.message_id ?? m.forward_from_message_id);
-      if (m && m.chat.id === group && m.is_automatic_forward && from === postId) {
-        await call('pinChatMessage', { chat_id: group, message_id: m.message_id, disable_notification: true });
-        await call('getUpdates', { offset, timeout: 0 });
-        return m.message_id;
-      }
-    }
-  }
-  return null;
-}
-
 async function main() {
   const [mode] = process.argv.slice(2).filter(a => !a.startsWith('--'));
   const dry = process.argv.includes('--dry-run');
@@ -204,46 +177,38 @@ async function main() {
   const channel = process.env.TELEGRAM_CHANNEL;
   const ready = Boolean(token && channel);
   const call = ready ? api(token) : null;
+  const topics = file('tools/telegram/topics.json');
+  const where = key => ({ chat_id: channel, message_thread_id: topics[key] });
   const say = (what, text) => console.log(`--- ${what}, ${text.length} characters${dry || !ready ? ', not sent' : ''} ---\n${text}`);
 
   if (mode === 'check') {
     if (!token) return console.log('Λείπει το secret TELEGRAM_BOT_TOKEN.');
-    if (!channel) return console.log('Λείπει το secret TELEGRAM_CHANNEL, π.χ. @ekab_spoudi.');
+    if (!channel) return console.log('Λείπει το secret TELEGRAM_CHANNEL (@ekab_spoudi).');
     const me = await call('getMe');
     console.log(me.is_bot ? 'Bot: το token είναι έγκυρο.' : 'Το token δεν ανήκει σε bot.');
-    const admin = await call('getChatMember', { chat_id: channel, user_id: me.id });
-    console.log(`Κανάλι: ${admin.status === 'administrator' && admin.can_post_messages ? 'διαχειριστής με δικαίωμα δημοσίευσης' : 'ΔΕΝ είναι διαχειριστής με δικαίωμα δημοσίευσης'}`);
-    const group = await discussion(call, channel);
-    if (!group) return console.log('Το κανάλι δεν έχει συνδεδεμένη ομάδα συζήτησης, άρα δεν υπάρχουν σχόλια.');
-    const inGroup = await call('getChatMember', { chat_id: group, user_id: me.id });
-    console.log(`Ομάδα συζήτησης: ${inGroup.status === 'administrator' && inGroup.can_pin_messages ? 'διαχειριστής με δικαίωμα καρφιτσώματος' : 'ΔΕΝ είναι διαχειριστής με δικαίωμα καρφιτσώματος'}`);
+    const chat = await call('getChat', { chat_id: channel });
+    console.log(`Ομάδα: ${chat.is_forum ? 'με υποενότητες' : 'ΧΩΡΙΣ υποενότητες (Topics)'}`);
+    const member = await call('getChatMember', { chat_id: channel, user_id: me.id });
+    console.log(`Bot: ${member.status === 'administrator' && member.can_manage_topics ? 'διαχειριστής με διαχείριση υποενοτήτων' : 'ΔΕΝ είναι διαχειριστής με διαχείριση υποενοτήτων'}`);
+    for (const key of ['announcements', 'quiz']) console.log(`Υποενότητα ${key}: ${topics[key] ? 'ορίστηκε' : 'ΛΕΙΠΕΙ από το topics.json'}`);
     return;
   }
+
+  const send = async (key, method, body) => {
+    if (!topics[key]) return console.log(`${mode}: no topic number for ${key} in topics.json, posted nothing`);
+    await call(method, { ...where(key), ...body });
+    console.log(`${mode}: posted`);
+  };
 
   if (mode === 'release') {
     const now = file('version.json');
     const before = previous('version.json');
     if (before === undefined) return console.log('release: the previous version.json could not be read, posted nothing');
-    const post = announceText(now, before);
-    const comment = post ? '' : changesText(now, before);
-    if (!post && !comment) return console.log('release: nothing new to say, posted nothing');
-    if (post) {
-      say('channel post', post);
-      if (dry || !ready) return;
-      const sent = await call('sendMessage', { chat_id: channel, text: post, reply_markup: openButton('Άνοιγμα', SITE) });
-      const group = await discussion(call, channel);
-      const pinned = group ? await pinDiscussionCopy(call, group, sent.message_id) : null;
-      console.log(`release: posted, ${pinned ? 'its discussion copy is pinned for comments' : 'no discussion copy was pinned'}`);
-      return;
-    }
-    say('comment under the pinned announcement', comment);
+    const text = announceText(now, before) || changesText(now, before);
+    if (!text) return console.log('release: nothing new to say, posted nothing');
+    say('Ανακοινώσεις', text);
     if (dry || !ready) return;
-    const group = await discussion(call, channel);
-    const pinned = group && (await call('getChat', { chat_id: group })).pinned_message;
-    if (!pinned) return console.log('release: no pinned announcement in the discussion group, posted nothing');
-    await call('sendMessage', { chat_id: group, text: comment, reply_parameters: { message_id: pinned.message_id } });
-    console.log('release: comment posted');
-    return;
+    return send('announcements', 'sendMessage', { text, reply_markup: openButton('Άνοιγμα', SITE) });
   }
 
   if (mode === 'content' || mode === 'tip') {
@@ -251,8 +216,7 @@ async function main() {
     if (!text) return console.log(`${mode}: nothing to say, posted nothing`);
     say(mode, text);
     if (dry || !ready) return;
-    await call('sendMessage', { chat_id: channel, text, reply_markup: openButton('Άνοιγμα', SITE) });
-    return console.log(`${mode}: posted`);
+    return send('announcements', 'sendMessage', { text, reply_markup: openButton('Άνοιγμα', SITE) });
   }
 
   // quiz
@@ -263,8 +227,7 @@ async function main() {
   if (!q) return console.log('quiz: the pool is empty, posted nothing');
   say(`quiz ${q.id}, 1 of ${pool.length}`, `${q.question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
   if (dry || !ready) return;
-  await call('sendPoll', {
-    chat_id: channel,
+  await send('quiz', 'sendPoll', {
     question: q.question,
     options: q.options.map(text => ({ text })),
     type: 'quiz',
@@ -273,7 +236,6 @@ async function main() {
     is_anonymous: true,
     reply_markup: openButton('Διάβασε το κεφάλαιο', q.href),
   });
-  console.log('quiz: posted');
 }
 
 if (process.argv[1] && process.argv[1].endsWith('post.mjs')) {
