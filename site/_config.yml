@@ -42,5 +42,9 @@ exclude:
   - functions/answer-grader/book-passage-gate.mjs
   - functions/answer-grader/book-passage-gate.test.mjs
   - functions/answer-grader/verify-book-passages.mjs
-  - tools/anatomy-library/knowledge-refresh/
+  # The source scanner's scripts and policy stay private; its queue/ results are read by the Mentor library.
+  - tools/anatomy-library/knowledge-refresh/*.mjs
+  - tools/anatomy-library/knowledge-refresh/*.md
+  - tools/anatomy-library/knowledge-refresh/global-official-sources.json
+  - tools/anatomy-library/knowledge-refresh/watchlist.json
   - tools/ci/
