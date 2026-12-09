@@ -147,10 +147,62 @@ const DIFFICULTY_LABEL = Object.freeze({ 1: 'εύκολο', 2: 'μέτριο', 3
    that comes from the data, never a guess. Falls back to the bare question if the decoration would not
    fit Telegram's limit, so the medical text itself is never the part that gets cut. */
 export function decoratedQuestion(q, meta, day = dayNumber()) {
-  const label = DIFFICULTY_LABEL[q.difficulty] || '';
-  const head = `${introOfDay(day)} — ερώτηση ${meta.position} από ${meta.total}${label ? `, επίπεδο ${label}` : ''}`;
+  return labelledQuestion(introOfDay(day), q, meta);
+}
+
+/* Same header shape as decoratedQuestion, but for a game with its own fixed, named opening instead of the
+   rotating quiz intro — so a student can tell which game a message is before reading the question. */
+export function labelledQuestion(label, q, meta) {
+  const diff = DIFFICULTY_LABEL[q.difficulty] || '';
+  const head = `${label} — ερώτηση ${meta.position} από ${meta.total}${diff ? `, επίπεδο ${diff}` : ''}`;
   const full = `${head}\n\n${q.question}`;
   return full.length <= LIMITS.question ? full : q.question;
+}
+
+const TRUE_FALSE_LABEL = 'Σωστό ή λάθος, γρήγορα';
+const MISTAKE_LABEL = 'Βρες το λάθος';
+
+/* A faster, two-option tap: the same vetted answer and one of the same vetted wrong options the full quiz
+   already uses, never a rewritten statement — just fewer options, picked a different day than the quiz or
+   flashcard touch this item, so nothing repeats in another guise on the same day. */
+export function trueFalseOfDay(pool, day = dayNumber()) {
+  if (!pool.length) return null;
+  const item = pool[(day + 1) % pool.length];
+  const wrong = item.wrong[day % item.wrong.length];
+  const atFirst = day % 2 === 0;
+  const explanation = `${item.course}, κεφάλαιο ${item.chapter}: ${item.chapterTitle}`;
+  return {
+    id: item.id,
+    question: item.question,
+    options: atFirst ? [item.answer, wrong] : [wrong, item.answer],
+    correct: atFirst ? 0 : 1,
+    explanation: explanation.length <= LIMITS.explanation
+      ? explanation : explanation.slice(0, explanation.lastIndexOf(' ', LIMITS.explanation - 2)) + '…',
+    href: SITE + String(item.href || '').replace(/^\.?\//, ''),
+    difficulty: item.difficulty,
+  };
+}
+
+/* The same four options the full quiz uses, but the question flips: which one is NOT right. The option
+   marked "correct" here is one of the quiz's own vetted wrong answers, so the explanation names the real
+   answer in full — nothing new is written, the quiz's own distractor is just the one being picked out. */
+export function mistakeOfDay(pool, day = dayNumber()) {
+  if (!pool.length) return null;
+  const item = pool[(day + 2) % pool.length];
+  const options = [item.answer, ...item.wrong];
+  const order = options.map((_, i) => i).sort((a, b) => ((a * 5 + day) % 11) - ((b * 5 + day) % 11));
+  const pickedWrongAt = 1 + (day % item.wrong.length); // index into options[]; 0 is the real answer, so this always lands on a wrong one
+  const base = `Η σωστή απάντηση είναι: ${item.answer.replace(/[.·]$/, '')}. ${item.course}, κεφάλαιο ${item.chapter}: ${item.chapterTitle}`;
+  return {
+    id: item.id,
+    question: item.question,
+    options: order.map(i => options[i]),
+    correct: order.indexOf(pickedWrongAt),
+    explanation: base.length <= LIMITS.explanation
+      ? base : base.slice(0, base.lastIndexOf(' ', LIMITS.explanation - 2)) + '…',
+    href: SITE + String(item.href || '').replace(/^\.?\//, ''),
+    difficulty: item.difficulty,
+  };
 }
 
 const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -353,10 +405,22 @@ async function main() {
   let state = {};
   try { state = file(statePath); } catch { state = {}; }
 
-  // Yesterday's poll, if there was one: close it and say how many answered and how many got it right,
-  // real numbers read back from Telegram at the moment it closes, never estimated.
-  if (ready && !dry && state.kind === 'quiz' && state.messageId && state.day !== day) {
-    const prevQ = quizOfDay(pool, state.day);
+  // Every poll-type game shares one selection function per kind, so yesterday's poll — whichever of the
+  // four it was — can be re-picked the same deterministic way to read its stats back.
+  const POLL_GAME = {
+    quiz: { of: quizOfDay, label: null },
+    truefalse: { of: trueFalseOfDay, label: TRUE_FALSE_LABEL },
+    mistake: { of: mistakeOfDay, label: MISTAKE_LABEL },
+  };
+  const FORMAT_BY_DAY = ['quiz', 'truefalse', 'flashcard', 'mistake'];
+  const format = FORMAT_BY_DAY[day % FORMAT_BY_DAY.length];
+
+  // Yesterday's poll, if there was one (a flashcard has none to close): close it and say how many
+  // answered and how many got it right, real numbers read back from Telegram at the moment it closes,
+  // never estimated.
+  if (ready && !dry && state.kind && state.kind !== 'flashcard' && state.messageId && state.day !== day) {
+    const prevGame = POLL_GAME[state.kind];
+    const prevQ = prevGame && prevGame.of(pool, state.day);
     if (prevQ) {
       try {
         const poll = await call('stopPoll', { chat_id: channel, message_id: state.messageId });
@@ -366,10 +430,9 @@ async function main() {
     }
   }
 
-  const isFlashcard = day % 3 === 2;
   const writeState = next => { try { writeFileSync(join(ROOT, ...statePath.split('/')), JSON.stringify(next)); } catch { /* best effort */ } };
 
-  if (isFlashcard) {
+  if (format === 'flashcard') {
     const f = flashcardOfDay(pool, day);
     if (!f) return console.log('quiz: the pool is empty, posted nothing');
     const meta = quizMeta(pool, f);
@@ -383,11 +446,12 @@ async function main() {
     return;
   }
 
-  const q = quizOfDay(pool, day);
+  const game = POLL_GAME[format];
+  const q = game.of(pool, day);
   if (!q) return console.log('quiz: the pool is empty, posted nothing');
   const meta = quizMeta(pool, q);
-  const question = decoratedQuestion(q, meta, day);
-  say(`quiz ${q.id}, ${meta.position} of ${meta.total}`, `${question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
+  const question = game.label ? labelledQuestion(game.label, q, meta) : decoratedQuestion(q, meta, day);
+  say(`${format} ${q.id}, ${meta.position} of ${meta.total}`, `${question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
   if (dry || !ready) return;
   const posted = await send('quiz', 'sendPoll', {
     question,
@@ -398,7 +462,7 @@ async function main() {
     is_anonymous: true,
     reply_markup: openButton('Διάβασε το κεφάλαιο', q.href),
   });
-  if (posted) writeState({ day, kind: 'quiz', messageId: posted.message_id });
+  if (posted) writeState({ day, kind: format, messageId: posted.message_id });
 }
 
 if (process.argv[1] && process.argv[1].endsWith('post.mjs')) {
