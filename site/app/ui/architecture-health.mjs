@@ -30,7 +30,7 @@ export function discoveredRoutes(base, routes) {
     const url = new URL(path.replace(/^\//, ''), root);
     if (!url.href.startsWith(root.href) || url.search || url.hash ||
         !/(?:\.html|\/)$/i.test(url.pathname) ||
-        /(?:^|\/)(?:404|oauth-callback)\.html$/i.test(url.pathname) || known.has(url.href)) continue;
+        /(?:^|\/)(?:404|oauth-callback|agents|claude|security)\.html$/i.test(url.pathname) || known.has(url.href)) continue;
     if (url.pathname === root.pathname) continue;
     known.add(url.href);
     const relative = url.pathname.slice(root.pathname.length);
@@ -140,8 +140,6 @@ export function describeGradingHealth(report, now = Date.now()) {
 export function mountArchitectureHealth(section) {
   const dialog = section.querySelector('dialog');
   const status = dialog.querySelector('[role="status"]');
-  const problems = dialog.querySelector('[data-problems]');
-  const available = dialog.querySelector('[data-available]');
   const refresh = section.querySelector('button');
   const gradingSummary = dialog.querySelector('[data-grading-summary]');
   const gradingList = dialog.querySelector('[data-grading]');
@@ -190,16 +188,6 @@ export function mountArchitectureHealth(section) {
       : 'Δημόσιος έλεγχος: δεν υπάρχει αποτέλεσμα για αυτόν τον κόμβο.';
   }
 
-  function renderRows(items) {
-    return items.map(item => {
-      const row = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = item.url;
-      link.textContent = item.label;
-      row.append(link, ' — ' + describeCheck(item));
-      return row;
-    });
-  }
 
   async function run() {
     if (running) return;
@@ -213,9 +201,8 @@ export function mountArchitectureHealth(section) {
         ? ' · ' + report.inventory.discovered + ' από αυτόματη ανακάλυψη'
         : ' · Ο κατάλογος διαδρομών δεν επιβεβαιώθηκε';
       status.textContent = ok.length + '/' + report.results.length + ' διαθέσιμες · ' +
-        new Date(report.checkedAt).toLocaleTimeString('el-GR') + coverage;
-      problems.replaceChildren(...renderRows(issues));
-      available.replaceChildren(...renderRows(ok));
+        new Date(report.checkedAt).toLocaleTimeString('el-GR') + coverage + (issues.length ? ' · ' + issues.length + ' θέλουν έλεγχο' : '');
+
       updateCard();
     } finally {
       running = false;

@@ -42,7 +42,13 @@ jobs:
               report.grading = { checkedAt: new Date(data.checkedAt).toISOString(), sections };
             }
           } catch { /* Publish the public-route report even if grading status is inaccessible. */ }
-          writeFileSync('architecture-status.json', JSON.stringify(report, null, 2) + '\n');
+          const routeCounts = { ok: 0, error: 0, unverified: 0 };
+          for (const result of report.results) routeCounts[result.state]++;
+          const publicReport = {
+            schemaVersion: 3, checkedAt: report.checkedAt, routeCounts,
+            inventoryVerified: report.inventory.state === 'ok', grading: report.grading ?? null,
+          };
+          writeFileSync('architecture-status.json', JSON.stringify(publicReport, null, 2) + '\n');
           JS
       - name: Publish latest JSON snapshot
         run: |
@@ -67,8 +73,8 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs';
-          const { inventory, results } = JSON.parse(readFileSync('architecture-status.json'));
-          for (const result of results) console.log(result.state, result.status ?? result.reason, result.url);
-          if (inventory.state !== 'ok' || results.some(result => result.state !== 'ok')) process.exitCode = 1;
+          const { inventoryVerified, routeCounts } = JSON.parse(readFileSync('architecture-status.json'));
+          console.log(routeCounts);
+          if (!inventoryVerified || routeCounts.error || routeCounts.unverified) process.exitCode = 1;
           JS
 
