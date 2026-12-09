@@ -11,17 +11,37 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
   if (!force && previous && Date.now() - Date.parse(previous.checkedAt) < interval) return previous;
 
   const sections = {};
+  const failures = {};
   // Keep the synthetic probes sequential to avoid a burst of model requests.
   for (const [section, sample] of Object.entries(samples)) {
     sections[section] = 'unavailable';
+    let reference;
     try {
-      const reference = await findReference(sample);
-      const result = await gradeAnswer(reference, reference.reference, env);
-      if (['correct', 'partial', 'incorrect'].includes(result.verdict)) sections[section] = 'available';
+      reference = await findReference(sample);
+      if (typeof reference?.reference !== 'string' || !reference.reference.trim()) {
+        failures[section] = 'reference_unavailable';
+        continue;
+      }
     } catch {
-      // The public report intentionally has no exception messages or provider details.
+      failures[section] = 'reference_unavailable';
+      continue;
+    }
+    try {
+      const result = await gradeAnswer(reference, reference.reference, env);
+      if (['correct', 'partial', 'incorrect'].includes(result?.verdict)) {
+        sections[section] = 'available';
+      } else {
+        failures[section] = result?.verdict === 'uncertain' ? 'uncertain_verdict' : 'invalid_verdict';
+      }
+    } catch (error) {
+      // Classify known errors, never log exception details or provider response bodies.
+      const message = error?.message;
+      failures[section] = message === 'all_ai_limits' || /^provider_http_(?:402|429)$/.test(message)
+        ? 'provider_limit'
+        : /^provider_http_[45]\d{2}$/.test(message) ? 'provider_http_failure' : 'grading_unavailable';
     }
   }
+  if (Object.keys(failures).length) console.warn('Synthetic grading check incomplete', failures);
   const report = { checkedAt: new Date().toISOString(), sections };
   await env.GRADES.put(statusKey, JSON.stringify(report), { expirationTtl: 86400 });
   return report;
