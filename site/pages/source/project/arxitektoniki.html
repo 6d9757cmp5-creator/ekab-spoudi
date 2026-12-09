@@ -13,7 +13,7 @@ permalink: /arxitektoniki.html
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles/shell.css?v=69">
-<link rel="stylesheet" href="styles/architecture-3d.css?v=2">
+<link rel="stylesheet" href="styles/architecture-3d.css?v=3">
 <style id="arch-style">
 .kt-lead { max-width: 62ch; font-size: 15px; line-height: 1.55; }
 .arch-health { margin-block: 1rem; }
@@ -61,7 +61,7 @@ permalink: /arxitektoniki.html
 <script type="module">
 import {shell} from './shell.js?v=20261209-1';
 shell();
-import('./app/ui/architecture-3d.mjs?v=20261209-grading')
+import('./app/ui/architecture-3d.mjs?v=20261209-live-health')
  .then(m => m.start(document.getElementById('arch3d')))
  .catch(() => {
   const host = document.getElementById('arch3d');
@@ -69,7 +69,7 @@ import('./app/ui/architecture-3d.mjs?v=20261209-grading')
  });
 </script>
 <script type="module">
-import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-live-status';
+import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-live-health';
 mountArchitectureHealth(document.getElementById('architecture-health'));
 </script>
 </body>
