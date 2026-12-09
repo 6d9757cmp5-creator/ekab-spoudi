@@ -37,3 +37,17 @@ test('legacy histories preserve their observed total without guessing duplicates
   const newer = { [key]: { v: history(6, 3000), clock: { [a]: 2 }, at: 3000, writer: a, retired: [] } };
   assert.equal(number(mergeEntries(newer, tracked)), 6);
 });
+
+test('mixed-version snapshots merge independently of delivery order', () => {
+  const prior = { [key]: history(4) };
+  const common = captureEdits({}, {}, prior, a, 1000);
+  const local = captureEdits(common, prior, { [key]: history(5, 2000) }, a, 2000);
+  const remote = captureEdits(common, prior, { [key]: history(5, 3000) }, b, 3000);
+  const legacy = { [key]: { v: history(7, 4000), clock: { [c]: 1 }, at: 4000, writer: c, retired: [] } };
+  const first = mergeEntries(mergeEntries(local, remote), legacy);
+  const second = mergeEntries(mergeEntries(local, legacy), remote);
+  assert.deepEqual(first, second);
+  assert.equal(number(first), 7);
+  const next = captureEdits(first, visibleEntries(first), { [key]: history(8, 5000) }, a, 5000);
+  assert.equal(number(mergeEntries(next, legacy)), 8);
+});
