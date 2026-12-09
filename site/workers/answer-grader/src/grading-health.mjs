@@ -5,31 +5,39 @@ export async function readGradingHealth(env) {
   return await env.GRADES?.get(statusKey, 'json') ?? null;
 }
 
-export async function checkGradingHealth(env, samples, findReference, gradeAnswer, force = false) {
+export async function checkGradingHealth(env, samples, findReference, gradeAnswer, force = false, sectionTimeout = 33000) {
   if (!env.GRADES) return null;
   const previous = await readGradingHealth(env);
   if (!force && previous && Date.now() - Date.parse(previous.checkedAt) < interval) return previous;
 
-  const sections = {};
-  // Keep the synthetic probes sequential to avoid a burst of model requests.
-  for (const [section, sample] of Object.entries(samples)) {
-    sections[section] = 'unavailable';
-    try {
-      const reference = await findReference(sample);
-      // Retry an unconfirmed positive control once before reporting the outcome.
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const result = await gradeAnswer(reference, reference.reference, env).catch(() => null);
-        if (result?.verdict === 'correct') {
-          sections[section] = 'available';
-          break;
-        }
-        if (result) sections[section] = 'inconclusive';
-      }
-    } catch {
-      // The public report intentionally has no exception messages or provider details.
+  const results = [];
+  const entries = Object.entries(samples);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(3, entries.length) }, async () => {
+    while (next < entries.length) {
+      const index = next++;
+      const [section, sample] = entries[index];
+      results[index] = [section, await checkSection(sample)];
     }
+  }));
+
+  async function checkSection(sample) {
+    const limit = AbortSignal.timeout(sectionTimeout);
+    const timeout = new Promise(resolve => limit.addEventListener('abort', () => resolve('unavailable'), { once: true }));
+    const probe = (async () => {
+      const reference = await findReference(sample);
+      let state = 'unavailable';
+      for (let attempt = 0; attempt < 2 && !limit.aborted; attempt++) {
+        const result = await gradeAnswer(reference, reference.reference, env).catch(() => null);
+        if (result?.verdict === 'correct') return 'available';
+        if (result) state = 'inconclusive';
+      }
+      return state;
+    })().catch(() => 'unavailable');
+    return Promise.race([probe, timeout]);
   }
-  const report = { checkedAt: new Date().toISOString(), sections };
+
+  const report = { checkedAt: new Date().toISOString(), sections: Object.fromEntries(results) };
   await env.GRADES.put(statusKey, JSON.stringify(report), { expirationTtl: 86400 });
   return report;
 }
