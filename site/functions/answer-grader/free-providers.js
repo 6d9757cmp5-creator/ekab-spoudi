@@ -30,10 +30,14 @@ export function freeProviders(env=process.env){
   id:'openrouter',model,key:env.OPENROUTER_API_KEY,
   url:'https://openrouter.ai/api/v1/chat/completions'
  });
- const geminiModel=env.GEMINI_FREE_MODEL||'gemini-2.5-flash-lite';
+ // The 2.5 models answer 404 to generateContent since December 2026, although the model list still
+ // names them: a setting that still asks for one uses its current 3.5 counterpart instead.
+ const retiredGemini={'gemini-2.5-flash-lite':'gemini-3.5-flash-lite','gemini-2.5-flash':'gemini-3.5-flash'};
+ const requestedGemini=env.GEMINI_FREE_MODEL||'gemini-3.5-flash-lite';
+ const geminiModel=retiredGemini[requestedGemini]||requestedGemini;
  // Explicit opt-in after verifying the Gemini API project is on the free tier.
  if(env.GEMINI_API_KEY && env.GEMINI_FREE_PLAN_CONFIRMED==='true' &&
-  ['gemini-2.5-flash-lite','gemini-2.5-flash'].includes(geminiModel))providers.push({
+  ['gemini-3.5-flash-lite','gemini-3.5-flash'].includes(geminiModel))providers.push({
    id:'gemini',model:geminiModel,key:env.GEMINI_API_KEY,
    url:'https://generativelanguage.googleapis.com/v1beta/models/'+geminiModel+':generateContent'
   });

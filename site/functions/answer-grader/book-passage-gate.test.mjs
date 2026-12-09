@@ -27,14 +27,18 @@ test('fail closed when rights, page, or pinned text change', async () => {
   await assert.rejects(buildReviewedPassageIndex([entry],[{...book,license_url:'https://example.test/no-use'}]));
 });
 
-test('check text actually occurs on the declared archived page and skip pending items', async () => {
-  await verifyArchivedPassages([entry,{...entry,decision:'pending'}],async record=>{
+test('check text actually occurs on the declared archived page, including pending candidates', async () => {
+  let calls = 0;
+  await verifyArchivedPassages([entry,{...entry,decision:'pending'},{...entry,decision:'rejected'}],async record=>{
+    calls++;
     assert.equal(record.page,8);
     return 'prefix\n'+excerpt.replace('example text','example\ntext')+'\nsuffix';
   });
+  assert.equal(calls, 2);
   await assert.rejects(verifyArchivedPassages([entry],async()=> 'Different printed page.'));
 });
 
 test('the checked-in evidence catalog passes the same gate', async () => {
   assert.ok(await bundledPassageIndex() instanceof Map);
 });
+

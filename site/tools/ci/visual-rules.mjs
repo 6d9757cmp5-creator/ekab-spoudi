@@ -116,15 +116,25 @@ function audit([scheme, phone]) {
 const browser = await chromium.launch();
 const totals = Object.fromEntries(Object.keys(RULES).map(k => [k, { fail: 0, examples: [] }]));
 let checks = 0, errors = 0;
-for (const scheme of ['light', 'dark']) for (const [name, vp, phone] of [['desktop', { width: 1366, height: 860 }, false], ['phone', { width: 390, height: 844 }, true]]) {
-  const ctx = await browser.newContext({ viewport: vp, colorScheme: scheme }); const page = await ctx.newPage();
+// The four combinations run at the same time, each in its own context; results are tallied
+// afterwards in the fixed order below, so the report reads the same as a one-by-one run.
+const combos = [];
+for (const scheme of ['light', 'dark']) for (const [name, vp, phone] of [['desktop', { width: 1366, height: 860 }, false], ['phone', { width: 390, height: 844 }, true]]) combos.push({ scheme, name, vp, phone });
+const runs = await Promise.all(combos.map(async ({ scheme, vp, phone }) => {
+  const ctx = await browser.newContext({ viewport: vp, colorScheme: scheme }); const page = await ctx.newPage(); const results = [];
   for (const p of PAGES) {
     await page.goto(base + '/' + p, { waitUntil: 'networkidle' }).catch(() => {}); await page.waitForTimeout(1400);
-    const r = await page.evaluate(audit, [scheme, phone]).catch(e => ({ ERR: [String(e).slice(0, 80)] })); checks++;
-    if (r.ERR) { console.log('ERR', p, r.ERR[0]); errors++; } for (const [k, list] of Object.entries(r)) { if (!totals[k]) continue; totals[k].fail += list.length; if (totals[k].examples.length < (process.env.MANY ? 60 : 6)) totals[k].examples.push(`${p} [${scheme}/${name}] ${list[0]}${list.length > 1 ? ` (+${list.length - 1})` : ''}`); }
+    results.push([p, await page.evaluate(audit, [scheme, phone]).catch(e => ({ ERR: [String(e).slice(0, 80)] }))]);
   }
   await ctx.close();
-}
+  return results;
+}));
+combos.forEach(({ scheme, name }, i) => {
+  for (const [p, r] of runs[i]) {
+    checks++;
+    if (r.ERR) { console.log('ERR', p, r.ERR[0]); errors++; } for (const [k, list] of Object.entries(r)) { if (!totals[k]) continue; totals[k].fail += list.length; if (totals[k].examples.length < (process.env.MANY ? 60 : 6)) totals[k].examples.push(`${p} [${scheme}/${name}] ${list[0]}${list.length > 1 ? ` (+${list.length - 1})` : ''}`); }
+  }
+});
 await browser.close();
 const lines = ['| Κανόνας | Κατάσταση |', '|---|---|'];
 let failed = 0;

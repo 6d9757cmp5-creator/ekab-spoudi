@@ -31,7 +31,7 @@ jobs:
           node-version: '22'
       - name: Verify that approved excerpts occur in their archived PDFs
         run: |
-          if node -e 'process.exit(require("./site/functions/answer-grader/book-passage-reviews.json").records.some(r => r.decision === "approved-for-grading") ? 0 : 1)' && ! command -v pdftotext >/dev/null; then
+          if node -e 'process.exit(require("./site/functions/answer-grader/book-passage-reviews.json").records.some(r => ["approved-for-grading", "pending"].includes(r.decision)) ? 0 : 1)' && ! command -v pdftotext >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y poppler-utils
           fi
@@ -39,6 +39,9 @@ jobs:
       - name: Grader tests
         working-directory: site/functions/answer-grader
         run: node --test test.mjs book-passage-gate.test.mjs
+      - name: Grading health tests
+        working-directory: site/workers/answer-grader
+        run: node --test grading-health.test.mjs
       - name: Free daily AI limit tests
         working-directory: site/workers/answer-grader
         run: node quota.test.mjs
@@ -54,7 +57,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node bind-kv.mjs
       - name: Deploy
-        uses: cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65 # v3.14.1
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -76,10 +79,27 @@ jobs:
           # Each key is copied into the Worker only if it exists as a repository secret.
           # Pairs are "repository secret name:Worker secret name". They differ for the
           # reports token because GitHub refuses any secret name starting with GITHUB_.
-          for pair in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN; do
-            name="${pair%%:*}"; target="${pair#*:}"
-            if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx --yes wrangler@4.20.0 secret put "$target"; else echo "$target: not set, skipped"; fi
+          # All keys go in one request: one call per key made Cloudflare refuse some of them (code 10013).
+          # The file holds the values only for this step and is removed whatever the result.
+          file="$RUNNER_TEMP/worker-secrets.json"
+          trap 'rm -f "$file"' EXIT
+          PAIRS="GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN" \
+            node -e 'const out={};for(const pair of process.env.PAIRS.split(" ")){const [name,target=name]=pair.split(":");if(process.env[name])out[target]=process.env[name];else console.log(target+": not set, skipped")}require("fs").writeFileSync(process.argv[1],JSON.stringify(out),{mode:0o600})' "$file"
+          for attempt in 1 2 3 4; do
+            if npx --yes wrangler@4.20.0 secret bulk "$file"; then exit 0; fi
+            echo "Secret upload attempt $attempt failed; retrying"; sleep $((attempt * 15))
           done
+          exit 1
+      - name: Gemini models this key can use
+        # Names only (no key, no quota data), so a retired model shows up as a clear 404 cause.
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "Gemini key not set"; exit 0; fi
+          curl --silent --max-time 30 -H "x-goog-api-key: $GEMINI_API_KEY" \
+            'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000' |
+            node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(!r.models){console.log("models list HTTP error:",r.error?.code);return}console.log(r.models.filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/flash/.test(m.name)).map(m=>m.name.replace("models/","")).join("\n"))})'
       - name: Smoke test
         run: |
           url=https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/
@@ -98,7 +118,11 @@ jobs:
         run: |
           token=$(openssl rand -hex 32)
           echo "::add-mask::$token"
-          printf '%s' "$token" | npx --yes wrangler@4.20.0 secret put GRADING_HEALTH_TOKEN
+          for attempt in 1 2 3 4; do
+            if printf '%s' "$token" | npx --yes wrangler@4.20.0 secret put GRADING_HEALTH_TOKEN; then break; fi
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            echo "Token upload attempt $attempt failed; retrying"; sleep $((attempt * 15))
+          done
           status=
           for attempt in 1 2 3 4 5 6; do
             status=$(curl --silent --show-error --max-time 180 --output "$RUNNER_TEMP/grading-health.json" --write-out '%{http_code}' \
@@ -108,4 +132,22 @@ jobs:
             sleep 5
           done
           if [ "$status" != 200 ]; then echo "Synthetic probe HTTP $status"; exit 1; fi
-          node -e 'const r=require(process.argv[1]); const states=Object.values(r.sections); console.log(states.filter(s=>s==="available").length+"/"+states.length+" grading sections passed."); if(states.length!==7 || states.some(s=>s!=="available")) process.exitCode=1' "$RUNNER_TEMP/grading-health.json"
+          node --input-type=module - "$RUNNER_TEMP/grading-health.json" <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const sections = ['saek', 'eoppep', 'eoppep_practical', 'seminar', 'seminar_case', 'old_written', 'mentor_oral'];
+          const reasons = ['reference_unavailable', 'inconclusive', 'provider_timeout', 'provider_limit', 'section_timeout', 'grading_unavailable'];
+          if (!report.sections || Object.keys(report.sections).length !== sections.length ||
+              !sections.every(key => Object.hasOwn(report.sections, key))) {
+            throw new Error('Unexpected grading health sections');
+          }
+          const failed = sections.filter(key => report.sections[key] !== 'available');
+          console.log((sections.length - failed.length) + '/' + sections.length + ' grading sections passed.');
+          for (const key of failed) {
+            const reason = report.diagnostics?.[key];
+            // Provider codes are "name:code" made of fixed lowercase words; anything else is not printed.
+            const tries = (report.providers?.[key] || []).filter(code => /^[a-z_]+:[a-z_0-9]+$/.test(code));
+            console.log(key + ': ' + (reasons.includes(reason) ? reason : 'diagnostic_unavailable') + (tries.length ? ' · ' + tries.join(', ') : ''));
+          }
+          if (failed.length) process.exitCode = 1;
+          NODE

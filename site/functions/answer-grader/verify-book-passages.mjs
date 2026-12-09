@@ -15,7 +15,10 @@ const normalize = value => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
 
 export async function verifyArchivedPassages(records, readPage) {
   for (const record of records) {
-    if (record.decision !== 'approved-for-grading') continue;
+    if (!['approved-for-grading', 'pending'].includes(record.decision)) continue;
+    if (typeof record.excerpt !== 'string' || record.excerpt.trim().length < 30 ||
+        !Number.isInteger(record.page) || record.page < 1 ||
+        sha256(record.excerpt) !== record.excerptSha256) throw new Error('Invalid pinned passage');
     const page = await readPage(record);
     if (!normalize(page).includes(normalize(record.excerpt))) {
       throw new Error('Excerpt does not occur on the declared page: ' + record.bookId + '/' + record.page);
@@ -55,5 +58,6 @@ async function readArchivedPage(record) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const index = await bundledPassageIndex();
   await verifyArchivedPassages(reviews.records, readArchivedPage);
-  console.log('Verified archived grading passages:', [...index.values()].flat().length);
+  console.log('Verified archived passage candidates:', reviews.records.filter(r => r.decision === 'pending').length);
+  console.log('Eligible for grading:', [...index.values()].flat().length);
 }

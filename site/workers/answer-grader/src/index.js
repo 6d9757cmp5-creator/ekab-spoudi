@@ -205,6 +205,22 @@ function validateGrade(data){
   safetyNote:cleanText(data.safetyNote,500)
  };
 }
+// Fixed codes for the authenticated health probe only: which provider failed and how, never a key,
+// an answer or a provider response body.
+function providerFailureCode(provider,err){
+ const name=provider.id==='cloudflare_binding'?(/gemma/.test(provider.model)?'binding_gemma':'binding_llama'):provider.id;
+ const message=String(err?.message||'');
+ let code='other';
+ if(/^provider_http_\d{3}$/.test(message))code=message.slice('provider_'.length);
+ else if(message==='health_binding_busy')code='busy';
+ else if(message==='health_provider_timeout'||err?.name==='TimeoutError'||err?.name==='AbortError')code='timeout';
+ else if(err instanceof SyntaxError)code='invalid_json';
+ else if(message==='Invalid AI response'||message==='Incomplete result')code='invalid_output';
+ else if(message==='unsupported_bls_pulse_requirement')code='pulse_guard';
+ else if(/^\d{4}:/.test(message))code='binding_'+message.slice(0,4);
+ else if(/AiError|InferenceUpstream|capacity|overloaded|neurons|allocation/i.test(message))code=/neurons|allocation/i.test(message)?'binding_daily_limit':'binding_error';
+ return name+':'+code;
+}
 async function gradeAnswer(question,answer,env,level=1,health){
  // Workers AI first (free): the grading model, then the larger model ATLA also used; then the free
  // providers whose keys are configured (Groq, Gemini, OpenRouter), so a busy model does not stop grading.
@@ -243,6 +259,7 @@ async function gradeAnswer(question,answer,env,level=1,health){
    return {...graded,level,toPerfect,steps,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
   }catch(err){
    health?.signal.throwIfAborted();
+   health?.attempts?.push(providerFailureCode(provider,err));
    if(health&&(err?.message==='health_provider_timeout'||err?.message==='health_binding_busy'||err?.name==='TimeoutError'))healthProviderTimeout=true;
    // Limits/credits (429/402) are distinct from bad configuration, network errors,
    // or invalid model output. Never tell the student all AIs are exhausted unless

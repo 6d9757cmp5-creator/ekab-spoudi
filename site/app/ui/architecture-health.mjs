@@ -137,6 +137,102 @@ export function describeGradingHealth(report, now = Date.now()) {
   });
 }
 
+/* Κόμβοι που δεν ελέγχονται δημόσια (χρειάζονται λογαριασμό ή τρέχουν μόνο στη συσκευή). */
+const UNTESTED = ['sync', 'learning'];
+
+/* Μία κατάσταση ανά κόμβο του 3D: ok, error ή unknown, με σύντομο κείμενο.
+   Κόμβος χωρίς δημόσιο έλεγχο δεν εμφανίζεται εδώ και δεν παίρνει ένδειξη. */
+export function nodeHealth(report, gradingRows) {
+  const nodes = {};
+  for (const item of report?.results || []) {
+    const n = nodes[item.node] ||= { total: 0, ok: 0, error: 0 };
+    n.total++;
+    if (item.state === 'ok') n.ok++;
+    else if (item.state === 'error') n.error++;
+  }
+  const out = {};
+  for (const [id, n] of Object.entries(nodes)) {
+    out[id] = n.error ? { state: 'error', text: (n.total - n.ok) + ' από ' + n.total + ' σελίδες δεν ανοίγουν' }
+      : n.ok === n.total ? { state: 'ok', text: n.total === 1 ? 'Η σελίδα ανοίγει' : 'Ανοίγουν και οι ' + n.total + ' σελίδες' }
+      : { state: 'unknown', text: (n.total - n.ok) + ' από ' + n.total + ' σελίδες χωρίς επιβεβαίωση' };
+  }
+  if (gradingRows?.length) {
+    const works = gradingRows.filter(row => row.state === 'Λειτουργεί').length;
+    const failed = gradingRows.filter(row => row.state === 'Η δοκιμή απέτυχε');
+    const known = gradingRows.some(row => row.state !== 'Δεν επιβεβαιώθηκε');
+    out.grader = !known ? { state: 'unknown', text: 'Δεν υπάρχει πρόσφατη δοκιμή' }
+      : failed.length ? { state: 'error', text: 'Λειτουργούν ' + works + ' από ' + gradingRows.length + ' ενότητες · δεν απαντούν: ' + failed.map(row => row.label).join(', ') }
+      : works === gradingRows.length ? { state: 'ok', text: 'Λειτουργούν και οι ' + works + ' ενότητες' }
+      : { state: 'unknown', text: 'Λειτουργούν ' + works + ' από ' + gradingRows.length + ' ενότητες · οι υπόλοιπες θέλουν επανέλεγχο' };
+  }
+  for (const id of UNTESTED) out[id] = { state: 'unknown', text: 'Δεν ελέγχεται δημόσια' };
+  return out;
+}
+
+const SNAPSHOT_URL = 'https://raw.githubusercontent.com/6d9757cmp5-creator/ekab-spoudi/refs/heads/architecture-status/architecture-status.json';
+
+const when = iso => new Date(iso).toLocaleString('el-GR', { day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' });
+
+/* Οι έλεγχοι του main (από το στιγμιότυπο) πάνω στους κόμβους των πυλών. */
+const GATE_NODES = {
+  siteChecks: ['site-checks', 'browser-tests', 'root-guard', 'registry-check'],
+  hygiene: ['hygiene'],
+  sourceScan: ['src-scan'],
+};
+
+export function gateHealth(snapshot) {
+  const out = {};
+  for (const [gate, nodes] of Object.entries(GATE_NODES)) {
+    const run = snapshot?.gates?.[gate];
+    if (!run?.at) continue;
+    const state = run.conclusion === 'success' ? 'ok'
+      : ['failure', 'timed_out', 'startup_failure'].includes(run.conclusion) ? 'error' : 'unknown';
+    const text = (state === 'ok' ? 'Η τελευταία εκτέλεση πέρασε' : state === 'error' ? 'Η τελευταία εκτέλεση απέτυχε' : 'Η τελευταία εκτέλεση δεν ολοκληρώθηκε') +
+      ' · ' + when(run.at);
+    for (const id of nodes) out[id] = { state, text };
+  }
+  return out;
+}
+
+/* Η βαθμολόγηση έχει πρόβλημα και όταν η τελευταία εγκατάστασή της απέτυχε. */
+export function gateGrader(snapshot, current) {
+  const run = snapshot?.gates?.graderDeploy;
+  if (!run?.at || !['failure', 'timed_out', 'startup_failure'].includes(run.conclusion)) return null;
+  return { state: 'error', text: (current?.text ? current.text + ' · ' : '') + 'η τελευταία εγκατάσταση απέτυχε (' + when(run.at) + ')' };
+}
+
+/* Αριθμοί και καταστάσεις μετρημένοι από τον κώδικα, ανά κόμβο του 3D. */
+export function liveFacts(snapshot) {
+  const facts = snapshot?.facts;
+  if (!facts?.counts) return null;
+  const c = facts.counts;
+  const n = value => Number.isFinite(value) && value > 0 ? value.toLocaleString('el-GR') : null;
+  const nodes = {};
+  const set = (id, metric, sub) => { if (metric) nodes[id] = { metric, ...(sub ? { sub } : {}) }; };
+  set('appdirs', n(c.appGroups));
+  set('tools', n(c.tools));
+  set('services', n(c.services), n(c.registry) && 'μητρώο ' + n(c.registry) + ' εγγραφών');
+  set('registry-check', n(c.registry));
+  set('browser-tests', n(c.tests), 'σύνολα test · 4xx = 0');
+  set('site-checks', n(c.pages), 'σελίδες · σύνδεσμοι · W3C');
+  set('src-books', n(c.books));
+  set('eoppep', n(c.eoppepQuestions));
+  set('sos', n(c.eoppepQuestions));
+  set('saek', n(c.saekChapters), n(c.saekCourses) && 'κεφάλαια · ' + n(c.saekCourses) + ' μαθήματα');
+  if (Number.isInteger(c.approvedPassages)) {
+    const waiting = Number.isInteger(c.pendingPassages) && c.pendingPassages > 0 ? ' · ' + c.pendingPassages.toLocaleString('el-GR') + ' σε έλεγχο' : '';
+    nodes.retrieval = c.approvedPassages > 0
+      ? { status: 'active', metric: c.approvedPassages.toLocaleString('el-GR'), sub: 'εγκεκριμένα, σε χρήση' + waiting }
+      : { status: 'code', metric: '0', sub: 'εγκεκριμένα' + waiting };
+  }
+  if (typeof facts.scheduled?.sourceScan === 'boolean') {
+    nodes['src-scan'] = facts.scheduled.sourceScan
+      ? { status: 'active', metric: 'σάρωση', sub: 'προγραμματισμένη, αυτόματη' }
+      : { status: 'code', metric: 'σάρωση', sub: 'δεν εκτελείται αυτόματα' };
+  }
+  return { checkedAt: snapshot.checkedAt, version: facts.version || '', commit: facts.commit || '', nodes };
+}
+
 export function mountArchitectureHealth(section) {
   const dialog = section.querySelector('dialog');
   const status = dialog.querySelector('[role="status"]');
@@ -156,18 +252,23 @@ export function mountArchitectureHealth(section) {
           : null;
         const latest = live?.ok ? await live.json().catch(() => null) : null;
         if (latest?.checkedAt) grading = latest;
-        else {
-          const snapshot = await fetch('https://raw.githubusercontent.com/6d9757cmp5-creator/ekab-spoudi/refs/heads/architecture-status/architecture-status.json', {
-            ...options, signal: AbortSignal.timeout(8000),
-          });
-          const saved = snapshot.ok ? (await snapshot.json()).grading : null;
-          if (saved?.checkedAt && (!grading || Date.parse(saved.checkedAt) > Date.parse(grading.checkedAt))) grading = saved;
+        /* Το στιγμιότυπο του κώδικα διαβάζεται πάντα: μετρήσεις από τον κώδικα και
+           αποτελέσματα ελέγχων στο main. Ανανεώνεται σε κάθε αλλαγή του main. */
+        const response = await fetch(SNAPSHOT_URL + '?t=' + Date.now(), {
+          ...options, signal: AbortSignal.timeout(8000),
+        }).catch(() => null);
+        const saved = response?.ok ? await response.json().catch(() => null) : null;
+        if (saved) {
+          snapshot = saved;
+          const old = saved.grading;
+          if (old?.checkedAt && (!grading || Date.parse(old.checkedAt) > Date.parse(grading.checkedAt))) grading = old;
         }
       } catch {
         // The last observation remains usable until it expires.
       }
     }
     const rows = describeGradingHealth(grading);
+    gradingRows = rows;
     const count = rows.filter(row => row.state === 'Λειτουργεί').length;
     gradingSummary.textContent = rows.every(row => row.state === 'Δεν επιβεβαιώθηκε')
       ? 'Δεν υπάρχει πρόσφατη συνθετική δοκιμή.'
@@ -181,20 +282,21 @@ export function mountArchitectureHealth(section) {
     updateCard();
   }
   let report;
+  let gradingRows = null;
+  let snapshot = null;
   let running = false;
 
+  /* Στέλνει την κατάσταση κάθε κόμβου στο 3D. Κρατιέται και στο στοιχείο, ώστε το
+     μοντέλο να τη βρει ακόμη κι αν φορτώσει μετά τον πρώτο έλεγχο. */
   function updateCard() {
-    const badge = document.querySelector('#arch3d [data-health-node]');
-    if (!badge) return;
-    if (badge.dataset.healthNode === 'grader') {
-      badge.textContent = gradingSummary.textContent;
-      return;
-    }
-    const matches = report?.results.filter(item => item.node === badge.dataset.healthNode);
-    const ready = matches?.filter(item => item.state === 'ok').length;
-    badge.textContent = matches?.length
-      ? 'Δημόσιες διαδρομές: ' + ready + '/' + matches.length + ' διαθέσιμες.'
-      : 'Δημόσιος έλεγχος: δεν υπάρχει αποτέλεσμα για αυτόν τον κόμβο.';
+    const host = document.querySelector('#arch3d');
+    if (!host) return;
+    host.archHealth = { ...nodeHealth(report, gradingRows), ...gateHealth(snapshot) };
+    const grader = gateGrader(snapshot, host.archHealth.grader);
+    if (grader) host.archHealth.grader = grader;
+    host.archFacts = liveFacts(snapshot);
+    host.dispatchEvent(new CustomEvent('architecture:facts', { detail: host.archFacts }));
+    host.dispatchEvent(new CustomEvent('architecture:health', { detail: host.archHealth }));
   }
 
 
@@ -210,7 +312,9 @@ export function mountArchitectureHealth(section) {
         ? ' · ' + report.inventory.discovered + ' από αυτόματη ανακάλυψη'
         : ' · Ο κατάλογος διαδρομών δεν επιβεβαιώθηκε';
       status.textContent = ok.length + '/' + report.results.length + ' διαθέσιμες · ' +
-        new Date(report.checkedAt).toLocaleTimeString('el-GR') + coverage + (issues.length ? ' · ' + issues.length + ' θέλουν έλεγχο' : '');
+        new Date(report.checkedAt).toLocaleTimeString('el-GR') + coverage + (issues.length
+          ? ' · ' + issues.length + ' θέλουν έλεγχο: ' + issues.slice(0, 8).map(item => item.label).join(', ') + (issues.length > 8 ? '…' : '')
+          : '');
 
       updateCard();
     } finally {

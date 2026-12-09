@@ -18,9 +18,15 @@ test('only correct passes; public results and private diagnostics do not include
       if (sample === 'exception') throw new Error('test provider error contents');
       return { verdict: sample, text: 'sample answer content' };
     }, true);
-  assert.deepEqual(Object.keys(report), ['checkedAt', 'sections']);
+  assert.deepEqual(Object.keys(report), ['checkedAt', 'sections', 'diagnostics', 'providers']);
   assert.deepEqual(report.sections, { correct: 'available', partial: 'inconclusive', incorrect: 'inconclusive', uncertain: 'inconclusive', empty: 'unavailable', exception: 'unavailable' });
-  assert.deepEqual(await env.GRADES.get(), report);
+  // Provider codes are fixed words: the verdict of an inconclusive try, never answer or error text.
+  assert.deepEqual(report.providers, { partial: ['result:partial'], incorrect: ['result:incorrect'], uncertain: ['result:uncertain'] });
+  assert.equal(JSON.stringify(report.providers).includes('contents'), false);
+  const { diagnostics, providers: _providers, ...publicReport } = report;
+  assert.deepEqual(await env.GRADES.get(), publicReport);
+  assert.equal(Object.hasOwn(await env.GRADES.get(), 'diagnostics'), false);
+  assert.deepEqual(diagnostics, warn.mock.calls[0].arguments[1]);
   assert.deepEqual(warn.mock.calls.map(x => x.arguments), [['Synthetic grading check incomplete', { partial: 'inconclusive', incorrect: 'inconclusive', uncertain: 'inconclusive', empty: 'reference_unavailable', exception: 'grading_unavailable' }]]);
 });
 
@@ -40,7 +46,10 @@ test('section deadline aborts waiting and does not retry or publish a late corre
   release({ verdict: 'correct' });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(attempts, 1);
-  assert.deepEqual(await env.GRADES.get(), report);
+  const { diagnostics, ...publicReport } = report;
+  assert.deepEqual(await env.GRADES.get(), publicReport);
+  assert.equal(Object.hasOwn(await env.GRADES.get(), 'diagnostics'), false);
+  assert.deepEqual(diagnostics, warn.mock.calls[0].arguments[1]);
 });
 
 test('an earlier inconclusive result survives a timeout on the retry', async t => {
@@ -78,6 +87,31 @@ test('noncancellable bindings keep their permits while later sections can use a 
   assert.deepEqual(report.sections, {s0:'unavailable',s1:'unavailable',s2:'unavailable',s3:'available',s4:'available',s5:'available',s6:'available'});
   assert.deepEqual(warn.mock.calls[0].arguments[1], { s0: 'provider_timeout', s1: 'provider_timeout', s2: 'provider_timeout' });
   for (const release of releases) release({ verdict: 'correct' });
+});
+
+test('provider attempts reported by the grader reach the private probe only', async t => {
+  const env = storage();
+  t.mock.method(console, 'warn', () => {});
+  const report = await checkGradingHealth(env, { s: {} }, () => ({ reference: 'x' }),
+    async (_ref, _answer, _env, { attempts }) => {
+      attempts.push('binding_gemma:invalid_json', 'groq:http_429');
+      throw new Error('free_unavailable');
+    }, true);
+  assert.deepEqual(report.providers, { s: ['binding_gemma:invalid_json', 'groq:http_429'] });
+  assert.equal(report.diagnostics.s, 'grading_unavailable');
+  assert.equal(Object.hasOwn(await env.GRADES.get(), 'providers'), false);
+});
+
+test('an outright failure of every provider is not retried at once', async t => {
+  const env = storage();
+  t.mock.method(console, 'warn', () => {});
+  let calls = 0;
+  const report = await checkGradingHealth(env, { s: {} }, () => ({ reference: 'x' }), async () => {
+    calls++;
+    throw new Error('all_ai_limits');
+  }, true);
+  assert.equal(calls, 1);
+  assert.equal(report.diagnostics.s, 'provider_limit');
 });
 
 test('only a provided health signal cancels a provider early', async t => {
