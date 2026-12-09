@@ -24,12 +24,11 @@
     "GROQ_FREE_PLAN_CONFIRMED": "true",
     "GEMINI_FREE_PLAN_CONFIRMED": "true",
     "OPENROUTER_FREE_MODEL": "google/gemma-4-31b-it:free",
-    // Automatic answers in the Viber community. "off" until a real message event is seen, because
-    // a post cannot be deleted through the Viber API. Set it to "on" in the dashboard to switch on.
-    "VIBER_QA": "on",
-    // The weekly standings in the Viber group, Sunday 18:00 Greek time. "off" stops it without a
-    // deployment. Only nicknames and points are posted; the board is pseudonymous.
-    "VIBER_BOARD": "on"
+    // The weekly standings in the Telegram channel, Sunday 18:00 Greek time. "off" stops it without a
+    // deployment. Only nicknames and points are posted; the board is pseudonymous. The bot token is the
+    // TELEGRAM_BOT_TOKEN secret, copied in by the deploy workflow.
+    "TELEGRAM_CHANNEL": "@ekab_spoudi",
+    "TELEGRAM_BOARD": "on"
   }
 }
 

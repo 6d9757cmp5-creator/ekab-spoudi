@@ -47,7 +47,7 @@ jobs:
         with:
           node-version: '22'
       - name: The text is well formed before anything is sent
-        run: node --test site/tools/telegram/post.test.mjs site/tools/telegram/faq.test.mjs
+        run: node --test site/tools/telegram/post.test.mjs site/tools/telegram/content.test.mjs
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

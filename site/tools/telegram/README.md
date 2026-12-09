@@ -9,6 +9,7 @@
 | Μικρές αλλαγές | **σχόλιο** κάτω από την τελευταία μεγάλη ανακοίνωση | οι νέες γραμμές του `notes`, με την πρώτη πρόταση και χωρίς αριθμό έκδοσης | σε κάθε άλλο push που αλλάζει το `version.json` |
 | Νέο περιεχόμενο | δημοσίευση | τα αρχεία του [content-watch.json](content-watch.json), μετρημένα | όταν μεγαλώσει ένα από αυτά |
 | Συμβουλή της εβδομάδας | δημοσίευση | [tips.json](tips.json) | Δευτέρα 06:41 UTC |
+| Κατάταξη της εβδομάδας | δημοσίευση, μόνο ψευδώνυμα και πόντοι | ο Worker `ekab-spoudi-answer-grader` | Κυριακή 18:00 ώρα Ελλάδας |
 | Ερώτηση της ημέρας | κουίζ στο κανάλι, με εξήγηση και κουμπί προς το κεφάλαιο | η τράπεζα αυτοελέγχου ΣΑΕΚ ([content/saek](../../content/saek/)) | κάθε μέρα 15:47 UTC |
 
 ## Πότε μια αλλαγή είναι «μεγάλη»
@@ -50,7 +51,7 @@
 node tools/telegram/post.mjs check
 node tools/telegram/post.mjs release --dry-run
 node tools/telegram/post.mjs quiz --dry-run
-node --test tools/telegram/post.test.mjs tools/telegram/faq.test.mjs
+node --test tools/telegram/post.test.mjs tools/telegram/content.test.mjs
 ```
 
 Χωρίς τα δύο secrets δεν στέλνεται τίποτα και η εργασία τελειώνει κανονικά. Στο GitHub τρέχει από το
@@ -60,5 +61,6 @@ node --test tools/telegram/post.test.mjs tools/telegram/faq.test.mjs
 
 Μέχρι τις 9/12/2026 οι ενημερώσεις πήγαιναν σε ομάδα Viber. Το Viber δεν επιτρέπει σχόλια, διόρθωση ή
 διαγραφή μέσω API, ούτε κουίζ, και τα bots του δίνονται μόνο με εμπορικούς όρους. Τα κομμάτια του Viber
-μέσα στον Worker `ekab-spoudi-answer-grader` (webhook, απαντήσεις, κατάταξη της Κυριακής) δεν
-αφαιρέθηκαν ακόμη: αφορούν ξεχωριστό deployment και αφαιρούνται σε δική τους αλλαγή.
+αφαιρέθηκαν και από τον Worker `ekab-spoudi-answer-grader`: η κατάταξη της Κυριακής πηγαίνει πλέον στο
+κανάλι Telegram, και οι αυτόματες απαντήσεις του Viber δεν μεταφέρθηκαν, γιατί ο Οδηγός εφαρμογής
+απαντά ήδη στα ίδια.
