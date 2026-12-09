@@ -114,6 +114,22 @@ test('an outright failure of every provider is not retried at once', async t => 
   assert.equal(report.diagnostics.s, 'provider_limit');
 });
 
+test('a momentary server error is retried once, a limit is not', async t => {
+  const env = storage();
+  t.mock.method(console, 'warn', () => {});
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let calls = 0;
+  const pending = checkGradingHealth(env, { busy: {} }, () => ({ reference: 'x' }), async (_ref, _answer, _env, { attempts }) => {
+    calls++;
+    if (calls === 1) { attempts.push('groq:http_429', 'gemini:http_503'); throw new Error('provider_http_503'); }
+    return { verdict: 'correct' };
+  }, true);
+  for (let i = 0; i < 5 && calls < 2; i++) { await new Promise(resolve => setImmediate(resolve)); t.mock.timers.tick(3000); }
+  const report = await pending;
+  assert.equal(calls, 2);
+  assert.equal(report.sections.busy, 'available');
+});
+
 test('only a provided health signal cancels a provider early', async t => {
   const messages = [{ content: 'system' }, { content: 'content' }];
   const provider = { id: 'gemini', key: 'test', url: 'https://example.invalid' };

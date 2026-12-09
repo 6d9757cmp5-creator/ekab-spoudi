@@ -8,6 +8,7 @@ export async function readGradingHealth(env) {
 // The AI binding has no documented abort option. Keep each slot until the call settles.
 const concurrency = 3;
 const bindingTimeout = 10000;
+const transientPause = 3000;
 function raceWithAbort(promise, signal) {
   return new Promise((resolve, reject) => {
     const onAbort = () => reject(signal.reason);
@@ -87,8 +88,11 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
               else if (reason !== 'provider_timeout' && error?.message === 'all_ai_limits') reason = 'provider_limit';
             }
             // Every provider already failed outright: an immediate second round would only spend
-            // the free daily allowance that students need. A timeout or an inconclusive grade may retry.
-            if (state !== 'inconclusive' && reason !== 'provider_timeout') break;
+            // the free daily allowance that students need. A timeout, an inconclusive grade or a
+            // momentary server error (5xx) may retry once, after a short pause, as a student would.
+            const transient = attempts.some(code => /:http_5\d\d$/.test(code));
+            if (state !== 'inconclusive' && reason !== 'provider_timeout' && !transient) break;
+            if (transient && attempt === 0) await new Promise(resolve => setTimeout(resolve, transientPause));
           }
         }
         return [state, reason, attempts];
