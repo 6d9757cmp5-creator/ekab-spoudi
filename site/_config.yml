@@ -38,5 +38,9 @@ exclude:
   - functions/answer-grader/FREE-SETUP.md
   - functions/answer-grader/free-providers.js
   - functions/answer-grader/test.mjs
+  - functions/answer-grader/book-passage-reviews.json
+  - functions/answer-grader/book-passage-gate.mjs
+  - functions/answer-grader/book-passage-gate.test.mjs
+  - functions/answer-grader/verify-book-passages.mjs
   - tools/anatomy-library/knowledge-refresh/
   - tools/ci/
