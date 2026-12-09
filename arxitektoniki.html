@@ -39,6 +39,9 @@
 <h2 id="architecture-health-title">Ανάλυση διαδρομών</h2>
 <p role="status"></p>
 <ul data-problems></ul>
+<h3>Βαθμολόγηση</h3>
+<p data-grading-summary>Αναμονή δοκιμής βαθμολόγησης…</p>
+<ul data-grading></ul>
 <details><summary>Διαθέσιμες διαδρομές</summary><ul data-available></ul></details>
 <form method="dialog"><button type="submit">Κλείσιμο</button></form>
 </dialog>
@@ -47,7 +50,7 @@
 <script type="module">
 import {shell} from './shell.js?v=79';
 shell();
-import('./app/ui/architecture-3d.mjs?v=20261209-health')
+import('./app/ui/architecture-3d.mjs?v=20261209-grading')
  .then(m => m.start(document.getElementById('arch3d')))
  .catch(() => {
   const host = document.getElementById('arch3d');
@@ -55,7 +58,7 @@ import('./app/ui/architecture-3d.mjs?v=20261209-health')
  });
 </script>
 <script type="module">
-import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-discovery';
+import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-grading';
 mountArchitectureHealth(document.getElementById('architecture-health'));
 </script>
 </body>
