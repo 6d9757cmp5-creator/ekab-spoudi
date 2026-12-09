@@ -151,7 +151,9 @@ export function mountArchitectureHealth(section) {
       gradingChecked = Date.now();
       try {
         const options = { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) };
-        const live = await fetch('https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/grading-health', options).catch(() => null);
+        const live = location.origin === 'https://6d9757cmp5-creator.github.io'
+          ? await fetch('https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/grading-health', options).catch(() => null)
+          : null;
         const latest = live?.ok ? await live.json().catch(() => null) : null;
         if (latest?.checkedAt) grading = latest;
         else {
