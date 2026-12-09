@@ -113,6 +113,6 @@ async function main(){
  if(!r.ok)throw new Error('GitHub issue failed: '+statusLabel(r.status));
  const issue=(await r.json()).number;
  if(!Number.isSafeInteger(issue)||issue<1)throw new Error('Missing issue number');
- console.log('Report issue: https://github.com/%s/issues/%d',repo,issue);
+ console.log('Weekly report published successfully.');
 }
 if(process.argv[1]&&import.meta.url.endsWith(process.argv[1].replace(/\\/g,'/').split('/').pop()))main().catch(()=>{console.error('Analytics report failed; verify the protected report configuration and service access.');process.exitCode=1});

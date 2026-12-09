@@ -450,7 +450,7 @@ async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
  if (new URL(request.url).pathname === '/grading-health') {
   try {
-   if (request.method === 'GET') return reply(await readGradingHealth(env), 200);
+   if (request.method === 'GET') return reply(await readGradingHealth(env), 200, origin);
    if (request.method === 'POST' && await mayRunGradingHealth(request, env)) {
     const report = await checkGradeSections(env, true);
     return reply(report, report ? 200 : 503);
