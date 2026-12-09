@@ -9,6 +9,8 @@ on:
       - 'site/workers/answer-grader/**'
       - 'site/functions/answer-grader/**'
       - 'site/tools/exam-sim/practical.json'
+      - 'site/tools/anatomy-library/knowledge-base/full-books/catalog.json'
+      - 'site/tools/anatomy-library/knowledge-base/full-books/archive-manifest.json'
       - '.github/workflows/deploy-answer-grader.yml'
   workflow_dispatch:
 permissions:
@@ -27,9 +29,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Verify that approved excerpts occur in their archived PDFs
+        run: |
+          if node -e 'process.exit(require("./site/functions/answer-grader/book-passage-reviews.json").records.some(r => r.decision === "approved-for-grading") ? 0 : 1)' && ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          node site/functions/answer-grader/verify-book-passages.mjs
       - name: Grader tests
         working-directory: site/functions/answer-grader
-        run: node test.mjs
+        run: node --test test.mjs book-passage-gate.test.mjs
       - name: Free daily AI limit tests
         working-directory: site/workers/answer-grader
         run: node quota.test.mjs
