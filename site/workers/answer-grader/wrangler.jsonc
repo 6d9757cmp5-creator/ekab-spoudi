@@ -24,10 +24,12 @@
     "GROQ_FREE_PLAN_CONFIRMED": "true",
     "GEMINI_FREE_PLAN_CONFIRMED": "true",
     "OPENROUTER_FREE_MODEL": "google/gemma-4-31b-it:free",
-    // The weekly standings in the Telegram channel, Sunday 18:00 Greek time. "off" stops it without a
+    // The weekly standings in the Ανακοινώσεις topic of the Telegram group (TELEGRAM_THREAD is its number,
+    // the same as "announcements" in site/tools/telegram/topics.json), Sunday 18:00 Greek time. "off" stops it without a
     // deployment. Only nicknames and points are posted; the board is pseudonymous. The bot token is the
     // TELEGRAM_BOT_TOKEN secret, copied in by the deploy workflow.
     "TELEGRAM_CHANNEL": "@ekab_spoudi",
+    "TELEGRAM_THREAD": "",
     "TELEGRAM_BOARD": "on"
   }
 }
