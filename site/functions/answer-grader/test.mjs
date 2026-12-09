@@ -26,6 +26,15 @@ test('no implicit paid provider; new free providers require explicit verificatio
  assert.deepEqual(freeProviders({MISTRAL_API_KEY:'key',CEREBRAS_API_KEY:'key'}),[]);
  assert.deepEqual(freeProviders({GROQ_API_KEY:'key',GROQ_FREE_PLAN_CONFIRMED:'false'}),[]);
 });
+test('Gemini uses a current free model and maps retired 2.5 names to 3.5',()=>{
+ const gemini=env=>freeProviders({GEMINI_API_KEY:'key',GEMINI_FREE_PLAN_CONFIRMED:'true',...env}).find(p=>p.id==='gemini');
+ assert.equal(gemini({}).model,'gemini-3.5-flash-lite');
+ assert.equal(gemini({GEMINI_FREE_MODEL:'gemini-2.5-flash-lite'}).model,'gemini-3.5-flash-lite');
+ assert.equal(gemini({GEMINI_FREE_MODEL:'gemini-2.5-flash'}).model,'gemini-3.5-flash');
+ assert.match(gemini({}).url,/models\/gemini-3\.5-flash-lite:generateContent$/);
+ assert.equal(gemini({GEMINI_FREE_MODEL:'gemini-3.8-flash'}),undefined);
+ assert.equal(freeProviders({GEMINI_API_KEY:'key'}).some(p=>p.id==='gemini'),false);
+});
 test('OpenRouter rejects paid models and implicit models',()=>{
  for(const model of ['', 'openai/gpt-4o','openai/gpt-oss-20b:free','foo:free:nitro','vendor/model:free'])assert.deepEqual(freeProviders({OPENROUTER_API_KEY:'key',OPENROUTER_FREE_MODEL:model}),[]);
  assert.equal(freeProviders({OPENROUTER_API_KEY:'key',OPENROUTER_FREE_MODEL:'google/gemma-4-31b-it:free'}).length,1);
