@@ -1,0 +1,52 @@
+name: Publish site
+# Publishes the site straight from main: every merge reaches students without a second pull request
+# to a separate publishing branch. The build is the same one the checks test (prepare-site), with the
+# production exclusions of site/_config.yml applied. The previous publishing branch
+# rollback/pages-27.1.335 stays untouched as an instant fallback (Settings → Pages → Deploy from a branch).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # One publish at a time; a newer merge waits instead of cancelling a publish in progress.
+  group: publish-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Pages at their public paths
+        run: node site/tools/ci/prepare-site.mjs "$RUNNER_TEMP/preview"
+      - name: Production exclusions and route catalog
+        run: python3 site/tools/ci/pages-artifact.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/pages"
+      - name: Every page and its local links resolve in the published tree
+        working-directory: ${{ runner.temp }}/pages
+        run: |
+          test -f index.html && test -f sw.js && test -f architecture-routes.json && test -f .well-known/tdmrep.json
+          left=$(find . -name '*.html' -exec sh -c '[ "$(head -n 1 "$1")" = "---" ] && echo "$1"' _ {} \; | head -n 5)
+          if [ -n "$left" ]; then echo "Front matter left in: $left" >&2; exit 1; fi
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
