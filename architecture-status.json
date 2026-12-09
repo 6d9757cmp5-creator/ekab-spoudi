@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "checkedAt": "2026-12-09T23:29:14.001Z",
+  "routeCounts": {
+    "ok": 90,
+    "error": 0,
+    "unverified": 0
+  },
+  "inventoryVerified": true,
+  "grading": {
+    "checkedAt": "2026-12-09T23:03:56.850Z",
+    "sections": {
+      "saek": "available",
+      "eoppep": "available",
+      "eoppep_practical": "available",
+      "seminar": "available",
+      "seminar_case": "available",
+      "old_written": "available",
+      "mentor_oral": "available"
+    }
+  },
+  "facts": {
+    "counts": {
+      "appGroups": 13,
+      "tools": 24,
+      "services": 17,
+      "registry": 29,
+      "tests": 27,
+      "pages": 85,
+      "books": 10,
+      "eoppepQuestions": 314,
+      "saekCourses": 20,
+      "saekChapters": 247,
+      "approvedPassages": 0,
+      "pendingPassages": 1
+    },
+    "scheduled": {
+      "sourceScan": true
+    },
+    "version": "27.1.341",
+    "commit": "9f438e5"
+  },
+  "gates": {
+    "siteChecks": {
+      "conclusion": "failure",
+      "at": "2026-12-09T23:06:42.000Z"
+    },
+    "hygiene": {
+      "conclusion": "success",
+      "at": "2026-12-09T23:29:06.000Z"
+    },
+    "graderDeploy": {
+      "conclusion": "failure",
+      "at": "2026-12-09T23:29:04.000Z"
+    },
+    "sourceScan": {
+      "conclusion": "success",
+      "at": "2026-12-09T15:41:37.000Z"
+    }
+  }
+}
