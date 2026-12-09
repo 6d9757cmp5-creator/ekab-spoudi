@@ -45,6 +45,7 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
   if (!force && previous && Date.now() - Date.parse(previous.checkedAt) < interval) return previous;
   const results = [];
   const failures = {};
+  const providers = {};
   const runBinding = createBindingRunner(bindingWait);
   const entries = Object.entries(samples);
   let next = 0;
@@ -52,9 +53,10 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
     while (next < entries.length) {
       const index = next++;
       const [section, sample] = entries[index];
-      const [state, reason] = await checkSection(sample);
+      const [state, reason, attempts] = await checkSection(sample);
       results[index] = [section, state];
       if (reason) failures[section] = reason;
+      if (reason && attempts?.length) providers[section] = [...new Set(attempts)];
     }
   }));
   async function checkSection(sample) {
@@ -63,6 +65,7 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
     const timer = setTimeout(() => deadline.abort(new Error('health_section_timeout')), sectionTimeout);
     let state = 'unavailable';
     let reason = 'grading_unavailable';
+    const attempts = [];
     try {
       const probe = (async () => {
         let reference;
@@ -73,10 +76,10 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
         for (let attempt = 0; attempt < 2; attempt++) {
           signal.throwIfAborted();
           try {
-            const result = await gradeAnswer(reference, reference.reference, env, { signal, runBinding });
+            const result = await gradeAnswer(reference, reference.reference, env, { signal, runBinding, attempts });
             signal.throwIfAborted();
             if (result?.verdict === 'correct') return ['available'];
-            if (result) { state = 'inconclusive'; reason = 'inconclusive'; }
+            if (result) { state = 'inconclusive'; reason = 'inconclusive'; attempts.push('result:' + (['partial', 'incorrect', 'uncertain'].includes(result.verdict) ? result.verdict : 'other')); }
           } catch (error) {
             if (signal.aborted) throw signal.reason;
             if (state !== 'inconclusive') {
@@ -85,17 +88,17 @@ export async function checkGradingHealth(env, samples, findReference, gradeAnswe
             }
           }
         }
-        return [state, reason];
+        return [state, reason, attempts];
       })();
       return await raceWithAbort(probe, signal);
-    } catch { return [state, signal.aborted ? 'section_timeout' : reason]; }
+    } catch { return [state, signal.aborted ? 'section_timeout' : reason, attempts]; }
     finally { clearTimeout(timer); }
   }
   if (Object.keys(failures).length) console.warn('Synthetic grading check incomplete', failures);
   const report = { checkedAt: new Date().toISOString(), sections: Object.fromEntries(results) };
   await env.GRADES.put(statusKey, JSON.stringify(report), { expirationTtl: 86400 });
   // Only the authenticated forced probe receives the fixed diagnostic codes.
-  return force ? { ...report, diagnostics: failures } : report;
+  return force ? { ...report, diagnostics: failures, ...(Object.keys(providers).length ? { providers } : {}) } : report;
 }
 
 export async function mayRunGradingHealth(request, env) {

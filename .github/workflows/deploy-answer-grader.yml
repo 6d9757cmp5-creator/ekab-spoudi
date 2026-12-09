@@ -135,7 +135,9 @@ jobs:
           console.log((sections.length - failed.length) + '/' + sections.length + ' grading sections passed.');
           for (const key of failed) {
             const reason = report.diagnostics?.[key];
-            console.log(key + ': ' + (reasons.includes(reason) ? reason : 'diagnostic_unavailable'));
+            // Provider codes are "name:code" made of fixed lowercase words; anything else is not printed.
+            const tries = (report.providers?.[key] || []).filter(code => /^[a-z_]+:[a-z_0-9]+$/.test(code));
+            console.log(key + ': ' + (reasons.includes(reason) ? reason : 'diagnostic_unavailable') + (tries.length ? ' · ' + tries.join(', ') : ''));
           }
           if (failed.length) process.exitCode = 1;
           NODE
