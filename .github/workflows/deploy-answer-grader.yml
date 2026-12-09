@@ -39,6 +39,9 @@ jobs:
       - name: Grader tests
         working-directory: site/functions/answer-grader
         run: node --test test.mjs book-passage-gate.test.mjs
+      - name: Grading health tests
+        working-directory: site/workers/answer-grader
+        run: node --test grading-health.test.mjs
       - name: Free daily AI limit tests
         working-directory: site/workers/answer-grader
         run: node quota.test.mjs
@@ -108,4 +111,20 @@ jobs:
             sleep 5
           done
           if [ "$status" != 200 ]; then echo "Synthetic probe HTTP $status"; exit 1; fi
-          node -e 'const r=require(process.argv[1]); const states=Object.values(r.sections); console.log(states.filter(s=>s==="available").length+"/"+states.length+" grading sections passed."); if(states.length!==7 || states.some(s=>s!=="available")) process.exitCode=1' "$RUNNER_TEMP/grading-health.json"
+          node --input-type=module - "$RUNNER_TEMP/grading-health.json" <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const sections = ['saek', 'eoppep', 'eoppep_practical', 'seminar', 'seminar_case', 'old_written', 'mentor_oral'];
+          const reasons = ['reference_unavailable', 'inconclusive', 'provider_timeout', 'provider_limit', 'section_timeout', 'grading_unavailable'];
+          if (!report.sections || Object.keys(report.sections).length !== sections.length ||
+              !sections.every(key => Object.hasOwn(report.sections, key))) {
+            throw new Error('Unexpected grading health sections');
+          }
+          const failed = sections.filter(key => report.sections[key] !== 'available');
+          console.log((sections.length - failed.length) + '/' + sections.length + ' grading sections passed.');
+          for (const key of failed) {
+            const reason = report.diagnostics?.[key];
+            console.log(key + ': ' + (reasons.includes(reason) ? reason : 'diagnostic_unavailable'));
+          }
+          if (failed.length) process.exitCode = 1;
+          NODE
