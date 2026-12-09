@@ -27,7 +27,7 @@ const gradingSamples = {
 const checkGradeSections = (env, force) => checkGradingHealth(env, gradingSamples, findReference,
   (reference, answer, bindings, health) => gradeAnswer(reference, answer, bindings, 1, health), force);
 import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders, topFew } from './community.js';
-import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
+import { keyPoints, decideVerdict, judgedEveryPoint, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
 const attempts=new Map();
 const MAX_USER_CHARS=3500;
@@ -235,6 +235,7 @@ async function gradeAnswer(question,answer,env,level=1,health){
  let failure='free_unavailable';
  let allLimitFailures=providers.length>0;
  let healthProviderTimeout=false;
+ let incomplete=null;
  for(const provider of providers){
   health?.signal.throwIfAborted();
   try{
@@ -256,7 +257,13 @@ async function gradeAnswer(question,answer,env,level=1,health){
     /σφυγμ|παλμ/i.test(graded.missingPoints.join(' ')+' '+graded.explanation))throw new Error('unsupported_bls_pulse_requirement');
    const toPerfect=graded.verdict==='correct'?missingKeyPoints(parsed?.points,points).slice(0,3):[];
    console.log('AI grading provider:',provider.id);const steps=question.maxPoints&&Array.isArray(parsed?.points)?points.map((_,i)=>{const p=parsed.points.find(x=>x&&x.point===i+1);return ['present','missing','wrong'].includes(p?.status)?p.status:'missing'}):undefined;
-   return {...graded,level,toPerfect,steps,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
+   const result={...graded,level,toPerfect,steps,provider:provider.id,referenceAnswer:cleanText(question.reference,2100)};
+   // Same rule for every model: a model that skipped key points left the verdict to its own judgement,
+   // so the next model is asked; its result is used only if no model judges every point.
+   if(graded.verdict!=='uncertain'&&!judgedEveryPoint(parsed?.points,points.length)){
+    incomplete??=result;health?.attempts?.push(providerFailureCode(provider,new Error('Incomplete result')));continue;
+   }
+   return result;
   }catch(err){
    health?.signal.throwIfAborted();
    health?.attempts?.push(providerFailureCode(provider,err));
@@ -269,6 +276,7 @@ async function gradeAnswer(question,answer,env,level=1,health){
    /* No answers, keys or provider response bodies in logs. */
   }
  }
+ if(incomplete)return incomplete;
  if(allLimitFailures)throw new Error('all_ai_limits');
  if(healthProviderTimeout)throw new Error('health_provider_timeout');
  throw new Error(failure);
