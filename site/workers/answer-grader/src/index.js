@@ -291,6 +291,13 @@ async function gradeCached(input,env){
  return result;
 }
 const ALLOWED_ORIGIN='https://6d9757cmp5-creator.github.io';
+// Constant-time comparison, so a wrong guess at the webhook secret can't be narrowed down by timing the response.
+function sameSecret(a,b){
+ if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;
+ let diff=0;
+ for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);
+ return diff===0;
+}
 function reply(body,status=200,origin=''){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'};
  if(origin===ALLOWED_ORIGIN){headers['Access-Control-Allow-Origin']=origin;headers['Vary']='Origin';
@@ -367,9 +374,10 @@ async fetch(request,env){
  // The bot's /site, /quiz, /help commands: Telegram calls this directly (no Origin, no CORS). Registered
  // once with setWebhook and a secret token (node tools/telegram/post.mjs commands --dry-run shows how);
  // without that secret configured, every call is refused rather than trusted.
- if (new URL(request.url).pathname.replace(/\/+$/,'') === '/telegram-bot') {
+ const path = new URL(request.url).pathname;
+ if (path === '/telegram-bot' || path === '/telegram-bot/') {
   if (request.method !== 'POST') return reply(null, 405);
-  if (!env.TELEGRAM_WEBHOOK_SECRET || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.TELEGRAM_WEBHOOK_SECRET) return reply(null, 403);
+  if (!env.TELEGRAM_WEBHOOK_SECRET || !sameSecret(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), env.TELEGRAM_WEBHOOK_SECRET)) return reply(null, 403);
   if (!env.TELEGRAM_BOT_TOKEN) return reply(null, 503);
   let update; try { update = await request.json(); } catch { return reply(null, 400); }
   const payload = replyPayload(update);

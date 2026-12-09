@@ -155,6 +155,9 @@ export function decoratedQuestion(q, meta, day = dayNumber()) {
 
 const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** An error's message, safe to drop into a log line: no newlines a forged API response could use to fake extra log entries. */
+const logSafe = e => String(e?.message ?? e).replace(/[\r\n]+/g, ' ');
+
 /** The flashcard as an HTML message: question, then the real answer behind a tap-to-reveal spoiler. */
 export function flashcardText(f, meta, day = dayNumber()) {
   const head = escapeHtml(decoratedQuestion(f, meta, day));
@@ -359,7 +362,7 @@ async function main() {
         const poll = await call('stopPoll', { chat_id: channel, message_id: state.messageId });
         const text = statsText(poll, prevQ);
         if (text) await call('sendMessage', { chat_id: channel, message_thread_id: topics.quiz, text, reply_to_message_id: state.messageId });
-      } catch (e) { console.log(`quiz: could not close yesterday's poll, ${e.message || e}`); }
+      } catch (e) { console.log(`quiz: could not close yesterday's poll, ${logSafe(e)}`); }
     }
   }
 
@@ -400,7 +403,7 @@ async function main() {
 
 if (process.argv[1] && process.argv[1].endsWith('post.mjs')) {
   main().catch(e => {
-    console.error(String(e.message || e));
+    console.error(logSafe(e));
     process.exit(1);
   });
 }
