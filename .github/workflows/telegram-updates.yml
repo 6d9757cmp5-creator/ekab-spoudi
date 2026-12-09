@@ -23,14 +23,17 @@ on:
       mode:
         description: What to send
         type: choice
-        options: [check, quiz, tip, release, content]
+        options: [check, quiz, tip, release, content, commands, describe-topics]
         default: check
       dry_run:
         description: Print the text without sending it
         type: boolean
         default: true
 permissions:
-  contents: read
+  contents: write
+# Write access is only for one file: once a day the quiz job commits site/tools/telegram/quiz-state.json,
+# the message id of that day's poll, so tomorrow's run can close it and report real vote counts. Nothing
+# else in this workflow writes to the repository.
 concurrency:
   group: telegram-channel
   cancel-in-progress: false
@@ -68,4 +71,17 @@ jobs:
             node site/tools/telegram/post.mjs "$mode" --dry-run
           else
             node site/tools/telegram/post.mjs "$mode"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+        id: post
+      - name: Save which poll is open, so tomorrow's quiz can close it
+        if: steps.post.outputs.mode == 'quiz'
+        run: |
+          if ! git diff --quiet -- site/tools/telegram/quiz-state.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email 'github-actions[bot]@users.noreply.github.com'
+            git add site/tools/telegram/quiz-state.json
+            git commit -m 'Telegram: η ερώτηση της ημέρας που μόλις στάλθηκε [skip ci]'
+            git pull --rebase origin main
+            git push
           fi

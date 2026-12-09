@@ -13,6 +13,7 @@ import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety
 import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
+import { replyPayload } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -298,6 +299,13 @@ async function gradeCached(input,env){
  return result;
 }
 const ALLOWED_ORIGIN='https://6d9757cmp5-creator.github.io';
+// Constant-time comparison, so a wrong guess at the webhook secret can't be narrowed down by timing the response.
+function sameSecret(a,b){
+ if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;
+ let diff=0;
+ for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);
+ return diff===0;
+}
 function reply(body,status=200,origin=''){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'};
  if(origin===ALLOWED_ORIGIN){headers['Access-Control-Allow-Origin']=origin;headers['Vary']='Origin';
@@ -371,6 +379,26 @@ async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0));
  ctx.waitUntil(checkGradeSections(env).catch(() => null));},
 async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
+ // The bot's /site, /quiz, /help commands: Telegram calls this directly (no Origin, no CORS). Registered
+ // once with setWebhook and a secret token (node tools/telegram/post.mjs commands --dry-run shows how);
+ // without that secret configured, every call is refused rather than trusted.
+ const path = new URL(request.url).pathname;
+ if (path === '/telegram-bot' || path === '/telegram-bot/') {
+  if (request.method !== 'POST') return reply(null, 405);
+  if (!env.TELEGRAM_WEBHOOK_SECRET || !sameSecret(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), env.TELEGRAM_WEBHOOK_SECRET)) return reply(null, 403);
+  if (!env.TELEGRAM_BOT_TOKEN) return reply(null, 503);
+  let update; try { update = await request.json(); } catch { return reply(null, 400); }
+  const payload = replyPayload(update);
+  if (payload) {
+   try {
+    await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', {
+     method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
+     body: JSON.stringify(payload),
+    });
+   } catch { /* Telegram retries a webhook that does not answer 200; a dropped reply is not fatal. */ }
+  }
+  return reply({ ok: true }, 200);
+ }
  if (new URL(request.url).pathname === '/grading-health') {
   try {
    if (request.method === 'GET') return reply(await readGradingHealth(env), 200, origin);

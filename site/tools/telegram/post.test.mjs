@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
-  isoWeek, announceText, changesText, tipText, quizPool, quizOfDay, LIMITS, SITE,
+  isoWeek, announceText, changesText, tipText, quizPool, quizOfDay, quizMeta, flashcardOfDay,
+  introOfDay, decoratedQuestion, flashcardText, statsText, LIMITS, SITE,
 } from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -75,4 +76,72 @@ test('the correct answer does not always sit in the same place', () => {
   const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
   const places = new Set(Array.from({ length: 30 }, (_, d) => quizOfDay(pool, 20000 + d).correct));
   assert.ok(places.size >= 3);
+});
+
+test('a question knows its real, measured place in the bank', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  const q = quizOfDay(pool, 20000);
+  const meta = quizMeta(pool, q);
+  assert.equal(meta.total, pool.length);
+  assert.ok(meta.position >= 1 && meta.position <= pool.length);
+  assert.equal(pool[meta.position - 1].id, q.id);
+});
+
+test('the flashcard never repeats the same day\'s poll question', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  for (let day = 20000; day < 20000 + pool.length; day++) {
+    const q = quizOfDay(pool, day);
+    const f = flashcardOfDay(pool, day);
+    assert.notEqual(f.id, q.id, `day ${day}: the flashcard picked the same question as the quiz`);
+    assert.ok(f.question.length > 0 && f.answer.length > 0);
+    assert.ok(f.explanation.length <= LIMITS.explanation);
+    assert.ok(f.href.startsWith(SITE));
+  }
+});
+
+test('the daily opening rotates, in plain Greek, without emoji or capitals', () => {
+  const seen = new Set(Array.from({ length: 10 }, (_, d) => introOfDay(d)));
+  assert.ok(seen.size >= 3, 'the opening barely changes');
+  for (const line of seen) {
+    assert.ok(!/\p{Extended_Pictographic}/u.test(line), `emoji in "${line}"`);
+    assert.ok(!/\b[Α-ΩΆΈΉΊΌΎΏ]{4,}\b/u.test(line), `capitals in "${line}"`);
+  }
+});
+
+test('the decorated question always fits Telegram, and still names the real question', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  for (let day = 20000; day < 20000 + 40; day++) {
+    const q = quizOfDay(pool, day);
+    const meta = quizMeta(pool, q);
+    const text = decoratedQuestion(q, meta, day);
+    assert.ok(text.length <= LIMITS.question);
+    assert.ok(text.includes(q.question));
+  }
+});
+
+test('a decoration that would not fit is dropped, never the question itself', () => {
+  const longQuestion = 'Ε'.repeat(LIMITS.question);
+  const text = decoratedQuestion({ question: longQuestion, difficulty: 2 }, { position: 1, total: 1 }, 0);
+  assert.equal(text, longQuestion);
+});
+
+test('the flashcard message hides the answer behind a spoiler and escapes HTML', () => {
+  const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
+  const f = flashcardOfDay(pool, 20001);
+  const meta = quizMeta(pool, f);
+  const text = flashcardText(f, meta, 20001);
+  assert.ok(text.includes('<tg-spoiler>') && text.includes('</tg-spoiler>'));
+  assert.ok(text.includes(f.question) || text.length <= LIMITS.question, 'the question is missing');
+  const withAmpersand = flashcardText({ ...f, answer: 'A & B < C' }, meta, 20001);
+  assert.ok(withAmpersand.includes('A &amp; B &lt; C'));
+});
+
+test('stats after the quiz read back only real numbers, and say nothing when nobody voted', () => {
+  const q = { correct: 1 };
+  assert.equal(statsText(null, q), '');
+  assert.equal(statsText({ total_voter_count: 0, options: [] }, q), '');
+  const text = statsText({ total_voter_count: 10, options: [{ voter_count: 2 }, { voter_count: 8 }] }, q);
+  assert.equal(text, 'Χθες απάντησαν 10 άτομα, 80% σωστά.');
+  const one = statsText({ total_voter_count: 1, options: [{ voter_count: 0 }, { voter_count: 1 }] }, q);
+  assert.equal(one, 'Χθες απάντησαν 1 άτομο, 100% σωστά.');
 });

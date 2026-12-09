@@ -21,7 +21,7 @@
      node tools/telegram/post.mjs quiz --dry-run
      node tools/telegram/post.mjs check
 */
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { trustedExecutable } from '../ci/trusted-executables.mjs';
 import { fileURLToPath } from 'node:url';
@@ -99,7 +99,80 @@ export function quizOfDay(pool, day = dayNumber()) {
     explanation: explanation.length <= LIMITS.explanation
       ? explanation : explanation.slice(0, explanation.lastIndexOf(' ', LIMITS.explanation - 2)) + '…',
     href: SITE + String(item.href || '').replace(/^\.?\//, ''),
+    difficulty: item.difficulty,
   };
+}
+
+/* The pool is sorted by id (quizPool), so a question's place in it is stable from one day to the next —
+   a real, measured position, never invented, that gives the quiz a sense of how much of the bank a
+   student has already met. */
+export function quizMeta(pool, item) {
+  const position = pool.findIndex(i => i.id === item.id) + 1;
+  return { position, total: pool.length };
+}
+
+/* Same bank, a different everyday day-to-day item than the poll, so a question never shows up twice on the
+   same day in two guises. A flashcard is read, not answered: the question, then the real answer behind a
+   spoiler, for a quick self-check instead of a multiple-choice tap. */
+export function flashcardOfDay(pool, day = dayNumber()) {
+  if (!pool.length) return null;
+  const item = pool[(day + Math.ceil(pool.length / 2)) % pool.length];
+  const explanation = `${item.course}, κεφάλαιο ${item.chapter}: ${item.chapterTitle}`;
+  return {
+    id: item.id,
+    question: item.question,
+    answer: item.answer,
+    explanation: explanation.length <= LIMITS.explanation
+      ? explanation : explanation.slice(0, explanation.lastIndexOf(' ', LIMITS.explanation - 2)) + '…',
+    href: SITE + String(item.href || '').replace(/^\.?\//, ''),
+    difficulty: item.difficulty,
+  };
+}
+
+/* A small, fixed, hand-written set of openings for the daily post — rotated by the day number, the same
+   stateless device as the weekly tip. Plain Greek, no emoji, no capitals: the project's own rule for
+   anything sent to the channel. */
+const DAY_INTROS = Object.freeze([
+  'Ερώτηση της ημέρας',
+  'Δοκίμασε τις γνώσεις σου',
+  'Μια ερώτηση πριν συνεχίσεις',
+  'Λίγη εξάσκηση ακόμα',
+  'Θυμάσαι αυτό;',
+]);
+export const introOfDay = (day = dayNumber()) => DAY_INTROS[((day % DAY_INTROS.length) + DAY_INTROS.length) % DAY_INTROS.length];
+
+const DIFFICULTY_LABEL = Object.freeze({ 1: 'εύκολο', 2: 'μέτριο', 3: 'δύσκολο' });
+
+/* The question with a rotating opening and its real, measured place in the bank in front of it — a label
+   that comes from the data, never a guess. Falls back to the bare question if the decoration would not
+   fit Telegram's limit, so the medical text itself is never the part that gets cut. */
+export function decoratedQuestion(q, meta, day = dayNumber()) {
+  const label = DIFFICULTY_LABEL[q.difficulty] || '';
+  const head = `${introOfDay(day)} — ερώτηση ${meta.position} από ${meta.total}${label ? `, επίπεδο ${label}` : ''}`;
+  const full = `${head}\n\n${q.question}`;
+  return full.length <= LIMITS.question ? full : q.question;
+}
+
+const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** An error's message, safe to drop into a log line: no newlines a forged API response could use to fake extra log entries. */
+const logSafe = e => String(e?.message ?? e).replace(/[\r\n]+/g, ' ');
+
+/** The flashcard as an HTML message: question, then the real answer behind a tap-to-reveal spoiler. */
+export function flashcardText(f, meta, day = dayNumber()) {
+  const head = escapeHtml(decoratedQuestion(f, meta, day));
+  return `${head}\n\n<tg-spoiler>${escapeHtml(f.answer)}</tg-spoiler>\n\n<i>${escapeHtml(f.explanation)}</i>`;
+}
+
+/* Yesterday's quiz poll, closed and read back: Telegram hands back the real vote counts, counted at the
+   moment it closes, never estimated here. Nothing is said when nobody voted — a 0% line would read as a
+   verdict on the question, not on the turnout. */
+export function statsText(poll, q) {
+  const total = poll && poll.total_voter_count;
+  if (!total || !Array.isArray(poll.options) || !poll.options[q.correct]) return '';
+  const correct = poll.options[q.correct].voter_count || 0;
+  const pct = Math.round((correct / total) * 100);
+  return `Χθες απάντησαν ${total} ${total === 1 ? 'άτομο' : 'άτομα'}, ${pct}% σωστά.`;
 }
 
 /** The declared counting rule for one watched file: a list's length, or the length of one key. */
@@ -148,6 +221,26 @@ export function contentText(watch, read = f => JSON.parse(readFileSync(join(ROOT
 
 const openButton = (text, url) => ({ inline_keyboard: [[{ text, url }]] });
 
+/* The bot's command menu, hand-written and fixed: nothing here is generated. The actual reply text lives
+   next to the Worker that answers it (site/workers/answer-grader/telegram-bot.mjs), so the two are kept in
+   sync by hand — the command names and descriptions here must mean the same thing as the replies there. */
+export const BOT_COMMANDS = Object.freeze([
+  { command: 'site', description: 'Άνοιγμα της εφαρμογής ΕΚΑΒ Σπουδή' },
+  { command: 'quiz', description: 'Ερώτηση εξάσκησης, στην Εξάσκηση' },
+  { command: 'help', description: 'Πώς είναι οργανωμένη η ομάδα' },
+]);
+
+/* Telegram δεν έχει ξεχωριστή «περιγραφή» ανά υποενότητα (topic) — μόνο όνομα και εικονίδιο. Η πιο κοντινή
+   πραγματική ισοδυναμία είναι ένα καρφιτσωμένο μήνυμα στην κορυφή κάθε υποενότητας, δικό της, αντί για την
+   ενιαία περιγραφή της ομάδας που φαίνεται ίδια παντού. Κείμενο γραμμένο με το χέρι, ένα ανά υποενότητα. */
+export const TOPIC_DESCRIPTIONS = Object.freeze({
+  announcements: 'Νέες ενότητες και εργαλεία της εφαρμογής, μικρότερες αλλαγές, η συμβουλή της Δευτέρας και η κατάταξη της Κυριακής. Γράφει μόνο η εφαρμογή.',
+  quiz: 'Μία ερώτηση από την τράπεζα αυτοελέγχου της ΣΑΕΚ κάθε απόγευμα, τις περισσότερες μέρες ως κουίζ και κάποιες ως quick-card με κρυμμένη απάντηση, με το κεφάλαιο για διάβασμα. Γράφει μόνο η εφαρμογή.',
+  disputes: 'Ό,τι δεν κατάλαβες: ανατομία, φυσιολογία, πρωτόκολλα, μαθήματα ΣΑΕΚ, εξετάσεις ΕΟΠΠΕΠ, πρακτικές δεξιότητες, ή κάτι δεν δουλεύει στην εφαρμογή. Εκπαιδευτικό υλικό, δεν αντικαθιστά τα επίσημα πρωτόκολλα του ΕΚΑΒ.',
+  examsAndPractical: 'Ημερομηνίες και ωράρια εξετάσεων ΣΑΕΚ, ΕΟΠΠΕΠ και πρακτικών ασκήσεων. Γράφει μόνο διαχειριστής, με το χέρι.',
+  general: 'Γνωριμίες, ομάδες μελέτης και ό,τι άλλο δεν έχει δική του υποενότητα.',
+});
+
 /* ---------- Telegram ---------- */
 
 function api(token) {
@@ -167,7 +260,7 @@ function api(token) {
 async function main() {
   const [mode] = process.argv.slice(2).filter(a => !a.startsWith('--'));
   const dry = process.argv.includes('--dry-run');
-  const modes = ['release', 'content', 'tip', 'quiz', 'check'];
+  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands', 'describe-topics'];
   if (!modes.includes(mode)) {
     console.error(`Usage: node tools/telegram/post.mjs <${modes.join('|')}> [--dry-run]`);
     process.exit(2);
@@ -194,10 +287,42 @@ async function main() {
     return;
   }
 
+  // Καταχωρίζει το μενού εντολών (/site, /quiz, /help) στο Telegram. Μία φορά, χειροκίνητα, από εδώ —
+  // δεν τρέχει μόνο του στο cron. Το ΠΟΙΑ απαντιούνται ζωντανά (ο Worker answer-grader, διαδρομή
+  // /telegram-bot) χρειάζεται επιπλέον το TELEGRAM_WEBHOOK_SECRET και ένα setWebhook, που αυτό το mode
+  // δεν κάνει αυτόματα: τυπώνει μόνο την ακριβή εντολή.
+  if (mode === 'commands') {
+    say('commands', JSON.stringify(BOT_COMMANDS, null, 2));
+    if (dry || !ready) return;
+    await call('setMyCommands', { commands: BOT_COMMANDS });
+    console.log('commands: το μενού /site, /quiz, /help καταχωρίστηκε στο bot.');
+    console.log('Για να απαντάει ζωντανά, χρειάζεται ΜΙΑ φορά (με το χέρι, με το πραγματικό token και ένα');
+    console.log('μυστικό της επιλογής σου αντί για <SECRET>):');
+    console.log('curl -X POST "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url="https://ekab-spoudi-answer-grader.<υποτομέας>.workers.dev/telegram-bot" -d secret_token="<SECRET>"');
+    console.log('και η ίδια τιμή <SECRET> να μπει ως secret TELEGRAM_WEBHOOK_SECRET στο Worker answer-grader.');
+    return;
+  }
+
+  // Καρφιτσώνει στην κορυφή κάθε υποενότητας το δικό της κείμενο (TOPIC_DESCRIPTIONS), ώστε να μη δείχνουν
+  // όλες την ίδια, ενιαία περιγραφή της ομάδας. Χειροκίνητο, καμία προγραμματισμένη επανάληψη: κάθε
+  // εκτέλεση στέλνει νέο μήνυμα και το καρφιτσώνει, άρα τρέχει ξανά μόνο όταν αλλάξει το κείμενο.
+  if (mode === 'describe-topics') {
+    for (const [key, text] of Object.entries(TOPIC_DESCRIPTIONS)) {
+      if (!topics[key]) { console.log(`describe-topics: no topic number for ${key} in topics.json, skipped`); continue; }
+      say(`describe-topics ${key}`, text);
+      if (dry || !ready) continue;
+      const posted = await call('sendMessage', { chat_id: channel, message_thread_id: topics[key], text });
+      await call('pinChatMessage', { chat_id: channel, message_id: posted.message_id, disable_notification: true });
+      console.log(`describe-topics: pinned in ${key}`);
+    }
+    return;
+  }
+
   const send = async (key, method, body) => {
-    if (!topics[key]) return console.log(`${mode}: no topic number for ${key} in topics.json, posted nothing`);
-    await call(method, { ...where(key), ...body });
+    if (!topics[key]) { console.log(`${mode}: no topic number for ${key} in topics.json, posted nothing`); return null; }
+    const result = await call(method, { ...where(key), ...body });
     console.log(`${mode}: posted`);
+    return result;
   };
 
   if (mode === 'release') {
@@ -223,12 +348,49 @@ async function main() {
   const bank = file('content/saek/exam-bank.json');
   const mcq = file('content/saek/exam-mcq.json');
   const pool = quizPool(bank, mcq).map(i => ({ ...i, wrong: mcq[i.id] }));
-  const q = quizOfDay(pool);
+  const day = dayNumber();
+  const statePath = 'tools/telegram/quiz-state.json';
+  let state = {};
+  try { state = file(statePath); } catch { state = {}; }
+
+  // Yesterday's poll, if there was one: close it and say how many answered and how many got it right,
+  // real numbers read back from Telegram at the moment it closes, never estimated.
+  if (ready && !dry && state.kind === 'quiz' && state.messageId && state.day !== day) {
+    const prevQ = quizOfDay(pool, state.day);
+    if (prevQ) {
+      try {
+        const poll = await call('stopPoll', { chat_id: channel, message_id: state.messageId });
+        const text = statsText(poll, prevQ);
+        if (text) await call('sendMessage', { chat_id: channel, message_thread_id: topics.quiz, text, reply_to_message_id: state.messageId });
+      } catch (e) { console.log(`quiz: could not close yesterday's poll, ${logSafe(e)}`); }
+    }
+  }
+
+  const isFlashcard = day % 3 === 2;
+  const writeState = next => { try { writeFileSync(join(ROOT, ...statePath.split('/')), JSON.stringify(next)); } catch { /* best effort */ } };
+
+  if (isFlashcard) {
+    const f = flashcardOfDay(pool, day);
+    if (!f) return console.log('quiz: the pool is empty, posted nothing');
+    const meta = quizMeta(pool, f);
+    const text = flashcardText(f, meta, day);
+    say(`flashcard ${f.id}, ${meta.position} of ${meta.total}`, `${text}\n${f.href}`);
+    if (dry || !ready) return;
+    const posted = await send('quiz', 'sendMessage', {
+      text, parse_mode: 'HTML', reply_markup: openButton('Διάβασε το κεφάλαιο', f.href),
+    });
+    if (posted) writeState({ day, kind: 'flashcard', messageId: null });
+    return;
+  }
+
+  const q = quizOfDay(pool, day);
   if (!q) return console.log('quiz: the pool is empty, posted nothing');
-  say(`quiz ${q.id}, 1 of ${pool.length}`, `${q.question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
+  const meta = quizMeta(pool, q);
+  const question = decoratedQuestion(q, meta, day);
+  say(`quiz ${q.id}, ${meta.position} of ${meta.total}`, `${question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
   if (dry || !ready) return;
-  await send('quiz', 'sendPoll', {
-    question: q.question,
+  const posted = await send('quiz', 'sendPoll', {
+    question,
     options: q.options.map(text => ({ text })),
     type: 'quiz',
     correct_option_id: q.correct,
@@ -236,11 +398,12 @@ async function main() {
     is_anonymous: true,
     reply_markup: openButton('Διάβασε το κεφάλαιο', q.href),
   });
+  if (posted) writeState({ day, kind: 'quiz', messageId: posted.message_id });
 }
 
 if (process.argv[1] && process.argv[1].endsWith('post.mjs')) {
   main().catch(e => {
-    console.error(String(e.message || e));
+    console.error(logSafe(e));
     process.exit(1);
   });
 }
