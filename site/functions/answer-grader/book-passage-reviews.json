@@ -1,4 +1,21 @@
 {
   "schemaVersion": 1,
-  "records": []
+  "records": [
+    {
+      "decision": "pending",
+      "target": {
+        "section": "saek",
+        "questionId": "saek-12-2"
+      },
+      "bookId": "open-rn-nbk595000",
+      "bookSha256": "31a25bfc83a21292dcd8d49410b352edb7625b175a49a00f10dd19fc3e995b1e",
+      "page": 121,
+      "excerpt": "Exact strength or concentration, when applicable",
+      "excerptSha256": "adcbd4dfaf70cca7b1f8edf1ee8f01979982cf0d45d4f6af9a29e8927c16029f",
+      "rubricSha256": "e2deb5dddbfbaa1bbf2ebf66e43f8aa57a49d3be6f9f6b5912099e2629e74b16",
+      "rightsEvidence": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/2-3-legal-foundations-and-national-guidelines-for-safe-medication-administration/",
+      "reviewEvidence": "https://github.com/6d9757cmp5-creator/ekab-spoudi/blob/main/site/docs/primary-source-crosscheck-2026-10-28/REPORT.md",
+      "outstanding": "Confirm excerpt-specific reuse and independent mapping. Existing audit covers the question but cites a different section."
+    }
+  ]
 }
