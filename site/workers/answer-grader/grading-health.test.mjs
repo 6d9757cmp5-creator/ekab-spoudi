@@ -18,9 +18,12 @@ test('only correct passes; public results and private diagnostics do not include
       if (sample === 'exception') throw new Error('test provider error contents');
       return { verdict: sample, text: 'sample answer content' };
     }, true);
-  assert.deepEqual(Object.keys(report), ['checkedAt', 'sections', 'diagnostics']);
+  assert.deepEqual(Object.keys(report), ['checkedAt', 'sections', 'diagnostics', 'providers']);
   assert.deepEqual(report.sections, { correct: 'available', partial: 'inconclusive', incorrect: 'inconclusive', uncertain: 'inconclusive', empty: 'unavailable', exception: 'unavailable' });
-  const { diagnostics, ...publicReport } = report;
+  // Provider codes are fixed words: the verdict of an inconclusive try, never answer or error text.
+  assert.deepEqual(report.providers, { partial: ['result:partial'], incorrect: ['result:incorrect'], uncertain: ['result:uncertain'] });
+  assert.equal(JSON.stringify(report.providers).includes('contents'), false);
+  const { diagnostics, providers: _providers, ...publicReport } = report;
   assert.deepEqual(await env.GRADES.get(), publicReport);
   assert.equal(Object.hasOwn(await env.GRADES.get(), 'diagnostics'), false);
   assert.deepEqual(diagnostics, warn.mock.calls[0].arguments[1]);
@@ -84,6 +87,18 @@ test('noncancellable bindings keep their permits while later sections can use a 
   assert.deepEqual(report.sections, {s0:'unavailable',s1:'unavailable',s2:'unavailable',s3:'available',s4:'available',s5:'available',s6:'available'});
   assert.deepEqual(warn.mock.calls[0].arguments[1], { s0: 'provider_timeout', s1: 'provider_timeout', s2: 'provider_timeout' });
   for (const release of releases) release({ verdict: 'correct' });
+});
+
+test('provider attempts reported by the grader reach the private probe only', async t => {
+  const env = storage();
+  t.mock.method(console, 'warn', () => {});
+  const report = await checkGradingHealth(env, { s: {} }, () => ({ reference: 'x' }),
+    async (_ref, _answer, _env, { attempts }) => {
+      attempts.push('binding_gemma:invalid_json', 'groq:http_429');
+      throw new Error('free_unavailable');
+    }, true);
+  assert.deepEqual(report.providers, { s: ['binding_gemma:invalid_json', 'groq:http_429'] });
+  assert.equal(Object.hasOwn(await env.GRADES.get(), 'providers'), false);
 });
 
 test('only a provided health signal cancels a provider early', async t => {
