@@ -54,7 +54,8 @@
 <p class="kt-lead">Ελέγχονται οι δημόσιες διευθύνσεις κατά το άνοιγμα και κάθε λεπτό όσο βλέπεις τη σελίδα. Σύνδεση, συγχρονισμός και αξιολόγηση χρειάζονται ξεχωριστή δοκιμή.</p>
 <p role="status">Αναμονή ελέγχου…</p>
 <button type="button">Έλεγχος τώρα</button>
-<a download="architecture-status.json" hidden>Λήψη JSON</a>
+<a href="#" download="architecture-status.json" hidden>Λήψη JSON</a>
+<a href="https://raw.githubusercontent.com/6d9757cmp5-creator/ekab-spoudi/refs/heads/architecture-status/architecture-status.json">Τελευταίος αυτόματος έλεγχος (JSON)</a>
 <ul></ul>
 </section>
 <h2 class="kt-h2">Κάθε στάδιο αναλυτικά</h2>
@@ -124,7 +125,7 @@ import('./app/ui/architecture-3d.mjs?v=20261209-health')
  });
 </script>
 <script type="module">
-import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=1';
+import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=2';
 mountArchitectureHealth(document.getElementById('architecture-health'));
 </script>
 </body>

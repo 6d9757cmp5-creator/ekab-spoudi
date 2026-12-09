@@ -91,7 +91,7 @@ export function mountArchitectureHealth(section) {
       status.textContent = available + '/' + report.results.length + ' διαθέσιμες · ' +
         new Date(report.checkedAt).toLocaleTimeString('el-GR');
       const oldUrl = download.getAttribute('href');
-      if (oldUrl) URL.revokeObjectURL(oldUrl);
+      if (oldUrl?.startsWith('blob:')) URL.revokeObjectURL(oldUrl);
       download.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {
         type: 'application/json',
       }));
