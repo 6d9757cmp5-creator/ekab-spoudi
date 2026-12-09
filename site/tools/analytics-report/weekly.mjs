@@ -16,6 +16,13 @@ export const DIMENSIONS=[['q_id','Ερώτηση'],['verdict','Αποτέλεσ�
  ['course','Μάθημα ΣΑΕΚ'],['lab_id','Εργαστήριο'],['reason','Κάρτα αρχικής'],['scenario','Σενάριο πρακτικού']];
 export const METRICS=[['grade','Βαθμός'],['passed','Επιτυχίες'],['score','Ποσοστό εργαστηρίου'],['covered','Βήματα πρακτικού']];
 
+// Only vetted status codes cross the boundary from an API failure to the runner log.
+const statusLabel=status=>Number.isInteger(status)&&status>=100&&status<=599?'HTTP '+status:'unavailable';
+// Report fields can originate in analytics events. Preserve the surrounding Markdown
+// without allowing a field to add a log line, table cell, or terminal controls.
+export const reportField=value=>String(value??'')
+ .replace(/[\p{Cc}\p{Zl}\p{Zp}\u202A-\u202E\u2066-\u2069]/gu,' ')
+ .replace(/\|/g,'/').replace(/`/g,"'").trim().slice(0,200);
 const b64u=b=>Buffer.from(b).toString('base64url');
 async function token(sa,scope){
  const now=Math.floor(Date.now()/1000);
@@ -23,11 +30,11 @@ async function token(sa,scope){
  const sig=createSign('RSA-SHA256').update(head+'.'+body).sign(sa.private_key).toString('base64url');
  const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
   body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:head+'.'+body+'.'+sig})});
- const j=await r.json();if(!r.ok)throw new Error('Google sign-in failed: '+(j.error_description||j.error||r.status));return j.access_token;
+ const j=await r.json();if(!r.ok)throw new Error('Google sign-in failed: '+statusLabel(r.status));return j.access_token;
 }
 async function api(url,tok,body){
  const r=await fetch(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
- const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error?.message||('HTTP '+r.status)),{status:r.status});return j;
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(statusLabel(r.status)),{status:r.status});return j;
 }
 
 /** Registers the event parameters as GA4 custom dimensions/metrics once, so reports can use them. Needs Editor. */
@@ -64,12 +71,12 @@ const REASON={exam:'εξέταση κοντά','due-cards':'κάρτες για 
 
 export function markdown({from,to,hard,exams,pages,home,labs,lessons},texts=new Map()){
  const out=[`Περίοδος ${from} έως ${to}. Ανώνυμα, μόνο από όσους δέχτηκαν τα στατιστικά.`,''];
- out.push('## Οι πιο δύσκολες ερωτήσεις','',hard.length?'| Λάθος | Απαντήσεις | Πού | Ερώτηση |\n|---|---|---|---|\n'+hard.map(h=>`| ${pct(h.rate)} | ${h.n} | ${SOURCE[h.source]||h.source} | ${(texts.get(h.q)||h.q).replace(/\|/g,'/')} (\`${h.q}\`) |`).join('\n'):'Λίγα δεδομένα ακόμη (χρειάζονται τουλάχιστον 5 απαντήσεις ανά ερώτηση).','');
- out.push('## Τεστ','',exams.length?exams.map(e=>`- ${e.type}: ${e.n} τεστ, μέσος βαθμός ${e.avg.toFixed(1)}/20, πέρασαν ${pct(e.pass)}`).join('\n'):'Κανένα ολοκληρωμένο τεστ.','');
- out.push('## Σελίδες όπου μένουν λίγο','',pages.length?pages.map(p=>`- ${p.path}: ${p.views} προβολές, ${Math.round(p.secs)} δευτ. ανά προβολή`).join('\n'):'—','');
- out.push('## Κεφάλαια που διαβάστηκαν (ανά μάθημα)','',lessons.length?lessons.map(l=>`- Μάθημα ${l.course}: ${l.n}`).join('\n'):'—','');
- out.push('## Εργαστήρια με τη χαμηλότερη επίδοση','',labs.length?labs.map(l=>`- ${l.lab}: μέσο ${Math.round(l.avg)}% σε ${l.n} ελέγχους`).join('\n'):'—','');
- out.push('## Κάρτα αρχικής: τι πατήθηκε','',home.length?home.map(h=>`- ${REASON[h.reason]||h.reason}: ${h.n}`).join('\n'):'—','');
+ out.push('## Οι πιο δύσκολες ερωτήσεις','',hard.length?'| Λάθος | Απαντήσεις | Πού | Ερώτηση |\n|---|---|---|---|\n'+hard.map(h=>`| ${pct(h.rate)} | ${h.n} | ${reportField(Object.hasOwn(SOURCE,h.source)?SOURCE[h.source]:h.source)} | ${reportField(texts.get(h.q)||h.q)} (\`${reportField(h.q)}\`) |`).join('\n'):'Λίγα δεδομένα ακόμη (χρειάζονται τουλάχιστον 5 απαντήσεις ανά ερώτηση).','');
+ out.push('## Τεστ','',exams.length?exams.map(e=>`- ${reportField(e.type)}: ${e.n} τεστ, μέσος βαθμός ${e.avg.toFixed(1)}/20, πέρασαν ${pct(e.pass)}`).join('\n'):'Κανένα ολοκληρωμένο τεστ.','');
+ out.push('## Σελίδες όπου μένουν λίγο','',pages.length?pages.map(p=>`- ${reportField(p.path)}: ${p.views} προβολές, ${Math.round(p.secs)} δευτ. ανά προβολή`).join('\n'):'—','');
+ out.push('## Κεφάλαια που διαβάστηκαν (ανά μάθημα)','',lessons.length?lessons.map(l=>`- Μάθημα ${reportField(l.course)}: ${l.n}`).join('\n'):'—','');
+ out.push('## Εργαστήρια με τη χαμηλότερη επίδοση','',labs.length?labs.map(l=>`- ${reportField(l.lab)}: μέσο ${Math.round(l.avg)}% σε ${l.n} ελέγχους`).join('\n'):'—','');
+ out.push('## Κάρτα αρχικής: τι πατήθηκε','',home.length?home.map(h=>`- ${reportField(Object.hasOwn(REASON,h.reason)?REASON[h.reason]:h.reason)}: ${h.n}`).join('\n'):'—','');
  out.push('','Τι κάνουμε: οι ερωτήσεις με το υψηλότερο λάθος ελέγχονται πρώτες (διατύπωση, απάντηση, εξήγηση) με το πρωτόκολλο ανεξάρτητου ελέγχου.');
  return out.join('\n');
 }
@@ -80,8 +87,8 @@ async function main(){
  if(!saRaw||!prop){console.log('GA4_SERVICE_ACCOUNT or GA4_PROPERTY_ID not set: no report.');return}
  const sa=JSON.parse(saRaw);
  const tok=await token(sa,'https://www.googleapis.com/auth/analytics.edit https://www.googleapis.com/auth/analytics.readonly');
- try{await ensureCustom(prop,tok)}catch(e){console.log('Custom dimensions not created ('+e.message+'). Give the service account the Editor role, or add them by hand.')}
- const run=body=>api(`https://analyticsdata.googleapis.com/v1beta/properties/${prop}:runReport`,tok,{dateRanges:[{startDate:'7daysAgo',endDate:'yesterday'}],...body}).catch(e=>{console.log('report skipped:',e.message);return {}});
+ try{await ensureCustom(prop,tok)}catch(e){console.log('Custom dimensions not created (%s). Give the service account the Editor role, or add them by hand.',statusLabel(e?.status))}
+ const run=body=>api(`https://analyticsdata.googleapis.com/v1beta/properties/${prop}:runReport`,tok,{dateRanges:[{startDate:'7daysAgo',endDate:'yesterday'}],...body}).catch(e=>{console.log('Report request skipped: %s',statusLabel(e?.status));return {}});
  const ev=(name,dims,metrics,extra={})=>run({dimensions:dims.map(n=>({name:n})),metrics:metrics.map(n=>({name:n})),dimensionFilter:eventIs(name),limit:10000,...extra}).then(rows);
  const [q,ex,pg,hm,lb,ls]=await Promise.all([
   ev('question_result',['customEvent:q_id','customEvent:verdict','customEvent:source'],['eventCount']),
@@ -99,10 +106,13 @@ async function main(){
   labs:lb.filter(r=>r.m[0]>=3).map(r=>({lab:r.d[0],n:r.m[0],avg:r.m[1]/r.m[0]})).sort((a,b)=>a.avg-b.avg).slice(0,10),
   lessons:ls.map(r=>({course:r.d[0],n:r.m[0]})).sort((a,b)=>b.n-a.n)};
  const text=markdown(data,questionText());
- if(dry||!gh){console.log(text);return}
+ if(dry||!gh){process.stdout.write(text+'\n');return}
+ if(!/^[a-z0-9][a-z0-9-]*\/[a-z0-9_.-]+$/i.test(repo))throw new Error('Invalid reports repository');
  const r=await fetch(`https://api.github.com/repos/${repo}/issues`,{method:'POST',headers:{Authorization:'Bearer '+gh,Accept:'application/vnd.github+json','User-Agent':'ekab-spoudi-report'},
   body:JSON.stringify({title:'Εβδομαδιαία αναφορά μελέτης '+data.to,body:text,labels:['αναφορά μελέτης']})});
- if(!r.ok)throw new Error('GitHub issue failed: '+r.status+' '+(await r.text()).slice(0,200));
- console.log('Report issue:',(await r.json()).html_url);
+ if(!r.ok)throw new Error('GitHub issue failed: '+statusLabel(r.status));
+ const issue=(await r.json()).number;
+ if(!Number.isSafeInteger(issue)||issue<1)throw new Error('Missing issue number');
+ console.log('Report issue: https://github.com/%s/issues/%d',repo,issue);
 }
-if(process.argv[1]&&import.meta.url.endsWith(process.argv[1].replace(/\\/g,'/').split('/').pop()))main().catch(e=>{console.error(e.message);process.exit(1)});
+if(process.argv[1]&&import.meta.url.endsWith(process.argv[1].replace(/\\/g,'/').split('/').pop()))main().catch(()=>{console.error('Analytics report failed; verify the protected report configuration and service access.');process.exitCode=1});

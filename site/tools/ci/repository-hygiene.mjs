@@ -2,6 +2,7 @@
 // Read-only repository hygiene and pre-push gate. Never print matched values.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { trustedExecutable } from './trusted-executables.mjs';
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 
@@ -120,7 +121,7 @@ function run() {
   if (args.includes('--staged') || args.includes('--diff-base')) {
     const diffArgs = args.includes('--staged') ? ['diff', '--cached', '--no-ext-diff', '--unified=0'] :
       ['diff', '--no-ext-diff', '--unified=0', `${args[args.indexOf('--diff-base') + 1]}...HEAD`];
-    const patch = execFileSync('git', diffArgs, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+    const patch = execFileSync(trustedExecutable('git'), diffArgs, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
     report.newFindings = scanDiff(patch);
   }
   mkdirSync(reportDir, { recursive: true });

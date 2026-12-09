@@ -7,6 +7,7 @@
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import { trustedExecutable } from '../../../ci/trusted-executables.mjs';
 import {dirname,join,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const HERE=dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,7 @@ export function pageRecords(book,text){
   .filter(p=>p.text.length>0);
 }
 export async function build(){
+ const executable=trustedExecutable('pdftotext');
  const manifest=JSON.parse(await readFile(join(HERE,'archive-manifest.json'),'utf8'));
  const catalog=JSON.parse(await readFile(join(HERE,'catalog.json'),'utf8'));
  validateArchive(manifest,catalog);
@@ -48,7 +50,7 @@ export async function build(){
   if(bytes!==book.original_pdf_bytes||sha(pdf)!==book.original_pdf_sha256||pdf.subarray(0,5).toString()!=='%PDF-')throw Error('PDF verification failed: '+book.id);
   const pdfPath=join(OUTPUT,book.id+'.pdf');
   await writeFile(pdfPath,pdf,{flag:'wx'});
-  const result=spawnSync('pdftotext',['-enc','UTF-8',pdfPath,'-'],{encoding:'utf8',maxBuffer:200*1024*1024,timeout:600000});
+  const result=spawnSync(executable,['-enc','UTF-8',pdfPath,'-'],{encoding:'utf8',maxBuffer:200*1024*1024,timeout:600000});
   await rm(pdfPath,{force:true});
   if(result.status!==0||result.error)throw Error('pdftotext failed for '+book.id+': '+(result.stderr||result.error?.message||'unknown'));
   const pages=pageRecords(book,result.stdout);
