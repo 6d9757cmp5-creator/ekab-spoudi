@@ -23,7 +23,7 @@ on:
       mode:
         description: What to send
         type: choice
-        options: [check, quiz, tip, release, content, commands, describe-topics]
+        options: [check, quiz, tip, release, content, commands, describe-topics, setup, weekly]
         default: check
       dry_run:
         description: Print the text without sending it
@@ -50,7 +50,7 @@ jobs:
         with:
           node-version: '22'
       - name: The text is well formed before anything is sent
-        run: node --test site/tools/telegram/post.test.mjs site/tools/telegram/content.test.mjs
+        run: node --test site/tools/telegram/post.test.mjs site/tools/telegram/content.test.mjs site/tools/telegram/setup.test.mjs
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -67,11 +67,17 @@ jobs:
             elif git diff --name-only HEAD~1 HEAD | grep -qx 'site/version.json'; then mode=release
             else mode=content; fi
           fi
+          # setup (group photo, description, icons, "Start here", invite links) and weekly (hand-written
+          # posts of week-posts.json) live in setup.mjs; everything else in post.mjs.
+          script=post.mjs
+          case "$mode" in setup|weekly) script=setup.mjs ;; esac
           if [ "$DRY" = "true" ]; then
-            node site/tools/telegram/post.mjs "$mode" --dry-run
+            node "site/tools/telegram/$script" "$mode" --dry-run
           else
-            node site/tools/telegram/post.mjs "$mode"
+            node "site/tools/telegram/$script" "$mode"
           fi
+          # After the daily quiz, the hand-written post dated today, if there is one.
+          if [ "$EVENT" = "schedule" ] && [ "$mode" = "quiz" ]; then node site/tools/telegram/setup.mjs weekly; fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
         id: post
       - name: Save which poll is open, so tomorrow's quiz can close it
