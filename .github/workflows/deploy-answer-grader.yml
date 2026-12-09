@@ -80,3 +80,17 @@ jobs:
             -d '{"section":"eoppep","questionId":"EOP-A-001","answer":"δοκιμή"}')
           echo "OPTIONS: $options, POST without login: $anonymous"
           test "$options" = "204" && test "$anonymous" = "401"
+
+      - name: Run synthetic grading checks
+        working-directory: site/workers/answer-grader
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          token=$(openssl rand -hex 32)
+          echo "::add-mask::$token"
+          printf '%s' "$token" | npx --yes wrangler@4.20.0 secret put GRADING_HEALTH_TOKEN
+          curl --silent --show-error --fail --max-time 180 --output "$RUNNER_TEMP/grading-health.json" \
+            -X POST -H "Authorization: Bearer $token" \
+            https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/grading-health
+          node -e 'const r=require(process.argv[1]); const states=Object.values(r.sections); console.log(states.filter(s=>s==="available").length+"/"+states.length+" grading sections passed."); if(states.length!==7 || states.some(s=>s!=="available")) process.exitCode=1' "$RUNNER_TEMP/grading-health.json"

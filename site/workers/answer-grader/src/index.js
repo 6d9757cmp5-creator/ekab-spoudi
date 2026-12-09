@@ -12,6 +12,19 @@ import { SOURCE_COMPLETENESS, protectCompleteness } from '../../../functions/ans
 import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety-contrast-guard.mjs';
 import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
+import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
+
+const gradingSamples = {
+  saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
+  eoppep: { section:'eoppep', questionId:eoppepRubrics.find(item => item.answerStatus === 'reviewed_educational' && item.answer)?.id },
+  eoppep_practical: { section:'eoppep_practical', questionId:practicalScenarios[0]?.id },
+  seminar: { section:'seminar', courseId:'bls', questionIndex:0 },
+  seminar_case: { section:'seminar_case', courseId:'bls', caseIndex:0 },
+  old_written: { section:'old_written', questionId:EXTRA_GRADING_REFERENCES.find(item => item.section === 'old_written')?.id },
+  mentor_oral: { section:'mentor_oral', questionId:EXTRA_GRADING_REFERENCES.find(item => item.section === 'mentor_oral')?.id },
+};
+
+const checkGradeSections = (env, force) => checkGradingHealth(env, gradingSamples, findReference, gradeAnswer, force);
 import { submitScore, leaveBoard, topScores, subscribePush, unsubscribePush, sendReminders, topFew } from './community.js';
 import { keyPoints, decideVerdict, cacheKey, clampLevel, missingKeyPoints } from '../../../functions/answer-grader/consistent-grading.mjs';
 const verdicts=new Set(['correct','partial','incorrect','uncertain']);
@@ -431,9 +444,22 @@ async function viberBoard(env){
 
 export default {
 async scheduled(event,env,ctx){ctx.waitUntil(sendReminders(env).catch(()=>0));
- ctx.waitUntil(viberBoard(env).catch(()=>0))},
+ ctx.waitUntil(viberBoard(env).catch(()=>0));
+ ctx.waitUntil(checkGradeSections(env).catch(() => null));},
 async fetch(request,env){
  const origin=request.headers.get('Origin')||'';
+ if (new URL(request.url).pathname === '/grading-health') {
+  try {
+   if (request.method === 'GET') return reply(await readGradingHealth(env), 200);
+   if (request.method === 'POST' && await mayRunGradingHealth(request, env)) {
+    const report = await checkGradeSections(env, true);
+    return reply(report, report ? 200 : 503);
+   }
+   return reply(null, 403);
+  } catch {
+   return reply(null, 503);
+  }
+ }
  // Viber's servers send no Origin header, so the community callback is answered before the origin gate.
  if(new URL(request.url).pathname.replace(/\/+$/,'')==='/viber/webhook')return viberWebhook(request,env);
  if(request.method==='OPTIONS')return origin===ALLOWED_ORIGIN?new Response(null,{status:204,headers:{

@@ -30,7 +30,7 @@ export function discoveredRoutes(base, routes) {
     const url = new URL(path.replace(/^\//, ''), root);
     if (!url.href.startsWith(root.href) || url.search || url.hash ||
         !/(?:\.html|\/)$/i.test(url.pathname) ||
-        /(?:^|\/)404\.html$/i.test(url.pathname) || known.has(url.href)) continue;
+        /(?:^|\/)(?:404|oauth-callback)\.html$/i.test(url.pathname) || known.has(url.href)) continue;
     if (url.pathname === root.pathname) continue;
     known.add(url.href);
     const relative = url.pathname.slice(root.pathname.length);
@@ -101,7 +101,7 @@ export async function checkArchitecture(base, { request = fetch, timeout = 8000 
   return {
     schemaVersion: 2, base: new URL('.', base).href, checkedAt: new Date().toISOString(),
     elapsedMs: Date.now() - started, scope: 'public-http', inventory, results,
-    untested: ['account', 'sync', 'grader', 'learning'],
+    untested: ['sync', 'learning'],
   };
 }
 
@@ -117,18 +117,72 @@ export function describeCheck(result) {
 }
 
 
+const gradingLabels = {
+  saek: 'ΣΑΕΚ',
+  eoppep: 'ΕΟΠΠΕΠ · θεωρία',
+  eoppep_practical: 'ΕΟΠΠΕΠ · πρακτική',
+  seminar: 'Σεμινάρια · γραπτές ασκήσεις',
+  seminar_case: 'Σεμινάρια · σενάρια',
+  old_written: 'ΕΟΠΠΕΠ · παλαιού τύπου',
+  mentor_oral: 'Μέντορας · γραπτή εξάσκηση',
+};
+
+export function describeGradingHealth(report, now = Date.now()) {
+  const observed = Date.parse(report?.checkedAt);
+  const recent = Number.isFinite(observed) && observed <= now && now - observed <= 8 * 60 * 60 * 1000;
+  return Object.entries(gradingLabels).map(([id, label]) => {
+    const state = recent ? report.sections?.[id] : undefined;
+    return { label, state: state === 'available' ? 'Λειτουργεί'
+      : state === 'unavailable' ? 'Η δοκιμή απέτυχε' : 'Δεν επιβεβαιώθηκε' };
+  });
+}
+
 export function mountArchitectureHealth(section) {
   const dialog = section.querySelector('dialog');
   const status = dialog.querySelector('[role="status"]');
   const problems = dialog.querySelector('[data-problems]');
   const available = dialog.querySelector('[data-available]');
   const refresh = section.querySelector('button');
+  const gradingSummary = dialog.querySelector('[data-grading-summary]');
+  const gradingList = dialog.querySelector('[data-grading]');
+  let grading = null;
+  let gradingChecked = -Infinity;
+
+  async function loadGrading() {
+    if (Date.now() - gradingChecked > 60000) {
+      gradingChecked = Date.now();
+      try {
+        const response = await fetch('https://raw.githubusercontent.com/6d9757cmp5-creator/ekab-spoudi/refs/heads/architecture-status/architecture-status.json', {
+          cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000),
+        });
+        if (response.ok) grading = (await response.json()).grading ?? null;
+      } catch {
+        // The last observation remains usable until it expires.
+      }
+    }
+    const rows = describeGradingHealth(grading);
+    const count = rows.filter(row => row.state === 'Λειτουργεί').length;
+    gradingSummary.textContent = rows.every(row => row.state === 'Δεν επιβεβαιώθηκε')
+      ? 'Δεν υπάρχει πρόσφατη συνθετική δοκιμή.'
+      : count + '/' + rows.length + ' ενότητες πέρασαν τη δοκιμή · ' +
+        new Date(grading.checkedAt).toLocaleString('el-GR');
+    gradingList.replaceChildren(...rows.map(row => {
+      const li = document.createElement('li');
+      li.textContent = row.label + ' — ' + row.state;
+      return li;
+    }));
+    updateCard();
+  }
   let report;
   let running = false;
 
   function updateCard() {
     const badge = document.querySelector('#arch3d [data-health-node]');
     if (!badge) return;
+    if (badge.dataset.healthNode === 'grader') {
+      badge.textContent = gradingSummary.textContent;
+      return;
+    }
     const matches = report?.results.filter(item => item.node === badge.dataset.healthNode);
     const ready = matches?.filter(item => item.state === 'ok').length;
     badge.textContent = matches?.length
@@ -171,6 +225,7 @@ export function mountArchitectureHealth(section) {
   document.querySelector('#arch3d')?.addEventListener('architecture:selection', updateCard);
   refresh.addEventListener('click', () => {
     if (!dialog.open) dialog.showModal();
+    loadGrading();
     run();
   });
   window.addEventListener('online', run);
@@ -178,5 +233,7 @@ export function mountArchitectureHealth(section) {
     if (!document.hidden && (!report || Date.now() - Date.parse(report.checkedAt) > 60000)) run();
   });
   setInterval(() => { if (!document.hidden) run(); }, 60000);
+  loadGrading();
   run();
 }
+
