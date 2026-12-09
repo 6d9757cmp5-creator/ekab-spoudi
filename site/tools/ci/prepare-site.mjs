@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Materialize an isolated static verification tree. Does not publish or change the checkout. */
 import { execFileSync } from 'node:child_process';
+import { trustedExecutable } from './trusted-executables.mjs';
 import { constants, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +21,7 @@ const routes = readPageRoutes(root);
 if (!routes.length) throw Error('No grouped source pages found');
 mkdirSync(output, { recursive: true });
 if (insideRepo(realpathSync(output)) || readdirSync(output).length) throw Error('Output must be an empty directory outside the checkout');
-const files = new Set(execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean));
+const files = new Set(execFileSync(trustedExecutable('git'), ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean));
 const assetRoutes = readAssetRoutes();
 const relocatedSources = new Set(assetRoutes.filter(route => !route.keepSourcePath).map(route => route.source));
 const publicPaths = new Set(routes.map(route => route.publicPath));

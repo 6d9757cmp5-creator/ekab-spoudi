@@ -39,14 +39,16 @@ export function freeProviders(env=process.env){
   });
  return providers;
 }
-export async function requestFreeGrade(provider,messages){
+export async function requestFreeGrade(provider,messages,signal){
+ const timeout=AbortSignal.timeout(12000);
+ const requestSignal=signal?AbortSignal.any([signal,timeout]):timeout;
  if(provider.id==='gemini'){
   const response=await fetch(provider.url,{
    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':provider.key},
    body:JSON.stringify({systemInstruction:{parts:[{text:messages[0].content}]},
     contents:[{role:'user',parts:[{text:messages[1].content}]}],
     generationConfig:{temperature:0,maxOutputTokens:1800,responseMimeType:'application/json'}}),
-   signal:AbortSignal.timeout(12000)
+   signal:requestSignal
   });
   if(!response.ok)throw new Error('provider_http_'+response.status);
   const data=await response.json();
@@ -63,7 +65,7 @@ export async function requestFreeGrade(provider,messages){
  if(provider.id==='openrouter')body.provider={max_price:{prompt:0,completion:0,request:0},ignore:['OpenAI'],allow_fallbacks:false};
  const response=await fetch(provider.url,{
   method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+provider.key},
-  body:JSON.stringify(body),signal:AbortSignal.timeout(12000)
+  body:JSON.stringify(body),signal:requestSignal
  });
  if(!response.ok)throw new Error('provider_http_'+response.status);
  const data=await response.json(),choice=data.choices?.[0];

@@ -1,0 +1,71 @@
+name: Telegram channel
+# Posts to the ΕΚΑΒ Σπουδή Telegram channel: a big change when the hand-written "announce" of
+# site/version.json changes on main, small changes as a comment under that announcement, a new count when a
+# watched content file grows, the tip of the week on Monday and one quiz question every day.
+# Everything sent comes from files a person wrote or from the existing ΣΑΕΚ question bank, never from
+# generated text. Without the TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL secrets the job posts nothing and
+# succeeds. Setup and rules: site/tools/telegram/README.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/version.json'
+      - 'site/official_questions.json'
+      - 'site/medical-terms.json'
+      - 'site/tools/exam-sim/practical.json'
+  schedule:
+    # Monday 06:41 UTC: the tip, 08:41 in Greece in winter.
+    - cron: '41 6 * * 1'
+    # Every day 15:47 UTC: the quiz, 17:47 in Greece in winter, when studying usually starts.
+    - cron: '47 15 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to send
+        type: choice
+        options: [check, quiz, tip, release, content]
+        default: check
+      dry_run:
+        description: Print the text without sending it
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: telegram-channel
+  cancel-in-progress: false
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # release and content compare this commit with the one before it.
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: The text is well formed before anything is sent
+        run: node --test site/tools/telegram/post.test.mjs site/tools/telegram/faq.test.mjs
+      - name: Post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          mode="$MODE"
+          if [ -z "$mode" ]; then
+            if [ "$EVENT" = "schedule" ]; then
+              if [ "$SCHEDULE" = "41 6 * * 1" ]; then mode=tip; else mode=quiz; fi
+            elif git diff --name-only HEAD~1 HEAD | grep -qx 'site/version.json'; then mode=release
+            else mode=content; fi
+          fi
+          if [ "$DRY" = "true" ]; then
+            node site/tools/telegram/post.mjs "$mode" --dry-run
+          else
+            node site/tools/telegram/post.mjs "$mode"
+          fi

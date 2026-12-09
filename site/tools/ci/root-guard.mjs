@@ -1,5 +1,6 @@
 /* Check the source checkout, not the generated public URL tree. */
 import { execFileSync } from 'node:child_process';
+import { trustedExecutable } from './trusted-executables.mjs';
 import { readFileSync } from 'node:fs';
 import { dirname, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ const initialBase = '4b0b7f3070b21e8131b0b57da778b7eb222892f3';
 const temporaryName = /(?:^|[-_.\s])(?:v\d+|beta|legacy|old|new|final|temp|tmp|copy)(?=$|[-_.\s])/i;
 const genericGroup = /^(?:misc|miscellaneous|stuff|other|common|helpers|διάφορα|κοινά|βοηθητικά)$/iu;
 
-const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+const git = (cwd, ...args) => execFileSync(trustedExecutable('git'), args, { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 const splitPaths = (value) => [...new Set(value.split('\0').filter(Boolean))];
 
 function newFileHome(path) {

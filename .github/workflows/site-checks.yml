@@ -72,7 +72,7 @@ jobs:
       - name: Unit tests
         working-directory: ${{ runner.temp }}/ekab-preview/ekab-spoudi
         run: |
-          node --test tools/anatomy-library/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs services/study-plan/plan.test.mjs services/learning-model/model.test.mjs services/sync/sync-model.test.mjs tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs tools/exam-sim/core.test.mjs tools/flashcards/core.test.mjs
+          node --test app/ui/updates.test.mjs tools/anatomy-library/anatomy-curation.test.mjs tools/ecg-lab/core/*.test.mjs services/study-plan/plan.test.mjs services/learning-model/model.test.mjs services/sync/sync-model.test.mjs tools/pharmacology/build-search.test.mjs tools/vital-signs/core.test.mjs tools/handover-lab/core.test.mjs tools/skills-lab/core.test.mjs tools/exam-sim/core.test.mjs tools/flashcards/core.test.mjs
           node tools/anatomy-library/build-worker-corpus.mjs
           node tools/anatomy-3d/test-greek-names.mjs
           node ui-tools/anatomy-3d/test-greek-names.mjs
@@ -95,7 +95,8 @@ jobs:
       - name: Validate every published page
         working-directory: ${{ runner.temp }}/ekab-preview/ekab-spoudi
         run: |
-          npm install --no-save --no-audit --no-fund --ignore-scripts vnu-jar@26.11.28
+          cp "$GITHUB_WORKSPACE/.github/ci/package.json" "$GITHUB_WORKSPACE/.github/ci/package-lock.json" .
+          npm ci --include=dev --ignore-scripts --no-audit --no-fund
           # radio-widget.html is an HTML fragment injected into index.html, not a standalone page.
           pages=$(ls *.html | grep -Ev '^(pr6-images-preview|radio-widget)\.html$')
           # ::details-content is valid CSS that this validator release does not know yet.
@@ -116,8 +117,9 @@ jobs:
       - name: Install Chromium
         working-directory: ${{ runner.temp }}/ekab-preview/ekab-spoudi
         run: |
-          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.48.2
-          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/.github/ci/package.json" "$GITHUB_WORKSPACE/.github/ci/package-lock.json" .
+          npm ci --include=dev --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium
       - name: Open each page on phone and desktop width
         working-directory: ${{ runner.temp }}/ekab-preview/ekab-spoudi
         run: |
@@ -144,7 +146,8 @@ jobs:
       - name: Answer every exercise on phone and desktop width
         working-directory: ${{ runner.temp }}/ekab-preview/ekab-spoudi
         run: |
-          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.48.2
+          cp "$GITHUB_WORKSPACE/.github/ci/package.json" "$GITHUB_WORKSPACE/.github/ci/package-lock.json" .
+          npm ci --include=dev --ignore-scripts --no-audit --no-fund
           python3 -m http.server 8799 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ekab-preview" >/dev/null 2>&1 &
           sleep 2
           node tools/skills-lab/browser-smoke.mjs http://127.0.0.1:8799/ekab-spoudi webkit

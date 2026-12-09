@@ -1,5 +1,5 @@
 // Κατάταξη και ομάδες: opt-in leaderboard by nickname, and study groups joined with a 6-character code.
-import { points, board, groups, setGroups, cleanCode, newCode, join, refresh, leave, top } from '../../services/community/community.mjs?v=1';
+import { points, board, groups, setGroups, cleanCode, newCode, join, refresh, leave, top } from '../../services/community/community.mjs?v=3';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
