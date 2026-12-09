@@ -38,11 +38,18 @@
 <dialog class="arch-health-report" aria-labelledby="architecture-health-title">
 <h2 id="architecture-health-title">Ανάλυση διαδρομών</h2>
 <p role="status"></p>
-<ul data-problems></ul>
 <h3>Βαθμολόγηση</h3>
 <p data-grading-summary>Αναμονή δοκιμής βαθμολόγησης…</p>
 <ul data-grading></ul>
-<details><summary>Διαθέσιμες διαδρομές</summary><ul data-available></ul></details>
+<details>
+<summary>Ύλη, πηγές και ποιότητα</summary>
+<ul>
+<li>Κριτήρια από την ύλη: ενεργά.</li>
+<li>Άμεση αναζήτηση στα βιβλία κατά τη βαθμολόγηση: ανενεργή.</li>
+<li>Αυτόματη εκπαίδευση από απαντήσεις μαθητών: ανενεργή.</li>
+<li>Βελτίωση ακρίβειας μεταξύ εκδόσεων: χωρίς συγκριτική μέτρηση.</li>
+</ul>
+</details>
 <form method="dialog"><button type="submit">Κλείσιμο</button></form>
 </dialog>
 </div>
@@ -58,7 +65,7 @@ import('./app/ui/architecture-3d.mjs?v=20261209-grading')
  });
 </script>
 <script type="module">
-import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-grading';
+import { mountArchitectureHealth } from './app/ui/architecture-health.mjs?v=20261209-summary';
 mountArchitectureHealth(document.getElementById('architecture-health'));
 </script>
 </body>

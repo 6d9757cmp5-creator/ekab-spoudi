@@ -7,6 +7,8 @@ include:
 # left out of the published site to keep it within the Pages size limit; it stays in the
 # repository. Jekyll's own default exclusions are repeated because a list here replaces them.
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock
   - node_modules
