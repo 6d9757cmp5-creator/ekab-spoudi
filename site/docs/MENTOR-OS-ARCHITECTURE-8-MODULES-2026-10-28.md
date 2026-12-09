@@ -209,7 +209,7 @@ functions/mentor-api/  # NEW backend; never modify answer-grader as dependency
 
 ### Stage 5 — final integration
 - Canary/feature flags, actual-device UI tests, complete backups and sync replay, medical reviewers' sign-off, release notes, rollback instructions and source/version audit.
-- **Gate:** only after above, safe merge to \`main\` and production exposure. No arbitrary % completion without evidence.
+- **Gate:** these module checks are prerequisites. Merge and production release still require [owner approval under CONTRIBUTING.md](../../.github/CONTRIBUTING.md#κανόνας-δημοσίευσης). No arbitrary completion percentages without evidence.
 
 ## 9. Test suites / acceptance matrix
 

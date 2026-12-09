@@ -35,6 +35,6 @@ Technical tests:
 - Live browser smoke checklist: embed loads from \`mentor-ecg.html\`; start/pause/continue/answer/score; all five 12-lead examples render 12+1 labelled traces; speed/gain/rhythm-strip changes rerender; invalid JSON rejected; fullscreen gracefully enters or fails; mobile horizontal scrolling; old P–QRS–T exercise preserved.
 - Production release: verify deploy workflow **completed successfully** on exact merged commit and test the real GitHub Pages URL.
 
-**Unresolved clinical gate:** Independent review by a qualified clinical/ECG educator of the signal morphology, descriptions and the new quizzes under \`docs/INDEPENDENT_EDUCATIONAL_SCIENTIFIC_AUDIT.md\` has NOT been conducted; technical unit and browser tests are not clinical certification. This release must remain explicitly labelled as synthetic educational beta.
+**Unresolved clinical gate:** Independent review by a qualified clinical/ECG educator of the signal morphology, descriptions and the new quizzes under \`SECURITY-AND-CLINICAL-VERIFICATION.md\` has NOT been conducted; technical unit and browser tests are not clinical certification. This release must remain explicitly labelled as synthetic educational beta.
 
 This document records technical scope and provenance, not a clinical audit result.

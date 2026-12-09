@@ -2,7 +2,7 @@
 
 **Ημερομηνία:** 2026-12-04
 **Αντικείμενο:** νέα ενότητα μελέτης `global-standard.html` + `global-standard/global-standard.json`
-**Πρωτόκολλο:** [docs/INDEPENDENT_EDUCATIONAL_SCIENTIFIC_AUDIT.md](INDEPENDENT_EDUCATIONAL_SCIENTIFIC_AUDIT.md)
+**Πρωτόκολλο:** [SECURITY-AND-CLINICAL-VERIFICATION.md](SECURITY-AND-CLINICAL-VERIFICATION.md)
 **Κατάσταση:** μερικός έλεγχος — **ΔΕΝ ολοκληρωμένος** (ενότητα 4 PROJECT_STANDARDS.md: ελλιπής κάλυψη ⇒ το βήμα δεν θεωρείται ολοκληρωμένο)
 
 ## Τι ελέγχθηκε

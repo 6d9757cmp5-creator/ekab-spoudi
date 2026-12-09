@@ -17,7 +17,7 @@
 
 Υπήρχαν Node 26.13.0 στο `C:\Program Files\nodejs`, npm 11.20.0, Git 2.56.0.windows.3, winget και Edge 156.0.4314.50. Δεν βρέθηκε FFmpeg στο PATH ούτε winget εγκατάσταση Gyan.FFmpeg. Το Edge διατηρήθηκε. Δεν έγινε αντικατάσταση της global Node ή του Git.
 
-Το repository βρέθηκε καθαρό στο branch `refactor/mentor-unified-folder-20261030`, commit `9e794b6`. Το branch διατηρήθηκε. Η προδιαγραφή ENGINE έλειπε εκεί, αλλά υπήρχε στο ενημερωμένο `origin/main`. Με `fetch`, `switch main`, `merge --ff-only origin/main` το main ενημερώθηκε από `05faa30e` στο `95f01a65151a0926cde41d5f0f5b7032b6cb3465`, χωρίς απώλεια τοπικών αλλαγών. Διαβάστηκαν AGENTS.md, η προδιαγραφή ENGINE, ο υπάρχων publication guard και οι έλεγχοι εφαρμογής.
+Το repository βρέθηκε καθαρό στο branch `refactor/mentor-unified-folder-20261030`, commit `9e794b6`. Το branch διατηρήθηκε. Η προδιαγραφή ENGINE έλειπε εκεί, αλλά υπήρχε στο ενημερωμένο `origin/main`. Με `fetch`, `switch main`, `merge --ff-only origin/main` το main ενημερώθηκε από `05faa30e` στο `95f01a65151a0926cde41d5f0f5b7032b6cb3465`, χωρίς απώλεια τοπικών αλλαγών. Ελέγχθηκαν οι τότε κανόνες του έργου, η προδιαγραφή ENGINE, ο έλεγχος δημοσίευσης και οι δοκιμές εφαρμογής. Για νέες αλλαγές ισχύει το [CONTRIBUTING.md](../../../.github/CONTRIBUTING.md).
 
 ## 2. Εγκαταστάσεις και ρυθμίσεις
 
@@ -90,29 +90,29 @@
 ## 7. Ακριβή αρχεία αυτής της παράδοσης
 
 - `.github/workflows/animation-preparation.yml`
-- `docs/educational-animation-engine/README.md`
-- `docs/educational-animation-engine/DELL_PREPARATION_REPORT_2026-10-30.md`
-- `workers/educational-animation/.env.example`
-- `workers/educational-animation/.gitignore`
-- `workers/educational-animation/.node-version`
-- `workers/educational-animation/SETUP.md`
-- `workers/educational-animation/app-check.mjs`
-- `workers/educational-animation/browser-check.mjs`
-- `workers/educational-animation/bundle-check.mjs`
-- `workers/educational-animation/package.json`
-- `workers/educational-animation/package-lock.json`
-- `workers/educational-animation/worker.config.json`
-- `workers/educational-animation/worker.mjs`
-- `workers/educational-animation/worker.ps1`
-- `workers/educational-animation/worker.test.mjs`
+- `site/docs/educational-animation-engine/README.md`
+- `site/docs/educational-animation-engine/DELL_PREPARATION_REPORT_2026-10-30.md`
+- `site/workers/educational-animation/.env.example`
+- `site/workers/educational-animation/.gitignore`
+- `site/workers/educational-animation/.node-version`
+- `site/workers/educational-animation/SETUP.md`
+- `site/workers/educational-animation/app-check.mjs`
+- `site/workers/educational-animation/browser-check.mjs`
+- `site/workers/educational-animation/bundle-check.mjs`
+- `site/workers/educational-animation/package.json`
+- `site/workers/educational-animation/package-lock.json`
+- `site/workers/educational-animation/worker.config.json`
+- `site/workers/educational-animation/worker.mjs`
+- `site/workers/educational-animation/worker.ps1`
+- `site/workers/educational-animation/worker.test.mjs`
 
 Τα node_modules, Chromium cache, runtime ZIP/extracted Node, FFmpeg εγκατάσταση και ignored local state είναι τοπικά artifacts, όχι git περιεχόμενο. Δεν τροποποιήθηκαν εκπαιδευτική ύλη, επιστημονική αντιπαραβολή, ATLA, student progress ή publication guard.
 
 ## 8. Commit και χρήση
 
-Η παράδοση γίνεται απευθείας στο `main`, με κανονικό commit/push, χωρίς PR ή force push. Το τελικό commit SHA και η επιβεβαίωση του remote main δίνονται στο τελικό μήνυμα παράδοσης. Μπορούν να επαληθευτούν με `git log -1 --format=%H -- docs/educational-animation-engine/DELL_PREPARATION_REPORT_2026-10-30.md` και `git ls-remote origin refs/heads/main`. Το αποτέλεσμα των GitHub-hosted checks ελέγχεται ξεχωριστά από τα τοπικά αποτελέσματα.
+Το κείμενο περιγράφει ιστορική προετοιμασία. Για νέα παράδοση ισχύει το [CONTRIBUTING.md](../../../.github/CONTRIBUTING.md).
 
-Αφετηρία χρήσης: `workers/educational-animation/worker.ps1 doctor`. Αναλυτικές εντολές και input contract: [SETUP.md](../../workers/educational-animation/SETUP.md).
+Αφετηρία χρήσης: `site/workers/educational-animation/worker.ps1 doctor`. Αναλυτικές εντολές και input contract: [SETUP.md](../../workers/educational-animation/SETUP.md).
 
 ## Πηγές εγκατάστασης/API
 

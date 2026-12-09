@@ -1,19 +1,7 @@
 # ΕΚΑΒ Σπουδή — κανόνες επαγγελματικής ανάπτυξης (1 Νοεμβρίου 2026)
 
 ## Σκοπός και όρια
-Ένα προϊόν/ένα repository, όχι monolith όπου κάθε αλλαγή αγγίζει οτιδήποτε. Διαχωρισμός:
-- `/index.html`, δημόσιες σελίδες, navigation, Appwrite auth, service worker παραμένουν σταθερά entrypoints στη ρίζα.
-- `/tools/`: εργαλεία μαθητή με δική τους υλοποίηση ή καταγεγραμμένη ιδιοκτησία και κανονικά URLs.
-- `/services/`: επαναχρησιμοποιούμενη λογική για δεδομένα/AI/σημειώσεις/συγχρονισμό, **μία φορά**.
-- `/content/`: διαχείριση εκπαιδευτικών πηγών χωρίς διπλές εκδόσεις.
-- `/workers/`, `/functions/`: deployment-specific backends με ξεχωριστά permissions, secrets και κόστη.
-- `/mentor/`: ιστορική ενεργή υλοποίηση ATLA. Η προσομοίωση ασθενών ανήκει στο `tools/patient-simulator`.
-
-### Τι μεταφέρθηκε πραγματικά
-1. Το Patient Simulator και τέσσερα ειδικά εργαλεία είναι ήδη σε canonical `tools/` υλοποιήσεις.
-2. Οι modules `notes-store.js`, `notes-delete.js`, `notes-position.js`, `sync-model.js`, `sync-local.js`, `sync-codec.js` έχουν canonical κώδικα στο `services/`. Τα παλιά root imports είναι **μονόγραμμες γέφυρες export**. Δεν άλλαξε καμία τιμή αποθήκευσης.
-3. Τα AI worker deployments, το Appwrite `cloud-sync.js`, η UI σημειώσεων, ο scheduler και οι ειδοποιήσεις διατηρούνται στις παλιές λειτουργικές θέσεις. Έχουν μόνο ανατεθειμένο ιδιοκτήτη· δεν πρέπει να περιγράφονται ως μεταφερμένα.
-4. Το `services/registry.json` είναι επαληθεύσιμο μητρώο των υφιστάμενων εργαλείων/υπηρεσιών/πηγών με πραγματικά paths και status. Για καινούργιο εργαλείο: πρώτα έλεγχος για ισοδύναμη υπάρχουσα λειτουργία, μετά εγγραφή στο μητρώο.
+Η διάταξη και η διαδικασία δημοσίευσης ορίζονται από τον [κύριο κανόνα συνεισφοράς](../../.github/CONTRIBUTING.md). Οι πηγές σελίδων ζουν στο `site/pages/source/`, ενώ οι δημόσιες είσοδοι, η σύνδεση και το service worker διατηρούν τις καθιερωμένες δημόσιες διαδρομές τους. Ο κώδικας εφαρμογής οργανώνεται στο `site/app/`, η κοινή λογική στο `site/services/`, οι εκπαιδευτικές πηγές στο `site/content/`, τα ανεξάρτητα εργαλεία στο `site/tools/` και οι υπηρεσίες εκτός browser στα `site/workers/` και `site/functions/`. Το [μητρώο υπηρεσιών](../services/registry.json) καταγράφει τις πραγματικές διαδρομές.
 
 ## Τεχνικό πρότυπο 2026
 - **Μία πηγή αλήθειας** ανά module, με stable re-export στα παλιά URLs. Διατηρούμε τις ES Module live bindings. Κλασικά scripts δεν αντικαθίστανται με async dynamic imports, γιατί μπορεί να αλλάξει η σειρά εκτέλεσης.
@@ -25,18 +13,8 @@
 - **Κλινικό περιεχόμενο:** οι μηχανισμοί βαθμολόγησης, εκπαιδευτική φυσιολογία, 3D ανατομία και SOP έχουν χωριστό επιστημονικό gate. Πράσινο CI δεν σημαίνει κλινική επικύρωση, ούτε ομοιότητα με Body Interact.
 - **Λειτουργικό κόστος:** serverless workers/AI δημιουργούν δυνητικές χρεώσεις· δεν ενεργοποιούμε ανεξέλεγκτα παρόχους ή επαναλαμβανόμενες κλήσεις χωρίς καταγεγραμμένα quotas και approval.
 
-## Merge/Release gate
-1. Canonical scripts: `node --check`, unit tests και `node scripts/verify-service-boundaries.mjs`.
-2. Συμβατότητα: `scripts/verify-sync.mjs`, `scripts/verify-sync-codec.mjs`, `scripts/verify-notes-panel.mjs`, `scripts/verify-notes-position.mjs`, `scripts/verify-study-scheduler.mjs`, παλιά URLs, offline PWA.
-3. Browser smoke και deep mobile/desktop navigation.
-4. Επιστημονικός έλεγχος και τεκμηρίωση πηγών *ξεχωριστά* για κάθε νέα ιατρική αλλαγή.
-5. Δεν διαγράφουμε ιστορικά entrypoints/keys χωρίς τεκμηριωμένο migration και rollback.
-
-## Τρέχοντα ανοιχτά θέματα
-- Μεταφορά του root `cloud-sync.js` θα απαιτήσει ειδικό module graph mapping και πλήρη real-account testing.
-- Κοινός `notes-panel.js` controller χρησιμοποιεί URLs δεδομένων σχετικών με τη θέση script — δεν μετακινείται χωρίς refactor και offline validation.
-- Παλιά classic scripts για progress/scheduler/notifications παραμένουν στις ιστορικές θέσεις.
-- Ανεξάρτητη κλινική, ασφάλειας, προσβασιμότητας και πραγματικής συσκευής αξιολόγηση **εκκρεμεί**.
+## Τεχνική επαλήθευση συμβατότητας
+Σε αλλαγές υπηρεσιών δοκίμασε παλιά URLs, cache/offline, σύνδεση και πραγματικές ροές σημειώσεων, προγραμματισμού και συγχρονισμού με δοκιμαστικούς λογαριασμούς. Ο ενεργός συγχρονισμός βρίσκεται στο [cloud-sync.js](../services/sync/cloud-sync.js). Η επιτυχία σε τοπικό περιβάλλον δεν ισοδυναμεί με πιστοποίηση παραγωγής, ασφάλειας ή προσβασιμότητας.
 
 ## Επαναληπτικός έλεγχος — Βιβλιοθήκη PDF, Νοέμβριος 2026
-Το ενεργό script της Βιβλιοθήκης PDF μεταφέρθηκε από `/pdf-library.js` στο `/tools/pdf-library/app/pdf-library.js`, με σταθερή root HTML και fallback loader. Η IndexedDB `ekab-personal-pdf-v1/documents` δεν άλλαξε. Η προηγούμενη PDF.js 3.11.174 είναι επηρεαζόμενη από CVE-2024-4367 σύμφωνα με το Mozilla advisory. Πλέον χρησιμοποιείται pinned PDF.js 6.4.299 ESM με `isEvalSupported:false`; ο worker είναι της ίδιας έκδοσης. Η ιστορική υπόσχεση offline προβολής διορθώθηκε: χωρίς vendored parser, ο αναγνώστης μπορεί να χρειαστεί δίκτυο. Για παραγωγική πιστοποίηση χρειάζεται δοκιμή πραγματικής προβολής, Safari/Chromium, επιπλέον CSP/SRI και ανεξάρτητο security audit.
+Το ενεργό script της Βιβλιοθήκης PDF μεταφέρθηκε από `/pdf-library.js` στο `site/tools/pdf-library/app/pdf-library.js`, με σταθερή root HTML και fallback loader. Η IndexedDB `ekab-personal-pdf-v1/documents` δεν άλλαξε. Η προηγούμενη PDF.js 3.11.174 είναι επηρεαζόμενη από CVE-2024-4367 σύμφωνα με το Mozilla advisory. Πλέον χρησιμοποιείται pinned PDF.js 6.4.299 ESM με `isEvalSupported:false`; ο worker είναι της ίδιας έκδοσης. Η ιστορική υπόσχεση offline προβολής διορθώθηκε: χωρίς vendored parser, ο αναγνώστης μπορεί να χρειαστεί δίκτυο. Για παραγωγική πιστοποίηση χρειάζεται δοκιμή πραγματικής προβολής, Safari/Chromium, επιπλέον CSP/SRI και ανεξάρτητο security audit.

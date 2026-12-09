@@ -33,4 +33,4 @@
 - ΕΚΑΒ: https://www.ekab.gr/
 - PubMed NLM E-utilities: https://www.ncbi.nlm.nih.gov/books/NBK25501/ (μόνο ευρετήριο/ανακάλυψη)
 
-**Τεχνικό acceptance:** `node --test tools/anatomy-library/knowledge-refresh/scan.test.mjs`, έλεγχος GitHub Actions πρώτης πραγματικής εκτέλεσης, και το [επιστημονικό πρωτόκολλο](../../../docs/INDEPENDENT_EDUCATIONAL_SCIENTIFIC_AUDIT.md). Η ύπαρξη αρχείου ή επιτυχής δομικός έλεγχος δεν συνιστούν ολοκλήρωση πλήρους επιστημονικής επικύρωσης.
+**Τεχνικό acceptance:** `node --test tools/anatomy-library/knowledge-refresh/scan.test.mjs`, έλεγχος GitHub Actions πρώτης πραγματικής εκτέλεσης, και το [επιστημονικό πρωτόκολλο](../../../docs/SECURITY-AND-CLINICAL-VERIFICATION.md). Η ύπαρξη αρχείου ή επιτυχής δομικός έλεγχος δεν συνιστούν ολοκλήρωση πλήρους επιστημονικής επικύρωσης.
