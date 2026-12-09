@@ -18,6 +18,7 @@
 */
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { trustedExecutable } from '../ci/trusted-executables.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -83,7 +84,7 @@ export function weeklyChanges(now, then) {
    not there, the digest is left out rather than guessed (PROJECT_STANDARDS.md section 10). */
 function weekAgoVersion() {
   try {
-    const sha = execFileSync('git', ['rev-list', '-1', '--before=7 days ago', 'HEAD'],
+    const sha = execFileSync(trustedExecutable('git'), ['rev-list', '-1', '--before=7 days ago', 'HEAD'],
       { encoding: 'utf8', cwd: ROOT }).trim();
     if (!sha) return undefined;
     return historicalJson(sha, 'version.json') ?? undefined;
@@ -106,7 +107,7 @@ export function countIn(json, how) {
    because official_questions.json is over 1 MB and git's output silently blew past the default
    maxBuffer. A count that cannot be proved is not published (PROJECT_STANDARDS.md section 10). */
 function historicalJson(ref, file) {
-  const git = (args, opts = {}) => execFileSync('git', args, {
+  const git = (args, opts = {}) => execFileSync(trustedExecutable('git'), args, {
     cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'], ...opts,
   });
   let commit;

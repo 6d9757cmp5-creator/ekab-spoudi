@@ -11,6 +11,7 @@ import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import { trustedExecutable } from '../../../ci/trusted-executables.mjs';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const HERE=dirname(fileURLToPath(import.meta.url));
@@ -91,7 +92,7 @@ export async function savePdfFully(book,{fetcher=fetch}={}){
   try{await f.read(header,0,5,0);await f.read(tail,0,tail.length,downloaded-tail.length)}finally{await f.close()}
   if(header.toString()!=='%PDF-'||!tail.toString('latin1').includes('%%EOF'))throw Error('No complete PDF header/trailer');
   let pdfInfo;
-  try{pdfInfo=execFileSync('pdfinfo',[temp],{encoding:'utf8',timeout:60000})}catch{throw Error('PDF structural validation failed (pdfinfo)')}
+  try{pdfInfo=execFileSync(trustedExecutable('pdfinfo'),[temp],{encoding:'utf8',timeout:60000})}catch{throw Error('PDF structural validation failed (pdfinfo)')}
   const pages=Number(pdfInfo.match(/^Pages:\s*(\d+)/m)?.[1]);
   if(!Number.isInteger(pages)||pages<20)throw Error('Not a complete book: pages <20');
   const sourceBytes=await readFile(temp);
