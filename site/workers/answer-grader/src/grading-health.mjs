@@ -5,44 +5,94 @@ export async function readGradingHealth(env) {
   return await env.GRADES?.get(statusKey, 'json') ?? null;
 }
 
-export async function checkGradingHealth(env, samples, findReference, gradeAnswer, force = false) {
+// The AI binding has no documented abort option. Keep each slot until the call settles.
+const concurrency = 3;
+const bindingTimeout = 10000;
+function raceWithAbort(promise, signal) {
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    if (signal.aborted) onAbort();
+    else signal.addEventListener('abort', onAbort, { once: true });
+    const cleanup = () => signal.removeEventListener('abort', onAbort);
+    promise.then(
+      value => { cleanup(); resolve(value); },
+      error => { cleanup(); reject(error); },
+    );
+  });
+}
+function createBindingRunner(waitMs, maxPending = concurrency) {
+  let pending = 0;
+  return async (run, sectionSignal) => {
+    sectionSignal.throwIfAborted();
+    if (pending >= maxPending) throw new Error('health_binding_busy');
+    pending++;
+    const timed = new AbortController();
+    const timer = setTimeout(() => timed.abort(new Error('health_provider_timeout')), waitMs);
+    const call = Promise.resolve().then(() => {
+      sectionSignal.throwIfAborted();
+      return run();
+    });
+    const release = () => { pending--; };
+    call.then(release, release);
+    try {
+      return await raceWithAbort(call, AbortSignal.any([sectionSignal, timed.signal]));
+    } finally { clearTimeout(timer); }
+  };
+}
+export async function checkGradingHealth(env, samples, findReference, gradeAnswer, force = false, sectionTimeout = 33000, bindingWait = bindingTimeout) {
   if (!env.GRADES) return null;
   const previous = await readGradingHealth(env);
   if (!force && previous && Date.now() - Date.parse(previous.checkedAt) < interval) return previous;
-
-  const sections = {};
+  const results = [];
   const failures = {};
-  // Keep the synthetic probes sequential to avoid a burst of model requests.
-  for (const [section, sample] of Object.entries(samples)) {
-    sections[section] = 'unavailable';
-    let reference;
-    try {
-      reference = await findReference(sample);
-      if (typeof reference?.reference !== 'string' || !reference.reference.trim()) {
-        failures[section] = 'reference_unavailable';
-        continue;
-      }
-    } catch {
-      failures[section] = 'reference_unavailable';
-      continue;
+  const runBinding = createBindingRunner(bindingWait);
+  const entries = Object.entries(samples);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, async () => {
+    while (next < entries.length) {
+      const index = next++;
+      const [section, sample] = entries[index];
+      const [state, reason] = await checkSection(sample);
+      results[index] = [section, state];
+      if (reason) failures[section] = reason;
     }
+  }));
+  async function checkSection(sample) {
+    const deadline = new AbortController();
+    const signal = deadline.signal;
+    const timer = setTimeout(() => deadline.abort(new Error('health_section_timeout')), sectionTimeout);
+    let state = 'unavailable';
+    let reason = 'grading_unavailable';
     try {
-      const result = await gradeAnswer(reference, reference.reference, env);
-      if (['correct', 'partial', 'incorrect'].includes(result?.verdict)) {
-        sections[section] = 'available';
-      } else {
-        failures[section] = result?.verdict === 'uncertain' ? 'uncertain_verdict' : 'invalid_verdict';
-      }
-    } catch (error) {
-      // Classify known errors, never log exception details or provider response bodies.
-      const message = error?.message;
-      failures[section] = message === 'all_ai_limits' || /^provider_http_(?:402|429)$/.test(message)
-        ? 'provider_limit'
-        : /^provider_http_[45]\d{2}$/.test(message) ? 'provider_http_failure' : 'grading_unavailable';
-    }
+      const probe = (async () => {
+        let reference;
+        try {
+          reference = await findReference(sample);
+          if (typeof reference?.reference !== 'string' || !reference.reference.trim()) return ['unavailable', 'reference_unavailable'];
+        } catch { return ['unavailable', 'reference_unavailable']; }
+        for (let attempt = 0; attempt < 2; attempt++) {
+          signal.throwIfAborted();
+          try {
+            const result = await gradeAnswer(reference, reference.reference, env, { signal, runBinding });
+            signal.throwIfAborted();
+            if (result?.verdict === 'correct') return ['available'];
+            if (result) { state = 'inconclusive'; reason = 'inconclusive'; }
+          } catch (error) {
+            if (signal.aborted) throw signal.reason;
+            if (state !== 'inconclusive') {
+              if (error?.message === 'health_provider_timeout' || error?.message === 'health_binding_busy' || error?.name === 'TimeoutError') reason = 'provider_timeout';
+              else if (reason !== 'provider_timeout' && error?.message === 'all_ai_limits') reason = 'provider_limit';
+            }
+          }
+        }
+        return [state, reason];
+      })();
+      return await raceWithAbort(probe, signal);
+    } catch { return [state, signal.aborted ? 'section_timeout' : reason]; }
+    finally { clearTimeout(timer); }
   }
   if (Object.keys(failures).length) console.warn('Synthetic grading check incomplete', failures);
-  const report = { checkedAt: new Date().toISOString(), sections };
+  const report = { checkedAt: new Date().toISOString(), sections: Object.fromEntries(results) };
   await env.GRADES.put(statusKey, JSON.stringify(report), { expirationTtl: 86400 });
   return report;
 }
