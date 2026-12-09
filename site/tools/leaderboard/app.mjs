@@ -49,7 +49,7 @@ async function load() {
 
 function paintGroups() {
  const g = groups();
- $('#lbGroups').innerHTML = (g.length ? `<ul class="lb-glist">${g.map(x => `<li><span><b>${esc(x.name || x.code)}</b><span class="lb-code">Κωδικός ${x.code}</span></span><span class="lb-gact"><button type="button" class="lb-link" data-share="${x.code}">Κοινοποίηση</button><button type="button" class="lb-link" data-viber="${x.code}">Στο Viber</button><button type="button" class="lb-link" data-quit="${x.code}">Έξοδος</button></span></li>`).join('')}</ul>` : '<p>Δεν είσαι σε ομάδα.</p>')
+ $('#lbGroups').innerHTML = (g.length ? `<ul class="lb-glist">${g.map(x => `<li><span><b>${esc(x.name || x.code)}</b><span class="lb-code">Κωδικός ${x.code}</span></span><span class="lb-gact"><button type="button" class="lb-link" data-share="${x.code}">Κοινοποίηση</button><button type="button" class="lb-link" data-telegram="${x.code}">Στο Telegram</button><button type="button" class="lb-link" data-quit="${x.code}">Έξοδος</button></span></li>`).join('')}</ul>` : '<p>Δεν είσαι σε ομάδα.</p>')
   + (g.length < 5 ? `<form class="lb-row" data-gjoin><label class="lb-sr" for="lbCode">Κωδικός ομάδας</label><input id="lbCode" class="lb-in" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Κωδικός ομάδας"><button class="lb-btn">Μπες</button></form>
 <form class="lb-row" data-gnew><label class="lb-sr" for="lbGName">Όνομα νέας ομάδας</label><input id="lbGName" class="lb-in" maxlength="24" placeholder="Όνομα νέας ομάδας"><button class="lb-btn lb-btn2">Νέα ομάδα</button></form>` : '<p>Έως 5 ομάδες.</p>')
   + '<p class="lb-err" role="alert"></p>';
@@ -63,14 +63,14 @@ document.addEventListener('click', async e => {
  if (t.hasAttribute('data-signin')) return document.querySelector('[data-account-open]')?.click();
  if (t.hasAttribute('data-leave')) { if (!confirm('Να αφαιρεθεί το ψευδώνυμό σου από την κατάταξη;')) return; t.disabled = true; try { await leave(); load(); } catch (x) { t.disabled = false; err($('#lbMe'), x); } return; }
  if (t.dataset.quit) { await setGroups(groups().filter(g => g.code !== t.dataset.quit)).catch(() => {}); paintGroups(); return load(); }
- if (t.dataset.viber) {
-  // The study group stays a study group: this only carries its code into the chat where the
-  // classmates already are. The leaderboard keeps its nicknames and Viber keeps its real names;
-  // nothing is joined, and no code leaves except the one the student chose to share.
-  const g = groups().find(x => x.code === t.dataset.viber);
-  const url = new URL('leaderboard.html?group=' + t.dataset.viber, location.href).href;
-  const text = `Μπες στην ομάδα μελέτης «${g?.name || g?.code}» στο ΕΚΑΒ Σπουδή με κωδικό ${t.dataset.viber}. ${url}`;
-  location.href = 'viber://forward?text=' + encodeURIComponent(text);
+ if (t.dataset.telegram) {
+  // The study group stays a study group: this only carries its code into a Telegram chat the student
+  // picks. The leaderboard keeps its nicknames; nothing is joined, and no code leaves except the one
+  // the student chose to share.
+  const g = groups().find(x => x.code === t.dataset.telegram);
+  const url = new URL('leaderboard.html?group=' + t.dataset.telegram, location.href).href;
+  const text = `Μπες στην ομάδα μελέτης «${g?.name || g?.code}» στο ΕΚΑΒ Σπουδή με κωδικό ${t.dataset.telegram}.`;
+  window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
   return;
  }
  if (t.dataset.share) {

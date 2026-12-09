@@ -28,6 +28,8 @@
 
 Προετοιμασία για τις εξετάσεις ΕΟΠΠΕΠ, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.
 
+**Κανάλι στο Telegram:** [t.me/ekab_spoudi](https://t.me/ekab_spoudi). Νέες ενότητες, μία ερώτηση εξάσκησης κάθε μέρα με το κεφάλαιο για διάβασμα και μία συμβουλή κάθε Δευτέρα.
+
 <p align="center"><a href="site/pages/source/project/arxitektoniki.html" title="Κάλυψη παραπομπών, όχι πλήρης επιστημονική επικύρωση"><img src="https://img.shields.io/badge/%CE%8E%CE%BB%CE%B7-%E2%9C%93%20PASS-brightgreen?style=flat-square" alt="Ύλη: κάλυψη παραπομπών στα κρίσιμα σημεία" /></a></p>
 
 ##  [ Αρχιτεκτονική ](site/pages/source/project/arxitektoniki.html)  

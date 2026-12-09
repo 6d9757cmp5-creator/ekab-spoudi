@@ -56,9 +56,16 @@ node --test tools/telegram/post.test.mjs tools/telegram/faq.test.mjs
 Χωρίς τα δύο secrets δεν στέλνεται τίποτα και η εργασία τελειώνει κανονικά. Στο GitHub τρέχει από το
 [telegram-updates.yml](../../../.github/workflows/telegram-updates.yml).
 
+## Η κατάταξη της Κυριακής
+
+Κυριακή 18:00 ώρα Ελλάδας, το κανάλι παίρνει την πρώτη πεντάδα της κατάταξης: **μόνο ψευδώνυμο και
+πόντοι**. Τη στέλνει ο Worker `ekab-spoudi-answer-grader` από το ωριαίο cron του, γιατί εκεί είναι τα
+δεδομένα. Τα δύο secrets περνούν στον Worker από το
+[deploy-answer-grader.yml](../../../.github/workflows/deploy-answer-grader.yml). Διακόπτης `TELEGRAM_BOARD`.
+
 ## Τι ήταν πριν
 
 Μέχρι τις 9/12/2026 οι ενημερώσεις πήγαιναν σε ομάδα Viber. Το Viber δεν επιτρέπει σχόλια, διόρθωση ή
-διαγραφή μέσω API, ούτε κουίζ, και τα bots του δίνονται μόνο με εμπορικούς όρους. Τα κομμάτια του Viber
-μέσα στον Worker `ekab-spoudi-answer-grader` (webhook, απαντήσεις, κατάταξη της Κυριακής) δεν
-αφαιρέθηκαν ακόμη: αφορούν ξεχωριστό deployment και αφαιρούνται σε δική τους αλλαγή.
+διαγραφή μέσω API, ούτε κουίζ, και τα bots του δίνονται μόνο με εμπορικούς όρους. Οι αυτόματες απαντήσεις
+της ομάδας Viber αφαιρέθηκαν μαζί της· οι απαντήσεις για την εφαρμογή μένουν στο
+[services/faq/faq.json](../../services/faq/faq.json) και στον [Οδηγό εφαρμογής](../../pages/source/project/manual.html).

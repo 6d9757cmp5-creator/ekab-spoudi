@@ -62,12 +62,13 @@ jobs:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           ISSUES_REPORT_TOKEN: ${{ secrets.ISSUES_REPORT_TOKEN }}
           APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
-          VIBER_CHANNEL_TOKEN: ${{ secrets.VIBER_CHANNEL_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
         run: |
           # Each key is copied into the Worker only if it exists as a repository secret.
           # Pairs are "repository secret name:Worker secret name". They differ for the
           # reports token because GitHub refuses any secret name starting with GITHUB_.
-          for pair in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY VIBER_CHANNEL_TOKEN; do
+          for pair in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY VAPID_PRIVATE_KEY ISSUES_REPORT_TOKEN:GITHUB_ISSUES_TOKEN APPWRITE_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHANNEL; do
             name="${pair%%:*}"; target="${pair#*:}"
             if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx --yes wrangler@4.20.0 secret put "$target"; else echo "$target: not set, skipped"; fi
           done
