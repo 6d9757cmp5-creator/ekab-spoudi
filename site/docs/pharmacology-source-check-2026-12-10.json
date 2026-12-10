@@ -1,0 +1,955 @@
+{
+ "date": "2026-12-10",
+ "method": "Core claim of each pharmacology card (indication and, where stated, the adult dose) compared with a verbatim passage of an open primary source (RCUK/ERC 2025, NICE, BTS, OpenStax Pharmacology for Nurses, MSD Manual Professional, MedlinePlus, WHO-ICRC BEC). Passages found by exact regular-expression match in the fetched page and read individually. Educational check only: product SmPC, Greek SOP and clinical authorization remain unverified.",
+ "checked": 76,
+ "total": 76,
+ "items": [
+  {
+   "id": 1,
+   "name": "Epinephrine (adrenaline)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36438",
+     "section": "RCUK/ERC 2025 Adult ALS — vasopressor drugs",
+     "quote": "Give adrenaline 1 mg as soon as possible for adult patients in cardiac arrest with a non-shockable rhythm."
+    },
+    {
+     "url": "https://www.resus.org.uk/cy/node/36438",
+     "section": "RCUK/ERC 2025 Adult ALS — vasopressor drugs",
+     "quote": "Give adrenaline 1 mg after the third shock for adult patients in cardiac arrest with a shockable rhythm."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Amiodarone",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36438",
+     "section": "RCUK/ERC 2025 Adult ALS — antiarrhythmic drugs",
+     "quote": "Give amiodarone 300 mg IV for adult patients in cardiac arrest who are in VF/pVT after a total of three shocks have been given."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Lidocaine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36438",
+     "section": "RCUK/ERC 2025 Adult ALS — antiarrhythmic drugs",
+     "quote": "Lidocaine 100 mg IV may be used as an alternative if amiodarone is not available or a local decision has been made to use lidocaine instead of amiodarone."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Atropine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36438",
+     "section": "RCUK/ERC 2025 Adult ALS — bradycardia",
+     "quote": "If bradycardia is accompanied by adverse signs, give atropine 500 micrograms IV and, if necessary, repeat every 3–5 min to a total of 3 mg."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Adenosine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/17-6-unclassified-antidysrhythmics",
+     "section": "OpenStax Pharmacology for Nurses §17.6 Adenosine",
+     "quote": "Adenosine is another unclassified antidysrhythmic drug that is approved for treating paroxysmal supraventricular tachycardia."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Magnesium sulfate",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36439",
+     "section": "RCUK/ERC 2025 Paediatric life support — torsade de pointes",
+     "quote": "In torsade-de-pointes VT, give IV magnesium sulphate 50 mg kg -1 (max"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Calcium gluconate",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+     "section": "RCUK/ERC 2025 Special circumstances — hyperkalaemia",
+     "quote": "Antagonise the effect of hyperkalaemia in: severe hyperkalaemia with ECG changes: administer 10 mL of 10% calcium chloride IV over 5 min; if this is not available, give 30 mL of 10% calcium gluconate over 10 min."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Calcium chloride",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+     "section": "RCUK/ERC 2025 Special circumstances — hyperkalaemia",
+     "quote": "Antagonise the effect of hyperkalaemia in: severe hyperkalaemia with ECG changes: administer 10 mL of 10% calcium chloride IV over 5 min; if this is not available, give 30 mL of 10% calcium gluconate over 10 min."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Sodium bicarbonate",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+     "section": "RCUK/ERC 2025 Special circumstances — hyperkalaemic cardiac arrest",
+     "quote": "hyperkalaemic cardiac arrest: administer 10 mL 10% calcium chloride IV and 50 mmol sodium bicarbonate IV, through separate lines or with a flush in between."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Norepinephrine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/22-3-shock-drugs",
+     "section": "OpenStax Pharmacology for Nurses §22.3 Shock drugs",
+     "quote": "Medications used in cardiogenic shock include dopamine, dobutamine, and norepinephrine."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Dopamine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/22-2-cardiac-emergency-drugs",
+     "section": "OpenStax Pharmacology for Nurses §22.2 Dopamine",
+     "quote": "Dopamine is used in profound hypotension and shock to increase cardiac output by increasing the rate and force of contraction and blood pressure by vasoconstriction."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Dobutamine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/9-3-characteristics-of-drugs-to-treat-nervous-system-disorders",
+     "section": "OpenStax Pharmacology for Nurses §9.3 Adrenergic agonists",
+     "quote": "The drugs dobutamine, phenylephrine, and epinephrine are also in this category; they are used to treat hypotension, heart failure, cardiogenic shock, and anaphylaxis."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Epinephrine IM",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+     "section": "RCUK/ERC 2025 Special circumstances — anaphylaxis",
+     "quote": "Immediately inject intramuscular adrenaline 500 mcg (1 mg mL -1 concentration) at first suspicion of anaphylaxis and repeat if no improvement occurs within 5 min."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Oxygen",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.brit-thoracic.org.uk/clinical-resources/guidelines/emergency-oxygen/",
+     "section": "BTS Emergency oxygen guideline — target saturation",
+     "quote": "the recommended target saturation range for acutely ill patients not at risk of hypercapnic respiratory failure is 94–98% and for those with known COPD, or other known risk factors for hypercapnic respiratory failure, a target saturation range of 88–92% is suggested, pending the availability of bloo"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Salbutamol / Albuterol",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/25-1-adrenergics-and-anticholinergics",
+     "section": "OpenStax Pharmacology for Nurses §25.1 Bronchodilators",
+     "quote": "Medications like albuterol, levalbuterol, and salmeterol are frequently used in the treatment of respiratory conditions, such as asthma and COPD, that cause bronchoconstriction."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Ipratropium bromide",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/23-2-introduction-to-the-lower-respiratory-system",
+     "section": "OpenStax Pharmacology for Nurses §23.2 Acute asthma",
+     "quote": "For treatment of acute asthma attacks, inhaled short-acting bronchodilators and anticholinergic agents such as ipratropium are often used"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Prednisolone",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/asthma-and-related-disorders/treatment-of-acute-asthma-exacerbations",
+     "section": "MSD Manual Professional — acute asthma exacerbations",
+     "quote": "Treatment includes: Inhaled bronchodilators ( beta-2 agonists and anticholinergics ) Usually systemic glucocorticoids"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Hydrocortisone",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/26-4-glucocorticoids-and-mineralocorticoids",
+     "section": "OpenStax Pharmacology for Nurses §26.4 Glucocorticoids",
+     "quote": "Hydrocortisone is used to treat a variety of conditions including skin disorders, allergic reactions, asthma, arthritis, and certain types of cancer."
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Dexamethasone",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/26-4-glucocorticoids-and-mineralocorticoids",
+     "section": "OpenStax Pharmacology for Nurses §26.4 Glucocorticoids",
+     "quote": "Synthetic glucocorticoids—such as prednisone, dexamethasone, and hydrocortisone—are commonly used in medicine to treat conditions such as asthma, rheumatoid arthritis, and inflammatory bowel disease."
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Budesonide",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/25-2-corticosteroids",
+     "section": "OpenStax Pharmacology for Nurses §25.2 Inhaled corticosteroids",
+     "quote": "Corticosteroids , specifically inhaled corticosteroids (ICs), play a vital role in the management of respiratory conditions such as asthma and COPD."
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Magnesium sulfate IV",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/asthma-and-related-disorders/treatment-of-acute-asthma-exacerbations",
+     "section": "MSD Manual Professional — acute asthma exacerbations, magnesium",
+     "quote": "Intravenous magnesium sulfate is an adjunct in the treatment of acute asthma exacerbations that are severe or life-threatening and unresponsive to initial therapy with inhaled beta-2 agonists and systemic glucocorticoids."
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Cetirizine / antihistamines",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/24-1-antihistamines-and-decongestants",
+     "section": "OpenStax Pharmacology for Nurses §24.1 Antihistamines",
+     "quote": "cetirizine has been identified as a primary therapeutic option for individuals with chronic urticaria"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Aspirin / ASA",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+     "section": "RCUK/ERC 2025 First aid — chest pain",
+     "quote": "Encourage and assist a person with cardiac sounding chest pain in self-administering 300 mg of aspirin (ideally chewable or dissolvable) as soon as possible, whilst awaiting emergency assistance (but not to adults with a known aspirin allergy)."
+    },
+    {
+     "url": "https://www.nice.org.uk/guidance/cg95/chapter/recommendations",
+     "section": "NICE CG95 — aspirin in suspected ACS",
+     "quote": "Offer people a single loading dose of 300 mg aspirin as soon as possible unless there is clear evidence that they are allergic to it."
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Nitroglycerin / GTN",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+     "section": "RCUK/ERC 2025 First aid — angina",
+     "quote": "Assist a person with known angina to self-administer their nitroglycerine spray or tablets."
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Clopidogrel",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/20-3-antiplatelets",
+     "section": "OpenStax Pharmacology for Nurses §20.3 Clopidogrel",
+     "quote": "Clopidogrel requires a loading dose if immediate onset is desired, such as during an acute coronary syndrome."
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Ticagrelor",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/20-3-antiplatelets",
+     "section": "OpenStax Pharmacology for Nurses §20.3 P2Y12 inhibitors",
+     "quote": "Ticagrelor and prasugrel are two additional oral P2Y12 inhibitors that are stronger in their antiplatelet effect compared to clopidogrel."
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Unfractionated heparin",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/1-2-drug-sources-forms-and-names",
+     "section": "OpenStax Pharmacology for Nurses §1.2 Heparin",
+     "quote": "Heparin and enoxaparin, anticoagulants used to prevent or treat blood clots, are made from pig intestines, and some thyroid medications and pancrelipase are also porcine derivatives."
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Furosemide",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/34-2-loop-diuretics",
+     "section": "OpenStax Pharmacology for Nurses §34.2 Loop diuretics",
+     "quote": "Furosemide, a frequently prescribed loop diuretic, treats edematous conditions and fluid volume excess in heart failure, liver failure, and acute and chronic renal disease, including nephrotic syndrome"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Labetalol",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
+     "section": "NICE NG133 — hypertension in pregnancy",
+     "quote": "Consider labetalol to treat chronic hypertension in pregnant women."
+    },
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/18-4-beta-adrenergic-blockers",
+     "section": "OpenStax Pharmacology for Nurses §18.4 Beta blockers",
+     "quote": "Labetalol, metoprolol, and propranolol can be administered intravenously."
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Alteplase / tPA",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/20-4-thrombolytics",
+     "section": "OpenStax Pharmacology for Nurses §20.4 Thrombolytics",
+     "quote": "Alteplase is an intravenous thrombolytic drug that is approved to treat acute ischemic stroke, acute myocardial infarction, and pulmonary embolism."
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Oral glucose / dextrose",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+     "section": "RCUK/ERC 2025 First aid — hypoglycaemia",
+     "quote": "Give glucose or dextrose tablets (15-20 g) by mouth if the person is awake and able to swallow."
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "name": "IV dextrose",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-disorders-of-carbohydrate-metabolism/hypoglycemia",
+     "section": "MSD Manual Professional — hypoglycemia treatment",
+     "quote": "Treatment of Hypoglycemia Oral sugar or IV dextrose Sometimes parenteral glucagon"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Glucagon",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/28-1-introduction-to-diabetes",
+     "section": "OpenStax Pharmacology for Nurses §28.1 Hypoglycemia",
+     "quote": "Glucagon may be used to treat clients with diabetes when their blood glucose is too low to treat using the 15–15 rule"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Thiamine / vitamin B1",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/neurologic-disorders/delirium-and-dementia/wernicke-encephalopathy",
+     "section": "MSD Manual Professional — Wernicke encephalopathy",
+     "quote": "Wernicke encephalopathy is characterized by acute onset of confusion, nystagmus, partial ophthalmoplegia, and ataxia due to thiamin deficiency ."
+    },
+    {
+     "url": "https://www.merckmanuals.com/professional/neurologic-disorders/delirium-and-dementia/wernicke-encephalopathy",
+     "section": "MSD Manual Professional — Wernicke encephalopathy",
+     "quote": "Treatment consists of thiamin and supportive measures."
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Sodium chloride 0.9%",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/22-3-shock-drugs",
+     "section": "OpenStax Pharmacology for Nurses §22.3 Isotonic fluids",
+     "quote": "Examples of isotonic IV solutions are normal saline and lactated Ringer’s."
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Balanced crystalloid / Ringer lactate",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/22-3-shock-drugs",
+     "section": "OpenStax Pharmacology for Nurses §22.3 Isotonic fluids",
+     "quote": "Examples of isotonic IV solutions are normal saline and lactated Ringer’s."
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Hypertonic saline",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/12-3-intracranial-emergencies-and-intracranial-emergency-drugs",
+     "section": "OpenStax Pharmacology for Nurses §12.3 Hyperosmolar therapy",
+     "quote": "Common drugs used to treat issues with intracranial hypertension and increased intracranial pressure include glucocorticoids, hyperosmolar therapy (mannitol and hypertonic saline)"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Midazolam",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+     "section": "NICE NG217 §7 — status epilepticus first line",
+     "quote": "give a benzodiazepine (buccal midazolam or rectal diazepam) immediately as first-line treatment in the community"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Diazepam",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+     "section": "NICE NG217 §7 — status epilepticus first line",
+     "quote": "give a benzodiazepine (buccal midazolam or rectal diazepam) immediately as first-line treatment in the community"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Lorazepam",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+     "section": "NICE NG217 §7 — status epilepticus first line",
+     "quote": "or use intravenous lorazepam if intravenous access and resuscitation facilities are immediately available"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Levetiracetam",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+     "section": "NICE NG217 §7 — second-line treatment",
+     "quote": "If convulsive status epilepticus does not respond to 2 doses of a benzodiazepine, give any of the following medicines intravenously as a second-line treatment: levetiracetam phenytoin sodium valproate"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Phenytoin",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+     "section": "NICE NG217 §7 — second-line treatment",
+     "quote": "If convulsive status epilepticus does not respond to 2 doses of a benzodiazepine, give any of the following medicines intravenously as a second-line treatment: levetiracetam phenytoin sodium valproate"
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Sodium valproate",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures",
+     "section": "NICE NG217 §7 — second-line treatment",
+     "quote": "If convulsive status epilepticus does not respond to 2 doses of a benzodiazepine, give any of the following medicines intravenously as a second-line treatment: levetiracetam phenytoin sodium valproate"
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Paracetamol / Acetaminophen",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://medlineplus.gov/ency/article/000030.htm",
+     "section": "MedlinePlus Encyclopedia — burns, pain relief",
+     "quote": "Over-the-counter ibuprofen or acetaminophen can help relieve pain and swelling."
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Ibuprofen",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://medlineplus.gov/ency/article/000030.htm",
+     "section": "MedlinePlus Encyclopedia — burns, pain relief",
+     "quote": "Over-the-counter ibuprofen or acetaminophen can help relieve pain and swelling."
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Morphine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/14-3-opioid-agonists-and-antagonists",
+     "section": "OpenStax Pharmacology for Nurses §14.3 Morphine",
+     "quote": "Oral forms come in immediate and extended-release formulations, making morphine suitable for breakthrough and around-the-clock types of pain."
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Fentanyl",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/14-3-opioid-agonists-and-antagonists",
+     "section": "OpenStax Pharmacology for Nurses §14.3 Fentanyl",
+     "quote": "Fentanyl is a potent synthetic opioid that is frequently used intravenously to treat severe pain related to trauma or surgery."
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Ketamine",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+     "section": "NICE NG39 — pain management in major trauma",
+     "quote": "Consider ketamine in analgesic doses as a second‑line agent."
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Etomidate",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/critical-care-medicine/respiratory-arrest/drugs-to-aid-intubation",
+     "section": "MSD Manual Professional — drugs to aid intubation",
+     "quote": "etomidate is still a recommended agent for rapid sequence intubation"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Propofol",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/critical-care-medicine/respiratory-arrest/drugs-to-aid-intubation",
+     "section": "MSD Manual Professional — drugs to aid intubation",
+     "quote": "Propofol , a sedative and amnesic, is commonly used in induction"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Rocuronium",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/critical-care-medicine/respiratory-arrest/drugs-to-aid-intubation",
+     "section": "MSD Manual Professional — neuromuscular blockers",
+     "quote": "Rocuronium is a non-depolarizing, reversible NMBA; when used in an adequate dose for rapid onset it has a significantly longer duration of action ( &gt; 30 minutes) than succinylcholine ( 1 , 11 )."
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Succinylcholine / Suxamethonium",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/10-2-cholinergic-drugs",
+     "section": "OpenStax Pharmacology for Nurses §10.2 Neuromuscular blockers",
+     "quote": "Succinylcholine is a depolarizing neuromuscular blocker."
+    },
+    {
+     "url": "https://www.merckmanuals.com/professional/critical-care-medicine/respiratory-arrest/drugs-to-aid-intubation",
+     "section": "MSD Manual Professional — neuromuscular blockers",
+     "quote": "It is used as a first-line neuromuscular blocker for intubation, or as an alternative to succinylcholine when succinylcholine is contraindicated."
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Ondansetron",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/30-1-antiemetics",
+     "section": "OpenStax Pharmacology for Nurses §30.1 Ondansetron",
+     "quote": "Ondansetron is one of the most effective antiemetics used to treat postoperative nausea and vomiting as well as nausea and vomiting associated with chemotherapy and radiation therapy."
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Metoclopramide",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/nausea-and-vomiting",
+     "section": "MSD Manual Professional — antiemetics",
+     "quote": "Mild to moderate symptoms: Prochlorperazine , promethazine , or metoclopramide"
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Tranexamic acid",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+     "section": "NICE NG39 — tranexamic acid",
+     "quote": "Do not use intravenous tranexamic acid more than 3 hours after injury in patients with major trauma unless there is evidence of hyperfibrinolysis."
+    },
+    {
+     "url": "https://www.nice.org.uk/guidance/ng232/chapter/Recommendations",
+     "section": "NICE NG232 — tranexamic acid in head injury",
+     "quote": "Give the tranexamic acid as soon as possible within 2 hours of the injury, in the pre-hospital or hospital setting and before imaging."
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Cefazolin / ceftriaxone",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/7-2-antibiotic-antiviral-anti-covid-19-and-antifungal-drugs",
+     "section": "OpenStax Pharmacology for Nurses §7.2 Cephalosporins",
+     "quote": "First-generation cephalosporins include cephalexin and cefazolin; these are used for a variety of conditions such as uncomplicated urinary tract infections, upper respiratory tract infections, and prevention of infection during surgery."
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Fibrinogen concentrate / blood products",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36439",
+     "section": "RCUK/ERC 2025 Paediatric life support — major haemorrhage",
+     "quote": "Fluid boluses 10 mL kg -1 isotonic crystalloid or blood products for major haemorrhage."
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Naloxone",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/14-3-opioid-agonists-and-antagonists",
+     "section": "OpenStax Pharmacology for Nurses §14.3 Opioid toxicity",
+     "quote": "These signs constitute a medical emergency and necessitate the use of an opioid antagonist such as naloxone hydrochloride (discussed in the following section) along with the response of emergency medical services."
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Activated charcoal",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/general-principles-of-poisoning",
+     "section": "MSD Manual Professional — general principles of poisoning",
+     "quote": "Oral activated charcoal may be given, particularly when patients present within 1 to 2 hours of ingestion that can cause toxicity."
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Flumazenil",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/13-4-anxiolytics-and-sedative-hypnotics",
+     "section": "OpenStax Pharmacology for Nurses §13.4 Flumazenil",
+     "quote": "Flumazenil is a specific benzodiazepine receptor antagonist and is beneficial in reversing the effects of benzodiazepine"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "name": "N-acetylcysteine (NAC)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/24-3-expectorants-and-mucolytics",
+     "section": "OpenStax Pharmacology for Nurses §24.3 Acetylcysteine",
+     "quote": "Acetylcysteine is also administered orally or intravenously as the antidote for acetaminophen toxicity."
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Hydroxocobalamin",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/carbon-monoxide-poisoning",
+     "section": "MSD Manual Professional — carbon monoxide / smoke inhalation",
+     "quote": "Treatment with hydroxocobalamin for cyanide exposure from a fire may interfere with measurement of carboxyhemoglobin by spectrophotometry or co-oximetry."
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Atropine in organophosphate poisoning",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/10-2-cholinergic-drugs",
+     "section": "OpenStax Pharmacology for Nurses §10.2 Cholinergic crisis",
+     "quote": "Antidote for cholinergic crisis: Atropine (selective muscarinic antagonist) blocks the muscarinic receptors, which helps to reverse most of the signs/symptoms."
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Pralidoxime",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/10-2-cholinergic-drugs",
+     "section": "OpenStax Pharmacology for Nurses §10.2 Pralidoxime",
+     "quote": "Another method of reversing the inhibition of AChE, especially at the NMJ, is to administer pralidoxime , a cholinesterase reactivator."
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Methylene blue",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://medlineplus.gov/ency/article/000562.htm",
+     "section": "MedlinePlus Encyclopedia — methemoglobinemia",
+     "quote": "A medicine called methylene blue is used to treat severe MetHb."
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "name": "Magnesium sulfate (eclampsia)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/abnormalities-of-pregnancy/preeclampsia-and-eclampsia",
+     "section": "MSD Manual Professional — preeclampsia and eclampsia",
+     "quote": "Magnesium sulfate to prevent or treat new seizures or to prevent seizures from recurring"
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Oxytocin",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.who.int/publications/i/item/9789241513081",
+     "section": "WHO-ICRC Basic Emergency Care: Participant Workbook, PDF page 116 — Postpartum haemorrhage",
+     "quote": "Give BOTH intramuscular and IV oxytocin."
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Misoprostol",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/abnormalities-and-complications-of-labor-and-delivery/postpartum-hemorrhage",
+     "section": "MSD Manual Professional — postpartum hemorrhage",
+     "quote": "Sometimes misoprostol rectally can be used to increase uterine tone."
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Pediatric dosing principles",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.resus.org.uk/cy/node/36439",
+     "section": "RCUK/ERC 2025 Paediatric life support — weight and drug dosing",
+     "quote": "While obtaining an accurate weight is important when calculating drug and fluid doses, weighing a child can be problematic in an emergency."
+    },
+    {
+     "url": "https://www.resus.org.uk/cy/node/36439",
+     "section": "RCUK/ERC 2025 Paediatric life support — adrenaline",
+     "quote": "Obtain vascular access and give adrenaline IV/IO (10 mcg kg -1 , max 1 mg) as soon as possible, followed by a flush to facilitate drug delivery."
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Newborn resuscitation medications",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.merckmanuals.com/professional/pediatrics/perinatal-problems/neonatal-resuscitation",
+     "section": "MSD Manual Professional — neonatal resuscitation",
+     "quote": "the umbilical vein should be catheterized or an intraosseous (IO) needle should be placed to give intravascular epinephrine as soon as possible."
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Ceftriaxone (suspected meningitis)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations",
+     "section": "NICE NG240 — antibiotics before hospital",
+     "quote": "give intravenous or intramuscular ceftriaxone or benzylpenicillin outside of hospital."
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Benzylpenicillin (suspected meningitis)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations",
+     "section": "NICE NG240 — suspected meningococcal disease",
+     "quote": "For people with strongly suspected meningococcal disease, give intravenous or intramuscular ceftriaxone or benzylpenicillin as soon as possible outside of hospital, unless this will delay transfer to hospital."
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Insulin and glucose (hyperkalaemia)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/28-2-insulin-and-non-insulin-injectable-diabetes-drugs",
+     "section": "OpenStax Pharmacology for Nurses §28.2 IV insulin",
+     "quote": "Intravenous insulin is used to treat hyperglycemic emergencies and other conditions such as diabetic ketoacidosis, hyperosmolar (extremely high glucose) states, and hyperkalemia."
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "name": "Four-factor prothrombin complex concentrate (4F-PCC)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations",
+     "section": "NICE NG128 — reversal of warfarin",
+     "quote": "Do this by reversing the effects of the warfarin using a combination of prothrombin complex concentrate and intravenous vitamin K."
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Idarucizumab (Praxbind)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/20-2-anticoagulants",
+     "section": "OpenStax Pharmacology for Nurses §20.2 Reversal agents",
+     "quote": "Idarucizumab is used for life-threatening or uncontrolled bleeding in clients that have taken dabigatran."
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Andexanet alfa (Ondexxya)",
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/pharmacology/pages/20-2-anticoagulants",
+     "section": "OpenStax Pharmacology for Nurses §20.2 Reversal agents",
+     "quote": "Andexanet alfa is used for life-threatening or uncontrolled bleeding in clients who have taken apixaban or rivaroxaban."
+    }
+   ]
+  }
+ ]
+}
