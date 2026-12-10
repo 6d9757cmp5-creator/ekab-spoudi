@@ -326,7 +326,7 @@ function api(token) {
 async function main() {
   const [mode] = process.argv.slice(2).filter(a => !a.startsWith('--'));
   const dry = process.argv.includes('--dry-run');
-  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands', 'webhook', 'describe-topics'];
+  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands', 'webhook', 'make-admin', 'describe-topics'];
   if (!modes.includes(mode)) {
     console.error(`Usage: node tools/telegram/post.mjs <${modes.join('|')}> [--dry-run]`);
     process.exit(2);
@@ -368,6 +368,52 @@ async function main() {
     if (dry || !ready) return;
     await call('setMyCommands', { commands: BOT_COMMANDS });
     console.log('commands: το μενού /site, /quiz, /help καταχωρίστηκε στο bot.');
+    return;
+  }
+
+  // Βρίσκει τον πρώτο χρήστη που έστειλε /start ή /myid στον bot (DM), τον κάνει διαχειριστή στο
+  // κανάλι, και επαναφέρει το webhook. Τρέχει μία φορά, χειροκίνητα.
+  if (mode === 'make-admin') {
+    if (dry || !ready) { console.log('dry-run: δεν έγινε καμία αλλαγή.'); return; }
+    const webhookUrl = 'https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/telegram-bot';
+    const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+    // 1. Αφαίρεση webhook ώστε να δουλέψει το getUpdates
+    await fetch(`https://api.telegram.org/bot${token}/deleteWebhook`, { method: 'POST' });
+    console.log('webhook: αφαιρέθηκε προσωρινά');
+    // 2. Ανάκτηση πρόσφατων μηνυμάτων
+    const upd = await (await fetch(`https://api.telegram.org/bot${token}/getUpdates?limit=100&timeout=5`)).json();
+    const starts = (upd.result || [])
+      .filter(u => u.message && !u.message.from?.is_bot && /^\/(start|myid)/i.test(u.message.text || ''))
+      .sort((a, b) => b.update_id - a.update_id);
+    if (!starts.length) {
+      console.error('Δεν βρέθηκε /start ή /myid από χρήστη. Στείλε /myid στον bot και ξανατρέξε.');
+      // Επαναφορά webhook πριν φύγουμε
+      await fetch(`https://api.telegram.org/bot${token}/setWebhook`, { method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url: webhookUrl, ...(secret ? { secret_token: secret } : {}), allowed_updates: ['message'] }) });
+      process.exit(1);
+    }
+    const { from } = starts[0].message;
+    console.log(`Βρέθηκε χρήστης: ${from.first_name} (id=${from.id})`);
+    // 3. Προαγωγή σε admin με πλήρη δικαιώματα διαχείρισης
+    const promote = await (await fetch(`https://api.telegram.org/bot${token}/promoteChatMember`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: channel, user_id: from.id,
+        can_manage_chat: true, can_post_messages: true, can_edit_messages: true,
+        can_delete_messages: true, can_manage_topics: true, can_pin_messages: true,
+        can_invite_users: true, can_change_info: true,
+      }),
+    })).json();
+    if (!promote.ok) { console.error('promoteChatMember απέτυχε:', promote.description); }
+    else console.log(`✅ ${from.first_name} (${from.id}) είναι τώρα διαχειριστής του καναλιού.`);
+    // 4. Επαναφορά webhook
+    if (secret) {
+      await fetch(`https://api.telegram.org/bot${token}/setWebhook`, { method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url: webhookUrl, secret_token: secret, allowed_updates: ['message'] }) });
+      console.log('webhook: επαναφέρθηκε');
+    }
     return;
   }
 
