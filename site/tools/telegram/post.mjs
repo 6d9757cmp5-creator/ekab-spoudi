@@ -326,7 +326,7 @@ function api(token) {
 async function main() {
   const [mode] = process.argv.slice(2).filter(a => !a.startsWith('--'));
   const dry = process.argv.includes('--dry-run');
-  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands', 'describe-topics'];
+  const modes = ['release', 'content', 'tip', 'quiz', 'check', 'commands', 'webhook', 'describe-topics'];
   if (!modes.includes(mode)) {
     console.error(`Usage: node tools/telegram/post.mjs <${modes.join('|')}> [--dry-run]`);
     process.exit(2);
@@ -354,18 +354,33 @@ async function main() {
   }
 
   // Καταχωρίζει το μενού εντολών (/site, /quiz, /help) στο Telegram. Μία φορά, χειροκίνητα, από εδώ —
-  // δεν τρέχει μόνο του στο cron. Το ΠΟΙΑ απαντιούνται ζωντανά (ο Worker answer-grader, διαδρομή
-  // /telegram-bot) χρειάζεται επιπλέον το TELEGRAM_WEBHOOK_SECRET και ένα setWebhook, που αυτό το mode
-  // δεν κάνει αυτόματα: τυπώνει μόνο την ακριβή εντολή.
+  // δεν τρέχει μόνο του στο cron.
   if (mode === 'commands') {
     say('commands', JSON.stringify(BOT_COMMANDS, null, 2));
     if (dry || !ready) return;
     await call('setMyCommands', { commands: BOT_COMMANDS });
     console.log('commands: το μενού /site, /quiz, /help καταχωρίστηκε στο bot.');
-    console.log('Για να απαντάει ζωντανά, χρειάζεται ΜΙΑ φορά (με το χέρι, με το πραγματικό token και ένα');
-    console.log('μυστικό της επιλογής σου αντί για <SECRET>):');
-    console.log('curl -X POST "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url="https://ekab-spoudi-answer-grader.<υποτομέας>.workers.dev/telegram-bot" -d secret_token="<SECRET>"');
-    console.log('και η ίδια τιμή <SECRET> να μπει ως secret TELEGRAM_WEBHOOK_SECRET στο Worker answer-grader.');
+    return;
+  }
+
+  // Καταχωρεί το webhook στο Telegram Bot API ώστε ο Worker answer-grader να απαντάει ζωντανά στις
+  // εντολές. Χρειάζεται το TELEGRAM_WEBHOOK_SECRET στο περιβάλλον (ίδιο secret με αυτό που είναι
+  // αποθηκευμένο στον Worker). Ασφαλές να τρέχει ξανά — το setWebhook είναι idempotent.
+  if (mode === 'webhook') {
+    const webhookUrl = 'https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/telegram-bot';
+    const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+    console.log(`webhook URL: ${webhookUrl}`);
+    console.log(`TELEGRAM_WEBHOOK_SECRET: ${secret ? 'ορίστηκε (' + secret.length + ' χαρακτήρες)' : 'ΛΕΙΠΕΙ — ο Worker θα αρνείται κάθε αίτημα'}`);
+    if (dry || !ready) { console.log('dry-run: δεν στάλθηκε setWebhook'); return; }
+    if (!secret) { console.error('Λείπει το TELEGRAM_WEBHOOK_SECRET. Θέσε το secret και ξανατρέξε.'); process.exit(1); }
+    const r = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ url: webhookUrl, secret_token: secret, allowed_updates: ['message'] }),
+    });
+    const out = await r.json();
+    if (!out.ok) { console.error('setWebhook απέτυχε:', out.description || out.error_code); process.exit(1); }
+    console.log('webhook: καταχωρίστηκε επιτυχώς. Ο bot απαντάει τώρα ζωντανά στις /site /quiz /help.');
     return;
   }
 

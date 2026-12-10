@@ -25,7 +25,7 @@ on:
       mode:
         description: What to send
         type: choice
-        options: [check, quiz, tip, release, content, commands, describe-topics, setup, weekly]
+        options: [check, quiz, tip, release, content, commands, webhook, describe-topics, setup, weekly]
         default: check
       dry_run:
         description: Print the text without sending it
@@ -63,6 +63,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ inputs.mode }}

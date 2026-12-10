@@ -104,6 +104,18 @@ jobs:
           curl --silent --max-time 30 -H "x-goog-api-key: $GEMINI_API_KEY" \
             'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000' |
             node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);if(!r.models){console.log("models list HTTP error:",r.error?.code);return}console.log(r.models.filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/flash/.test(m.name)).map(m=>m.name.replace("models/","")).join("\n"))})'
+      - name: Register Telegram webhook
+        # Idempotent: safe to repeat on every deploy. Skipped silently if the secret is not set.
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_WEBHOOK_SECRET" ]; then
+            echo "Telegram secrets not set — webhook registration skipped"
+            exit 0
+          fi
+          node site/tools/telegram/post.mjs webhook
       - name: Smoke test
         run: |
           url=https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/
