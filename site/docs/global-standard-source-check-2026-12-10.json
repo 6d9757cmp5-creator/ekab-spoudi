@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
- "method": "The keyed answer of each global-standard question (or the method/rule behind a calculation) compared with a verbatim passage of an open primary source (RCUK/ERC 2025, NICE, MSD Manual Professional, OpenStax, MedlinePlus, CDC, NHS, BTS, LITFL, WHO-ICRC BEC, Open RN). Passages found by exact regular-expression match in the fetched page and read individually. Educational check only: these are international paramedic standards, not Greek EKAB operational protocols.",
- "checked": 146,
+ "method": "The keyed answer of each global-standard question (or the method/rule behind a calculation) compared with a verbatim passage of an open primary source (RCUK/ERC 2025, NICE, MSD Manual Professional, OpenStax, MedlinePlus, CDC, NHS, BTS, LITFL, WHO-ICRC BEC, Open RN, UK Defence Medical Services CGO, EMCrit IBCC, ACEP Sonoguide, ClinicalTrials.gov, peer-reviewed open-access reviews and university EM teaching pages). Passages found by exact regular-expression match in the fetched page and read individually. Educational check only: these are international paramedic standards, not Greek EKAB operational protocols.",
+ "checked": 165,
  "total": 171,
  "items": [
   {
@@ -220,8 +220,14 @@
   {
    "id": "E1-CALC-2",
    "exam": "1",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.dovepress.com/shock-index-in-the-emergency-department-utility-and-limitations-peer-reviewed-fulltext-article-OAEM",
+     "section": "www.dovepress.com — shock index in the emergency department utility and limitations peer reviewed fulltext article OAEM",
+     "quote": "Shock index (SI) is defined as the heart rate (HR) divided by systolic blood pressure (SBP)."
+    }
+   ]
   },
   {
    "id": "E1-OPEN-1",
@@ -284,8 +290,14 @@
   {
    "id": "EX2-03",
    "exam": "2",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/ng253/chapter/managing-suspected-sepsis",
+     "section": "NICE — managing suspected sepsis",
+     "quote": "High risk of severe illness or death from sepsis A person is at high risk of severe illness or death from sepsis if they have suspected or confirmed infection and a NEWS2 score of 7 or above."
+    }
+   ]
   },
   {
    "id": "EX2-04",
@@ -302,8 +314,14 @@
   {
    "id": "EX2-05",
    "exam": "2",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.aorn.org/article/handling-forensic-specimens",
+     "section": "www.aorn.org — handling forensic specimens",
+     "quote": "Remove clothing from the patient by cutting near the seams or around bullet or stab holes to preserve evidence and the shape of the hole."
+    }
+   ]
   },
   {
    "id": "EX2-06",
@@ -415,8 +433,14 @@
   {
    "id": "EX2-15",
    "exam": "2",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.nice.org.uk/guidance/cg89/chapter/Recommendations",
+     "section": "NICE — Recommendations",
+     "quote": "Examples include: bruising in a child who is not independently mobile multiple bruises or bruises in clusters bruises of a similar shape and size bruises on any non-bony part of the body or face including the eyes, ears and buttocks bruises on the neck that look like attempted strangulation bruises on the ankles and wrists that look like ligature marks."
+    }
+   ]
   },
   {
    "id": "EX2-16",
@@ -538,7 +562,7 @@
     {
      "url": "https://www.merckmanuals.com/professional/critical-care-medicine/respiratory-arrest/drugs-to-aid-intubation",
      "section": "MSD Manual Professional — drugs to aid intubation",
-     "quote": "Rocuronium is a non-depolarizing, reversible NMBA; when used in an adequate dose for rapid onset it has a significantly longer duration of action ( &gt; 30 minutes) than succinylcholine ( 1 , 11 )."
+     "quote": "Rocuronium is a non-depolarizing, reversible NMBA; when used in an adequate dose for rapid onset it has a significantly longer duration of action ( > 30 minutes) than succinylcholine ( 1 , 11 )."
     }
    ]
   },
@@ -586,8 +610,14 @@
   {
    "id": "EX3-07",
    "exam": "3",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://emdaily1.cooperhealth.org/node/549",
+     "section": "emdaily1.cooperhealth.org — 549",
+     "quote": "Dilution 9 mL normal saline + 1 mL of 0.1 mg/ml or 100 mcg/mL = 0.1 mg epinephrine in 10 mL solution = 0.01 mg/ml or 10 mcg/ml Step 3: How to Use 0.1 mg epinephrine in 10 mL solution = 0.01 mg/ml or 10 mcg/ml 0.5 mL = 0.005 mg or 5 mcg epi"
+    }
+   ]
   },
   {
    "id": "EX3-08",
@@ -662,8 +692,14 @@
   {
    "id": "EX3-13",
    "exam": "3",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/api/v2/studies/NCT00809146",
+     "section": "clinicaltrials.gov — NCT00809146",
+     "quote": "All adults and those children with an estimated body weight of more than 40 kg received either 10 mg of intramuscular midazolam followed by intravenous placebo or intramuscular placebo followed by 4 mg of intravenous lorazepam."
+    }
+   ]
   },
   {
    "id": "EX3-14",
@@ -1001,8 +1037,19 @@
   {
    "id": "EX4-17",
    "exam": "4",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=3679",
+     "section": "www.medschool.umaryland.edu — umem educational pearls",
+     "quote": "Is the rhythm narrow or wide? 2a) Narrow - more likely a mechanical problem (tamponade, tension PTX, autoPEEP, or PE)."
+    },
+    {
+     "url": "https://rebelem.com/a-new-pulseless-electrical-activity-algorithm/",
+     "section": "rebelem.com — a new pulseless electrical activity algorithm",
+     "quote": "Wide-complex PEA is typically due to metabolic problems, or ischemia and left ventricular failure Narrow-Complex PEA Point of care ultrasound (POCUS) can quickly aid in identification of mechanical causes of PEA."
+    }
+   ]
   },
   {
    "id": "EX4-18",
@@ -1024,8 +1071,14 @@
   {
    "id": "EX4-19",
    "exam": "4",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/resuscitation-procedures/transcutaneous-pacing/",
+     "section": "cgo.mod.uk — transcutaneous pacing",
+     "quote": "Fig 2: Appearance of pacing spikes on ECG Confirm that electrical capture corresponds to physiological capture by palpation of a central pulse."
+    }
+   ]
   },
   {
    "id": "EX4-20",
@@ -1173,14 +1226,26 @@
   {
    "id": "EX5-08",
    "exam": "5",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://naemsp.org/2018-5-6-the-arresting-lvad-patient-a-review-of-the-updated-recommendations/",
+     "section": "naemsp.org — 2018 5 6 the arresting lvad patient a review of the updated recommendations",
+     "quote": "Trouble-shooting the LVAD with family members and/or LVAD coordinators is still recommended, but if the LVAD cannot be restarted or is not functioning adequately (MAP ≤ 50 mmHg and/or end-tidal CO2 ≤ 20 mmHg), external chest compressions are now recommended."
+    }
+   ]
   },
   {
    "id": "EX5-09",
    "exam": "5",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://patient.info/doctor/Hyperthyroid-Crisis-(Thyrotoxic-Storm).htm",
+     "section": "patient.info — Hyperthyroid Crisis (Thyrotoxic Storm)",
+     "quote": "Avoid aspirin which can increase T4 levels."
+    }
+   ]
   },
   {
    "id": "EX5-10",
@@ -1291,7 +1356,7 @@
     {
      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
      "section": "RCUK/ERC 2025 — special circumstances guidelines",
-     "quote": "Delay further defibrillation attempts if ventricular fibrillation (VF) persists after three shocks, until core temperature is &gt; 30°C."
+     "quote": "Delay further defibrillation attempts if ventricular fibrillation (VF) persists after three shocks, until core temperature is > 30°C."
     },
     {
      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines",
@@ -1492,8 +1557,14 @@
   {
    "id": "FIN-08",
    "exam": "final",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://litfl.com/sgarbossa-criteria-ecg-library/",
+     "section": "LITFL ECG Library — sgarbossa criteria ecg library",
+     "quote": "The modified rule is positive for \"STEMI\" if there is discordant ST elevation with amplitude > 25% of the depth of the preceding S-wave."
+    }
+   ]
   },
   {
    "id": "FIN-09",
@@ -1539,7 +1610,7 @@
     {
      "url": "https://www.merckmanuals.com/professional/critical-care-medicine/cardiac-arrest-and-cpr/cardiopulmonary-resuscitation-cpr-in-infants-and-children",
      "section": "MSD Manual Professional — cardiopulmonary resuscitation cpr in infants and children",
-     "quote": "An infant or child with a heart rate &lt; 60/minute and signs of poor perfusion that do not rise with ventilatory support should have cardiac compressions (see figure Chest Compression in Infants and Children )."
+     "quote": "An infant or child with a heart rate < 60/minute and signs of poor perfusion that do not rise with ventilatory support should have cardiac compressions (see figure Chest Compression in Infants and Children )."
     }
    ]
   },
@@ -1827,14 +1898,31 @@
   {
    "id": "EXSP-01",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://emcrit.org/ibcc/iabp/",
+     "section": "emcrit.org — iabp",
+     "quote": "evaluating the timing of IABP inflation inflation should occur at the dichroic notch Inflation should begin during early diastole , immediately after aortic valve closure."
+    }
+   ]
   },
   {
    "id": "EXSP-02",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=4068",
+     "section": "www.medschool.umaryland.edu — umem educational pearls",
+     "quote": "Overdamped arterial waveforms will underestimate systolic blood pressure and overestimate diastolic blood pressure."
+    },
+    {
+     "url": "https://rebelem.com/damping-and-arterial-lines/",
+     "section": "rebelem.com — damping and arterial lines",
+     "quote": "Overdamping (More loss of energy) Waveform loses its characteristic landmarks and appears unnaturally smooth with a diminished or absent dicrotic notch Potential causes Air/Air bubbles in tubing Kinks in tubing Clots in tubing Undere"
+    }
+   ]
   },
   {
    "id": "EXSP-03",
@@ -1851,8 +1939,14 @@
   {
    "id": "EXSP-04",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+     "section": "OpenStax — 22 4 gas exchange",
+     "quote": "Partial pressure ( P x ) is the pressure of a single type of gas in a mixture of gases."
+    }
+   ]
   },
   {
    "id": "EXSP-05",
@@ -1869,8 +1963,14 @@
   {
    "id": "EXSP-06",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner",
+     "section": "www.acep.org — ultrasound physics and technical facts for the beginner",
+     "quote": "Linear Probe: Produces a rectangular image with a straight flat footprint High frequency Main utilization is vascular sonography, procedural guidance or evaluation of superficial soft tissue structures Endocavitary Probe: Small curved footprint Medium frequency Main utilization is endovaginal or intraoral sonography V."
+    }
+   ]
   },
   {
    "id": "EXSP-07",
@@ -1909,21 +2009,33 @@
     {
      "url": "https://www.resus.org.uk/cy/node/36439",
      "section": "RCUK/ERC 2025 — 36439",
-     "quote": "avalanche burial for &gt; 60 min, core temperature ≥ 30°C and an obstructed airway)."
+     "quote": "avalanche burial for > 60 min, core temperature ≥ 30°C and an obstructed airway)."
     }
    ]
   },
   {
    "id": "EXSP-10",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/resuscitation-procedures/tourniquet-use/",
+     "section": "cgo.mod.uk — tourniquet use",
+     "quote": "Tourniquet conversion should be undertaken as soon as it is safe to attempt, ideally within 2 hours."
+    }
+   ]
   },
   {
    "id": "EXSP-11",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://journal.hep.com.cn/RCM/EN/10.31083/RCM39992",
+     "section": "journal.hep.com.cn — RCM39992",
+     "quote": "For surveillance of cerebral hypoxia in DH, continuous pulse oximetry is preferentially applied to the right upper extremity, supplemented by intermittent arterial blood gas sampling from the right radial artery [ 23 ]."
+    }
+   ]
   },
   {
    "id": "EXSP-12",
@@ -1940,8 +2052,14 @@
   {
    "id": "EXSP-13",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.respiratorytherapyzone.com/oxygen-tank-duration/",
+     "section": "www.respiratorytherapyzone.com — oxygen tank duration",
+     "quote": "The formula for calculating oxygen tank duration is: Duration (minutes) = (Cylinder Pressure x Cylinder Factor) / Flow Cylinder Factor The contents of an oxygen cylinder are specified in cubic feet but must be converted into liters."
+    }
+   ]
   },
   {
    "id": "EXSP-14",
@@ -2011,15 +2129,26 @@
     {
      "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/pericarditis/pericarditis",
      "section": "MSD Manual Professional — pericarditis",
-     "quote": "Compression or collapse of right cardiac chambers in the presence of a pericardial effusion Inferior vena caval plethora (decrease in the proximal vena caval diameter by &lt; 50% during deep inspiration) However, cardiac tamponade is primarily a clinical diagnosis."
+     "quote": "Compression or collapse of right cardiac chambers in the presence of a pericardial effusion Inferior vena caval plethora (decrease in the proximal vena caval diameter by < 50% during deep inspiration) However, cardiac tamponade is primarily a clinical diagnosis."
     }
    ]
   },
   {
    "id": "specialist#19",
    "exam": "specialist",
-   "status": "pending",
-   "evidence": []
+   "status": "checked",
+   "evidence": [
+    {
+     "url": "https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=4068",
+     "section": "www.medschool.umaryland.edu — umem educational pearls",
+     "quote": "In both cases, the mean arterial pressure (MAP) often remains the same."
+    },
+    {
+     "url": "https://rebelem.com/damping-and-arterial-lines/",
+     "section": "rebelem.com — damping and arterial lines",
+     "quote": "Overestimation of the systolic blood pressure Underestimation of diastolic blood pressure Wider pulse pressure MAP not impacted Overdamping (More loss of energy) Waveform loses its characteristic landmarks and appears unnaturally smooth with a diminished or absent dicrotic notch Potential causes Air/Air bubbles in tubing Kink"
+    }
+   ]
   }
  ]
 }
