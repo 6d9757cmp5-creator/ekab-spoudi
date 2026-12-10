@@ -27,6 +27,10 @@ on:
         type: choice
         options: [check, quiz, tip, release, content, commands, webhook, make-admin, describe-topics, setup, weekly]
         default: check
+      user_id:
+        description: Telegram user_id for make-admin mode (send /myid to @ekab_spoudi_bot to get it)
+        type: string
+        default: ''
       dry_run:
         description: Print the text without sending it
         type: boolean
@@ -68,6 +72,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ inputs.mode }}
           DRY: ${{ inputs.dry_run }}
+          MAKE_ADMIN_USER_ID: ${{ inputs.user_id }}
         run: |
           mode="$MODE"
           if [ -z "$mode" ]; then
