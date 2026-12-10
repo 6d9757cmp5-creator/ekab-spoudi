@@ -382,7 +382,7 @@ async fetch(request,env){
  // The bot's /site, /quiz, /help commands: Telegram calls this directly (no Origin, no CORS). Registered
  // once with setWebhook and a secret token (node tools/telegram/post.mjs commands --dry-run shows how);
  // without that secret configured, every call is refused rather than trusted.
- const path = new URL(request.url).pathname;
+ let path = new URL(request.url).pathname;
  if (path === '/telegram-bot' || path === '/telegram-bot/') {
   if (request.method !== 'POST') return reply(null, 405);
   if (!env.TELEGRAM_WEBHOOK_SECRET || !sameSecret(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), env.TELEGRAM_WEBHOOK_SECRET)) return reply(null, 403);
@@ -435,7 +435,7 @@ async fetch(request,env){
   return r&&(r.ok||r.status===404)?reply({ok:true},200,origin):reply({error:'Η διαγραφή δεν ολοκληρώθηκε'},502,origin);
  }
  // Community: daily reminder by push (no account) and the opt-in leaderboard with study groups (account).
- const path=new URL(request.url).pathname.replace(/\/+$/,'');
+ path=new URL(request.url).pathname.replace(/\/+$/,'');
  if(path==='/site-rating/status'||path==='/site-rating/rate'||path==='/site-rating/like'){
    let who;try{who=await authenticate(jwt,env)}catch{who=null}
    if(!who)return reply({error:'Απαιτείται σύνδεση λογαριασμού'},401,origin);
