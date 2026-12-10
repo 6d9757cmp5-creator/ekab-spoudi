@@ -86,7 +86,25 @@ export const verifiedTerms = glossary => (glossary.items || []).filter(t => t.so
 /* The repeating post of a weekday after rotation.start (Greek dates): Tuesday a glossary term, Thursday a
    tool of the app, Friday a question to the group, Saturday a light poll sent silently. Monday (tip),
    Sunday (leaderboard) and the daily quiz are left to post.mjs. Each list moves on one item a week. */
-export function rotationPost(date, rotation, glossary) {
+/** Every ΣΑΕΚ chapter once, taking one chapter from each course in turn so that weeks vary in subject. */
+export function chapterOrder(bank) {
+  const byKey = new Map();
+  for (const x of bank.items || bank) {
+    const key = `${x.courseId}|${x.chapter}`;
+    if (!byKey.has(key) && x.chapterTitle && x.href) byKey.set(key, { course: x.course, courseId: x.courseId, semester: x.semester, chapter: x.chapter, title: x.chapterTitle, href: x.href });
+  }
+  return [...byKey.values()].sort((a, b) => a.chapter - b.chapter || String(a.courseId).localeCompare(String(b.courseId)));
+}
+/** Reviewed EOPPEP questions, in a fixed order that jumps across the bank instead of following it. */
+export function eoppepOrder(rubrics) {
+  const list = Array.isArray(rubrics) ? rubrics : rubrics.items || [];
+  const ok = list.filter(x => x.answerStatus === 'reviewed_educational' && x.question && x.answer && /^https:\/\//.test(x.sourceUrl || ''));
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  let step = 37; while (ok.length && gcd(step, ok.length) !== 1) step++;
+  return ok.map((_, i) => ok[(i * step) % ok.length]);
+}
+
+export function rotationPost(date, rotation, glossary, sources = {}) {
   if (!rotation || date < rotation.start) return null;
   const day = new Date(date + 'T12:00:00Z');
   const week = Math.floor((day - new Date(rotation.start + 'T12:00:00Z')) / (7 * 86400000));
@@ -101,6 +119,20 @@ export function rotationPost(date, rotation, glossary) {
       text: `${pick(rotation.termIntros, week)}\n\n<b>${escapeHtml(t.term)}</b>${names ? ` (${names})` : ''}\n${escapeHtml(t.definition)}\n\n` +
         `Πηγή: <a href="${escapeHtml(t.source)}">${escapeHtml(host)}</a>\nΌλοι οι όροι: αναζήτηση της εφαρμογής → Ιατρικό λεξικό.\n\n${tag('όρος')}`,
       button: 'Άνοιγμα της εφαρμογής' };
+  }
+  if (weekday === 3 && sources.eoppep?.length) {
+    const q = pick(sources.eoppep, week);
+    return { date, topic: 'announcements', type: 'text', html: true,
+      text: `🎓 Ερώτηση ΕΟΠΠΕΠ της εβδομάδας\n\n${escapeHtml(q.question)}\n\nΣκέψου την απάντηση και μετά πάτα για να τη δεις:\n` +
+        `<tg-spoiler>${escapeHtml(q.answer)}</tg-spoiler>\n\nΕνδεικτική εκπαιδευτική απάντηση, όχι επίσημο λυσάρι. ` +
+        `Πηγή: <a href="${escapeHtml(q.sourceUrl)}">${escapeHtml(new URL(q.sourceUrl).hostname.replace(/^www\./, ''))}</a>\n\n${tag('κουίζ')}`,
+      button: 'Εξάσκηση ΕΟΠΠΕΠ', path: 'theory.html?mode=exam&section=practice' };
+  }
+  if (weekday === 0 && sources.chapters?.length) {
+    const c = pick(sources.chapters, week);
+    return { date, topic: 'announcements', type: 'text', silent: true,
+      text: `📚 Κεφάλαιο της Κυριακής\n\n${c.course} (${c.semester}΄ εξάμηνο), κεφάλαιο ${c.chapter}\n${c.title}\n\nΔέκα λεπτά διάβασμα για να ξεκινήσει καλά η εβδομάδα.\n\n${tag('οδηγός')}`,
+      button: 'Άνοιγμα του κεφαλαίου', path: c.href };
   }
   if (weekday === 4) {
     const f = pick(rotation.features, week);
@@ -168,7 +200,10 @@ async function main() {
     const date = process.env.WEEKLY_DATE || athensDate();
     let today = postsFor(date, posts);
     if (!today.length) {
-      const rotated = rotationPost(date, file('tools/telegram/weekly-rotation.json'), file('medical-terms.json'));
+      const rotated = rotationPost(date, file('tools/telegram/weekly-rotation.json'), file('medical-terms.json'), {
+        eoppep: eoppepOrder(file('official_questions.json')),
+        chapters: chapterOrder(file('content/saek/exam-bank.json')),
+      });
       if (rotated) { checkPost(rotated); today = [rotated]; }
     }
     if (!today.length) return console.log(`weekly: nothing for ${date}`);
