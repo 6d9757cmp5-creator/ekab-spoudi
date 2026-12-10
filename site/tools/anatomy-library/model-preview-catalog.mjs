@@ -3,15 +3,15 @@
  * Existing Anatomy Lab, Clinical Cockpit, BodyParts3D and NIH assets are kept separate.
  */
 const NIH_PREFIX='tools/anatomy-library/resources/nih3d-library/models/';
-const NIH_STATUS='Πρωτότυπο NIH 3D από το αρχείο μας · χωρίς κλινική επικύρωση';
+const NIH_STATUS='Πρωτότυπο ερευνητικό 3D από το αρχείο μας · χωρίς κλινική επικύρωση';
 const configurations=Object.freeze({
  anatomy:Object.freeze({
-  primary:Object.freeze({prefix:'tools/anatomy-3d/resources/hra-v1.2/',label:'HRA/HuBMAP',pathKey:'output',hashKey:'sha256',status:'HRA source, not clinically validated'}),
-  nih:Object.freeze({prefix:NIH_PREFIX,label:'NIH 3D',pathKey:'path',hashKey:'sha256',status:NIH_STATUS}),
-  research:Object.freeze({prefix:'tools/anatomy-3d/resources/z-anatomy-research/',label:'Z-Anatomy (research only)',pathKey:'path',hashKey:'sha256',status:'NC-SA research model, not cleared for live use'})
+  primary:Object.freeze({prefix:'tools/anatomy-3d/resources/hra-v1.2/',label:'Άτλας οργάνων',pathKey:'output',hashKey:'sha256',status:'HRA source, not clinically validated'}),
+  nih:Object.freeze({prefix:NIH_PREFIX,label:'Ερευνητικό 3D',pathKey:'path',hashKey:'sha256',status:NIH_STATUS}),
+  research:Object.freeze({prefix:'tools/anatomy-3d/resources/z-anatomy-research/',label:'Ερευνητικό μοντέλο (μόνο έρευνα)',pathKey:'path',hashKey:'sha256',status:'NC-SA research model, not cleared for live use'})
  }),
  cockpit:Object.freeze({
-  nih:Object.freeze({prefix:NIH_PREFIX,label:'NIH 3D',pathKey:'path',hashKey:'sha256',status:NIH_STATUS})
+  nih:Object.freeze({prefix:NIH_PREFIX,label:'Ερευνητικό 3D',pathKey:'path',hashKey:'sha256',status:NIH_STATUS})
  })
 });
 const cleanName=name=>String(name||'').replace(/\.glb$/i,'').replace(/_/g,' ').trim();
@@ -142,7 +142,7 @@ export function libraryAssets(library,tool,sourceType){
 const VIEWER_COLLECTION=Object.freeze({
  nih3d:['anatomy','nih'],hra:['anatomy','primary'],'z-anatomy':['anatomy','secondary']
 });
-const SOURCE_NAMES=Object.freeze({nih3d:'NIH 3D',hra:'HRA / HuBMAP','z-anatomy':'Z-Anatomy',bp3d:'BodyParts3D'});
+const SOURCE_NAMES=Object.freeze({nih3d:'Ερευνητικό 3D',hra:'Άτλας οργάνων','z-anatomy':'Ερευνητικό μοντέλο',bp3d:'Πλήρης άτλας'});
 /** Body regions that branch the library, and which region each anatomical structure belongs to. */
 export const REGIONS=Object.freeze({head:'Κεφαλή και εγκέφαλος',spine:'Σπονδυλική στήλη και νωτιαίος μυελός',chest:'Θώρακας και αναπνευστικό',
  heart:'Καρδιά και αγγεία',abdomen:'Κοιλία και νεφροί',pelvis:'Πύελος και ουρογεννητικό',upper:'Άνω άκρο',lower:'Κάτω άκρο',
@@ -197,7 +197,7 @@ export function libraryEntries(library,{viewer='anatomy-3d/index.html',atlas='an
    terms,bytes:m.delivery.bytes,restriction:m.restriction??null,href:viewer+'?'+params,
    search:fold([m.label,m.originalTitle,SOURCE_NAMES[m.source],...terms].join(' '))});
  }
- for(const a of library?.atlases??[])entries.push({id:'atlas:'+a.id,label:a.label,source:'bp3d',sourceLabel:SOURCE_NAMES.bp3d,group:'atlas',branch:'bp3d',branchLabel:'BodyParts3D',
+ for(const a of library?.atlases??[])entries.push({id:'atlas:'+a.id,label:a.label,source:'bp3d',sourceLabel:SOURCE_NAMES.bp3d,group:'atlas',branch:'bp3d',branchLabel:'Πλήρης άτλας',
   terms:[],bytes:null,restriction:null,href:atlas,search:fold(a.label+' '+SOURCE_NAMES.bp3d+' ατλαντας')});
  const order={atlas:0,anatomy:1,pathology:2,simulation:3,science:4};
  return entries.sort((a,b)=>order[a.group]-order[b.group]||a.label.localeCompare(b.label,'el'));
