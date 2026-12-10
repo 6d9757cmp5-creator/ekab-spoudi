@@ -346,7 +346,15 @@ async function main() {
     const me = await call('getMe');
     console.log(me.is_bot ? 'Bot: το token είναι έγκυρο.' : 'Το token δεν ανήκει σε bot.');
     const chat = await call('getChat', { chat_id: channel });
+    console.log(`Κανάλι: τύπος=${chat.type}, τίτλος=${chat.title||'—'}`);
     console.log(`Ομάδα: ${chat.is_forum ? 'με υποενότητες' : 'ΧΩΡΙΣ υποενότητες (Topics)'}`);
+    if (chat.linked_chat_id) {
+      console.log(`Discussion group: ΣΥΝΔΕΔΕΜΕΝΗ (linked_chat_id=${chat.linked_chat_id}) ✅`);
+      console.log('Τα posts έχουν αυτόματα κουμπί Comments — τα σχόλια πηγαίνουν σε thread, όχι στο κανάλι.');
+    } else {
+      console.log('Discussion group: ΔΕΝ υπάρχει ❌');
+      console.log('Για να ενεργοποιηθούν τα Comments: Telegram → κανάλι → Edit → Discussion → δημιούργησε ή σύνδεσε group.');
+    }
     const member = await call('getChatMember', { chat_id: channel, user_id: me.id });
     console.log(`Bot: ${member.status === 'administrator' && member.can_manage_topics ? 'διαχειριστής με διαχείριση υποενοτήτων' : 'ΔΕΝ είναι διαχειριστής με διαχείριση υποενοτήτων'}`);
     for (const key of ['announcements', 'quiz']) console.log(`Υποενότητα ${key}: ${topics[key] ? 'ορίστηκε' : 'ΛΕΙΠΕΙ από το topics.json'}`);
