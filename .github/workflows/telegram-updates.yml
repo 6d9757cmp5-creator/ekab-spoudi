@@ -57,12 +57,8 @@ jobs:
         run: |
           curl -sf -H "Authorization: token ${{ github.token }}" \
             "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/quiz-state.json?ref=state" \
-            | python3 -c "
-import sys, json, base64
-d = json.load(sys.stdin)
-with open('site/tools/telegram/quiz-state.json', 'wb') as f:
-    f.write(base64.b64decode(d.get('content', 'e30=')))
-" && git add site/tools/telegram/quiz-state.json || true
+            | python3 -c "import sys,json,base64;d=json.load(sys.stdin);open('site/tools/telegram/quiz-state.json','wb').write(base64.b64decode(d.get('content','e30=')))" \
+          && git add site/tools/telegram/quiz-state.json || true
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
