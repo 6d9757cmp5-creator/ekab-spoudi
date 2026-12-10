@@ -68,6 +68,29 @@
     fold.body.append(link);
     main.append(fold.details);
   });
+  // Chapter citations appear only in the page's closing sources fold, once per link, never inside a lesson.
+  var bottom = Array.from(document.querySelectorAll('.compact-source-container .compact-sources-body')).pop();
+  var chapterNotes = document.querySelectorAll('.chapter-source-note, .review-source, .lesson-source-link');
+  if (bottom && chapterNotes.length) {
+    var seen = new Set(Array.from(bottom.querySelectorAll('a[href]')).map(function (a) { return a.href; }));
+    var list = document.createElement('ul');
+    chapterNotes.forEach(function (node) {
+      var links = node.matches('a[href]') ? [node] : Array.from(node.querySelectorAll('a[href]'));
+      links.forEach(function (a) {
+        if (seen.has(a.href)) return;
+        seen.add(a.href);
+        var item = document.createElement('li');
+        item.append(a.cloneNode(true));
+        list.append(item);
+      });
+      node.remove();
+    });
+    if (list.children.length) {
+      var title = document.createElement('h3');
+      title.textContent = 'Πηγές κεφαλαίων';
+      bottom.append(title, list);
+    }
+  }
   document.querySelectorAll('.chapter-source-note, .review-source, .lesson-source-link, #sourceLine').forEach(wrap);
   document.querySelectorAll('#qsource, #asource').forEach(function (link) { wrap(link.parentElement); });
   document.querySelectorAll('.practical-sources, .catalog-reader-sources').forEach(function (details) {
