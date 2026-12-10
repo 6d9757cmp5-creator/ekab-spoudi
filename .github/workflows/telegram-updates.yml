@@ -33,9 +33,9 @@ on:
         default: true
 permissions:
   contents: write
-# Write access is only for one file: once a day the quiz job commits site/tools/telegram/quiz-state.json,
-# the message id of that day's poll, so tomorrow's run can close it and report real vote counts. Nothing
-# else in this workflow writes to the repository.
+# Write access is only for the state branch: once a day the quiz job saves site/tools/telegram/quiz-state.json
+# via the GitHub Contents API to the unprotected `state` branch, so tomorrow's run can close the poll and
+# report real vote counts. Nothing is pushed to main.
 concurrency:
   group: telegram-channel
   cancel-in-progress: false
@@ -53,6 +53,16 @@ jobs:
           node-version: '22'
       - name: The text is well formed before anything is sent
         run: node --test site/tools/telegram/post.test.mjs site/tools/telegram/content.test.mjs site/tools/telegram/setup.test.mjs
+      - name: Load quiz state from state branch
+        run: |
+          curl -sf -H "Authorization: token ${{ github.token }}" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/quiz-state.json?ref=state" \
+            | python3 -c "
+import sys, json, base64
+d = json.load(sys.stdin)
+with open('site/tools/telegram/quiz-state.json', 'wb') as f:
+    f.write(base64.b64decode(d.get('content', 'e30=')))
+" && git add site/tools/telegram/quiz-state.json || true
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -87,10 +97,17 @@ jobs:
         if: steps.post.outputs.mode == 'quiz'
         run: |
           if ! git diff --quiet -- site/tools/telegram/quiz-state.json; then
-            git config user.name 'github-actions[bot]'
-            git config user.email 'github-actions[bot]@users.noreply.github.com'
-            git add site/tools/telegram/quiz-state.json
-            git commit -m 'Telegram: η ερώτηση της ημέρας που μόλις στάλθηκε [skip ci]'
-            git pull --rebase origin main
-            git push
+            content=$(base64 -w0 site/tools/telegram/quiz-state.json)
+            sha=$(curl -sf -H "Authorization: token ${{ github.token }}" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/quiz-state.json?ref=state" \
+              | python3 -c "import sys,json; print(json.load(sys.stdin).get('sha',''))" 2>/dev/null || echo "")
+            body="{\"message\":\"Telegram: η ερώτηση της ημέρας που μόλις στάλθηκε [skip ci]\",\"content\":\"$content\",\"branch\":\"state\""
+            [ -n "$sha" ] && body="$body,\"sha\":\"$sha\""
+            body="$body}"
+            curl -sf -X PUT \
+              -H "Authorization: token ${{ github.token }}" \
+              -H "Content-Type: application/json" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/quiz-state.json" \
+              -d "$body"
+            echo "quiz-state.json saved to state branch"
           fi
