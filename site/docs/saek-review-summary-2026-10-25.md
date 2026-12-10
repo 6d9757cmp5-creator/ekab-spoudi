@@ -28,9 +28,9 @@
 
 ## Αναλυτικές απογραφές
 
-- [Α΄ εξάμηνο](saek-audit-semester-A.md)
-- [Β΄ εξάμηνο](saek-audit-semester-B.md)
-- [Γ΄ εξάμηνο](saek-audit-semester-C.md)
-- [Δ΄ εξάμηνο](saek-audit-semester-D.md)
+- [Α΄ εξάμηνο](saek-audit-semester-a.md)
+- [Β΄ εξάμηνο](saek-audit-semester-b.md)
+- [Γ΄ εξάμηνο](saek-audit-semester-c.md)
+- [Δ΄ εξάμηνο](saek-audit-semester-d.md)
 
 *Η αναφορά αφορά περιεχόμενο και δομή· δεν αντικαθιστά έλεγχο εκτέλεσης σε πραγματική συσκευή ή τελική κλινική πιστοποίηση.*

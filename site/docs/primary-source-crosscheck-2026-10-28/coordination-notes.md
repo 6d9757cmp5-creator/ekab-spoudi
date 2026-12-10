@@ -3,8 +3,8 @@
 Ιστορική καταγραφή του κοινού PR. Για νέες αλλαγές ισχύει το [CONTRIBUTING.md](../../../.github/CONTRIBUTING.md).
 
 ## Λωρίδες (ποιος κατέχει ποια αρχεία)
-- **Ανεξάρτητη επανεξέταση:** `review-eoppep-b-findings.json`, `REVIEW_SCIENTIFIC_REPORT.md`, `review-saek-findings.json`, `REVIEW_SAEK_REPORT.md`, `review_tools.py`, `review_saek_tools.py`.
-- **Σύνθεση και τεχνική ενσωμάτωση:** `REPORT.md`, `eoppep-314.json`, `saek-*.json`, `merge-review-eoppep.cjs` (+test, οδηγός, workflow).
+- **Ανεξάρτητη επανεξέταση:** `review-eoppep-b-findings.json`, `review-scientific-report.md`, `review-saek-findings.json`, `review-saek-report.md`, `review_tools.py`, `review_saek_tools.py`.
+- **Σύνθεση και τεχνική ενσωμάτωση:** `report.md`, `eoppep-314.json`, `saek-*.json`, `merge-review-eoppep.cjs` (+test, οδηγός, workflow).
 - Δεν επεξεργαζόμαστε αρχεία του άλλου. Αν χρειάζεται αλλαγή, σχόλιο στο PR.
 
 ## Τι απομένει «δεν επαληθεύτηκε» (πηγή μη προσβάσιμη κατά τον έλεγχο)

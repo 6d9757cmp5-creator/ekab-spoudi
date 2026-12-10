@@ -8,7 +8,7 @@
    - quiz     Every day: one quiz question from the ΣΑΕΚ self-check bank, Ερώτηση της ημέρας.
    - check    Says what the setup still lacks: token, group, topics, admin rights.
 
-   Two deliberate limits (PROJECT_STANDARDS.md, sections 4 and 10):
+   Two deliberate limits (project-standards.md, sections 4 and 10):
    - Nothing here writes educational content. Tips are written and reviewed by hand, quiz questions come
      from the existing ΣΑΕΚ bank that the app already uses, the notes and announce are written by hand.
    - Every number that goes out is counted in the data at the moment of sending, never retyped.

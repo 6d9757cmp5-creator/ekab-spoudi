@@ -91,7 +91,7 @@
 
 - `.github/workflows/animation-preparation.yml`
 - `site/docs/educational-animation-engine/README.md`
-- `site/docs/educational-animation-engine/DELL_PREPARATION_REPORT_2026-10-30.md`
+- `site/docs/educational-animation-engine/dell-preparation-report-2026-10-30.md`
 - `site/workers/educational-animation/.env.example`
 - `site/workers/educational-animation/.gitignore`
 - `site/workers/educational-animation/.node-version`

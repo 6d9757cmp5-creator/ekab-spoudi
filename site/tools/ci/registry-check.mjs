@@ -1,4 +1,4 @@
-/* services/registry.json is the authority on who owns what (PROJECT_STANDARDS.md section 6). It is written by
+/* services/registry.json is the authority on who owns what (project-standards.md section 6). It is written by
    hand, so a file move or a deletion elsewhere silently turns an entry into a lie: on 2026-12-03 it
    still pointed at mentor-vitals.css after that file moved to styles/, and at tools/mentor-os after
    that folder was deleted. Nothing noticed.

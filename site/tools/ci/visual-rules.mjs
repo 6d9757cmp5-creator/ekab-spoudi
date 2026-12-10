@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Checks the page-anatomy rules (docs/PAGE_ANATOMY.md) on every main page: phone 390 px and desktop 1366 px,
+ * Checks the page-anatomy rules (docs/page-anatomy.md) on every main page: phone 390 px and desktop 1366 px,
  * light and dark. Prints each failure with an example element and writes the status table into the document.
  * Usage: node tools/ci/visual-rules.mjs http://127.0.0.1:8799 [--write]
  */
@@ -142,7 +142,7 @@ for (const [k, label] of Object.entries(RULES)) { const t = totals[k]; if (t.fai
 console.log(`${PAGES.length} σελίδες × 4 (κινητό/υπολογιστής × ανοιχτό/σκούρο) = ${checks} έλεγχοι\n` + lines.join('\n'));
 for (const [k, t] of Object.entries(totals)) if (t.fail) console.log(`\n✗ ${k} ${RULES[k]}\n  ` + t.examples.join('\n  '));
 if (write) {
-  const f = 'docs/PAGE_ANATOMY.md', doc = readFileSync(f, 'utf8');
+  const f = 'docs/page-anatomy.md', doc = readFileSync(f, 'utf8');
   writeFileSync(f, doc.replace(/<!-- status:start -->[\s\S]*<!-- status:end -->/, `<!-- status:start -->\n${PAGES.length} σελίδες × κινητό/υπολογιστής × ανοιχτό/σκούρο.\n\n${lines.join('\n')}\n<!-- status:end -->`));
 }
 if (errors) console.log(`\n✗ ${errors} σελίδες δεν ελέγχθηκαν (σφάλμα ελεγκτή)`);

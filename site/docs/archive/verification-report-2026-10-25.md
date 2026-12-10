@@ -12,4 +12,4 @@
 Έλεγχοι ακεραιότητας JSON/ZIP, αριθμήσεων, ύπαρξης όλων των αρχείων PWA και σύνταξης JavaScript. Δοκιμή μέσω περιηγητή εμποδίστηκε από περιορισμό του περιβάλλοντος (blocked by administrator), επομένως **δεν δηλώνεται πλήρης browser QA**. Ο χρήστης δοκιμάζει την εφαρμογή στο iPhone του.
 
 ## Εκκρεμότητες
-Βλέπε `NOT_VERIFIED.md` και `SOLUTIONS_AUDIT.md`.
+Βλέπε `not-verified.md` και `solutions-audit.md`.
