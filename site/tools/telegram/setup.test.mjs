@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readdirSync } from 'node:fs';
-import { DESCRIPTION, WELCOME, TOPIC_ICONS, INVITE_LINKS, pickIcon, athensDate, postsFor, checkPost, rotationPost, verifiedTerms } from './setup.mjs';
+import { DESCRIPTION, WELCOME, TOPIC_ICONS, INVITE_LINKS, pickIcon, athensDate, postsFor, checkPost, rotationPost, verifiedTerms, eoppepOrder, chapterOrder } from './setup.mjs';
 
 const rotation = JSON.parse(readFileSync(new URL('./weekly-rotation.json', import.meta.url), 'utf8'));
 const glossary = JSON.parse(readFileSync(new URL('../../medical-terms.json', import.meta.url), 'utf8'));
@@ -12,18 +12,42 @@ const hubText = ['pages/source/study/study.html', 'pages/source/practice/practic
 const pageFiles = new Set(readdirSync(siteRoot, { recursive: true }).map(f => String(f).replace(/\\/g, '/')));
 const addDays = (date, n) => new Date(Date.parse(date + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 
-test('every repeating post of a whole year is valid and fits Telegram', () => {
-  const seen = { 2: 0, 4: 0, 5: 0, 6: 0 };
-  for (let i = 0; i < 366; i++) {
-    const date = addDays(rotation.start, i), p = rotationPost(date, rotation, glossary);
+const official = JSON.parse(readFileSync(new URL('../../official_questions.json', import.meta.url), 'utf8'));
+const bank = JSON.parse(readFileSync(new URL('../../content/saek/exam-bank.json', import.meta.url), 'utf8'));
+const sources = { eoppep: eoppepOrder(official), chapters: chapterOrder(bank) };
+
+test('every repeating post of a whole year is valid, fits Telegram and never repeats within the year', () => {
+  const texts = { 0: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+  for (let i = 0; i < 364; i++) {
+    const date = addDays(rotation.start, i), p = rotationPost(date, rotation, glossary, sources);
     const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
-    if (!p) { assert.ok(![2, 4, 5, 6].includes(weekday), `nothing on ${date}`); continue; }
-    checkPost(p); seen[weekday]++;
+    if (!p) { assert.equal(weekday, 1, `nothing on ${date}`); continue; }
+    checkPost(p); texts[weekday].push(p.text || p.question);
   }
-  assert.ok(Object.values(seen).every(n => n >= 52));
-  assert.equal(rotationPost('2026-12-17', rotation, glossary), null, 'the dated first week is not repeated');
-  assert.equal(rotationPost('2026-12-21', rotation, glossary), null, 'Monday belongs to the tip');
-  assert.equal(rotationPost('2026-12-20', rotation, glossary), null, 'Sunday belongs to the leaderboard');
+  for (const w of [0, 3]) assert.equal(new Set(texts[w]).size, 52, `weekday ${w} repeats within a year`);
+  for (const w of [5, 6]) assert.equal(new Set(texts[w]).size, 26, `weekday ${w} should use all 26`);
+  assert.equal(rotationPost('2026-12-17', rotation, glossary, sources), null, 'the dated first week is not repeated');
+  assert.equal(rotationPost('2026-12-21', rotation, glossary, sources), null, 'Monday belongs to the tip');
+});
+
+test('the EOPPEP question and its answer are exactly the reviewed ones the app publishes, with their source', () => {
+  assert.equal(new Set(sources.eoppep.map(q => q.id)).size, sources.eoppep.length, 'each question once');
+  const p = rotationPost('2026-12-23', rotation, glossary, sources);
+  const q = sources.eoppep[0];
+  assert.equal(q.answerStatus, 'reviewed_educational');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  assert.ok(p.text.includes(esc(q.question)) && p.text.includes(`<tg-spoiler>${esc(q.answer)}</tg-spoiler>`));
+  assert.match(p.text, /όχι επίσημο λυσάρι/);
+});
+
+test('every ΣΑΕΚ chapter is one, with a page that exists, and courses take turns', () => {
+  assert.equal(sources.chapters.length, 247);
+  assert.notEqual(sources.chapters[0].courseId, sources.chapters[1].courseId);
+  for (const c of sources.chapters) {
+    const name = c.href.split('#')[0];
+    assert.ok([...pageFiles].some(x => x.endsWith('/' + name) || x === name), `no page ${name}`);
+  }
+  assert.equal(rotationPost('2026-12-20', rotation, glossary, sources).silent, true, 'Sunday morning is silent');
 });
 
 test('a term comes only from the glossary, with a source at its exact section', () => {
