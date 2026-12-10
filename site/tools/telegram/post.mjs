@@ -216,6 +216,19 @@ export function flashcardText(f, meta, day = dayNumber()) {
   return `${head}\n\n<tg-spoiler>${escapeHtml(f.answer)}</tg-spoiler>\n\n<i>${escapeHtml(f.explanation)}</i>`;
 }
 
+/** Weekly quiz participation summary for the Sunday post. Only days with at least one vote are included. */
+export function weeklyRankingText(stats) {
+  if (!Array.isArray(stats) || !stats.length) return '';
+  const DAY_GR = ['Κυρ', 'Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ'];
+  const lines = stats.map(s => {
+    const label = s.kind === 'mistake' ? 'βρήκε το λάθος' : 'σωστά';
+    return `${DAY_GR[new Date(s.day * 86400000).getUTCDay()]}: ${s.total} ${s.total === 1 ? 'άτομο' : 'άτομα'}, ${s.pct}% ${label}`;
+  });
+  const totalVotes = stats.reduce((acc, s) => acc + s.total, 0);
+  const avgPct = Math.round(stats.reduce((acc, s) => acc + s.pct, 0) / stats.length);
+  return `📊 Κατάταξη εβδομάδας\n\n${lines.join('\n')}\n\nΣύνολο: ${totalVotes} ${totalVotes === 1 ? 'ψήφος' : 'ψήφοι'}, μέσος όρος ${avgPct}%\n\n#κουίζ@ekab_spoudi`.slice(0, 4096);
+}
+
 /* Yesterday's quiz poll, closed and read back: Telegram hands back the real vote counts, counted at the
    moment it closes, never estimated here. Nothing is said when nobody voted — a 0% line would read as a
    verdict on the question, not on the turnout. */
@@ -406,6 +419,9 @@ async function main() {
   let state = {};
   try { state = file(statePath); } catch { state = {}; }
 
+  // Weekly stats accumulate Mon–Sat; Sunday's summary clears them.
+  let weeklyStats = Array.isArray(state.weeklyStats) ? [...state.weeklyStats] : [];
+
   // Every poll-type game shares one selection function per kind, so yesterday's poll — whichever of the
   // four it was — can be re-picked the same deterministic way to read its stats back.
   const POLL_GAME = {
@@ -427,11 +443,20 @@ async function main() {
         const poll = await call('stopPoll', { chat_id: channel, message_id: state.messageId });
         const text = statsText(poll, prevQ, state.kind);
         if (text) await call('sendMessage', { chat_id: channel, message_thread_id: topics.quiz, text, reply_to_message_id: state.messageId });
+        // Accumulate into weekly stats (keep last 7 entries, deduplicated by day).
+        if (poll && poll.total_voter_count > 0 && prevQ) {
+          const correct = poll.options[prevQ.correct]?.voter_count || 0;
+          const pct = Math.round((correct / poll.total_voter_count) * 100);
+          weeklyStats = [...weeklyStats.filter(s => s.day !== state.day),
+            { day: state.day, total: poll.total_voter_count, pct, kind: state.kind }].slice(-7);
+        }
       } catch (e) { console.log(`quiz: could not close yesterday's poll, ${logSafe(e)}`); }
     }
   }
 
-  const writeState = next => { try { writeFileSync(join(ROOT, ...statePath.split('/')), JSON.stringify(next)); } catch { /* best effort */ } };
+  const writeState = (next, clearWeekly = false) => {
+    try { writeFileSync(join(ROOT, ...statePath.split('/')), JSON.stringify({ ...next, weeklyStats: clearWeekly ? [] : weeklyStats })); } catch { /* best effort */ }
+  };
 
   if (format === 'flashcard') {
     const f = flashcardOfDay(pool, day);
@@ -463,7 +488,23 @@ async function main() {
     is_anonymous: true,
     reply_markup: openButton('Διάβασε το κεφάλαιο', q.href),
   });
-  if (posted) writeState({ day, kind: format, messageId: posted.message_id });
+
+  // Sunday: post weekly ranking to announcements, then clear stats for the new week.
+  const isSunday = new Date(day * 86400000).getUTCDay() === 0;
+  let clearedWeekly = false;
+  if (isSunday && weeklyStats.length) {
+    const rankText = weeklyRankingText(weeklyStats);
+    if (rankText) {
+      say('weekly ranking', rankText);
+      try {
+        await call('sendMessage', { chat_id: channel, message_thread_id: topics.announcements, text: rankText });
+        console.log('quiz: posted weekly ranking');
+        clearedWeekly = true;
+      } catch (e) { console.log(`quiz: could not post weekly ranking, ${logSafe(e)}`); }
+    }
+  }
+
+  if (posted) writeState({ day, kind: format, messageId: posted.message_id }, clearedWeekly);
 }
 
 if (process.argv[1] && process.argv[1].endsWith('post.mjs')) {
