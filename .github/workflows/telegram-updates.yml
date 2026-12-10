@@ -1,7 +1,7 @@
 name: Telegram channel
 # Posts to the ΕΚΑΒ Σπουδή Telegram channel: a big change when the hand-written "announce" of
 # site/version.json changes on main, small changes as a comment under that announcement, a new count when a
-# watched content file grows, the tip of the week on Monday and one quiz question every day.
+# watched content file grows, one quiz question every day and one morning post a day (setup.mjs weekly).
 # Everything sent comes from files a person wrote or from the existing ΣΑΕΚ question bank, never from
 # generated text. Without the TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL secrets the job posts nothing and
 # succeeds. Setup and rules: site/tools/telegram/README.md.
@@ -14,12 +14,11 @@ on:
       - 'site/medical-terms.json'
       - 'site/tools/exam-sim/practical.json'
   schedule:
-    # Monday 06:41 UTC: the tip, 08:41 in Greece in winter.
-    - cron: '41 6 * * 1'
     # Every day 15:47 UTC: the quiz, 17:47 in Greece in winter, when studying usually starts.
     - cron: '47 15 * * *'
-    # Every morning 08:33 UTC (10:33 in Greece in winter): the extra post of the day, if there is one,
-    # apart from the quiz so that two notifications never arrive together.
+    # Every morning 08:33 UTC (10:33 in Greece in winter): the post of the day (Monday the tip or an ERC
+    # exercise, and so on: site/tools/telegram/setup.mjs), apart from the quiz so that two notifications
+    # never arrive together.
     - cron: '33 8 * * *'
   workflow_dispatch:
     inputs:
@@ -67,7 +66,6 @@ jobs:
           if [ -z "$mode" ]; then
             if [ "$EVENT" = "schedule" ]; then
               case "$SCHEDULE" in
-                "41 6 * * 1") mode=tip ;;
                 "33 8 * * *") mode=weekly ;;
                 *) mode=quiz ;;
               esac
@@ -82,7 +80,8 @@ jobs:
             node "site/tools/telegram/$script" "$mode" --dry-run
           else
             node "site/tools/telegram/$script" "$mode"
-          fi          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
         id: post
       - name: Save which poll is open, so tomorrow's quiz can close it
         if: steps.post.outputs.mode == 'quiz'

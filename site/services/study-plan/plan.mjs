@@ -19,6 +19,20 @@ export const SOURCES=Object.freeze([
  {id:'cepeda2008',short:'Cepeda κ.ά., 2008',text:'Cepeda, Vul, Rohrer, Wixted & Pashler (2008). Spacing effects in learning: a temporal ridgeline of optimal retention. Psychological Science, 19(11), 1095–1102.',url:'https://pubmed.ncbi.nlm.nih.gov/19076480/'},
  {id:'dunlosky2013',short:'Dunlosky κ.ά., 2013',text:'Dunlosky, Rawson, Marsh, Nathan & Willingham (2013). Improving students’ learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58.',url:'https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html'}
 ]);
+/** The ten techniques Dunlosky et al. (2013) rated, with their rating, and the spacing rule of Cepeda et al. (2008). */
+export const STUDY_TECHNIQUES=Object.freeze([
+ {id:'practice-testing',rating:'high',title:'Αυτοεξέταση',text:'Λύσε ερωτήσεις, κάρτες ή τεστ χωρίς να κοιτάς τις σημειώσεις. Στην ανασκόπηση των δέκα τεχνικών βαθμολογήθηκε ως υψηλής χρησιμότητας.',source:'dunlosky2013'},
+ {id:'distributed-practice',rating:'high',title:'Κατανεμημένη μελέτη',text:'Μοίρασε τη μελέτη του ίδιου κεφαλαίου σε πολλές μέρες, αντί για ένα μεγάλο διάβασμα. Βαθμολογήθηκε ως υψηλής χρησιμότητας.',source:'dunlosky2013'},
+ {id:'spacing-gap',rating:'high',title:'Πόσο αραιά η επανάληψη',text:'Το καλύτερο κενό ανάμεσα σε μελέτη και επανάληψη είναι περίπου το 10–20% του χρόνου που μένει ως την εξέταση: για εξέταση σε έναν μήνα, κάθε 3–6 μέρες.',source:'cepeda2008'},
+ {id:'elaborative-interrogation',rating:'moderate',title:'Ρώτα «γιατί;»',text:'Για κάθε γεγονός που διαβάζεις, ρώτα τον εαυτό σου γιατί ισχύει. Βαθμολογήθηκε ως μέτριας χρησιμότητας.',source:'dunlosky2013'},
+ {id:'self-explanation',rating:'moderate',title:'Εξήγησε στον εαυτό σου',text:'Εξήγησε πώς συνδέεται το καινούργιο με όσα ήδη ξέρεις ή τι κάνεις σε κάθε βήμα. Βαθμολογήθηκε ως μέτριας χρησιμότητας.',source:'dunlosky2013'},
+ {id:'interleaved-practice',rating:'moderate',title:'Ανακάτεψε τα θέματα',text:'Σε μία μελέτη, εναλλάσσε διαφορετικά είδη ερωτήσεων αντί για πολλές ίδιες στη σειρά. Βαθμολογήθηκε ως μέτριας χρησιμότητας.',source:'dunlosky2013'},
+ {id:'summarization',rating:'low',title:'Η περίληψη μόνη της',text:'Η γραφή περιλήψεων βαθμολογήθηκε ως χαμηλής χρησιμότητας: ωφελεί κυρίως όσους έχουν μάθει να γράφουν καλές περιλήψεις.',source:'dunlosky2013'},
+ {id:'highlighting',rating:'low',title:'Το υπογράμμισμα',text:'Το υπογράμμισμα και ο μαρκαδόρος βαθμολογήθηκαν ως χαμηλής χρησιμότητας. Μετά το υπογράμμισμα, κλείσε το βιβλίο και ρώτα τον εαυτό σου.',source:'dunlosky2013'},
+ {id:'keyword-mnemonic',rating:'low',title:'Μνημονικές λέξεις-κλειδιά',text:'Η μέθοδος της λέξης-κλειδιού βαθμολογήθηκε ως χαμηλής χρησιμότητας: δουλεύει για λίγα υλικά, όπως λεξιλόγιο, και ξεχνιέται γρήγορα.',source:'dunlosky2013'},
+ {id:'imagery',rating:'low',title:'Νοερές εικόνες για κείμενο',text:'Η δημιουργία νοερών εικόνων για να μάθεις ένα κείμενο βαθμολογήθηκε ως χαμηλής χρησιμότητας.',source:'dunlosky2013'},
+ {id:'rereading',rating:'low',title:'Το ξαναδιάβασμα',text:'Το ξαναδιάβασμα βαθμολογήθηκε ως χαμηλής χρησιμότητας. Αντί να ξαναδιαβάσεις, κάνε ερωτήσεις στον εαυτό σου.',source:'dunlosky2013'}
+]);
 const DAY=86400000;
 
 export const SAEK_COURSES=Object.freeze([

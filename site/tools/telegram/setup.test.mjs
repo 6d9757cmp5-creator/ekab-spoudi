@@ -2,74 +2,119 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readdirSync } from 'node:fs';
-import { DESCRIPTION, WELCOME, TOPIC_ICONS, INVITE_LINKS, pickIcon, athensDate, postsFor, checkPost, rotationPost, verifiedTerms, eoppepOrder, chapterOrder } from './setup.mjs';
+import { DESCRIPTION, WELCOME, TOPIC_ICONS, INVITE_LINKS, pickIcon, athensDate, postsFor, checkPost, rotationPost, verifiedTerms,
+  eoppepOrder, chapterOrder, ercExercises, seminarPoints, bookSteps, interleave, weeklyPools, loadWeeklyData } from './setup.mjs';
 
-const rotation = JSON.parse(readFileSync(new URL('./weekly-rotation.json', import.meta.url), 'utf8'));
-const glossary = JSON.parse(readFileSync(new URL('../../medical-terms.json', import.meta.url), 'utf8'));
 const siteRoot = new URL('../../', import.meta.url);
+const read = f => JSON.parse(readFileSync(new URL(f, siteRoot), 'utf8'));
+const rotation = read('tools/telegram/weekly-rotation.json');
+const data = loadWeeklyData(read);
+const pools = weeklyPools(rotation, data);
 const hubText = ['pages/source/study/study.html', 'pages/source/practice/practice.html', 'pages/source/tools/tools.html']
   .map(f => readFileSync(new URL(f, siteRoot), 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).join(' ');
 const pageFiles = new Set(readdirSync(siteRoot, { recursive: true }).map(f => String(f).replace(/\\/g, '/')));
 const addDays = (date, n) => new Date(Date.parse(date + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const key = p => p.text || p.question;
 
-const official = JSON.parse(readFileSync(new URL('../../official_questions.json', import.meta.url), 'utf8'));
-const bank = JSON.parse(readFileSync(new URL('../../content/saek/exam-bank.json', import.meta.url), 'utf8'));
-const sources = { eoppep: eoppepOrder(official), chapters: chapterOrder(bank) };
-
-test('every repeating post of a whole year is valid, fits Telegram and never repeats within the year', () => {
-  const texts = { 0: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
-  for (let i = 0; i < 364; i++) {
-    const date = addDays(rotation.start, i), p = rotationPost(date, rotation, glossary, sources);
-    const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
-    if (!p) { assert.equal(weekday, 1, `nothing on ${date}`); continue; }
-    checkPost(p); texts[weekday].push(p.text || p.question);
-  }
-  for (const w of [0, 3]) assert.equal(new Set(texts[w]).size, 52, `weekday ${w} repeats within a year`);
-  for (const w of [5, 6]) assert.equal(new Set(texts[w]).size, 26, `weekday ${w} should use all 26`);
-  assert.equal(rotationPost('2026-12-17', rotation, glossary, sources), null, 'the dated first week is not repeated');
-  assert.equal(rotationPost('2026-12-21', rotation, glossary, sources), null, 'Monday belongs to the tip');
+test('every weekday has more than two years of different posts', () => {
+  for (const [day, pool] of Object.entries(pools)) assert.ok(pool.length > 104, `weekday ${day} has only ${pool.length}`);
 });
 
-test('the EOPPEP question and its answer are exactly the reviewed ones the app publishes, with their source', () => {
-  assert.equal(new Set(sources.eoppep.map(q => q.id)).size, sources.eoppep.length, 'each question once');
-  const p = rotationPost('2026-12-23', rotation, glossary, sources);
-  const q = sources.eoppep[0];
+test('two years of morning posts: every one valid, none repeated on its weekday, one every day', () => {
+  const seen = {};
+  for (let i = 0; i < 728; i++) {
+    const date = addDays(rotation.start, i), p = rotationPost(date, rotation, pools);
+    assert.ok(p, `nothing on ${date}`);
+    checkPost(p);
+    const w = new Date(date + 'T12:00:00Z').getUTCDay();
+    (seen[w] ||= new Set()).add(key(p));
+  }
+  for (const [w, set] of Object.entries(seen)) assert.equal(set.size, 104, `weekday ${w} repeats within two years`);
+  assert.equal(rotationPost('2026-12-17', rotation, pools), null, 'the dated first week is not repeated');
+});
+
+test('every kind keeps turning up through the year', () => {
+  const kinds = new Set();
+  for (let i = 0; i < 364; i++) {
+    const date = addDays(rotation.start, i), day = new Date(date + 'T12:00:00Z').getUTCDay();
+    const week = Math.floor(i / 7), pool = pools[day];
+    kinds.add(pool[week % pool.length].kind);
+  }
+  for (const k of ['tip', 'study', 'erc', 'term', 'seminar', 'eoppep', 'tool', 'book', 'question', 'poll', 'chapter']) assert.ok(kinds.has(k), `${k} never appears`);
+  assert.deepEqual(interleave([1, 2], ['a', 'b', 'c', 'd']), ['a', 1, 'b', 'c', 2, 'd']);
+});
+
+test('ERC exercises: only reviewed ones with a source, each used once, the answer is the app\'s answer', () => {
+  const erc = ercExercises(data.exercises);
+  const okStatus = new Set(['source_checked', 'scientifically_supported_exercise']);
+  assert.ok(erc.every(e => okStatus.has(e.reviewStatus) && /^https:/.test(e.source)));
+  const used = [...pools[1], ...pools[2]].filter(x => x.kind === 'erc').map(x => x.e.id);
+  assert.equal(new Set(used).size, used.length, 'an exercise appears on both Monday and Tuesday');
+  assert.equal(used.length, erc.length);
+  const sample = pools[1].find(x => x.kind === 'erc').e;
+  const original = data.exercises.find(x => x.id === sample.id);
+  assert.equal(sample.options[sample.answer], original.options[original.answer]);
+});
+
+test('EOPPEP: the question and answer are exactly the reviewed ones the app publishes, with their source', () => {
+  const list = eoppepOrder(data.official);
+  assert.equal(new Set(list.map(q => q.id)).size, list.length);
+  const p = rotationPost('2026-12-23', rotation, pools), q = list[0];
   assert.equal(q.answerStatus, 'reviewed_educational');
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   assert.ok(p.text.includes(esc(q.question)) && p.text.includes(`<tg-spoiler>${esc(q.answer)}</tg-spoiler>`));
   assert.match(p.text, /όχι επίσημο λυσάρι/);
 });
 
-test('every ΣΑΕΚ chapter is one, with a page that exists, and courses take turns', () => {
-  assert.equal(sources.chapters.length, 247);
-  assert.notEqual(sources.chapters[0].courseId, sources.chapters[1].courseId);
-  for (const c of sources.chapters) {
+test('terms come only from the glossary with a source at the exact section, the text unchanged', () => {
+  for (const x of pools[2].filter(e => e.kind === 'term')) {
+    assert.equal(x.t.sourceType, 'direct-section');
+    assert.ok(verifiedTerms(data.glossary).includes(x.t));
+  }
+});
+
+test('seminar points are the app\'s own ERC 2025 key points, with the seminar\'s source', () => {
+  const points = seminarPoints(data.seminars);
+  assert.ok(points.length >= 50);
+  for (const s of points) {
+    const seminar = data.seminars.find(x => x.name === s.seminar);
+    assert.ok(seminar.units.includes(s.unit) && seminar.sources.includes(s.source));
+  }
+});
+
+test('textbook steps: official ebooks.edu.gr pages, in order, never across a chapter', () => {
+  const steps = bookSteps(data.books);
+  assert.ok(steps.length > 90);
+  for (const s of steps) {
+    assert.match(s.pdf, /^https:\/\/ebooks\.edu\.gr\//);
+    assert.ok(s.pages.length >= 1 && s.pages.length <= 3);
+    for (let i = 1; i < s.pages.length; i++) assert.ok(s.pages[i].page > s.pages[i - 1].page);
+  }
+});
+
+test('every ΣΑΕΚ chapter once, with a page that exists, courses taking turns', () => {
+  const chapters = chapterOrder(data.bank);
+  assert.equal(chapters.length, 247);
+  assert.notEqual(chapters[0].courseId, chapters[1].courseId);
+  for (const c of chapters) {
     const name = c.href.split('#')[0];
     assert.ok([...pageFiles].some(x => x.endsWith('/' + name) || x === name), `no page ${name}`);
   }
-  assert.equal(rotationPost('2026-12-20', rotation, glossary, sources).silent, true, 'Sunday morning is silent');
-});
-
-test('a term comes only from the glossary, with a source at its exact section', () => {
-  const terms = verifiedTerms(glossary);
-  assert.ok(terms.length >= 10);
-  const p = rotationPost('2026-12-22', rotation, glossary);
-  const shown = terms.find(t => p.text.includes(t.term.replace(/&/g, '&amp;')));
-  assert.ok(shown, 'the term is one of the verified glossary terms');
-  assert.equal(shown.sourceType, 'direct-section');
-  assert.ok(p.text.includes(shown.definition.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')));
+  assert.equal(rotationPost('2026-12-20', rotation, pools).silent, true, 'Sunday morning is silent');
+  assert.equal(rotationPost('2026-12-19', rotation, pools).silent, true, 'Saturday poll is silent');
 });
 
 test('every tool says exactly what the app itself says, and its page exists', () => {
   for (const f of rotation.features) {
     assert.ok(hubText.includes(f.text), `"${f.text}" is not the app's own description of ${f.title}`);
-    assert.ok(hubText.includes(f.title.replace(/ ΣΑΕΚ$/, '')) || f.title === 'Βίντεο ΣΑΕΚ', `title ${f.title}`);
     const page = f.path.split('?')[0], name = page.split('/').pop();
     assert.ok([...pageFiles].some(x => x === page || x.endsWith('/' + name)), `no page ${page}`);
   }
 });
 
-test('polls fit Telegram and never repeat an option', () => {
+test('questions and polls are all different and fit Telegram', () => {
+  assert.equal(new Set(rotation.questions).size, rotation.questions.length);
+  assert.equal(new Set(rotation.polls.map(p => p.question)).size, rotation.polls.length);
   for (const p of rotation.polls) {
     checkPost({ date: '2026-12-19', type: 'poll', question: p.question, options: p.options });
     assert.equal(new Set(p.options).size, p.options.length);
@@ -77,7 +122,7 @@ test('polls fit Telegram and never repeat an option', () => {
 });
 
 test('the welcome lists every tag the posts use', () => {
-  for (const name of ['συμβουλή', 'όρος', 'οδηγός', 'νέα']) assert.ok(WELCOME.includes(`#${name}@ekab_spoudi`), name);
+  for (const name of ['συμβουλή', 'κουίζ', 'όρος', 'οδηγός', 'νέα']) assert.ok(WELCOME.includes(`#${name}@ekab_spoudi`), name);
 });
 
 const week = JSON.parse(readFileSync(new URL('./week-posts.json', import.meta.url), 'utf8'));

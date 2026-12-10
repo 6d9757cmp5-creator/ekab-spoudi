@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { STUDY_TECHNIQUES, SOURCES as STUDY_SOURCES } from '../../services/study-plan/plan.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SITE = 'https://6d9757cmp5-creator.github.io/ekab-spoudi/';
@@ -83,9 +84,6 @@ const pick = (list, n) => list[((n % list.length) + list.length) % list.length];
 /** Only glossary terms whose source points at the exact section that says it. */
 export const verifiedTerms = glossary => (glossary.items || []).filter(t => t.sourceType === 'direct-section' && t.term && t.definition && /^https:\/\//.test(t.source || ''));
 
-/* The repeating post of a weekday after rotation.start (Greek dates): Tuesday a glossary term, Thursday a
-   tool of the app, Friday a question to the group, Saturday a light poll sent silently. Monday (tip),
-   Sunday (leaderboard) and the daily quiz are left to post.mjs. Each list moves on one item a week. */
 /** Every ΣΑΕΚ chapter once, taking one chapter from each course in turn so that weeks vary in subject. */
 export function chapterOrder(bank) {
   const byKey = new Map();
@@ -95,58 +93,135 @@ export function chapterOrder(bank) {
   }
   return [...byKey.values()].sort((a, b) => a.chapter - b.chapter || String(a.courseId).localeCompare(String(b.courseId)));
 }
-/** Reviewed EOPPEP questions, in a fixed order that jumps across the bank instead of following it. */
-export function eoppepOrder(rubrics) {
-  const list = Array.isArray(rubrics) ? rubrics : rubrics.items || [];
-  const ok = list.filter(x => x.answerStatus === 'reviewed_educational' && x.question && x.answer && /^https:\/\//.test(x.sourceUrl || ''));
+/** A fixed order that jumps across a list instead of following it, so that neighbouring weeks differ. */
+function spread(list, start = 37) {
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
-  let step = 37; while (ok.length && gcd(step, ok.length) !== 1) step++;
-  return ok.map((_, i) => ok[(i * step) % ok.length]);
+  let step = start; while (list.length > 1 && gcd(step, list.length) !== 1) step++;
+  return list.map((_, i) => list[(i * step) % list.length]);
+}
+/** Reviewed EOPPEP questions with a source, as the app publishes them. */
+export function eoppepOrder(questions) {
+  const list = Array.isArray(questions) ? questions : questions.items || [];
+  return spread(list.filter(x => x.answerStatus === 'reviewed_educational' && x.question && x.answer && /^https:\/\//.test(x.sourceUrl || '')));
+}
+/** ERC 2025 exercises of the app that are source-checked or scientifically supported, with a source. */
+export function ercExercises(exercises) {
+  const ok = new Set(['source_checked', 'scientifically_supported_exercise']);
+  return spread(exercises.filter(x => ok.has(x.reviewStatus) && /^https:\/\//.test(x.source || '') && Array.isArray(x.options) &&
+    Number.isInteger(x.answer) && x.options[x.answer] && x.explanation && x.explanation.length <= 200 &&
+    x.options.length >= 2 && x.options.length <= 10 && x.options.every(o => o.length <= 100) && x.question.length <= 289), 29);
+}
+/** The key points of the five ERC 2025 seminars, each with its seminar's first web source. */
+export function seminarPoints(seminars) {
+  const out = [];
+  for (const s of seminars) {
+    const source = (s.sources || []).find(u => /^https:\/\//.test(u));
+    if (!source) continue;
+    for (const u of s.units || []) if (Array.isArray(u) && u.length >= 4 && u.every(Boolean)) out.push({ seminar: s.name, guidelines: s.guidelines, source, unit: u });
+  }
+  return spread(out, 7);
+}
+/** The official school textbooks, read in order three pages at a time, never across a chapter. */
+export function bookSteps(books, size = 3) {
+  const steps = [];
+  let cur = null;
+  for (const p of books.items || books) {
+    if (!p.pdf || !/^https:\/\//.test(p.pdf)) continue;
+    if (!cur || cur.book !== p.book || cur.chapter !== p.chapter || cur.pages.length === size) {
+      cur = { book: p.book, chapter: p.chapter, pdf: p.pdf, pages: [] };
+      steps.push(cur);
+    }
+    cur.pages.push({ page: p.page, pdfPage: p.pdfPage });
+  }
+  return steps;
+}
+/** Several lists merged in proportion to their size, so every kind keeps turning up through the years. */
+export function interleave(...lists) {
+  return lists.flatMap((list, k) => list.map((item, i) => ({ item, at: (i + 0.5) / list.length, k })))
+    .sort((a, b) => a.at - b.at || a.k - b.k).map(x => x.item);
 }
 
-export function rotationPost(date, rotation, glossary, sources = {}) {
-  if (!rotation || date < rotation.start) return null;
-  const day = new Date(date + 'T12:00:00Z');
-  const week = Math.floor((day - new Date(rotation.start + 'T12:00:00Z')) / (7 * 86400000));
-  const weekday = day.getUTCDay();
-  if (weekday === 2) {
-    const terms = verifiedTerms(glossary);
-    if (!terms.length) return null;
-    const t = pick(terms, week);
-    const names = [t.en, ...(t.symbols || [])].filter(Boolean).map(escapeHtml).join(' · ');
-    const host = new URL(t.source).hostname.replace(/^www\./, '');
-    return { date, topic: 'announcements', type: 'text', html: true,
-      text: `${pick(rotation.termIntros, week)}\n\n<b>${escapeHtml(t.term)}</b>${names ? ` (${names})` : ''}\n${escapeHtml(t.definition)}\n\n` +
-        `Πηγή: <a href="${escapeHtml(t.source)}">${escapeHtml(host)}</a>\nΌλοι οι όροι: αναζήτηση της εφαρμογής → Ιατρικό λεξικό.\n\n${tag('όρος')}`,
+/* What each morning post is made of. Medical text is never written here: it is read from the app's own
+   reviewed files, with their sources. Monday the tips and ERC exercises, Tuesday glossary terms, ERC seminar
+   key points and the rest of the ERC exercises, Wednesday EOPPEP, Thursday the app's tools and the official
+   textbooks, Friday a question to the group, Saturday a light poll, Sunday a ΣΑΕΚ chapter. */
+export function weeklyPools(rotation, data) {
+  const terms = verifiedTerms(data.glossary).map(t => ({ kind: 'term', t }));
+  const erc = ercExercises(data.exercises || []).map(e => ({ kind: 'erc', e }));
+  const study = STUDY_TECHNIQUES.map(s => ({ kind: 'study', s, source: STUDY_SOURCES.find(x => x.id === s.source) }));
+  const monErc = Math.max(0, Math.min(erc.length, 105 - (data.tips || []).length - study.length));
+  return {
+    1: interleave((data.tips || []).map(t => ({ kind: 'tip', t })), study, erc.slice(0, monErc)),
+    2: interleave(terms, seminarPoints(data.seminars || []).map(s => ({ kind: 'seminar', s })), erc.slice(monErc)),
+    3: eoppepOrder(data.official || []).map(q => ({ kind: 'eoppep', q })),
+    4: interleave(rotation.features.map(f => ({ kind: 'tool', f })), bookSteps(data.books || []).map(b => ({ kind: 'book', b }))),
+    5: rotation.questions.map(q => ({ kind: 'question', q })),
+    6: rotation.polls.map(p => ({ kind: 'poll', p })),
+    0: chapterOrder(data.bank || []).map(c => ({ kind: 'chapter', c })),
+  };
+}
+
+const link = url => `<a href="${escapeHtml(url)}">${escapeHtml(new URL(url).hostname.replace(/^www\./, ''))}</a>`;
+
+/** The app files the morning posts are read from. */
+export function loadWeeklyData(file) {
+  return {
+    glossary: file('medical-terms.json'), tips: file('tools/telegram/tips.json'),
+    exercises: file('content/saek/supplementary-exercises.json'), seminars: file('functions/answer-grader/seminar-rubrics.json'),
+    official: file('official_questions.json'), books: file('content/library/anatomy-books.json'), bank: file('content/saek/exam-bank.json'),
+  };
+}
+
+/** One item of a pool as a Telegram post. */
+export function render(entry, date, week, rotation) {
+  switch (entry.kind) {
+    case 'tip': return { date, topic: 'announcements', type: 'text', html: true,
+      text: `💡 Συμβουλή της εβδομάδας\n\n<b>${escapeHtml(entry.t.title)}</b>\n${escapeHtml(entry.t.text)}\n\nΠηγή: ${escapeHtml(entry.t.source)}\n\n${tag('συμβουλή')}`,
       button: 'Άνοιγμα της εφαρμογής' };
-  }
-  if (weekday === 3 && sources.eoppep?.length) {
-    const q = pick(sources.eoppep, week);
-    return { date, topic: 'announcements', type: 'text', html: true,
+    case 'study': return { date, topic: 'announcements', type: 'text', html: true,
+      text: `📖 Πώς να διαβάζεις\n\n<b>${escapeHtml(entry.s.title)}</b>\n${escapeHtml(entry.s.text)}\n\nΠηγή: <a href="${escapeHtml(entry.source.url)}">${escapeHtml(entry.source.short)}</a>\n\n${tag('συμβουλή')}`,
+      button: 'Πλάνο μελέτης', path: 'study-plan.html' };
+    case 'erc': return { date, topic: 'quiz', type: 'quiz', question: `ERC 2025 · ${entry.e.question}`.slice(0, 300),
+      options: entry.e.options, correct: entry.e.answer, explanation: entry.e.explanation };
+    case 'term': {
+      const t = entry.t, names = [t.en, ...(t.symbols || [])].filter(Boolean).map(escapeHtml).join(' · ');
+      return { date, topic: 'announcements', type: 'text', html: true,
+        text: `${pick(rotation.termIntros, week)}\n\n<b>${escapeHtml(t.term)}</b>${names ? ` (${names})` : ''}\n${escapeHtml(t.definition)}\n\n` +
+          `Πηγή: ${link(t.source)}\nΌλοι οι όροι: αναζήτηση της εφαρμογής → Ιατρικό λεξικό.\n\n${tag('όρος')}`, button: 'Άνοιγμα της εφαρμογής' };
+    }
+    case 'seminar': {
+      const [title, why, todo, avoid, next] = entry.s.unit;
+      return { date, topic: 'announcements', type: 'text', html: true,
+        text: `🫀 ${escapeHtml(entry.s.guidelines)} · ${escapeHtml(entry.s.seminar)}\n\n<b>${escapeHtml(title)}</b>\n${escapeHtml(why)}\n\n✅ ${escapeHtml(todo)}\n⛔ ${escapeHtml(avoid)}` +
+          `${next ? `\n➡️ ${escapeHtml(next)}` : ''}\n\nΠηγή: ${link(entry.s.source)}\n\n${tag('οδηγός')}`, button: 'Αλγόριθμοι', path: 'algorithms.html' };
+    }
+    case 'eoppep': { const q = entry.q; return { date, topic: 'announcements', type: 'text', html: true,
       text: `🎓 Ερώτηση ΕΟΠΠΕΠ της εβδομάδας\n\n${escapeHtml(q.question)}\n\nΣκέψου την απάντηση και μετά πάτα για να τη δεις:\n` +
-        `<tg-spoiler>${escapeHtml(q.answer)}</tg-spoiler>\n\nΕνδεικτική εκπαιδευτική απάντηση, όχι επίσημο λυσάρι. ` +
-        `Πηγή: <a href="${escapeHtml(q.sourceUrl)}">${escapeHtml(new URL(q.sourceUrl).hostname.replace(/^www\./, ''))}</a>\n\n${tag('κουίζ')}`,
-      button: 'Εξάσκηση ΕΟΠΠΕΠ', path: 'theory.html?mode=exam&section=practice' };
-  }
-  if (weekday === 0 && sources.chapters?.length) {
-    const c = pick(sources.chapters, week);
-    return { date, topic: 'announcements', type: 'text', silent: true,
+        `<tg-spoiler>${escapeHtml(q.answer)}</tg-spoiler>\n\nΕνδεικτική εκπαιδευτική απάντηση, όχι επίσημο λυσάρι. Πηγή: ${link(q.sourceUrl)}\n\n${tag('κουίζ')}`,
+      button: 'Εξάσκηση ΕΟΠΠΕΠ', path: 'theory.html?mode=exam&section=practice' }; }
+    case 'tool': return { date, topic: 'announcements', type: 'text',
+      text: `🧰 Ήξερες ότι η εφαρμογή έχει…\n\n${entry.f.title}\n${entry.f.text}.\n\n${tag('οδηγός')}`, button: entry.f.title, path: entry.f.path };
+    case 'book': { const b = entry.b, first = b.pages[0], last = b.pages[b.pages.length - 1];
+      return { date, topic: 'announcements', type: 'text',
+        text: `📘 Από το σχολικό βιβλίο\n\n${b.book}\n${b.chapter}, ${first.page === last.page ? `σελίδα ${first.page}` : `σελίδες ${first.page}–${last.page}`}\n\n` +
+          `Λίγες σελίδες από το επίσημο βιβλίο του Υπουργείου Παιδείας (ebooks.edu.gr), για σταθερή βάση στην ανατομία και τη φυσιολογία.\n\n${tag('οδηγός')}`,
+        button: `Άνοιγμα στη σελίδα ${first.page}`, url: `${b.pdf}#page=${first.pdfPage}` }; }
+    case 'question': return { date, topic: 'general', type: 'text', text: `💬 Ερώτηση της εβδομάδας\n\n${entry.q}\n\n${tag('νέα')}` };
+    case 'poll': return { date, topic: 'general', type: 'poll', silent: true, question: entry.p.question, options: entry.p.options };
+    case 'chapter': { const c = entry.c; return { date, topic: 'announcements', type: 'text', silent: true,
       text: `📚 Κεφάλαιο της Κυριακής\n\n${c.course} (${c.semester}΄ εξάμηνο), κεφάλαιο ${c.chapter}\n${c.title}\n\nΔέκα λεπτά διάβασμα για να ξεκινήσει καλά η εβδομάδα.\n\n${tag('οδηγός')}`,
-      button: 'Άνοιγμα του κεφαλαίου', path: c.href };
-  }
-  if (weekday === 4) {
-    const f = pick(rotation.features, week);
-    return { date, topic: 'announcements', type: 'text',
-      text: `🧰 Ήξερες ότι η εφαρμογή έχει…\n\n${f.title}\n${f.text}.\n\n${tag('οδηγός')}`, button: f.title, path: f.path };
-  }
-  if (weekday === 5) {
-    return { date, topic: 'general', type: 'text', text: `💬 Ερώτηση της εβδομάδας\n\n${pick(rotation.questions, week)}\n\n${tag('νέα')}` };
-  }
-  if (weekday === 6) {
-    const p = pick(rotation.polls, week);
-    return { date, topic: 'general', type: 'poll', silent: true, question: p.question, options: p.options };
+      button: 'Άνοιγμα του κεφαλαίου', path: c.href }; }
   }
   return null;
+}
+
+/** The morning post of a date after rotation.start (Greek dates), one item further each week. */
+export function rotationPost(date, rotation, pools) {
+  if (!rotation || !pools || date < rotation.start) return null;
+  const day = new Date(date + 'T12:00:00Z');
+  const week = Math.floor((day - new Date(rotation.start + 'T12:00:00Z')) / (7 * 86400000));
+  const pool = pools[day.getUTCDay()];
+  return pool?.length ? render(pick(pool, week), date, week, rotation) : null;
 }
 
 /** The posts dated today, each checked against Telegram's limits before anything is sent. */
@@ -200,10 +275,8 @@ async function main() {
     const date = process.env.WEEKLY_DATE || athensDate();
     let today = postsFor(date, posts);
     if (!today.length) {
-      const rotated = rotationPost(date, file('tools/telegram/weekly-rotation.json'), file('medical-terms.json'), {
-        eoppep: eoppepOrder(file('official_questions.json')),
-        chapters: chapterOrder(file('content/saek/exam-bank.json')),
-      });
+      const rotation = file('tools/telegram/weekly-rotation.json');
+      const rotated = rotationPost(date, rotation, weeklyPools(rotation, loadWeeklyData(file)));
       if (rotated) { checkPost(rotated); today = [rotated]; }
     }
     if (!today.length) return console.log(`weekly: nothing for ${date}`);
@@ -213,7 +286,7 @@ async function main() {
       if (p.type === 'text') {
         await step('weekly post', () => call('sendMessage', { ...where, text: p.text, link_preview_options: { is_disabled: true },
           ...(p.html ? { parse_mode: 'HTML' } : {}),
-          ...(p.button ? { reply_markup: { inline_keyboard: [[{ text: p.button, url: SITE + (p.path || '') }]] } } : {}) }).then(() => ''));
+          ...(p.button ? { reply_markup: { inline_keyboard: [[{ text: p.button, url: p.url || SITE + (p.path || '') }]] } } : {}) }).then(() => ''));
       } else {
         await step('weekly poll', () => call('sendPoll', { ...where, question: p.question, options: p.options.map(text => ({ text })),
           is_anonymous: true, ...(p.type === 'quiz' ? { type: 'quiz', correct_option_id: p.correct, explanation: p.explanation } : {}) }).then(() => ''));
