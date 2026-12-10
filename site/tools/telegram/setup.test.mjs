@@ -1,7 +1,60 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DESCRIPTION, WELCOME, TOPIC_ICONS, INVITE_LINKS, pickIcon, athensDate, postsFor, checkPost } from './setup.mjs';
+import { readdirSync } from 'node:fs';
+import { DESCRIPTION, WELCOME, TOPIC_ICONS, INVITE_LINKS, pickIcon, athensDate, postsFor, checkPost, rotationPost, verifiedTerms } from './setup.mjs';
+
+const rotation = JSON.parse(readFileSync(new URL('./weekly-rotation.json', import.meta.url), 'utf8'));
+const glossary = JSON.parse(readFileSync(new URL('../../medical-terms.json', import.meta.url), 'utf8'));
+const siteRoot = new URL('../../', import.meta.url);
+const hubText = ['pages/source/study/study.html', 'pages/source/practice/practice.html', 'pages/source/tools/tools.html']
+  .map(f => readFileSync(new URL(f, siteRoot), 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).join(' ');
+const pageFiles = new Set(readdirSync(siteRoot, { recursive: true }).map(f => String(f).replace(/\\/g, '/')));
+const addDays = (date, n) => new Date(Date.parse(date + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+
+test('every repeating post of a whole year is valid and fits Telegram', () => {
+  const seen = { 2: 0, 4: 0, 5: 0, 6: 0 };
+  for (let i = 0; i < 366; i++) {
+    const date = addDays(rotation.start, i), p = rotationPost(date, rotation, glossary);
+    const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
+    if (!p) { assert.ok(![2, 4, 5, 6].includes(weekday), `nothing on ${date}`); continue; }
+    checkPost(p); seen[weekday]++;
+  }
+  assert.ok(Object.values(seen).every(n => n >= 52));
+  assert.equal(rotationPost('2026-12-17', rotation, glossary), null, 'the dated first week is not repeated');
+  assert.equal(rotationPost('2026-12-21', rotation, glossary), null, 'Monday belongs to the tip');
+  assert.equal(rotationPost('2026-12-20', rotation, glossary), null, 'Sunday belongs to the leaderboard');
+});
+
+test('a term comes only from the glossary, with a source at its exact section', () => {
+  const terms = verifiedTerms(glossary);
+  assert.ok(terms.length >= 10);
+  const p = rotationPost('2026-12-22', rotation, glossary);
+  const shown = terms.find(t => p.text.includes(t.term.replace(/&/g, '&amp;')));
+  assert.ok(shown, 'the term is one of the verified glossary terms');
+  assert.equal(shown.sourceType, 'direct-section');
+  assert.ok(p.text.includes(shown.definition.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')));
+});
+
+test('every tool says exactly what the app itself says, and its page exists', () => {
+  for (const f of rotation.features) {
+    assert.ok(hubText.includes(f.text), `"${f.text}" is not the app's own description of ${f.title}`);
+    assert.ok(hubText.includes(f.title.replace(/ ΣΑΕΚ$/, '')) || f.title === 'Βίντεο ΣΑΕΚ', `title ${f.title}`);
+    const page = f.path.split('?')[0], name = page.split('/').pop();
+    assert.ok([...pageFiles].some(x => x === page || x.endsWith('/' + name)), `no page ${page}`);
+  }
+});
+
+test('polls fit Telegram and never repeat an option', () => {
+  for (const p of rotation.polls) {
+    checkPost({ date: '2026-12-19', type: 'poll', question: p.question, options: p.options });
+    assert.equal(new Set(p.options).size, p.options.length);
+  }
+});
+
+test('the welcome lists every tag the posts use', () => {
+  for (const name of ['συμβουλή', 'όρος', 'οδηγός', 'νέα']) assert.ok(WELCOME.includes(`#${name}@ekab_spoudi`), name);
+});
 
 const week = JSON.parse(readFileSync(new URL('./week-posts.json', import.meta.url), 'utf8'));
 const topics = JSON.parse(readFileSync(new URL('./topics.json', import.meta.url), 'utf8'));
