@@ -18,6 +18,9 @@ on:
     - cron: '41 6 * * 1'
     # Every day 15:47 UTC: the quiz, 17:47 in Greece in winter, when studying usually starts.
     - cron: '47 15 * * *'
+    # Every morning 08:33 UTC (10:33 in Greece in winter): the extra post of the day, if there is one,
+    # apart from the quiz so that two notifications never arrive together.
+    - cron: '33 8 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -63,7 +66,11 @@ jobs:
           mode="$MODE"
           if [ -z "$mode" ]; then
             if [ "$EVENT" = "schedule" ]; then
-              if [ "$SCHEDULE" = "41 6 * * 1" ]; then mode=tip; else mode=quiz; fi
+              case "$SCHEDULE" in
+                "41 6 * * 1") mode=tip ;;
+                "33 8 * * *") mode=weekly ;;
+                *) mode=quiz ;;
+              esac
             elif git diff --name-only HEAD~1 HEAD | grep -qx 'site/version.json'; then mode=release
             else mode=content; fi
           fi
@@ -75,10 +82,7 @@ jobs:
             node "site/tools/telegram/$script" "$mode" --dry-run
           else
             node "site/tools/telegram/$script" "$mode"
-          fi
-          # After the daily quiz, the hand-written post dated today, if there is one.
-          if [ "$EVENT" = "schedule" ] && [ "$mode" = "quiz" ]; then node site/tools/telegram/setup.mjs weekly; fi
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          fi          echo "mode=$mode" >> "$GITHUB_OUTPUT"
         id: post
       - name: Save which poll is open, so tomorrow's quiz can close it
         if: steps.post.outputs.mode == 'quiz'
