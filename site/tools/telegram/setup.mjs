@@ -273,6 +273,7 @@ export function postsFor(date, posts) {
 export function checkPost(p) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) throw new Error('date must be YYYY-MM-DD');
   if (p.type === 'text') { if (!p.text || p.text.length > 4096) throw new Error(`${p.date}: text missing or over 4096`); return; }
+  if (p.type === 'image') { if (!p.caption || p.caption.length > 1024) throw new Error(`${p.date}: image needs caption (max 1024)`); return; }
   if (p.type !== 'quiz' && p.type !== 'poll') throw new Error(`${p.date}: unknown type ${p.type}`);
   if (!p.question || p.question.length > 300) throw new Error(`${p.date}: question missing or over 300`);
   if (!Array.isArray(p.options) || p.options.length < 2 || p.options.length > 10 || p.options.some(o => !o || o.length > 100)) throw new Error(`${p.date}: 2–10 options of up to 100 characters`);
@@ -334,6 +335,13 @@ async function main() {
         await step('weekly post', () => call('sendMessage', { ...where, text: p.text, link_preview_options: { is_disabled: true },
           ...(p.html ? { parse_mode: 'HTML' } : {}),
           ...(p.button ? { reply_markup: { inline_keyboard: [[{ text: p.button, url: p.url || SITE + (p.path || '') }]] } } : {}) }).then(() => ''));
+      } else if (p.type === 'image') {
+        const btn = p.button ? { reply_markup: { inline_keyboard: [[{ text: p.button, url: p.url || SITE + (p.path || '') }]] } } : {};
+        if (p.image_url) {
+          await step('weekly image', () => call('sendPhoto', { ...where, photo: p.image_url, caption: p.caption, ...btn }).then(() => ''));
+        } else {
+          await step('weekly image (text)', () => call('sendMessage', { ...where, text: p.caption, link_preview_options: { is_disabled: true }, ...btn }).then(() => ''));
+        }
       } else {
         await step('weekly poll', () => call('sendPoll', { ...where, question: p.question, options: p.options.map(text => ({ text })),
           is_anonymous: true, ...(p.type === 'quiz' ? { type: 'quiz', correct_option_id: p.correct, explanation: p.explanation } : {}) }).then(() => ''));
