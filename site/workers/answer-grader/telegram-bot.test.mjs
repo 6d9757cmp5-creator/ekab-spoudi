@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, SITE } from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, SITE } from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.equal(commandReply('/site'), 'Η εφαρμογή ΕΚΑΒ Σπουδή: ' + SITE);
@@ -39,4 +39,33 @@ test('replyPayload keeps the reply inside the topic it was asked in', () => {
     message: { text: '/quiz', chat: { id: 1 }, message_id: 9, is_topic_message: true, message_thread_id: 6 },
   });
   assert.equal(inTopic.message_thread_id, 6, 'a command asked inside a topic is answered in the same topic');
+});
+
+test('welcomePayload greets a single new human member', () => {
+  const update = { message: { chat: { id: 42 }, message_id: 1, new_chat_members: [{ id: 7, first_name: 'Νίκος', is_bot: false }] } };
+  const p = welcomePayload(update);
+  assert.ok(p, 'returns a payload');
+  assert.equal(p.chat_id, 42);
+  assert.ok(p.text.includes('Νίκος'), 'greets by first name');
+  assert.ok(p.text.includes(SITE), 'includes the site URL');
+});
+
+test('welcomePayload greets multiple new members', () => {
+  const update = { message: { chat: { id: 1 }, message_id: 2, new_chat_members: [
+    { id: 1, first_name: 'Άννα', is_bot: false },
+    { id: 2, first_name: 'Πέτρος', is_bot: false },
+  ]}};
+  const p = welcomePayload(update);
+  assert.ok(p.text.includes('Άννα'), 'includes first member name');
+  assert.ok(p.text.includes('Πέτρος'), 'includes second member name');
+});
+
+test('welcomePayload skips bots joining the group', () => {
+  const update = { message: { chat: { id: 1 }, message_id: 3, new_chat_members: [{ id: 99, first_name: 'SomeBot', is_bot: true }] } };
+  assert.equal(welcomePayload(update), null, 'bots are not welcomed');
+});
+
+test('welcomePayload returns null for non-join messages', () => {
+  assert.equal(welcomePayload({ message: { text: '/site', chat: { id: 1 }, message_id: 4 } }), null);
+  assert.equal(welcomePayload({}), null);
 });

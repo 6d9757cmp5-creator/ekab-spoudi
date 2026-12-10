@@ -13,7 +13,7 @@ import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety
 import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
-import { replyPayload } from '../telegram-bot.mjs';
+import { replyPayload, welcomePayload } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -388,15 +388,17 @@ async fetch(request,env){
   if (!env.TELEGRAM_WEBHOOK_SECRET || !sameSecret(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), env.TELEGRAM_WEBHOOK_SECRET)) return reply(null, 403);
   if (!env.TELEGRAM_BOT_TOKEN) return reply(null, 503);
   let update; try { update = await request.json(); } catch { return reply(null, 400); }
-  const payload = replyPayload(update);
-  if (payload) {
+  const tgSend = async payload => {
+   if (!payload) return;
    try {
     await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', {
      method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
      body: JSON.stringify(payload),
     });
    } catch { /* Telegram retries a webhook that does not answer 200; a dropped reply is not fatal. */ }
-  }
+  };
+  await tgSend(replyPayload(update));
+  await tgSend(welcomePayload(update));
   return reply({ ok: true }, 200);
  }
  if (new URL(request.url).pathname === '/grading-health') {

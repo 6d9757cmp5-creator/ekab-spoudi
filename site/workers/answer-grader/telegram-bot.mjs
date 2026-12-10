@@ -3,6 +3,8 @@
    answered here. The reply text is fixed and hand-written — nothing here generates content, same rule as
    site/tools/telegram/post.mjs.
 
+   Also handles new_chat_members: sends a welcome message to new users.
+
    Kept apart from src/index.js so the command → reply mapping can be tested without a network call: see
    telegram-bot.test.mjs. The Worker's fetch handler wires this into the /telegram-bot webhook path. */
 
@@ -17,12 +19,14 @@ const REPLIES = Object.freeze({
 
 /** The reply text for a Telegram text message, or null for anything this bot does not answer: no text,
     text that is not one of the three fixed commands, or a command addressed (with @name) to another bot
-    in the same group. */
-export function commandReply(text) {
+    in the same group. Pass the sender's numeric user_id for /myid (DM only). */
+export function commandReply(text, userId) {
   const match = /^\/([a-z_]+)(?:@(\w+))?$/i.exec(String(text || '').trim());
   if (!match) return null;
   if (match[2] && match[2].toLowerCase() !== 'ekab_spoudi_bot') return null;
-  return REPLIES[match[1].toLowerCase()] || null;
+  const cmd = match[1].toLowerCase();
+  if (cmd === 'myid' || cmd === 'start') return userId ? `Το Telegram user ID σου είναι: ${userId}` : null;
+  return REPLIES[cmd] || null;
 }
 
 /** The sendMessage body for a Telegram update, or null when there is nothing to answer: no message, no
@@ -30,9 +34,29 @@ export function commandReply(text) {
 export function replyPayload(update) {
   const message = update && update.message;
   if (!message || (message.from && message.from.is_bot)) return null;
-  const text = commandReply(message.text);
+  const userId = message.from && message.from.id;
+  const text = commandReply(message.text, userId);
   if (!text) return null;
   const payload = { chat_id: message.chat.id, text, reply_to_message_id: message.message_id };
+  if (message.is_topic_message && message.message_thread_id) payload.message_thread_id = message.message_thread_id;
+  return payload;
+}
+
+/** The sendMessage body for a new_chat_members service message, or null for anything else.
+    Greets human newcomers by first name; skips bots joining the group. */
+export function welcomePayload(update) {
+  const message = update && update.message;
+  if (!message || !Array.isArray(message.new_chat_members)) return null;
+  const humans = message.new_chat_members.filter(m => !m.is_bot);
+  if (!humans.length) return null;
+  const plural = humans.length > 1;
+  const names = humans.map(u => u.first_name).join(', ');
+  const text =
+    `Καλώς ήρθ${plural ? 'ατε' : 'ες'}, ${names}! 👋\n\n` +
+    `Είσαι τώρα μέλος της ομάδας ΕΚΑΒ Σπουδή — μελέτη, quiz και συζήτηση για σπουδαστές διασωστών.\n\n` +
+    `📚 Εφαρμογή: ${SITE}\n` +
+    `❓ Πληκτρολόγησε /help για να δεις τι υπάρχει.`;
+  const payload = { chat_id: message.chat.id, text };
   if (message.is_topic_message && message.message_thread_id) payload.message_thread_id = message.message_thread_id;
   return payload;
 }

@@ -7,14 +7,14 @@ const threeURL='https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js
 const PROVIDERS={
   male:{
     root:'https://cdn.jsdelivr.net/gh/slorksmo/Human-Atlas@5bb5713aab18d7fe9380c3339eb09f173491ea06/public/models/',
-    dataset:'BodyParts3D 4.0',credit:'BodyParts3D © Database Center for Life Science (DBCLS), CC BY 4.0. Προσαρμογή: slorksmo/Human-Atlas.',expectedParts:2234,
+    dataset:'Πλήρης άτλας 4.0',credit:'BodyParts3D © Database Center for Life Science (DBCLS), CC BY 4.0. Προσαρμογή: slorksmo/Human-Atlas.',expectedParts:2234,
     warning:'Ανδρικό πρότυπο ατλάντα 4.0. Πλήρης κάλυψη των μοντελοποιημένων συστημάτων, όχι όλων των ανθρώπινων ανατομικών παραλλαγών.'
   },
   female:{
     root:'https://cdn.jsdelivr.net/gh/HiMahendraBeniwal/female-atlas@b0a20fa3a009ca5f6bfa07b7479312e04c862af2/public/models/',
-    dataset:'Female Atlas (HuBMAP + BodyParts3D)',credit:'HuBMAP Female v1.5 © Kristen Browne & Heidi Schlehlein· BodyParts3D © DBCLS· προσαρμογές Mahendra Beniwal. CC BY 4.0.',
+    dataset:'Γυναικείος άτλας (πλήρης άτλας + πηγή οργάνων)',credit:'HuBMAP Female v1.5 © Kristen Browne & Heidi Schlehlein· BodyParts3D © DBCLS· προσαρμογές Mahendra Beniwal. CC BY 4.0.',
     expectedParts:3004,
-    warning:'Σύνθετο γυναικείο μοντέλο: τα γυναικεία όργανα είναι HuBMAP/Visible Human· μέρος του σκελετού, των μυών και των αγγείων έχει προσαρμοστεί από ανδρικό BodyParts3D. Πλήρης κατανομή εκπαιδευτικών συστημάτων, ΟΧΙ ολοκληρωμένη αυθεντική γυναικεία σάρωση.'
+    warning:'Σύνθετο γυναικείο μοντέλο: τα γυναικεία όργανα προέρχονται από ανατομική πηγή οργάνων· μέρος του σκελετού, των μυών και των αγγείων έχει προσαρμοστεί από ανδρικό BodyParts3D. Πλήρης κατανομή εκπαιδευτικών συστημάτων, ΟΧΙ ολοκληρωμένη αυθεντική γυναικεία σάρωση.'
   }
 };
 const $=id=>document.getElementById(id);
