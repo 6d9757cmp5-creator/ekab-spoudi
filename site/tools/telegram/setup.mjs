@@ -21,7 +21,7 @@ export const DESCRIPTION = 'ΕΚΑΒ Σπουδή · Διασώστες, ΣΑΕ�
   'Ερώτηση εξάσκησης κάθε μέρα, συμβουλή κάθε Δευτέρα, απορίες με συμφοιτητές. Δωρεάν, χωρίς διαφημίσεις.\n' +
   'Εφαρμογή: /site';
 
-export const TAGS = Object.freeze(['συμβουλή', 'κουίζ', 'οδηγός', 'νέα', 'χαλαρά']);
+export const TAGS = Object.freeze(['συμβουλή', 'κουίζ', 'όρος', 'οδηγός', 'νέα', 'χαλαρά']);
 export const tag = (name, group = 'ekab_spoudi') => `#${name}@${group}`;
 
 export const WELCOME = [
@@ -77,6 +77,46 @@ export function athensDate(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
+const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pick = (list, n) => list[((n % list.length) + list.length) % list.length];
+
+/** Only glossary terms whose source points at the exact section that says it. */
+export const verifiedTerms = glossary => (glossary.items || []).filter(t => t.sourceType === 'direct-section' && t.term && t.definition && /^https:\/\//.test(t.source || ''));
+
+/* The repeating post of a weekday after rotation.start (Greek dates): Tuesday a glossary term, Thursday a
+   tool of the app, Friday a question to the group, Saturday a light poll sent silently. Monday (tip),
+   Sunday (leaderboard) and the daily quiz are left to post.mjs. Each list moves on one item a week. */
+export function rotationPost(date, rotation, glossary) {
+  if (!rotation || date < rotation.start) return null;
+  const day = new Date(date + 'T12:00:00Z');
+  const week = Math.floor((day - new Date(rotation.start + 'T12:00:00Z')) / (7 * 86400000));
+  const weekday = day.getUTCDay();
+  if (weekday === 2) {
+    const terms = verifiedTerms(glossary);
+    if (!terms.length) return null;
+    const t = pick(terms, week);
+    const names = [t.en, ...(t.symbols || [])].filter(Boolean).map(escapeHtml).join(' · ');
+    const host = new URL(t.source).hostname.replace(/^www\./, '');
+    return { date, topic: 'announcements', type: 'text', html: true,
+      text: `${pick(rotation.termIntros, week)}\n\n<b>${escapeHtml(t.term)}</b>${names ? ` (${names})` : ''}\n${escapeHtml(t.definition)}\n\n` +
+        `Πηγή: <a href="${escapeHtml(t.source)}">${escapeHtml(host)}</a>\nΌλοι οι όροι: αναζήτηση της εφαρμογής → Ιατρικό λεξικό.\n\n${tag('όρος')}`,
+      button: 'Άνοιγμα της εφαρμογής' };
+  }
+  if (weekday === 4) {
+    const f = pick(rotation.features, week);
+    return { date, topic: 'announcements', type: 'text',
+      text: `🧰 Ήξερες ότι η εφαρμογή έχει…\n\n${f.title}\n${f.text}.\n\n${tag('οδηγός')}`, button: f.title, path: f.path };
+  }
+  if (weekday === 5) {
+    return { date, topic: 'general', type: 'text', text: `💬 Ερώτηση της εβδομάδας\n\n${pick(rotation.questions, week)}\n\n${tag('νέα')}` };
+  }
+  if (weekday === 6) {
+    const p = pick(rotation.polls, week);
+    return { date, topic: 'general', type: 'poll', silent: true, question: p.question, options: p.options };
+  }
+  return null;
+}
+
 /** The posts dated today, each checked against Telegram's limits before anything is sent. */
 export function postsFor(date, posts) {
   return posts.filter(p => p.date === date);
@@ -125,14 +165,20 @@ async function main() {
   if (mode === 'weekly') {
     const posts = file('tools/telegram/week-posts.json').posts;
     posts.forEach(checkPost);
-    const today = postsFor(athensDate(), posts);
-    if (!today.length) return console.log(`weekly: nothing dated ${athensDate()}`);
+    const date = process.env.WEEKLY_DATE || athensDate();
+    let today = postsFor(date, posts);
+    if (!today.length) {
+      const rotated = rotationPost(date, file('tools/telegram/weekly-rotation.json'), file('medical-terms.json'));
+      if (rotated) { checkPost(rotated); today = [rotated]; }
+    }
+    if (!today.length) return console.log(`weekly: nothing for ${date}`);
     for (const p of today) {
       const where = { chat_id: chat, ...(p.topic && p.topic !== 'general' ? { message_thread_id: topics[p.topic] } : {}), disable_notification: Boolean(p.silent) };
       console.log(`--- weekly ${p.date} → ${p.topic}${p.silent ? ' (silent)' : ''} ---\n${p.text || p.question}`);
       if (p.type === 'text') {
         await step('weekly post', () => call('sendMessage', { ...where, text: p.text, link_preview_options: { is_disabled: true },
-          ...(p.button ? { reply_markup: { inline_keyboard: [[{ text: p.button, url: SITE }]] } } : {}) }).then(() => ''));
+          ...(p.html ? { parse_mode: 'HTML' } : {}),
+          ...(p.button ? { reply_markup: { inline_keyboard: [[{ text: p.button, url: SITE + (p.path || '') }]] } } : {}) }).then(() => ''));
       } else {
         await step('weekly poll', () => call('sendPoll', { ...where, question: p.question, options: p.options.map(text => ({ text })),
           is_anonymous: true, ...(p.type === 'quiz' ? { type: 'quiz', correct_option_id: p.correct, explanation: p.explanation } : {}) }).then(() => ''));
@@ -169,7 +215,13 @@ async function main() {
   await step('welcome pinned in General', async () => {
     // Already pinned (by a run or by hand): nothing is sent again.
     const pinned = (await call('getChat', { chat_id: chat })).pinned_message;
-    if (pinned && String(pinned.text || '').startsWith(WELCOME.split('\n')[0])) return 'already pinned';
+    if (pinned && String(pinned.text || '').startsWith(WELCOME.split('\n')[0])) {
+      // The bot's own pinned welcome is brought up to date in place, never sent twice.
+      if (pinned.text === WELCOME || !pinned.from?.is_bot) return 'already pinned';
+      await call('editMessageText', { chat_id: chat, message_id: pinned.message_id, text: WELCOME, link_preview_options: { is_disabled: true },
+        reply_markup: { inline_keyboard: [[{ text: 'Άνοιγμα της εφαρμογής', url: SITE }]] } });
+      return 'updated in place';
+    }
     const sent = await call('sendMessage', { chat_id: chat, text: WELCOME, link_preview_options: { is_disabled: true },
       reply_markup: { inline_keyboard: [[{ text: 'Άνοιγμα της εφαρμογής', url: SITE }]] } });
     await call('pinChatMessage', { chat_id: chat, message_id: sent.message_id, disable_notification: true });
