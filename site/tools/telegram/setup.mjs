@@ -195,7 +195,13 @@ async function main() {
     console.log(rights.length ? `Λείπουν δικαιώματα του bot: ${rights.join(', ')}` : 'Το bot έχει όλα τα δικαιώματα που χρειάζονται.');
   }
   console.log(`--- description, ${DESCRIPTION.length} characters ---\n${DESCRIPTION}`);
-  await step('photo', async () => {
+  // A second run must not add a photo to the history again or make a second set of invite links (the bot
+  // cannot list the existing ones): both happen only when missing, or with --photo / --links.
+  const current = live ? await call('getChat', { chat_id: chat }) : {};
+  const wantPhoto = !current.photo || process.argv.includes('--photo');
+  const wantLinks = process.argv.includes('--links') || !current.photo;
+  if (!wantPhoto) console.log('photo: already set, kept (--photo to replace it)');
+  if (wantPhoto) await step('photo', async () => {
     const form = new FormData();
     form.append('chat_id', chat);
     form.append('photo', new Blob([readFileSync(join(ROOT, 'media', 'viber-icon.jpg'))], { type: 'image/jpeg' }), 'ekab-spoudi.jpg');
@@ -226,6 +232,7 @@ async function main() {
       reply_markup: { inline_keyboard: [[{ text: 'Άνοιγμα της εφαρμογής', url: SITE }]] } });
     await call('pinChatMessage', { chat_id: chat, message_id: sent.message_id, disable_notification: true });
   });
+  if (!wantLinks) return console.log('invite links: made on the first setup, not made again (--links for a new set)');
   for (const name of INVITE_LINKS) {
     await step(`invite link «${name}»`, async () => (await call('createChatInviteLink', { chat_id: chat, name })).invite_link);
   }
