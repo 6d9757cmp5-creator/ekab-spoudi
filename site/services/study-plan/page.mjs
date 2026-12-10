@@ -1,5 +1,5 @@
 /** Exam calendar page. Reads local progress, writes only the exam list and practical ticks. */
-import {STORAGE_KEY,EXAM_TYPES,SAEK_COURSES,SOURCES,daysUntil,reviewGap,examItems,buildPlan,parseExams} from './plan.mjs';
+import {STORAGE_KEY,EXAM_TYPES,SAEK_COURSES,SOURCES,STUDY_TECHNIQUES,daysUntil,reviewGap,examItems,buildPlan,parseExams} from './plan.mjs';
 const $=id=>document.getElementById(id);
 const PRACTICAL_KEY='ekab.study.practical.v1';
 const EOPPEP_KEY='ekab-eoppep-official-v15';
@@ -115,6 +115,8 @@ function form(){
  });
 }
 function sources(){
+ const tech=$('plan-techniques'),rate={high:'υψηλή',moderate:'μέτρια',low:'χαμηλή'};
+ if(tech)for(const t of STUDY_TECHNIQUES){const li=el('li');li.append(el('strong','',`${t.title} (${rate[t.rating]}): `),document.createTextNode(`${t.text} — ${SOURCES.find(s=>s.id===t.source).short}`));tech.append(li)}
  const ul=$('plan-sources');
  for(const s of SOURCES){const li=el('li');const a=el('a','',s.text);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)}
 }
