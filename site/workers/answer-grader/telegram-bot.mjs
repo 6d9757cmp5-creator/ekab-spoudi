@@ -19,12 +19,14 @@ const REPLIES = Object.freeze({
 
 /** The reply text for a Telegram text message, or null for anything this bot does not answer: no text,
     text that is not one of the three fixed commands, or a command addressed (with @name) to another bot
-    in the same group. */
-export function commandReply(text) {
+    in the same group. Pass the sender's numeric user_id for /myid (DM only). */
+export function commandReply(text, userId) {
   const match = /^\/([a-z_]+)(?:@(\w+))?$/i.exec(String(text || '').trim());
   if (!match) return null;
   if (match[2] && match[2].toLowerCase() !== 'ekab_spoudi_bot') return null;
-  return REPLIES[match[1].toLowerCase()] || null;
+  const cmd = match[1].toLowerCase();
+  if (cmd === 'myid' || cmd === 'start') return userId ? `Το Telegram user ID σου είναι: ${userId}` : null;
+  return REPLIES[cmd] || null;
 }
 
 /** The sendMessage body for a Telegram update, or null when there is nothing to answer: no message, no
@@ -32,7 +34,8 @@ export function commandReply(text) {
 export function replyPayload(update) {
   const message = update && update.message;
   if (!message || (message.from && message.from.is_bot)) return null;
-  const text = commandReply(message.text);
+  const userId = message.from && message.from.id;
+  const text = commandReply(message.text, userId);
   if (!text) return null;
   const payload = { chat_id: message.chat.id, text, reply_to_message_id: message.message_id };
   if (message.is_topic_message && message.message_thread_id) payload.message_thread_id = message.message_thread_id;
