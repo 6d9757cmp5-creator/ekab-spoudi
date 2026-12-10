@@ -11,9 +11,9 @@ const deliveryOK=(d,source='')=>Boolean(d&&typeof d.path==='string'&&
  ALLOWED_PATH.test(d.path)&&!d.path.startsWith('/')&&!d.path.includes('..')&&!d.path.includes('//')&&
  /\.(?:glb|obj)$/i.test(d.path)&&bytesOK(d.bytes)&&(SHA256.test(d.sha256||'')||(source==='patients'&&/^[a-f0-9]{40}$/i.test(d.sha256||''))));
 const knownSources=Object.freeze({
- nih3d:'NIH 3D',hra:'HRA/HuBMAP','z-anatomy':'Z-Anatomy',
- quaternius:'Quaternius',patients:'Ασθενείς CC0',makehuman:'MakeHuman',
- 'makehuman-rigged':'MakeHuman με σκελετό'
+ nih3d:'Ερευνητικό 3D',hra:'Άτλας οργάνων','z-anatomy':'Ερευνητικό μοντέλο',
+ quaternius:'Μοντέλο ανθρώπου',patients:'Ασθενείς CC0',makehuman:'Μοντέλο ανθρώπου',
+ 'makehuman-rigged':'Μοντέλο ανθρώπου με σκελετό'
 });
 export const LIBRARY_HEADING='Κεντρική Βιβλιοθήκη Τρισδιάστατων Μοντέλων';
 export const APPROVED_MODEL_SOURCES=knownSources;
@@ -58,9 +58,9 @@ export function proposeBodyComposition(library,{sex='male'}={}){
  const find=part=>hra.find(m=>new RegExp('(?:^|/)VH_'+s+'_'+part+'\\.glb$','i').test(m.delivery.path));
  const heart=find('Heart'),vessels=find('Blood_Vasculature');
  const parts=[
-  {role:'Σκελετός και βασική ανατομία',source:'BodyParts3D',id:atlas?.id||null,label:atlas?.label||'Δεν υπάρχει'},
-  {role:'Καρδιά',source:'HRA/HuBMAP',id:heart?.id||null,label:heart?.label||'Δεν υπάρχει'},
-  {role:'Αιμοφόρα αγγεία',source:'HRA/HuBMAP',id:vessels?.id||null,label:vessels?.label||'Δεν υπάρχει'}
+  {role:'Σκελετός και βασική ανατομία',source:'Πλήρης άτλας',id:atlas?.id||null,label:atlas?.label||'Δεν υπάρχει'},
+  {role:'Καρδιά',source:'Άτλας οργάνων',id:heart?.id||null,label:heart?.label||'Δεν υπάρχει'},
+  {role:'Αιμοφόρα αγγεία',source:'Άτλας οργάνων',id:vessels?.id||null,label:vessels?.label||'Δεν υπάρχει'}
  ];
  const candidatesComplete=parts.every(p=>p.id);
  const candidates=[atlas,heart,vessels];

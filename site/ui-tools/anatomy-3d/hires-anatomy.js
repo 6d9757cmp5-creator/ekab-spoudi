@@ -8,7 +8,7 @@ const PROVIDERS={
   male:{
     root:'https://cdn.jsdelivr.net/gh/slorksmo/Human-Atlas@5bb5713aab18d7fe9380c3339eb09f173491ea06/public/models/',
     dataset:'BodyParts3D 4.0',credit:'BodyParts3D © Database Center for Life Science (DBCLS), CC BY 4.0. Προσαρμογή: slorksmo/Human-Atlas.',expectedParts:2234,
-    warning:'Ανδρικό πρότυπο BodyParts3D 4.0. Πλήρης κάλυψη των μοντελοποιημένων συστημάτων, όχι όλων των ανθρώπινων ανατομικών παραλλαγών.'
+    warning:'Ανδρικό πρότυπο ατλάντα 4.0. Πλήρης κάλυψη των μοντελοποιημένων συστημάτων, όχι όλων των ανθρώπινων ανατομικών παραλλαγών.'
   },
   female:{
     root:'https://cdn.jsdelivr.net/gh/HiMahendraBeniwal/female-atlas@b0a20fa3a009ca5f6bfa07b7479312e04c862af2/public/models/',

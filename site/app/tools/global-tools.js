@@ -335,7 +335,7 @@ function installGlossary(){
      const figure=el('figure','medical-glossary-figure'),img=el('img');img.src=t.image.url;img.alt=t.image.caption||('Ιατρική απεικόνιση: '+t.term);img.loading='lazy';img.decoding='async';
      img.addEventListener('error',()=>figure.replaceChildren(el('p','medical-glossary-help','Η εικόνα δεν είναι διαθέσιμη αυτή τη στιγμή.')));
      const caption=el('figcaption',null,(t.image.caption||'Εικόνα')+' · ');
-     const attribution=el('a',null,(t.image.credit||'Wikimedia Commons')+' · '+(t.image.license||'Άδεια εικόνας'));
+     const attribution=el('a',null,(t.image.credit||'Πηγή εικόνας')+' · '+(t.image.license||'Άδεια εικόνας'));
      attribution.href=t.image.page;attribution.target='_blank';attribution.rel='noopener noreferrer';caption.append(attribution);figure.append(img,caption);detail.append(figure);
     }
     if(t.source&&/^https:\/\//.test(t.source)){

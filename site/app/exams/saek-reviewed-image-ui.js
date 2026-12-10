@@ -107,7 +107,7 @@ function render(asset,lessonId,items,position){
  // A source link is not independent medical validation of an original diagram.
  const genericEms=/^https:\/\/www\.ems\.gov\/what-is-ems\.html(?:[?#].*)?$/i.test(asset.page||'');
  const pageHost=(String(asset.page||'').match(/^https:\/\/([^\/?#]+)/)||[])[1]||'';
- const hostLabels={'openstax.org':'OpenStax','www.cdc.gov':'CDC','www.who.int':'WHO','www.ekab.gr':'ΕΚΑΒ — πηγή θεματικής αναφοράς','commons.wikimedia.org':'Wikimedia Commons'};
+ const hostLabels={'openstax.org':'Εκπαιδευτικό βιβλίο','www.cdc.gov':'Επίσημη οδηγία','www.who.int':'Επίσημη οδηγία','www.ekab.gr':'ΕΚΑΒ — πηγή θεματικής αναφοράς','commons.wikimedia.org':'Πηγή εικόνας'};
  const sourceLabel=asset.originalArtwork
   ?(genericEms?'Γενική πηγή πλαισίου — όχι τεκμηρίωση σχήματος':'Πηγή θεματικής αναφοράς')
   :(hostLabels[pageHost]||'Πηγή');

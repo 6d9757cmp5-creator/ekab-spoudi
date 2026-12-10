@@ -125,7 +125,7 @@ import(ekabUpdateAsset('cloud'))
   .catch(() => {
     const trigger=document.querySelector('[data-account-open]');if(trigger){trigger.disabled=false;trigger.addEventListener('click',()=>{alert('Η σύνδεση δεν φορτώθηκε. Ανανέωσε τη σελίδα με ενεργό internet. Η τοπική πρόοδος δεν επηρεάζεται.')},{once:false})}
     document.querySelectorAll('[data-appwrite-status]').forEach(el => {
-      el.textContent = 'Appwrite: μη διαθέσιμο. Η μελέτη συνεχίζεται τοπικά.';
+      el.textContent = 'Η υπηρεσία λογαριασμού δεν είναι διαθέσιμη. Η μελέτη συνεχίζεται τοπικά.';
     });
   });
 

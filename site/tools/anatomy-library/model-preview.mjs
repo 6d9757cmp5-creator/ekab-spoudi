@@ -189,7 +189,7 @@ function showStudyCard(item){
  else add('Δεν υπάρχουν επαληθευμένες ονομασίες επιμέρους δομών στο μητρώο.');
  if(scope==='pathology')add('Παράδειγμα πάθησης ή κάκωσης από την πηγή — όχι πρότυπο φυσιολογικής ανατομίας.');
  if(scope==='research')add('Δεν έχει επαληθευτεί αντιστοίχιση με τη βασική ύλη ανατομίας.');
- const names={nih3d:'NIH 3D',hra:'HRA / HuBMAP','z-anatomy':'Z-Anatomy',patients:'Συλλογή ασθενών',makehuman:'MakeHuman',quaternius:'Quaternius','makehuman-rigged':'MakeHuman'};
+ const names={nih3d:'Ερευνητικό 3D',hra:'Άτλαντας οργάνων','z-anatomy':'Ερευνητικό μοντέλο',patients:'Συλλογή ασθενών',makehuman:'Μοντέλο ανθρώπου',quaternius:'Μοντέλο ανθρώπου','makehuman-rigged':'Μοντέλο ανθρώπου'};
  add('Προέλευση: '+(names[item.source]||item.source)+'. Η λεπτομέρεια καθορίζεται από το πρωτότυπο· δεν έχουν προστεθεί επαληθευμένες επισημάνσεις πάνω στο 3D.',true);
 }
 function showDetails(item){
@@ -214,7 +214,7 @@ function showDetails(item){
  if(d.rightsBasis==='OWNER_STATED_PERMISSION')line('Δικαιώματα','Χρήση με δηλωμένη άδεια του ιδιοκτήτη της εφαρμογής. Αρχική άδεια: '+d.license+'.');
  if(/^https:\/\/3d\.nih\.gov\//.test(d.originalPage||'')){
   const row=document.createElement('p'),a=document.createElement('a');
-  a.href=d.originalPage;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Πρωτότυπη σελίδα NIH 3D ↗';
+  a.href=d.originalPage;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Πρωτότυπη σελίδα πηγής ↗';
   row.append(a);box.append(row);
  }
 }
@@ -392,7 +392,7 @@ async function loadDataset(){
   registry=data;
   if(deepLinkModel&&studyFilter)studyFilter.value='all';
   const audit=audit3DLibrary(data);
-  $('library-audit').textContent=audit.models+' καταχωρισμένα μοντέλα · '+audit.atlases+' άτλαντες BodyParts3D · '+
+  $('library-audit').textContent=audit.models+' καταχωρισμένα μοντέλα · '+audit.atlases+' πλήρεις άτλαντες · '+
    audit.totals.ready+' διαθέσιμα · '+audit.totals['metadata-only']+' μόνο μεταδεδομένα · '+
    audit.totals.restricted+' περιορισμένα · '+audit.duplicateContent.length+' πιθανές ταυτόσημες εγγραφές.';
   refreshComposition();
@@ -435,7 +435,7 @@ function applyExplore(request){
  if(closeup)closeup.hidden=Boolean(assets.length);
  if(assets.length){showSelection();status('Λεπτομερή μοντέλα για «'+request.greek+'»: '+assets.length+'. Επίλεξε μοντέλο και πάτησε «Προβολή 3D». Μπορείς επίσης να δεις τη δομή από κοντά στον πλήρη άτλαντα.');if(closeup)closeup.hidden=false;return}
  showDetails({details:null});button.disabled=true;
- status('Για «'+request.greek+'» η λεπτομερής προβολή γίνεται στον πλήρη άτλαντα BodyParts3D: πάτησε «Δες τη δομή από κοντά».');
+ status('Για «'+request.greek+'» η λεπτομερής προβολή γίνεται στον πλήρη άτλαντα: πάτησε «Δες τη δομή από κοντά».');
 }
 window.addEventListener('atla:explore-structure',event=>{invalidatePreview();applyExplore(event.detail)});
 $('source-atlas-closeup')?.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('atla:atlas-closeup')));

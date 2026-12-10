@@ -20,7 +20,7 @@
   container.append(document.createTextNode('Δημιουργός: '+(entry.asset.author||'Άγνωστος')+' · '+(entry.asset.license||'Άδεια μη καταγεγραμμένη')));
   const url=entry.asset.page;
   if(typeof url==='string'&&/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(url)){
-   const link=el('a',' · Wikimedia Commons');
+   const link=el('a',' · Πηγή εικόνας');
    link.href=url;link.rel='noopener noreferrer';link.target='_blank';
    container.append(link);
   }
