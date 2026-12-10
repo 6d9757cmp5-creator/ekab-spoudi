@@ -1,13 +1,13 @@
 {
   "version": 3,
-  "updated": "2026-10-26",
+  "updated": "2026-12-10",
   "scope": "Πρωτότυπη γενική δίγλωσση ιατρική ορολογία ελληνικά–αγγλικά και σύμβολα",
   "languages": [
     "el",
     "en"
   ],
   "count": 203,
-  "description": "Σύντομοι εκπαιδευτικοί ορισμοί. Η θεματική βιβλιογραφία είναι γενική αναφορά, όχι τεκμήριο ατομικού ελέγχου κάθε λήμματος. Επιλεγμένα ανατομικά σχήματα Wikimedia Commons με δημιουργό και άδεια.",
+  "description": "Σύντομοι εκπαιδευτικοί ορισμοί. 183 από τους 203 όρους ελέγχθηκαν ένας ένας με την πηγή τους, στην ακριβή σελίδα (MedlinePlus, NCI, OpenStax, Resuscitation Council UK, NIST)· οι υπόλοιποι έχουν γενική θεματική αναφορά. Επιλεγμένα ανατομικά σχήματα Wikimedia Commons με δημιουργό και άδεια.",
   "items": [
     {
       "term": "Αγγειακό εγκεφαλικό επεισόδιο",
@@ -33,9 +33,12 @@
         "adrenaline"
       ],
       "aliases": [],
-      "definition": "Ορμόνη και φάρμακο που δρα στους αδρενεργικούς υποδοχείς.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Ορμόνη και νευροδιαβιβαστής· λέγεται επίσης αδρεναλίνη ή επινεφρίνη.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/epinephrine",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: epinephrine",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αεραγωγός",
@@ -76,8 +79,11 @@
       ],
       "aliases": [],
       "definition": "Ποσοστό όγκου αίματος που καταλαμβάνουν τα ερυθρά αιμοσφαίρια.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hematocrit",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: hematocrit",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αιμοκάθαρση",
@@ -87,9 +93,12 @@
         "haemodialysis"
       ],
       "aliases": [],
-      "definition": "Μέθοδος εξωνεφρικής κάθαρσης αίματος μέσω ειδικής μεμβράνης.",
-      "source": "https://medlineplus.gov/kidneydiseases.html",
-      "sourceType": "category"
+      "definition": "Θεραπεία που αντικαθιστά τη δουλειά των νεφρών όταν αυτοί ανεπαρκούν: ένα μηχάνημα καθαρίζει το αίμα.",
+      "source": "https://medlineplus.gov/dialysis.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Dialysis",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αιμοπετάλιο",
@@ -101,8 +110,11 @@
       ],
       "aliases": [],
       "definition": "Κυτταρικό θραύσμα που συμμετέχει στην αιμόσταση.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/platelet",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: platelet",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αιμορραγία",
@@ -114,8 +126,11 @@
       ],
       "aliases": [],
       "definition": "Απώλεια αίματος από αγγεία, εξωτερικά ή μέσα σε ιστούς και κοιλότητες.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/bleeding.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Bleeding",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αιμόσταση",
@@ -123,9 +138,12 @@
       "category": "Αιματολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Διεργασίες που περιορίζουν την απώλεια αίματος από τραυματισμένο αγγείο.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "definition": "Η διαδικασία που σταματά την αιμορραγία, σε τρία βήματα: αγγειόσπασμος, αιμοπεταλιακό βύσμα και πήξη.",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis",
+      "sourceType": "direct-section",
+      "sourceSection": "hemostasis",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αιμοσφαιρίνη",
@@ -137,9 +155,12 @@
         "haemoglobin"
       ],
       "aliases": [],
-      "definition": "Πρωτεΐνη των ερυθρών αιμοσφαιρίων που μεταφέρει το μεγαλύτερο μέρος του οξυγόνου.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "definition": "Πρωτεΐνη των ερυθρών αιμοσφαιρίων που μεταφέρει οξυγόνο από τους πνεύμονες στους ιστούς και διοξείδιο του άνθρακα πίσω στους πνεύμονες.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hemoglobin",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: hemoglobin",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ακτινογραφία",
@@ -150,8 +171,11 @@
       ],
       "aliases": [],
       "definition": "Απεικόνιση του σώματος με ακτίνες Χ.",
-      "source": "https://medlineplus.gov/diagnosticimaging.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/xrays.html",
+      "sourceType": "direct-section",
+      "sourceSection": "X-Rays",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αλλεργία",
@@ -159,9 +183,12 @@
       "category": "Αλλεργιολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Αντίδραση υπερευαισθησίας σε κάποια ουσία.",
+      "definition": "Αντίδραση του ανοσοποιητικού συστήματος σε κάτι που δεν ενοχλεί τους περισσότερους ανθρώπους.",
       "source": "https://medlineplus.gov/allergy.html",
-      "sourceType": "category"
+      "sourceType": "direct-section",
+      "sourceSection": "Allergy",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αναιμία",
@@ -184,8 +211,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Φάρμακο που ανακουφίζει τον πόνο.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/analgesic",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: analgesic",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αναπνευστική συχνότητα",
@@ -197,8 +227,11 @@
       ],
       "aliases": [],
       "definition": "Αριθμός αναπνευστικών κύκλων ανά λεπτό.",
-      "source": "https://medlineplus.gov/vitalsigns.html",
-      "sourceType": "category"
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "sourceType": "direct-section",
+      "sourceSection": "respiratory rate",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αναπνοή",
@@ -209,8 +242,11 @@
       ],
       "aliases": [],
       "definition": "Είσοδος και έξοδος αέρα από τους πνεύμονες.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "sourceType": "direct-section",
+      "sourceSection": "breathing",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αναρρόφηση",
@@ -266,9 +302,12 @@
       "category": "Φαρμακολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Φάρμακο δραστικό κατά βακτηρίων, όχι κατά των ιών.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Φάρμακο για τη θεραπεία λοιμώξεων από βακτήρια και άλλους μικροοργανισμούς.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/antibiotic",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: antibiotic",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αντιγόνο",
@@ -276,9 +315,12 @@
       "category": "Ανοσολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Μόριο ή δομή που αναγνωρίζεται από το ανοσοποιητικό σύστημα.",
-      "source": "https://medlineplus.gov/immunesystemanddisorders.html",
-      "sourceType": "category"
+      "definition": "Ουσία που προκαλεί ανοσολογική απάντηση του οργανισμού εναντίον της.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/antigen",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: antigen",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αντιπηκτικό",
@@ -286,9 +328,12 @@
       "category": "Φαρμακολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Φάρμακο που αναστέλλει διεργασίες της πήξης του αίματος.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Ουσία που προλαμβάνει και αντιμετωπίζει θρόμβους μέσα στα αγγεία και στην καρδιά.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/anticoagulant",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: anticoagulant",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αντιπυρετικό",
@@ -312,8 +357,11 @@
       ],
       "aliases": [],
       "definition": "Πρωτεΐνη που αναγνωρίζει συγκεκριμένο αντιγόνο και συμμετέχει στην ανοσολογική απάντηση.",
-      "source": "https://medlineplus.gov/immunesystemanddisorders.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/antibody",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: antibody",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αξονική τομογραφία",
@@ -325,8 +373,11 @@
       ],
       "aliases": [],
       "definition": "Τεχνική απεικόνισης με ακτίνες Χ και υπολογιστική ανασύνθεση τομών.",
-      "source": "https://medlineplus.gov/diagnosticimaging.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ctscans.html",
+      "sourceType": "direct-section",
+      "sourceSection": "CT Scans",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αορτή",
@@ -334,9 +385,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Μεγαλύτερη αρτηρία που εξέρχεται από την αριστερή κοιλία.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Η μεγαλύτερη αρτηρία του σώματος· μεταφέρει οξυγονωμένο αίμα από την καρδιά στα αγγεία όλου του σώματος.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/aorta",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: aorta",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Απινίδωση",
@@ -375,8 +429,11 @@
       ],
       "aliases": [],
       "definition": "Κατάσταση απουσίας συνειδητής επίγνωσης και φυσιολογικής ανταπόκρισης.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ency/article/000022.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Unconsciousness - first aid",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Άρθρωση",
@@ -385,8 +442,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Περιοχή όπου συναντώνται δύο ή περισσότερα οστά.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/joint",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: joint",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αρρυθμία",
@@ -408,8 +468,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Αιμοφόρο αγγείο που μεταφέρει αίμα μακριά από την καρδιά.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/artery",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: artery",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αρτηριακή πίεση",
@@ -435,8 +498,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Χρόνια φλεγμονώδης νόσος των αεραγωγών με μεταβλητά συμπτώματα και στένωση αεραγωγών.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/asthma.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Asthma",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ασυστολία",
@@ -471,8 +537,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Επίκτητη διαταραχή γλωσσικών λειτουργιών λόγω εγκεφαλικής βλάβης.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/aphasia.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Aphasia",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Αφυδάτωση",
@@ -480,9 +549,12 @@
       "category": "Παθολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Έλλειμμα ύδατος του οργανισμού.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Κατάσταση όπου ο οργανισμός χάνει περισσότερα υγρά από όσα παίρνει και δεν έχει αρκετά για να λειτουργεί σωστά.",
+      "source": "https://medlineplus.gov/dehydration.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Dehydration",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Βαθμοί Κελσίου",
@@ -504,9 +576,12 @@
         "bacteria"
       ],
       "aliases": [],
-      "definition": "Μονοκύτταρος προκαρυωτικός οργανισμός, ορισμένα είδη του οποίου προκαλούν λοιμώξεις.",
-      "source": "https://medlineplus.gov/infections.html",
-      "sourceType": "category"
+      "definition": "Μονοκύτταρος μικροοργανισμός· ορισμένα βακτήρια προκαλούν λοιμώξεις και νόσους.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bacteria",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: bacteria",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Βιοψία",
@@ -562,8 +637,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Μικρός κλάδος των αεραγωγών μέσα στον πνεύμονα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bronchiole",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: bronchiole",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Βρόγχος",
@@ -574,8 +652,11 @@
       ],
       "aliases": [],
       "definition": "Μεγάλος αεραγωγός που μεταφέρει αέρα στο εσωτερικό των πνευμόνων.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bronchus",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: bronchus",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Γενική αίματος",
@@ -587,8 +668,11 @@
       ],
       "aliases": [],
       "definition": "Εργαστηριακή εξέταση βασικών παραμέτρων των κυττάρων του αίματος.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/bloodcounttests.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Blood Count Tests",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Γλυκόζη",
@@ -599,8 +683,11 @@
       ],
       "aliases": [],
       "definition": "Απλό σάκχαρο που κυκλοφορεί στο αίμα και χρησιμοποιείται για ενέργεια.",
-      "source": "https://medlineplus.gov/diabetes.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/bloodglucose.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Blood Glucose",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διάγνωση",
@@ -609,8 +696,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Αναγνώριση νόσου ή κατάστασης βάσει κλινικών πληροφοριών και εξετάσεων.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/diagnosis",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: diagnosis",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διαλογή ασθενών",
@@ -631,8 +721,11 @@
       ],
       "aliases": [],
       "definition": "Αποβολή πιο υδαρών ή συχνότερων κενώσεων από το συνηθισμένο.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/diarrhea.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Diarrhea",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διάσειση",
@@ -640,9 +733,12 @@
       "category": "Τραυματολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Ήπια τραυματική εγκεφαλική κάκωση που διαταράσσει προσωρινά τη λειτουργία του εγκεφάλου.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "definition": "Τύπος εγκεφαλικής κάκωσης με σύντομη απώλεια της φυσιολογικής λειτουργίας του εγκεφάλου, μετά από χτύπημα στο κεφάλι ή στο σώμα.",
+      "source": "https://medlineplus.gov/concussion.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Concussion",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διαστολική πίεση",
@@ -652,9 +748,12 @@
         "DBP"
       ],
       "aliases": [],
-      "definition": "Αρτηριακή πίεση κατά τη διαστολή της καρδιάς.",
+      "definition": "Ο δεύτερος αριθμός της αρτηριακής πίεσης: η πίεση όταν η καρδιά ηρεμεί, ανάμεσα στους παλμούς.",
       "source": "https://medlineplus.gov/vitalsigns.html",
-      "sourceType": "category"
+      "sourceType": "direct-section",
+      "sourceSection": "Vital Signs",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διάστρεμμα",
@@ -662,9 +761,12 @@
       "category": "Τραυματολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Κάκωση των συνδέσμων μιας άρθρωσης.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "definition": "Τέντωμα ή ρήξη συνδέσμου μιας άρθρωσης.",
+      "source": "https://medlineplus.gov/sprainsandstrains.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Sprains and Strains",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διασωλήνωση",
@@ -676,8 +778,11 @@
       ],
       "aliases": [],
       "definition": "Τοποθέτηση σωλήνα μέσα στην τραχεία για διατήρηση και υποστήριξη αεραγωγού.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/intubation",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: intubation",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διάφραγμα",
@@ -685,9 +790,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Κύριος εισπνευστικός μυς που χωρίζει θωρακική και κοιλιακή κοιλότητα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Λεπτός μυς κάτω από τους πνεύμονες και την καρδιά που χωρίζει τον θώρακα από την κοιλιά.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/diaphragm",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: diaphragm",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Διοξείδιο του άνθρακα",
@@ -699,8 +807,11 @@
       ],
       "aliases": [],
       "definition": "Αέριο προϊόν του μεταβολισμού που αποβάλλεται κυρίως με την εκπνοή.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/carbon-dioxide",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: carbon dioxide",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Δυσκοιλιότητα",
@@ -708,9 +819,12 @@
       "category": "Παθολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Δυσκολία στην αφόδευση ή αραιές κενώσεις.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Λιγότερες από τρεις κενώσεις την εβδομάδα, συχνά με σκληρά και ξερά κόπρανα.",
+      "source": "https://medlineplus.gov/constipation.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Constipation",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Δύσπνοια",
@@ -721,8 +835,11 @@
       ],
       "aliases": [],
       "definition": "Υποκειμενικό αίσθημα δυσκολίας ή δυσφορίας στην αναπνοή.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/breathingproblems.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Breathing Problems",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Έγκαυμα",
@@ -731,8 +848,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Βλάβη ιστών από θερμότητα, χημικές ουσίες, ηλεκτρισμό ή ακτινοβολία.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/burns.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Burns",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Εγκεφαλικό στέλεχος",
@@ -741,8 +861,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Δομή που συνδέει τον εγκέφαλο με τον νωτιαίο μυελό και συμμετέχει σε ζωτικές λειτουργίες.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/brain-stem",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: brain stem",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Εγκέφαλος",
@@ -751,15 +874,18 @@
       "symbols": [],
       "aliases": [],
       "definition": "Κεντρικό όργανο επεξεργασίας πληροφοριών και ελέγχου του οργανισμού.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/brain",
+      "sourceType": "direct-section",
       "image": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Brain_human_lateral_view.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Brain_human_lateral_view.svg",
         "credit": "Patrick J. Lynch",
         "license": "CC BY 2.5",
         "caption": "Πλάγια ανατομική απεικόνιση ανθρώπινου εγκεφάλου"
-      }
+      },
+      "sourceSection": "Definition: brain",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Εγκυμοσύνη",
@@ -767,9 +893,12 @@
       "category": "Μαιευτική",
       "symbols": [],
       "aliases": [],
-      "definition": "Κατάσταση κατά την οποία αναπτύσσεται έμβρυο στη μήτρα.",
-      "source": "https://medlineplus.gov/pregnancy.html",
-      "sourceType": "category"
+      "definition": "Η κατάσταση από τη σύλληψη ως τη γέννηση, κατά την οποία το γονιμοποιημένο ωάριο αναπτύσσεται μέσα στη μήτρα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pregnancy",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: pregnancy",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Έκτοπη κύηση",
@@ -778,8 +907,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Κύηση κατά την οποία η εμφύτευση γίνεται έξω από την κοιλότητα της μήτρας.",
-      "source": "https://medlineplus.gov/pregnancy.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ectopicpregnancy.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Ectopic Pregnancy",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Εμβολή",
@@ -787,9 +919,12 @@
       "category": "Αιματολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Απόφραξη αγγείου από υλικό που μεταφέρθηκε με τη ροή του αίματος.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "definition": "Απόφραξη αρτηρίας από θρόμβο ή άλλες ουσίες, όπως σταγονίδια λίπους.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/embolism",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: embolism",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Εμβόλιο",
@@ -797,9 +932,12 @@
       "category": "Ανοσολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Βιολογικό προϊόν που προκαλεί προστατευτική ανοσολογική απόκριση.",
-      "source": "https://medlineplus.gov/immunesystemanddisorders.html",
-      "sourceType": "category"
+      "definition": "Ουσία ή ομάδα ουσιών που κάνει το ανοσοποιητικό να απαντά σε μικροοργανισμούς, όπως βακτήρια ή ιούς, ώστε να τους αναγνωρίζει και να τους καταστρέφει.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/vaccine",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: vaccine",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Έμετος",
@@ -810,8 +948,11 @@
       ],
       "aliases": [],
       "definition": "Αποβολή γαστρικού περιεχομένου μέσω του στόματος.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/nauseaandvomiting.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Nausea and Vomiting",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Έμφραγμα μυοκαρδίου",
@@ -836,9 +977,12 @@
         "IM"
       ],
       "aliases": [],
-      "definition": "Χορήγηση φαρμάκου στον μυϊκό ιστό.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Μέσα στον μυ ή προς τον μυ. Συντομογραφία: IM.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/intramuscular",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: intramuscular",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ενδοφλέβια χορήγηση",
@@ -850,8 +994,11 @@
       ],
       "aliases": [],
       "definition": "Χορήγηση φαρμάκου ή υγρού απευθείας μέσα σε φλέβα.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/intravenous",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: intravenous",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Έντερο",
@@ -859,9 +1006,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Τμήμα του πεπτικού που απορροφά θρεπτικές ουσίες και προωθεί το περιεχόμενο.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Το μακρύ σωληνοειδές όργανο της κοιλιάς που ολοκληρώνει την πέψη· έχει λεπτό και παχύ έντερο.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/intestine",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: intestine",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Εξάρθρημα",
@@ -869,9 +1019,12 @@
       "category": "Τραυματολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Απώλεια της φυσιολογικής επαφής μεταξύ αρθρικών επιφανειών.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "definition": "Κάκωση άρθρωσης κατά την οποία τα άκρα των οστών βγαίνουν από τη θέση τους.",
+      "source": "https://medlineplus.gov/dislocations.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Dislocations",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Επιληπτική κρίση",
@@ -909,8 +1062,11 @@
       ],
       "aliases": [],
       "definition": "Κύτταρο του αίματος που μεταφέρει οξυγόνο μέσω της αιμοσφαιρίνης.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/red-blood-cell",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: red blood cell",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ηλεκτροκαρδιογράφημα",
@@ -942,9 +1098,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Όργανο με βασικές λειτουργίες μεταβολισμού, αποτοξίνωσης και παραγωγής χολής.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Μεγάλο όργανο στο άνω μέρος της κοιλιάς που καθαρίζει το αίμα και βοηθά την πέψη εκκρίνοντας χολή.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/liver",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: liver",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ηχοκαρδιογράφημα",
@@ -955,8 +1114,11 @@
       ],
       "aliases": [],
       "definition": "Υπερηχογραφική εξέταση της καρδιακής δομής και λειτουργίας.",
-      "source": "https://medlineplus.gov/diagnosticimaging.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/echocardiogram",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: echocardiogram",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Θερμοκρασία σώματος",
@@ -967,9 +1129,12 @@
         "°F"
       ],
       "aliases": [],
-      "definition": "Μέτρηση της θερμικής κατάστασης του οργανισμού.",
+      "definition": "Η θερμοκρασία του σώματος, ένα από τα ζωτικά σημεία.",
       "source": "https://medlineplus.gov/vitalsigns.html",
-      "sourceType": "category"
+      "sourceType": "direct-section",
+      "sourceSection": "Vital Signs",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Θρόμβωση",
@@ -978,8 +1143,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Σχηματισμός θρόμβου μέσα σε αγγείο ή καρδιακή κοιλότητα.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/thrombosis",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: thrombosis",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Θώρακας",
@@ -989,9 +1157,12 @@
         "chest"
       ],
       "aliases": [],
-      "definition": "Περιοχή του κορμού που περιλαμβάνει καρδιά, πνεύμονες και μεγάλα αγγεία.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Η περιοχή του σώματος ανάμεσα στον λαιμό και την κοιλιά· περιέχει την καρδιά, τα μεγάλα αγγεία και τους πνεύμονες.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/thorax",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: thorax",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ίκτερος",
@@ -1000,8 +1171,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Κίτρινη χροιά δέρματος και οφθαλμών λόγω αύξησης χολερυθρίνης.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/jaundice.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Jaundice",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ίλιγγος",
@@ -1009,9 +1183,12 @@
       "category": "Νευρολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Ψευδαίσθηση κίνησης του σώματος ή του περιβάλλοντος.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "definition": "Αίσθηση ότι εσύ ή ο χώρος γυρίζει, ενώ τίποτα δεν κινείται.",
+      "source": "https://medlineplus.gov/dizzinessandvertigo.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Dizziness and Vertigo",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ινσουλίνη",
@@ -1019,9 +1196,12 @@
       "category": "Ενδοκρινολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Ορμόνη του παγκρέατος που βοηθά στη ρύθμιση της γλυκόζης.",
-      "source": "https://medlineplus.gov/diabetes.html",
-      "sourceType": "category"
+      "definition": "Ορμόνη που βοηθά τη γλυκόζη να μπει στα κύτταρα.",
+      "source": "https://medlineplus.gov/diabetesmedicines.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Diabetes Medicines",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ιός",
@@ -1030,8 +1210,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Λοιμογόνος παράγοντας που απαιτεί κύτταρα ξενιστή για αναπαραγωγή.",
-      "source": "https://medlineplus.gov/infections.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/virus",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: virus",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ιστός",
@@ -1039,9 +1222,12 @@
       "category": "Φυσιολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Ομάδα κυττάρων και εξωκυττάριων συστατικών που επιτελούν λειτουργία.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Ομάδα ή στρώμα κυττάρων που συνεργάζονται για μια συγκεκριμένη λειτουργία.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/tissue",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: tissue",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κακοήθεια",
@@ -1049,9 +1235,12 @@
       "category": "Ογκολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Ιδιότητα καρκινικών κυττάρων να διηθούν ιστούς και ενδεχομένως να δημιουργούν μεταστάσεις.",
-      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms",
-      "sourceType": "category"
+      "definition": "Νόσοι στις οποίες μη φυσιολογικά κύτταρα διαιρούνται ανεξέλεγκτα και μπορούν να διηθήσουν γειτονικούς ιστούς και να εξαπλωθούν μέσω αίματος και λέμφου.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/malignancy",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: malignancy",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Καρδιά",
@@ -1061,14 +1250,17 @@
       "aliases": [],
       "definition": "Μυϊκό όργανο που αντλεί αίμα στην πνευμονική και τη συστηματική κυκλοφορία.",
       "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
-      "sourceType": "anatomy",
+      "sourceType": "direct-section",
       "image": {
         "url": "./assets/education/heart-chambers-and-valves-el.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_el.svg",
         "credit": "Jmarchn",
         "license": "CC BY-SA 3.0",
         "caption": "Σχηματική απεικόνιση καρδιάς με ελληνικές ενδείξεις (ορθογραφικά διορθωμένη αναφορά στη μιτροειδή και τριγλώχινα βαλβίδα)"
-      }
+      },
+      "sourceSection": "19.1 Heart Anatomy",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Καρδιακή ανακοπή",
@@ -1091,9 +1283,12 @@
         "HF"
       ],
       "aliases": [],
-      "definition": "Κλινικό σύνδρομο από διαταραχή στη δομή ή λειτουργία της καρδιάς.",
-      "source": "https://medlineplus.gov/heartdiseases.html",
-      "sourceType": "category"
+      "definition": "Η καρδιά δεν μπορεί να αντλήσει αρκετό οξυγονωμένο αίμα για τις ανάγκες του σώματος· δεν σημαίνει ότι η καρδιά σταμάτησε.",
+      "source": "https://medlineplus.gov/heartfailure.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Heart Failure",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Καρδιακή συχνότητα",
@@ -1104,9 +1299,12 @@
         "bpm"
       ],
       "aliases": [],
-      "definition": "Αριθμός καρδιακών παλμών ανά λεπτό.",
+      "definition": "Πόσο γρήγορα χτυπά η καρδιά (σφυγμός)· ένα από τα ζωτικά σημεία.",
       "source": "https://medlineplus.gov/vitalsigns.html",
-      "sourceType": "category"
+      "sourceType": "direct-section",
+      "sourceSection": "Vital Signs",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Καρδιοπνευμονική αναζωογόνηση",
@@ -1132,11 +1330,15 @@
       "en": "Cancer",
       "category": "Ογκολογία",
       "definition": "Ομάδα νοσημάτων στα οποία κακοήθη κύτταρα πολλαπλασιάζονται ανεξέλεγκτα και μπορούν να διηθούν γειτονικούς ιστούς.",
-      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cancer",
+      "source": "https://medlineplus.gov/cancer.html",
       "aliases": [
         "Cancer",
         "malignancy"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "Cancer",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Καρωτιδική αρτηρία",
@@ -1145,8 +1347,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Αρτηρία στον τράχηλο που συμβάλλει στην αιμάτωση της κεφαλής.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/carotid-artery",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: carotid artery",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κάταγμα",
@@ -1155,8 +1360,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Διακοπή της συνέχειας οστού.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/fractures.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Fractures",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κετοξέωση",
@@ -1164,9 +1372,12 @@
       "category": "Ενδοκρινολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Μεταβολική οξέωση που σχετίζεται με υπερπαραγωγή κετονικών σωμάτων.",
-      "source": "https://medlineplus.gov/diabetes.html",
-      "sourceType": "category"
+      "definition": "Ο οργανισμός διασπά λίπος πολύ γρήγορα και το ήπαρ το μετατρέπει σε κετόνες, που κάνουν το αίμα όξινο (συνήθως στον διαβήτη).",
+      "source": "https://medlineplus.gov/ency/article/000320.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Diabetic ketoacidosis",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κεφαλαλγία",
@@ -1175,8 +1386,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Πόνος στην περιοχή της κεφαλής.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/headache.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Headache",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κλίμακα Γλασκώβης",
@@ -1197,8 +1411,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Αντικειμενικό εύρημα που παρατηρείται ή μετριέται στην εξέταση.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/sign",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: sign",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κοιλιά",
@@ -1206,9 +1423,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Περιοχή του κορμού κάτω από τον θώρακα που περιέχει πολλά όργανα του πεπτικού.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Η περιοχή του σώματος που περιέχει πάγκρεας, στομάχι, έντερα, ήπαρ, χοληδόχο κύστη και άλλα όργανα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/abdomen",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: abdomen",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κοιλιακή μαρμαρυγή",
@@ -1219,9 +1439,12 @@
         "VFib"
       ],
       "aliases": [],
-      "definition": "Χαοτική ηλεκτρική δραστηριότητα των κοιλιών χωρίς αποτελεσματική εξώθηση αίματος.",
-      "source": "https://medlineplus.gov/heartdiseases.html",
-      "sourceType": "category"
+      "definition": "Σοβαρά μη φυσιολογικός, απειλητικός για τη ζωή καρδιακός ρυθμός: η καρδιά δεν αντλεί αίμα στους πνεύμονες, τον εγκέφαλο και τα άλλα όργανα.",
+      "source": "https://medlineplus.gov/ency/article/007200.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Ventricular fibrillation",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κοιλιακή ταχυκαρδία",
@@ -1232,8 +1455,11 @@
       ],
       "aliases": [],
       "definition": "Ταχύς καρδιακός ρυθμός με προέλευση από τις κοιλίες.",
-      "source": "https://medlineplus.gov/heartdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ency/article/000187.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Ventricular tachycardia",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κολπική μαρμαρυγή",
@@ -1245,8 +1471,11 @@
       ],
       "aliases": [],
       "definition": "Αρρυθμία με αποδιοργανωμένη κολπική ηλεκτρική δραστηριότητα και συχνά ακανόνιστο σφυγμό.",
-      "source": "https://medlineplus.gov/heartdiseases.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/atrialfibrillation.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Atrial Fibrillation",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κορεσμός οξυγόνου",
@@ -1273,8 +1502,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Άνοιγμα στο κέντρο της ίριδας που ρυθμίζει την είσοδο φωτός.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pupil",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: pupil",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κρανίο",
@@ -1282,9 +1514,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Οστέινη δομή που προστατεύει τον εγκέφαλο.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Τα οστά της κεφαλής: κρανιακά οστά που περιβάλλουν και προστατεύουν τον εγκέφαλο, και οστά του προσώπου.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/skull",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: skull",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κρανιοεγκεφαλική κάκωση",
@@ -1295,9 +1530,12 @@
         "TBI"
       ],
       "aliases": [],
-      "definition": "Βλάβη του εγκεφάλου από εξωτερική μηχανική δύναμη.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "definition": "Αιφνίδια κάκωση που βλάπτει τον εγκέφαλο, από χτύπημα ή τράνταγμα στο κεφάλι ή από αντικείμενο που διαπερνά το κρανίο.",
+      "source": "https://medlineplus.gov/traumaticbraininjury.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Traumatic Brain Injury",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κυάνωση",
@@ -1305,9 +1543,12 @@
       "category": "Αναπνευστικό",
       "symbols": [],
       "aliases": [],
-      "definition": "Κυανή απόχρωση δέρματος ή βλεννογόνων λόγω αλλαγών στην αιμοσφαιρίνη.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Μπλε χρώμα του δέρματος λόγω πολύ λίγου οξυγόνου στο αίμα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cyanosis",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: cyanosis",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Κύτταρο",
@@ -1316,8 +1557,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Βασική δομική και λειτουργική μονάδα των ζωντανών οργανισμών.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cell",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: cell",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Λευκοκύτταρο",
@@ -1328,9 +1572,12 @@
         "leukocyte"
       ],
       "aliases": [],
-      "definition": "Κύτταρο άμυνας του ανοσοποιητικού συστήματος.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "definition": "Κύτταρο του αίματος που φτιάχνεται στον μυελό των οστών· μέρος του ανοσοποιητικού, βοηθά στην καταπολέμηση λοιμώξεων.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/white-blood-cell",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: white blood cell",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Λοίμωξη",
@@ -1340,7 +1587,11 @@
       "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/infection",
       "aliases": [
         "Infection"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: infection",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μαγνητική τομογραφία",
@@ -1351,9 +1602,12 @@
         "ΜΤ"
       ],
       "aliases": [],
-      "definition": "Απεικόνιση με μαγνητικό πεδίο και ραδιοκύματα, χωρίς ιονίζουσα ακτινοβολία.",
-      "source": "https://medlineplus.gov/diagnosticimaging.html",
-      "sourceType": "category"
+      "definition": "Απεικονιστική εξέταση με μαγνήτες, ραδιοκύματα και υπολογιστή, που δείχνει καθαρά όργανα και μαλακούς ιστούς.",
+      "source": "https://medlineplus.gov/mriscans.html",
+      "sourceType": "direct-section",
+      "sourceSection": "MRI Scans",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μερική πίεση διοξειδίου του άνθρακα",
@@ -1365,8 +1619,11 @@
       ],
       "aliases": [],
       "definition": "Μερική πίεση διοξειδίου του άνθρακα στο αρτηριακό αίμα.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ency/article/003855.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Blood gases",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μερική πίεση οξυγόνου",
@@ -1378,8 +1635,11 @@
       ],
       "aliases": [],
       "definition": "Μερική πίεση του διαλυμένου οξυγόνου στο αρτηριακό αίμα· δεν είναι ποσοστό κορεσμού.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ency/article/003855.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Blood gases",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μεταβολισμός",
@@ -1387,9 +1647,12 @@
       "category": "Φυσιολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Σύνολο χημικών διεργασιών που επιτρέπουν τη λειτουργία του οργανισμού.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Οι χημικές αλλαγές σε ένα κύτταρο ή οργανισμό που δίνουν ενέργεια και υλικά για ανάπτυξη και υγεία· βοηθά και στην απομάκρυνση τοξικών ουσιών.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/metabolism",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: metabolism",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μετάσταση",
@@ -1398,8 +1661,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Εξάπλωση καρκινικών κυττάρων σε απομακρυσμένο σημείο από την αρχική εστία.",
-      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/metastasis",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: metastasis",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μήτρα",
@@ -1407,9 +1673,12 @@
       "category": "Μαιευτική",
       "symbols": [],
       "aliases": [],
-      "definition": "Μυϊκό όργανο όπου αναπτύσσεται το έμβρυο κατά την κύηση.",
-      "source": "https://medlineplus.gov/pregnancy.html",
-      "sourceType": "category"
+      "definition": "Κοίλο όργανο σε σχήμα αχλαδιού στην πύελο, όπου αναπτύσσεται το έμβρυο.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/uterus",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: uterus",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μικρογραμμάριο",
@@ -1422,8 +1691,11 @@
       ],
       "aliases": [],
       "definition": "Μονάδα μάζας που ισούται με ένα εκατομμυριοστό του γραμμαρίου· 1000 μg = 1 mg.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/microgram",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: microgram",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μυϊκή θλάση",
@@ -1431,9 +1703,12 @@
       "category": "Τραυματολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Κάκωση μυός ή τένοντα από υπερφόρτιση ή διάταση.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "definition": "Τέντωμα ή ρήξη μυός ή τένοντα.",
+      "source": "https://medlineplus.gov/sprainsandstrains.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Sprains and Strains",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μύκητας",
@@ -1443,9 +1718,12 @@
         "fungi"
       ],
       "aliases": [],
-      "definition": "Ευκαρυωτικός οργανισμός, ορισμένα είδη του οποίου προκαλούν μυκητιάσεις.",
-      "source": "https://medlineplus.gov/infections.html",
-      "sourceType": "category"
+      "definition": "Οργανισμός που μοιάζει με φυτό αλλά δεν παράγει χλωροφύλλη· π.χ. μανιτάρια, ζυμομύκητες και μούχλα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/fungus",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: fungus",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Μυς",
@@ -1454,8 +1732,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Ιστός που συσπάται για την παραγωγή κίνησης ή λειτουργίας οργάνων.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-1-overview-of-muscle-tissues",
+      "sourceType": "direct-section",
+      "sourceSection": "muscle",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ναυτία",
@@ -1463,9 +1744,12 @@
       "category": "Παθολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Δυσάρεστο αίσθημα που μπορεί να προηγείται εμέτου.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Αίσθημα δυσφορίας στο στομάχι που μπορεί να συνοδεύεται από τάση για έμετο.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/nausea",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: nausea",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Νεογνό",
@@ -1489,7 +1773,11 @@
         "Neoplasm",
         "όγκος",
         "tumor"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: neoplasm",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Νεύρο",
@@ -1497,9 +1785,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Δέσμη νευρικών ινών που μεταφέρει σήματα προς και από ιστούς.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Δέσμη ινών που δέχεται και στέλνει μηνύματα ανάμεσα στο σώμα και στον εγκέφαλο.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/nerve",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: nerve",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Νεφρός",
@@ -1507,16 +1798,19 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Όργανο που φιλτράρει το αίμα και ρυθμίζει υγρά και ηλεκτρολύτες.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category",
+      "definition": "Ένα από τα δύο όργανα της κοιλιάς που αφαιρούν άχρηστες ουσίες και περίσσεια νερού από το αίμα (ούρα) και κρατούν σε ισορροπία νάτριο, κάλιο και ασβέστιο.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/kidney",
+      "sourceType": "direct-section",
       "image": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kidney_multilingual.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Kidney_multilingual.svg",
         "credit": "Jordi March i Nogué",
         "license": "CC BY-SA 3.0",
         "caption": "Ανατομική τομή νεφρού"
-      }
+      },
+      "sourceSection": "Definition: kidney",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Νωτιαίος μυελός",
@@ -1524,20 +1818,27 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Τμήμα του κεντρικού νευρικού συστήματος μέσα στον σπονδυλικό σωλήνα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Στήλη νευρικού ιστού από τη βάση του κρανίου κατά μήκος της πλάτης, μέσα στους σπονδύλους· μαζί με τον εγκέφαλο αποτελεί το κεντρικό νευρικό σύστημα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/spinal-cord",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: spinal cord",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Οίδημα",
       "en": "Edema",
       "category": "Γενική ιατρική",
       "definition": "Διόγκωση ιστού λόγω συσσώρευσης υγρού· μπορεί να αφορά μία περιοχή ή περισσότερες.",
-      "source": "https://medlineplus.gov/ency/article/003103.htm",
+      "source": "https://medlineplus.gov/edema.html",
       "aliases": [
         "Edema",
         "swelling"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "Edema",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Οισοφάγος",
@@ -1548,8 +1849,11 @@
       ],
       "aliases": [],
       "definition": "Μυϊκός σωλήνας που μεταφέρει τροφή από τον φάρυγγα στο στομάχι.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/esophagus",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: esophagus",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ομοιόσταση",
@@ -1558,8 +1862,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Διατήρηση σχετικά σταθερών εσωτερικών συνθηκών μέσω ρυθμιστικών μηχανισμών.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/homeostasis",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: homeostasis",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Οξεία νεφρική βλάβη",
@@ -1569,9 +1876,12 @@
         "AKI"
       ],
       "aliases": [],
-      "definition": "Αιφνίδια επιδείνωση της νεφρικής λειτουργίας.",
-      "source": "https://medlineplus.gov/kidneydiseases.html",
-      "sourceType": "category"
+      "definition": "Γρήγορη (σε λιγότερο από 2 μέρες) απώλεια της ικανότητας των νεφρών να απομακρύνουν άχρηστες ουσίες και να ισορροπούν υγρά και ηλεκτρολύτες.",
+      "source": "https://medlineplus.gov/ency/article/000501.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Acute kidney failure",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Οξύ στεφανιαίο σύνδρομο",
@@ -1595,9 +1905,12 @@
         "O2"
       ],
       "aliases": [],
-      "definition": "Αέριο απαραίτητο για τον αερόβιο μεταβολισμό των κυττάρων.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Άχρωμο, άοσμο αέριο απαραίτητο για τη ζωή· μπαίνει στο αίμα από τους πνεύμονες και μεταφέρεται στους ιστούς.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/oxygen",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: oxygen",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Οξύτητα αίματος",
@@ -1608,8 +1921,11 @@
       ],
       "aliases": [],
       "definition": "Μέτρο της οξεοβασικής κατάστασης του αίματος.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ency/article/003855.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Blood gases",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Οστό",
@@ -1628,15 +1944,18 @@
       "symbols": [],
       "aliases": [],
       "definition": "Όργανο που παράγει πεπτικά ένζυμα και ορμόνες όπως η ινσουλίνη.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pancreas",
+      "sourceType": "direct-section",
       "image": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Diagram_showing_the_position_of_the_pancreas_CRUK_356_el.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Diagram_showing_the_position_of_the_pancreas_CRUK_356_el.svg",
         "credit": "Cancer Research UK",
         "license": "CC BY-SA 4.0",
         "caption": "Θέση παγκρέατος σε σχέση με γειτονικά όργανα · ελληνική έκδοση"
-      }
+      },
+      "sourceSection": "Definition: pancreas",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Παλμική οξυμετρία",
@@ -1647,9 +1966,12 @@
         "SpO2"
       ],
       "aliases": [],
-      "definition": "Μη επεμβατική εκτίμηση αρτηριακού κορεσμού οξυγόνου μέσω οπτικού αισθητήρα.",
-      "source": "https://medlineplus.gov/vitalsigns.html",
-      "sourceType": "category"
+      "definition": "Εξέταση που μετρά το οξυγόνο στο αίμα με μια μικρή συσκευή σαν κλιπ, το παλμικό οξύμετρο.",
+      "source": "https://medlineplus.gov/lab-tests/pulse-oximetry/",
+      "sourceType": "direct-section",
+      "sourceSection": "Pulse",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Παρακεταμόλη",
@@ -1659,9 +1981,12 @@
         "acetaminophen"
       ],
       "aliases": [],
-      "definition": "Αναλγητικό και αντιπυρετικό φάρμακο.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Φάρμακο (στις ΗΠΑ acetaminophen) για ήπιο έως μέτριο πόνο και για μείωση του πυρετού.",
+      "source": "https://medlineplus.gov/druginfo/meds/a681004.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Acetaminophen",
+      "sourceVersion": "MedlinePlus Drug Information, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Παρεγκεφαλίδα",
@@ -1670,8 +1995,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Περιοχή του εγκεφάλου σημαντική για τον συντονισμό κινήσεων και την ισορροπία.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cerebellum",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: cerebellum",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Παροδικό ισχαιμικό επεισόδιο",
@@ -1682,9 +2010,12 @@
         "ΠΙΕ"
       ],
       "aliases": [],
-      "definition": "Παροδική νευρολογική δυσλειτουργία από εστιακή ισχαιμία χωρίς οξύ έμφρακτο.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "definition": "Εγκεφαλικό που διαρκεί μόνο λίγα λεπτά: η αιμάτωση μέρους του εγκεφάλου διακόπτεται για λίγο.",
+      "source": "https://medlineplus.gov/transientischemicattack.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Transient Ischemic Attack",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πλακούντας",
@@ -1692,9 +2023,12 @@
       "category": "Μαιευτική",
       "symbols": [],
       "aliases": [],
-      "definition": "Όργανο της κύησης που επιτρέπει ανταλλαγές ουσιών μεταξύ μητέρας και εμβρύου.",
-      "source": "https://medlineplus.gov/pregnancy.html",
-      "sourceType": "category"
+      "definition": "Το όργανο που τρέφει το έμβρυο μέσα στη μήτρα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/placenta",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: placenta",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πλάσμα αίματος",
@@ -1703,8 +2037,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Υγρό τμήμα του αίματος στο οποίο αιωρούνται κύτταρα και διαλυμένες ουσίες.",
-      "source": "https://medlineplus.gov/blooddisorders.html",
-      "sourceType": "category"
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood",
+      "sourceType": "direct-section",
+      "sourceSection": "plasma",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πλευρά",
@@ -1713,8 +2050,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Οστό του θωρακικού κλωβού.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage",
+      "sourceType": "direct-section",
+      "sourceSection": "rib",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πνευμοθώρακας",
@@ -1737,16 +2077,19 @@
         "lungs"
       ],
       "aliases": [],
-      "definition": "Όργανο του αναπνευστικού συστήματος όπου πραγματοποιείται η ανταλλαγή αερίων.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category",
+      "definition": "Ένα από τα δύο όργανα του θώρακα που δίνουν στο σώμα οξυγόνο και απομακρύνουν το διοξείδιο του άνθρακα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/lung",
+      "sourceType": "direct-section",
       "image": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lungs_diagram_simple.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Lungs_diagram_simple.svg",
         "credit": "Patrick J. Lynch",
         "license": "CC BY 2.5",
         "caption": "Διάγραμμα πνευμόνων και τραχείας"
-      }
+      },
+      "sourceSection": "Definition: lung",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πνευμονία",
@@ -1754,9 +2097,12 @@
       "category": "Αναπνευστικό",
       "symbols": [],
       "aliases": [],
-      "definition": "Λοίμωξη του πνευμονικού παρεγχύματος.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Λοίμωξη του ενός ή και των δύο πνευμόνων· οι κυψελίδες γεμίζουν υγρό ή πύον.",
+      "source": "https://medlineplus.gov/pneumonia.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Pneumonia",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πνευμονική εμβολή",
@@ -1780,7 +2126,7 @@
         "Pulmonary alveolus"
       ],
       "definition": "Μικροσκοπική δομή των πνευμόνων όπου πραγματοποιείται η ανταλλαγή οξυγόνου και διοξειδίου του άνθρακα με το αίμα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
       "en": "Pulmonary alveolus",
       "category": "Αναπνευστικό",
       "image": {
@@ -1789,7 +2135,11 @@
         "credit": "LadyofHats",
         "license": "Public domain",
         "caption": "Διάγραμμα πνευμονικής κυψελίδας"
-      }
+      },
+      "sourceType": "direct-section",
+      "sourceSection": "alveol",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πνευμονικό οίδημα",
@@ -1799,9 +2149,12 @@
         "pulmonary oedema"
       ],
       "aliases": [],
-      "definition": "Μη φυσιολογική συσσώρευση υγρού στους πνεύμονες.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Συσσώρευση υγρού στις κυψελίδες των πνευμόνων, που εμποδίζει το οξυγόνο να περάσει στο αίμα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pulmonary-edema",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: pulmonary edema",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πόνος",
@@ -1809,9 +2162,12 @@
       "category": "Παθολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Δυσάρεστη αισθητηριακή και συναισθηματική εμπειρία που συνδέεται με πραγματική ή πιθανή ιστική βλάβη.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Σήμα του νευρικού συστήματος ότι κάτι μπορεί να μην πάει καλά· δυσάρεστη αίσθηση, όπως τσίμπημα, κάψιμο ή άλγος.",
+      "source": "https://medlineplus.gov/pain.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Pain",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πρόγνωση",
@@ -1820,8 +2176,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Εκτίμηση της πιθανής εξέλιξης μίας νόσου.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/prognosis",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: prognosis",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Προεκλαμψία",
@@ -1831,9 +2190,12 @@
         "pre-eclampsia"
       ],
       "aliases": [],
-      "definition": "Υπερτασική διαταραχή της κύησης που μπορεί να συνοδεύεται από οργανική δυσλειτουργία.",
-      "source": "https://medlineplus.gov/pregnancy.html",
-      "sourceType": "category"
+      "definition": "Αιφνίδια αύξηση της αρτηριακής πίεσης μετά την 20ή εβδομάδα της κύησης.",
+      "source": "https://medlineplus.gov/highbloodpressureinpregnancy.html",
+      "sourceType": "direct-section",
+      "sourceSection": "High Blood Pressure in Pregnancy",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πρωτογενής εκτίμηση ABCDE",
@@ -1844,19 +2206,26 @@
       ],
       "aliases": [],
       "definition": "Δομημένη αρχική εκτίμηση αεραγωγού, αναπνοής, κυκλοφορίας, νευρολογικής κατάστασης και έκθεσης.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "source": "https://www.resus.org.uk/library/abcde-approach",
+      "sourceType": "direct-section",
+      "sourceSection": "The ABCDE Approach",
+      "sourceVersion": "Resuscitation Council UK, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Πυρετός",
       "en": "Fever",
       "category": "Παθολογία",
-      "definition": "Αύξηση της θερμοκρασίας του σώματος που σχετίζεται με αντίδραση του οργανισμού σε νόσο ή άλλη αιτία.",
+      "definition": "Θερμοκρασία σώματος υψηλότερη από το φυσιολογικό· συνήθως σημάδι ότι ο οργανισμός παλεύει με νόσο ή λοίμωξη.",
       "source": "https://medlineplus.gov/fever.html",
       "aliases": [
         "Fever",
         "Pyrexia"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "Fever",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σακχαρώδης διαβήτης",
@@ -1866,9 +2235,12 @@
         "DM"
       ],
       "aliases": [],
-      "definition": "Ομάδα μεταβολικών νόσων με χρόνια υπεργλυκαιμία.",
+      "definition": "Νόσος στην οποία η γλυκόζη (σάκχαρο) του αίματος είναι πολύ υψηλή.",
       "source": "https://medlineplus.gov/diabetes.html",
-      "sourceType": "category"
+      "sourceType": "direct-section",
+      "sourceSection": "Diabetes",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σαλβουταμόλη",
@@ -1880,9 +2252,12 @@
         "β2"
       ],
       "aliases": [],
-      "definition": "Βρογχοδιασταλτικό βραχείας δράσης που διεγείρει β₂-αδρενεργικούς υποδοχείς.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Βρογχοδιασταλτικό (στις ΗΠΑ albuterol) για πρόληψη και αντιμετώπιση δύσπνοιας, συριγμού, βήχα και σφιξίματος στο στήθος, π.χ. στο άσθμα και τη ΧΑΠ.",
+      "source": "https://medlineplus.gov/druginfo/meds/a682145.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Albuterol Oral Inhalation",
+      "sourceVersion": "MedlinePlus Drug Information, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σηπτικό σοκ",
@@ -1890,9 +2265,12 @@
       "category": "Επείγουσα ιατρική",
       "symbols": [],
       "aliases": [],
-      "definition": "Βαρύ υποσύνολο σήψης με σημαντικές κυκλοφορικές και μεταβολικές διαταραχές.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "definition": "Σοκ που προκαλείται από λοιμώξεις στην κυκλοφορία του αίματος.",
+      "source": "https://medlineplus.gov/shock.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Shock",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σήψη",
@@ -1900,9 +2278,12 @@
       "category": "Παθολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Απειλητική για τη ζωή οργανική δυσλειτουργία λόγω δυσρυθμισμένης αντίδρασης σε λοίμωξη.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Υπερβολική και ακραία αντίδραση του οργανισμού σε λοίμωξη· απειλητική για τη ζωή επείγουσα κατάσταση.",
+      "source": "https://medlineplus.gov/sepsis.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Sepsis",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σκελετός",
@@ -1911,15 +2292,18 @@
       "symbols": [],
       "aliases": [],
       "definition": "Το σύνολο των οστών που στηρίζουν το σώμα και προστατεύουν εσωτερικά όργανα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/skeleton",
+      "sourceType": "direct-section",
       "image": {
         "url": "./assets/education/commons-human-skeleton-front-el.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_el.svg",
         "credit": "Αντιγόνη · LadyofHats",
         "license": "Public domain",
         "caption": "Ανθρώπινος σκελετός με ελληνικές ονομασίες οστών"
-      }
+      },
+      "sourceSection": "Definition: skeleton",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σοκ",
@@ -1929,9 +2313,12 @@
         "καταπληξία"
       ],
       "aliases": [],
-      "definition": "Ανεπαρκής ιστική αιμάτωση λόγω σοβαρής κυκλοφορικής δυσλειτουργίας.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "definition": "Κατάσταση όπου δεν φτάνει αρκετό αίμα και οξυγόνο στα όργανα και στους ιστούς· προκαλεί πολύ χαμηλή πίεση και μπορεί να απειλήσει τη ζωή.",
+      "source": "https://medlineplus.gov/shock.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Shock",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σπλήνας",
@@ -1939,9 +2326,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Όργανο του λεμφικού συστήματος με ανοσολογικές λειτουργίες.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Όργανο του λεμφικού και του κυκλοφορικού συστήματος που φιλτράρει το αίμα, καταστρέφει μικροοργανισμούς και γηρασμένα ερυθρά, και φτιάχνει λεμφοκύτταρα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/spleen",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: spleen",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σπονδυλική στήλη",
@@ -1952,8 +2342,11 @@
       ],
       "aliases": [],
       "definition": "Σειρά σπονδύλων που στηρίζει τον κορμό και προστατεύει τον νωτιαίο μυελό.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/vertebral-column",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: vertebral column",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σπόνδυλος",
@@ -1962,8 +2355,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Οστό της σπονδυλικής στήλης.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+      "sourceType": "direct-section",
+      "sourceSection": "vertebra",
+      "sourceVersion": "Anatomy and Physiology 2e, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Στέρνο",
@@ -1971,9 +2367,12 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Επίπεδο οστό στο πρόσθιο μέρος του θώρακα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "definition": "Μακρύ επίπεδο οστό στο κέντρο του πρόσθιου θωρακικού τοιχώματος· συνδέεται με την κλείδα και τις επτά πρώτες πλευρές.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/sternum",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: sternum",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Στηθάγχη",
@@ -1981,9 +2380,12 @@
       "category": "Καρδιολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Θωρακική ενόχληση που σχετίζεται με ισχαιμία του καρδιακού μυός.",
-      "source": "https://medlineplus.gov/heartdiseases.html",
-      "sourceType": "category"
+      "definition": "Πόνος ή δυσφορία στο στήθος όταν δεν φτάνει αρκετό αίμα στον καρδιακό μυ.",
+      "source": "https://medlineplus.gov/angina.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Angina",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Στομάχι",
@@ -1991,16 +2393,19 @@
       "category": "Ανατομία",
       "symbols": [],
       "aliases": [],
-      "definition": "Όργανο της πέψης που συγκρατεί και αναμειγνύει τροφές.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category",
+      "definition": "Όργανο του πεπτικού που βοηθά την πέψη αναμειγνύοντας την τροφή με πεπτικά υγρά και κάνοντάς τη λεπτόρρευστη.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/stomach",
+      "sourceType": "direct-section",
       "image": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Digestive_system_simplified.svg",
         "page": "https://commons.wikimedia.org/wiki/File:Digestive_system_simplified.svg",
         "credit": "Mariana Ruiz Villarreal (LadyofHats)",
         "license": "Public domain",
         "caption": "Θέση του στομάχου στο πεπτικό σύστημα"
-      }
+      },
+      "sourceSection": "Definition: stomach",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Στρίδωρ",
@@ -2008,9 +2413,12 @@
       "category": "Αναπνευστικό",
       "symbols": [],
       "aliases": [],
-      "definition": "Θορυβώδης αναπνευστικός ήχος που μπορεί να σχετίζεται με απόφραξη ανώτερου αεραγωγού.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Μη φυσιολογικός, οξύς, μουσικός ήχος της αναπνοής από απόφραξη στον φάρυγγα ή στον λάρυγγα.",
+      "source": "https://medlineplus.gov/ency/article/003074.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Stridor",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Συγκοπή",
@@ -2018,9 +2426,12 @@
       "category": "Νευρολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Παροδική απώλεια συνείδησης από συνολικά μειωμένη εγκεφαλική αιμάτωση, με αυτόματη ανάνηψη.",
-      "source": "https://medlineplus.gov/neurologicdiseases.html",
-      "sourceType": "category"
+      "definition": "Παροδική απώλεια συνείδησης· συνήθως όταν η πίεση πέφτει απότομα και μειώνεται η ροή αίματος στον εγκέφαλο.",
+      "source": "https://medlineplus.gov/fainting.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Fainting",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σύμπτωμα",
@@ -2028,9 +2439,12 @@
       "category": "Διαγνωστική",
       "symbols": [],
       "aliases": [],
-      "definition": "Υποκειμενική ενόχληση που περιγράφει ο ασθενής.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Κάτι που νιώθει ή βιώνει ο ίδιος ο ασθενής και μπορεί να δείχνει νόσο· το αναφέρει μόνο αυτός, δεν φαίνεται σε εξετάσεις.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/symptom",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: symptom",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Σύνδεσμος",
@@ -2048,9 +2462,12 @@
       "category": "Αναπνευστικό",
       "symbols": [],
       "aliases": [],
-      "definition": "Μουσικός αναπνευστικός ήχος που συχνά σχετίζεται με στένωση αεραγωγών.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Οξύς, σφυριχτός ήχος στην αναπνοή όταν οι αεραγωγοί των πνευμόνων στενεύουν ή αποφράσσονται.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/wheezing",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: wheezing",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Συστολική πίεση",
@@ -2060,9 +2477,12 @@
         "SBP"
       ],
       "aliases": [],
-      "definition": "Αρτηριακή πίεση κατά τη συστολή της καρδιάς.",
+      "definition": "Ο πρώτος αριθμός της αρτηριακής πίεσης: η πίεση όταν η καρδιά χτυπά και αντλεί το αίμα.",
       "source": "https://medlineplus.gov/vitalsigns.html",
-      "sourceType": "category"
+      "sourceType": "direct-section",
+      "sourceSection": "Vital Signs",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ταχυκαρδία",
@@ -2070,9 +2490,12 @@
       "category": "Καρδιολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Καρδιακή συχνότητα υψηλότερη από την αναμενόμενη για ηλικία και κατάσταση.",
-      "source": "https://medlineplus.gov/heartdiseases.html",
-      "sourceType": "category"
+      "definition": "Καρδιακός ρυθμός πιο γρήγορος από το φυσιολογικό.",
+      "source": "https://medlineplus.gov/arrhythmia.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Arrhythmia",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Ταχύπνοια",
@@ -2080,10 +2503,14 @@
         "γρήγορη αναπνοή",
         "Tachypnea"
       ],
-      "definition": "Αναπνευστική συχνότητα υψηλότερη από την αναμενόμενη για την ηλικία και την κλινική κατάσταση.",
-      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482316/",
+      "definition": "Γρήγορη αναπνοή.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/tachypnea",
       "en": "Tachypnea",
-      "category": "Αναπνευστικό"
+      "category": "Αναπνευστικό",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: tachypnea",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Τένοντας",
@@ -2092,8 +2519,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Ισχυρός συνδετικός ιστός που συνδέει συνήθως μυ με οστό.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/tendon",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: tendon",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Τοκετός",
@@ -2105,8 +2535,11 @@
       ],
       "aliases": [],
       "definition": "Διαδικασία γέννησης του παιδιού.",
-      "source": "https://medlineplus.gov/pregnancy.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/childbirth.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Childbirth",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Τραύμα",
@@ -2116,9 +2549,12 @@
         "injury"
       ],
       "aliases": [],
-      "definition": "Βλάβη ιστών από μηχανικό ή άλλο εξωτερικό παράγοντα.",
-      "source": "https://medlineplus.gov/injuriesandwounds.html",
-      "sourceType": "category"
+      "definition": "Λύση της συνέχειας του δέρματος ή άλλων ιστών από τραυματισμό ή χειρουργική τομή.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/wound",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: wound",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Τραχεία",
@@ -2127,8 +2563,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Αεραγωγός από τον λάρυγγα έως τους κύριους βρόγχους.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/trachea",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: trachea",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Τριχοειδές αγγείο",
@@ -2137,8 +2576,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Πολύ μικρό αγγείο όπου γίνονται ανταλλαγές ουσιών με τους ιστούς.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/capillary",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: capillary",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Τροπονίνη",
@@ -2149,9 +2591,12 @@
         "hs-cTn"
       ],
       "aliases": [],
-      "definition": "Πρωτεΐνη που χρησιμοποιείται ως δείκτης βλάβης του μυοκαρδίου.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "definition": "Πρωτεΐνη των κυττάρων του καρδιακού μυός· φυσιολογικά τα επίπεδά της στο αίμα είναι πολύ χαμηλά.",
+      "source": "https://medlineplus.gov/lab-tests/troponin-test/",
+      "sourceType": "direct-section",
+      "sourceSection": "Troponin",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υπεζωκότας",
@@ -2160,8 +2605,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Λεπτός υμένας που καλύπτει τους πνεύμονες και το εσωτερικό του θώρακα.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pleura",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: pleura",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υπεραερισμός",
@@ -2169,9 +2617,12 @@
       "category": "Αναπνευστικό",
       "symbols": [],
       "aliases": [],
-      "definition": "Υπερβολικός κυψελιδικός αερισμός σε σχέση με την παραγωγή διοξειδίου του άνθρακα.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Γρήγορη και βαθιά αναπνοή· λέγεται και υπεραναπνοή και μπορεί να αφήνει αίσθημα δύσπνοιας.",
+      "source": "https://medlineplus.gov/ency/article/003071.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Hyperventilation",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υπεργλυκαιμία",
@@ -2179,9 +2630,12 @@
       "category": "Ενδοκρινολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Αυξημένη συγκέντρωση γλυκόζης στο αίμα.",
-      "source": "https://medlineplus.gov/diabetes.html",
-      "sourceType": "category"
+      "definition": "Υψηλή γλυκόζη (σάκχαρο) στο αίμα.",
+      "source": "https://medlineplus.gov/hyperglycemia.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Hyperglycemia",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υπερηχογράφημα",
@@ -2193,8 +2647,11 @@
       ],
       "aliases": [],
       "definition": "Απεικονιστική εξέταση που χρησιμοποιεί κύματα υπερήχων.",
-      "source": "https://medlineplus.gov/diagnosticimaging.html",
-      "sourceType": "category"
+      "source": "https://medlineplus.gov/ency/article/003336.htm",
+      "sourceType": "direct-section",
+      "sourceSection": "Ultrasound",
+      "sourceVersion": "MedlinePlus Medical Encyclopedia, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υπερθερμία",
@@ -2202,20 +2659,27 @@
       "category": "Επείγουσα ιατρική",
       "symbols": [],
       "aliases": [],
-      "definition": "Αύξηση θερμοκρασίας σώματος από υπερπαραγωγή ή ανεπαρκή αποβολή θερμότητας.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "definition": "Μη φυσιολογικά υψηλή θερμοκρασία σώματος, π.χ. από λοίμωξη ή έκθεση σε ζέστη.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hyperthermia",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: hyperthermia",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υπέρταση",
       "en": "Hypertension",
       "category": "Καρδιολογία",
-      "definition": "Αυξημένη αρτηριακή πίεση, όταν διαπιστώνεται σε επανειλημμένες κατάλληλες μετρήσεις.",
+      "definition": "Αρτηριακή πίεση υψηλότερη από το φυσιολογικό.",
       "source": "https://medlineplus.gov/highbloodpressure.html",
       "aliases": [
         "Hypertension",
         "υψηλή πίεση"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "High Blood Pressure",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υποαερισμός",
@@ -2249,9 +2713,12 @@
         "SQ"
       ],
       "aliases": [],
-      "definition": "Χορήγηση φαρμάκου στον υποδόριο ιστό.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Κάτω από το δέρμα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/subcutaneous",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: subcutaneous",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υποθερμία",
@@ -2261,9 +2728,12 @@
         "<35°C"
       ],
       "aliases": [],
-      "definition": "Θερμοκρασία πυρήνα σώματος χαμηλότερη από 35 °C.",
-      "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines",
-      "sourceType": "category"
+      "definition": "Μη φυσιολογικά χαμηλή θερμοκρασία σώματος, όταν το σώμα χάνει θερμότητα πιο γρήγορα από όσο παράγει.",
+      "source": "https://medlineplus.gov/hypothermia.html",
+      "sourceType": "direct-section",
+      "sourceSection": "Hypothermia",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Υποξαιμία",
@@ -2299,12 +2769,16 @@
       "term": "Υπόταση",
       "en": "Hypotension",
       "category": "Καρδιολογία",
-      "definition": "Αρτηριακή πίεση χαμηλότερη από τη συνήθη για τον ασθενή, ενίοτε με μειωμένη αιμάτωση ιστών.",
-      "source": "https://medlineplus.gov/ency/article/007278.htm",
+      "definition": "Χαμηλή αρτηριακή πίεση· όταν είναι πολύ χαμηλή μπορεί να προκαλέσει προβλήματα.",
+      "source": "https://medlineplus.gov/lowbloodpressure.html",
       "aliases": [
         "Hypotension",
         "χαμηλή πίεση"
-      ]
+      ],
+      "sourceType": "direct-section",
+      "sourceSection": "Low Blood Pressure",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Φλέβα",
@@ -2313,8 +2787,11 @@
       "symbols": [],
       "aliases": [],
       "definition": "Αιμοφόρο αγγείο που επιστρέφει αίμα προς την καρδιά.",
-      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/vein",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: vein",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Φλεβοκομβικός ρυθμός",
@@ -2332,9 +2809,12 @@
       "category": "Παθολογία",
       "symbols": [],
       "aliases": [],
-      "definition": "Απόκριση ιστών σε βλάβη ή βλαπτικό ερέθισμα.",
-      "source": "https://medlineplus.gov/healthtopics.html",
-      "sourceType": "category"
+      "definition": "Φυσιολογικό μέρος της απάντησης του οργανισμού σε τραυματισμό ή λοίμωξη, για την καταπολέμηση της λοίμωξης ή την επούλωση.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/inflammation",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: inflammation",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Χιλιοστό υδραργύρου",
@@ -2357,8 +2837,11 @@
       ],
       "aliases": [],
       "definition": "Μονάδα μάζας που ισούται με ένα χιλιοστό του γραμμαρίου.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+      "sourceType": "direct-section",
+      "sourceSection": "Metric (SI) Prefixes",
+      "sourceVersion": "NIST, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Χιλιοστόλιτρο",
@@ -2371,8 +2854,11 @@
       ],
       "aliases": [],
       "definition": "Μονάδα όγκου ίση με ένα χιλιοστό του λίτρου.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/milliliter",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: milliliter",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Χορήγηση από το στόμα",
@@ -2383,9 +2869,12 @@
         "per os"
       ],
       "aliases": [],
-      "definition": "Χορήγηση φαρμάκου μέσω στόματος για κατάποση.",
-      "source": "https://medlineplus.gov/druginformation.html",
-      "sourceType": "category"
+      "definition": "Από το στόμα ή σχετικό με το στόμα.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/oral",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: oral",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "Χρόνια αποφρακτική πνευμονοπάθεια",
@@ -2396,9 +2885,12 @@
         "COPD"
       ],
       "aliases": [],
-      "definition": "Χρόνια νόσος με επίμονη απόφραξη στη ροή του αέρα.",
-      "source": "https://medlineplus.gov/lungdiseases.html",
-      "sourceType": "category"
+      "definition": "Ομάδα πνευμονικών νόσων που δυσκολεύουν την αναπνοή και επιδεινώνονται με τον χρόνο.",
+      "source": "https://medlineplus.gov/copd.html",
+      "sourceType": "direct-section",
+      "sourceSection": "COPD",
+      "sourceVersion": "MedlinePlus NIH, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     },
     {
       "term": "C-αντιδρώσα πρωτεΐνη",
@@ -2408,9 +2900,12 @@
         "CRP"
       ],
       "aliases": [],
-      "definition": "Πρωτεΐνη οξείας φάσης που μπορεί να αυξηθεί σε φλεγμονή.",
-      "source": "https://medlineplus.gov/lab-tests/",
-      "sourceType": "category"
+      "definition": "Πρωτεΐνη που φτιάχνει το ήπαρ όταν υπάρχει φλεγμονή ή βλάβη ιστών· σε υγιείς είναι συνήθως χαμηλή ή δεν ανιχνεύεται.",
+      "source": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/c-reactive-protein",
+      "sourceType": "direct-section",
+      "sourceSection": "Definition: C-reactive protein",
+      "sourceVersion": "NCI Dictionary of Cancer Terms, checked 2026-12-10",
+      "sourceCrosscheck": "2026-12-10-primary-section"
     }
   ]
 }
