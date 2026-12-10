@@ -145,10 +145,35 @@ export function interleave(...lists) {
    reviewed files, with their sources. Monday the tips and ERC exercises, Tuesday glossary terms, ERC seminar
    key points and the rest of the ERC exercises, Wednesday EOPPEP, Thursday the app's tools and the official
    textbooks, Friday a question to the group, Saturday a light poll, Sunday a ΣΑΕΚ chapter. */
+/** Days until a YYYY-MM-DD date (Athens time). Negative when already past. */
+function daysUntil(isoDate, now = athensDate()) {
+  const msPerDay = 86400000;
+  return Math.ceil((new Date(isoDate) - new Date(now)) / msPerDay);
+}
+
+/** Monday countdown post when an EOPPEP exam date is configured and ≤ 90 days away. */
+function eoppepCountdown(rotation, date) {
+  if (!rotation.eoppepExamDate) return null;
+  const days = daysUntil(rotation.eoppepExamDate, date);
+  if (days < 0 || days > 90) return null;
+  const urgency = days <= 14 ? '🔴' : days <= 30 ? '🟡' : '🟢';
+  const text = days === 0
+    ? `${urgency} Σήμερα είναι η εξέταση ΕΟΠΠΕΠ!\n\nΚαλή επιτυχία σε όλους. Η εφαρμογή είναι εδώ για τελευταία επανάληψη.\n\n#νέα@ekab_spoudi`
+    : `${urgency} Countdown ΕΟΠΠΕΠ: ${days} ${days === 1 ? 'μέρα' : 'μέρες'}\n\nΗ εξέταση είναι στις ${rotation.eoppepExamDate.split('-').reverse().join('/')}.\n${days <= 30 ? 'Τελική επανάληψη: εστίασε στα κεφάλαια ΣΑΕΚ και τις ερωτήσεις ΕΟΠΠΕΠ.' : 'Η σταθερή καθημερινή επανάληψη φέρνει αποτέλεσμα.'}\n\n#νέα@ekab_spoudi`;
+  return { kind: 'countdown', text };
+}
+
+/** Weekly theme announcement for Monday based on the week number. */
+function weeklyTheme(rotation, week) {
+  const themes = rotation.weeklyThemes;
+  if (!Array.isArray(themes) || !themes.length) return null;
+  return { kind: 'theme', theme: themes[week % themes.length] };
+}
+
 export function weeklyPools(rotation, data) {
   const terms = verifiedTerms(data.glossary).map(t => ({ kind: 'term', t }));
   const erc = ercExercises(data.exercises || []).map(e => ({ kind: 'erc', e }));
-  const study = STUDY_TECHNIQUES.map(s => ({ kind: 'study', s, source: STUDY_SOURCES.find(x => x.id === s.source) }));
+  const study = STUDY_TECHNIQUES.map(s => ({ kind: 'study', s, source: STUDY_SOURCES.find(x => x.id === s.source) })).filter(e => e.source);
   const monErc = Math.max(0, Math.min(erc.length, 105 - (data.tips || []).length - study.length));
   return {
     1: interleave((data.tips || []).map(t => ({ kind: 'tip', t })), study, erc.slice(0, monErc)),
@@ -211,6 +236,10 @@ export function render(entry, date, week, rotation) {
     case 'chapter': { const c = entry.c; return { date, topic: 'announcements', type: 'text', silent: true,
       text: `📚 Κεφάλαιο της Κυριακής\n\n${c.course} (${c.semester}΄ εξάμηνο), κεφάλαιο ${c.chapter}\n${c.title}\n\nΔέκα λεπτά διάβασμα για να ξεκινήσει καλά η εβδομάδα.\n\n${tag('οδηγός')}`,
       button: 'Άνοιγμα του κεφαλαίου', path: c.href }; }
+    case 'countdown': return { date, topic: 'announcements', type: 'text', text: entry.text };
+    case 'theme': { const th = entry.theme; return { date, topic: 'announcements', type: 'text',
+      text: `🗓 Θέμα εβδομάδας: ${th.title}\n\n${th.description}\n\nΟι ερωτήσεις και οι συμβουλές αυτής της εβδομάδας περιστρέφονται γύρω από αυτό το θέμα.\n\n${tag('νέα')}`,
+      button: 'Άνοιγμα της εφαρμογής' }; }
   }
   return null;
 }
@@ -222,6 +251,19 @@ export function rotationPost(date, rotation, pools) {
   const week = Math.floor((day - new Date(rotation.start + 'T12:00:00Z')) / (7 * 86400000));
   const pool = pools[day.getUTCDay()];
   return pool?.length ? render(pick(pool, week), date, week, rotation) : null;
+}
+
+/** Extra posts prepended on Mondays: weekly theme + EOPPEP countdown when configured. */
+export function mondayExtras(date, rotation) {
+  const day = new Date(date + 'T12:00:00Z');
+  if (day.getUTCDay() !== 1) return [];
+  const week = Math.floor((day - new Date(rotation.start + 'T12:00:00Z')) / (7 * 86400000));
+  const extras = [];
+  const theme = weeklyTheme(rotation, week);
+  if (theme) { const p = render(theme, date, week, rotation); if (p) extras.push(p); }
+  const countdown = eoppepCountdown(rotation, date);
+  if (countdown) { const p = render(countdown, date, week, rotation); if (p) extras.push(p); }
+  return extras;
 }
 
 /** The posts dated today, each checked against Telegram's limits before anything is sent. */
@@ -263,21 +305,26 @@ async function main() {
   const call = live ? api(token) : null;
   const topics = file('tools/telegram/topics.json');
   // A missing right is reported and the next step still runs.
+  let weeklyFailed = false;
   const step = async (what, run) => {
     if (!live) return console.log(`${what}: not sent (${dry ? 'dry run' : 'no secrets'})`);
     try { const out = await run(); console.log(`${what}: OK${out ? ' · ' + out : ''}`); }
-    catch (e) { console.log(`${what}: ΔΕΝ έγινε · ${e.message}`); }
+    catch (e) { console.log(`${what}: ΔΕΝ έγινε · ${e.message}`); if (mode === 'weekly') weeklyFailed = true; }
   };
 
   if (mode === 'weekly') {
     const posts = file('tools/telegram/week-posts.json').posts;
-    posts.forEach(checkPost);
     const date = process.env.WEEKLY_DATE || athensDate();
     let today = postsFor(date, posts);
+    today.forEach(checkPost);
     if (!today.length) {
       const rotation = file('tools/telegram/weekly-rotation.json');
-      const rotated = rotationPost(date, rotation, weeklyPools(rotation, loadWeeklyData(file)));
-      if (rotated) { checkPost(rotated); today = [rotated]; }
+      const pools = weeklyPools(rotation, loadWeeklyData(file));
+      const extras = mondayExtras(date, rotation);
+      const rotated = rotationPost(date, rotation, pools);
+      const rotatedList = [...extras, ...(rotated ? [rotated] : [])];
+      rotatedList.forEach(checkPost);
+      if (rotatedList.length) today = rotatedList;
     }
     if (!today.length) return console.log(`weekly: nothing for ${date}`);
     for (const p of today) {
@@ -292,6 +339,7 @@ async function main() {
           is_anonymous: true, ...(p.type === 'quiz' ? { type: 'quiz', correct_option_id: p.correct, explanation: p.explanation } : {}) }).then(() => ''));
       }
     }
+    if (weeklyFailed) process.exit(1);
     return;
   }
 

@@ -219,12 +219,13 @@ export function flashcardText(f, meta, day = dayNumber()) {
 /* Yesterday's quiz poll, closed and read back: Telegram hands back the real vote counts, counted at the
    moment it closes, never estimated here. Nothing is said when nobody voted — a 0% line would read as a
    verdict on the question, not on the turnout. */
-export function statsText(poll, q) {
+export function statsText(poll, q, kind = 'quiz') {
   const total = poll && poll.total_voter_count;
   if (!total || !Array.isArray(poll.options) || !poll.options[q.correct]) return '';
   const correct = poll.options[q.correct].voter_count || 0;
   const pct = Math.round((correct / total) * 100);
-  return `Χθες απάντησαν ${total} ${total === 1 ? 'άτομο' : 'άτομα'}, ${pct}% σωστά.`;
+  const label = kind === 'mistake' ? 'βρήκε το λάθος' : 'σωστά';
+  return `Χθες απάντησαν ${total} ${total === 1 ? 'άτομο' : 'άτομα'}, ${pct}% ${label}.`;
 }
 
 /** The declared counting rule for one watched file: a list's length, or the length of one key. */
@@ -424,7 +425,7 @@ async function main() {
     if (prevQ) {
       try {
         const poll = await call('stopPoll', { chat_id: channel, message_id: state.messageId });
-        const text = statsText(poll, prevQ);
+        const text = statsText(poll, prevQ, state.kind);
         if (text) await call('sendMessage', { chat_id: channel, message_thread_id: topics.quiz, text, reply_to_message_id: state.messageId });
       } catch (e) { console.log(`quiz: could not close yesterday's poll, ${logSafe(e)}`); }
     }
