@@ -1,4 +1,5 @@
 import {COMMUNITY_URL} from './services/community/telegram-link.mjs?v=1';
+import './telegram-miniapp.js';
 /* Shared shell for the beta pages: top bar with search, side navigation (drawer on phones), theme.
    Reading progress uses the same keys as the course pages, so both views show the same chapters as read. */
 export const COURSES=[
