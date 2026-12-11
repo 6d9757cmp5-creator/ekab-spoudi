@@ -94,8 +94,8 @@ test('moderation matches Greek words as whole words and escalates the penalty', 
   assert.equal(moderationAction(msg('ο καζινομάνος φίλος μου')), null, 'a longer Greek word is not matched');
   assert.deepEqual(penaltyFor(1), { kind: 'warn' });
   assert.deepEqual(penaltyFor(2), { kind: 'mute', seconds: 600 });
-  assert.deepEqual(penaltyFor(3), { kind: 'mute', seconds: 86400 });
-  assert.deepEqual(penaltyFor(9), { kind: 'mute', seconds: 86400 });
+  assert.deepEqual(penaltyFor(3), { kind: 'mute', seconds: 400 * 86400 });
+  assert.deepEqual(penaltyFor(9), { kind: 'mute', seconds: 400 * 86400 });
 });
 
 test('commandToTidy removes a group command after the answer, never a private chat or a plain message', () => {

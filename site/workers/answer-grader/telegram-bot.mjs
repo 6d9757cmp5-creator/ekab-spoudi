@@ -110,7 +110,8 @@ export function moderationAction(update) {
 export function penaltyFor(strikes) {
   if (strikes <= 1) return { kind: 'warn' };
   if (strikes === 2) return { kind: 'mute', seconds: 600 };
-  return { kind: 'mute', seconds: 86400 };
+  // More than 366 days from now, Telegram keeps the member muted until an admin unmutes them.
+  return { kind: 'mute', seconds: 400 * 86400 };
 }
 
 export const WARNING = 'Το μήνυμα αφαιρέθηκε, γιατί έχει διαφήμιση ή άσχετο link. Οι κανόνες της ομάδας ισχύουν για όλους. Την επόμενη φορά θα σιγαστείς για λίγο.';
