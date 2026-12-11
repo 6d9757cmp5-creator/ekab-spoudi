@@ -29,7 +29,7 @@ export const ICON = {
 export const TOOLS = {
   /* ---- Practice ---- */
   quiz: { title: 'Γρήγορο κουίζ', group: 'study', size: 'm', icon: ICON.quiz,
-    desc: 'Ερωτήσεις πολλαπλής επιλογής (ERC 2025 κ.ά.) με εξήγηση και πηγή.',
+    desc: 'Ερωτήσεις πολλαπλής επιλογής (ERC 2025 κ.ά.) με εξήγηση.',
     html: () => head(ICON.quiz, 'Γρήγορο κουίζ', '<span class="w-tag w-quiz-score"></span>') + '<p class="w-q"></p><div class="w-opts" role="group"></div><p class="w-expl" hidden></p><div class="w-actions"><button class="b-btn ghost" type="button" data-next hidden>Επόμενη</button></div>',
     async paint(el) {
       const all = (await load('./supplementary_exercises.json') || []).filter(x => Array.isArray(x.options) && Number.isInteger(x.answer));
@@ -49,7 +49,7 @@ export const TOOLS = {
           score.total++; if (ok) score.right++; store.set('ekab.home.quiz.v1', JSON.stringify(score)); paintScore();
           opts.querySelectorAll('.w-opt').forEach(x => { x.disabled = true; if (Number(x.dataset.i) === q.answer) x.classList.add('right'); });
           if (!ok) b.classList.add('wrong');
-          expl.innerHTML = `<b>${ok ? 'Σωστό.' : 'Λάθος.'}</b> ${esc(q.explanation || '')}${q.source ? ` <a href="${esc(q.source)}" target="_blank" rel="noopener noreferrer">Πηγή</a>` : ''}`;
+          expl.innerHTML = `<b>${ok ? 'Σωστό.' : 'Λάθος.'}</b> ${esc(q.explanation || '')}`;
           expl.hidden = false; next.hidden = false; next.focus();
         };
         delete opts.dataset.done;

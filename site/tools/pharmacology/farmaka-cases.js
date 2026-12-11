@@ -138,9 +138,7 @@ function init(){
     feedback.replaceChildren();
     feedback.append($('strong','',ok?'Σωστή αναγνώριση.':'Επισήμανση για επανάληψη.'));
     feedback.append($('p','',item.why));
-    const source=$('a','ph-case-source','Πηγή: '+item.sourceTitle+' ↗');
-    source.href=item.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';
-    feedback.append(source);
+    window.EkabSourcesFold?.([{href:item.sourceUrl,label:item.sourceTitle}],'Πηγές σεναρίων');
     feedback.append($('p','ph-small',item.kind==='combo'?
      'Ο συνδυασμός δεν είναι καθολικά ασφαλής· απαιτεί συγκεκριμένη ένδειξη, έλεγχο αντενδείξεων και αρμοδιότητα.':
      'Η εκπαιδευτική αναγνώριση δεν αποτελεί οδηγία ή εξουσιοδότηση χορήγησης.'));

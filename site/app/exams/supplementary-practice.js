@@ -84,12 +84,8 @@
     $('question').focus();
   }
 
-  function sourceLink(title, url) {
-    const a = document.createElement('a');
-    a.textContent = title;
-    try { if (new URL(url).protocol === 'https:') a.href = url; } catch { /* Keep malformed source labels as text. */ }
-    a.target = '_blank'; a.rel = 'noopener noreferrer';
-    return a;
+  function httpsUrl(url) {
+    try { return new URL(url).protocol === 'https:' ? url : ''; } catch { return ''; }
   }
 
   function answer(index) {
@@ -107,17 +103,10 @@
     const result = document.createElement('strong'); result.textContent = correct ? 'Σωστό.' : 'Λάθος.';
     const explanation = document.createElement('p'); explanation.textContent = current.explanation;
     feedback.append(result, explanation);
-    if (current.source) feedback.append(sourceLink('Πηγή της άσκησης', current.source));
-    if (current.evidence?.length) {
-      const evidence = document.createElement('details');
-      const summary = document.createElement('summary'); summary.textContent = 'Αναλυτική τεκμηρίωση'; evidence.append(summary);
-      for (const item of current.evidence) {
-        const p = document.createElement('p');
-        p.append(sourceLink(item.title, item.url), document.createTextNode(' — ' + (item.location || '')));
-        evidence.append(p);
-      }
-      feedback.append(evidence);
-    }
+    // Sources go to the page's closing fold, never next to the answer.
+    const sources = [...(current.evidence || []).map(item => ({ href: httpsUrl(item.url), label: item.title + (item.location ? ' — ' + item.location : '') })),
+      ...(httpsUrl(current.source) ? [{ href: current.source, label: new URL(current.source).hostname }] : [])];
+    window.EkabSourcesFold?.(sources, 'Πηγές ασκήσεων');
     feedback.hidden = false; $('next').disabled = false;
   }
 

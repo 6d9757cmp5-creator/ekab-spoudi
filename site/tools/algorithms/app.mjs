@@ -8,15 +8,13 @@ const tracks=window.EkabSeminarTracks||[];
 const root=$('#alg'),seg=$('#algSeg');
 
 function flow(t){
- const src=(t.sources||[]).map(s=>/^https:\/\//.test(s)?`<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(new URL(s).hostname)}<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a>`:esc(s)).join(' · ');
  return `<p class="alg-sub">${esc(t.subtitle)} · ${esc(t.guidelines||'ERC 2025')}</p>
  <ol class="alg-flow">${t.units.map((u,i)=>`<li class="alg-step">
   <span class="alg-n" aria-hidden="true">${i+1}</span>
   <div class="alg-card"><b>${esc(u[0])}</b><p>${esc(u[2])}</p>
    <details><summary>Γιατί και τι προσέχεις</summary><p>${esc(u[1])}</p><p class="alg-warn">${esc(u[3])}</p></details></div>
  </li>`).join('')}</ol>
- <div class="alg-actions"><a class="sim-link" href="seminar-prep.html?section=study#${esc(t.id)}">Μελέτη ${esc(t.name)}</a><a class="sim-link" href="seminar-prep.html?section=practice#${esc(t.id)}">Ερωτήσεις ${esc(t.name)}</a></div>
- <p class="alg-src">Πηγές: ${src}</p>`;
+ <div class="alg-actions"><a class="sim-link" href="seminar-prep.html?section=study#${esc(t.id)}">Μελέτη ${esc(t.name)}</a><a class="sim-link" href="seminar-prep.html?section=practice#${esc(t.id)}">Ερωτήσεις ${esc(t.name)}</a></div>`;
 }
 function show(id,focus){
  const t=tracks.find(x=>x.id===id)||tracks[0];if(!t)return;
@@ -32,4 +30,6 @@ else{
  seg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const ids=tracks.map(t=>t.id),cur=ids.indexOf(seg.querySelector('[aria-selected=true]')?.dataset.id);show(ids[(cur+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length],true)});
  let start=location.hash.slice(1);try{if(!tracks.some(t=>t.id===start))start=localStorage.getItem(KEY)||''}catch{}
  show(start);
+ // Sources of every algorithm: only in the closing fold of the page.
+ window.EkabSourcesFold?.(tracks.flatMap(t=>(t.sources||[]).map(s=>/^https:\/\//.test(s)?{href:s,label:t.name+' · '+new URL(s).hostname}:{label:s})),'Πηγές αλγορίθμων');
 }

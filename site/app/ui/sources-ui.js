@@ -91,6 +91,47 @@
       bottom.append(title, list);
     }
   }
+  // Sources of quiz answers and tools go to the same closing fold, never next to an answer.
+  // items: [{href?, label}] ; duplicates (same link or same text) are listed once.
+  function addToFold(items, heading) {
+    var list = (items || []).filter(function (x) { return x && (x.label || x.href); });
+    if (!list.length) return;
+    var body = Array.from(document.querySelectorAll('.compact-source-container .compact-sources-body')).pop();
+    if (!body) {
+      var main = document.querySelector('main, .main') || document.body;
+      var section = document.createElement('section');
+      section.className = 'compact-source-container';
+      var fold = disclosure();
+      section.append(fold.details);
+      main.append(section);
+      body = fold.body;
+    }
+    var title = heading || 'Πηγές';
+    var group = Array.from(body.querySelectorAll(':scope > ul[data-fold]')).find(function (u) { return u.dataset.fold === title; });
+    if (!group) {
+      var h = document.createElement('h3');
+      h.textContent = title;
+      group = document.createElement('ul');
+      group.dataset.fold = title;
+      body.append(h, group);
+    }
+    var seen = new Set(Array.from(body.querySelectorAll('li')).map(function (li) { return li.dataset.key; }));
+    list.forEach(function (x) {
+      var key = x.href || x.label;
+      if (seen.has(key)) return;
+      seen.add(key);
+      var li = document.createElement('li');
+      li.dataset.key = key;
+      if (x.href && /^https:\/\//.test(x.href)) {
+        var a = document.createElement('a');
+        a.href = x.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = x.label || new URL(x.href).hostname;
+        li.append(a);
+      } else li.textContent = x.label;
+      group.append(li);
+    });
+  }
+  window.EkabSourcesFold = addToFold;
   document.querySelectorAll('.chapter-source-note, .review-source, .lesson-source-link, #sourceLine').forEach(wrap);
   document.querySelectorAll('#qsource, #asource').forEach(function (link) { wrap(link.parentElement); });
   document.querySelectorAll('.practical-sources, .catalog-reader-sources').forEach(function (details) {

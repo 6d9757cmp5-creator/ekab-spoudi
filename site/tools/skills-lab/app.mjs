@@ -247,7 +247,7 @@ function shell(){
    <div class="vs-panel-heading"><div><p class="vs-eyebrow" id="sl-eyebrow">Υποενότητα</p><h2 id="sl-title"></h2></div><span id="sl-index" class="vs-index"></span></div>
    <p id="sl-goal" class="vs-hint"></p><div id="sl-exercise"></div>
   </section>
-  <section class="vs-panel vs-sources" aria-labelledby="sl-sources-heading"><details open><summary>Πηγές και αντίστοιχη ύλη</summary>
+  <section class="vs-panel vs-sources" aria-labelledby="sl-sources-heading"><details class="compact-sources"><summary>Πηγές και τεκμηρίωση</summary>
    <h2 id="sl-sources-heading">Πηγές και ύλη</h2>
    <p>Οι απαντήσεις στηρίζονται στα παρακάτω κεφάλαια ΣΑΕΚ και στα ανοιχτά συγγράμματα που αναφέρονται. Ισχύει πάντα το πρωτόκολλο της υπηρεσίας.</p>
    <ul id="sl-source-list"></ul></details></section>

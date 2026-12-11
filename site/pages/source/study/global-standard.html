@@ -15,6 +15,7 @@ permalink: /global-standard.html
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles/shell.css?v=69">
 <link rel="stylesheet" href="styles/global-standard.css?v=5">
+<link rel="stylesheet" href="styles/sources-ui.css?v=27.1.73">
 </head>
 <body>
 <main class="b-main" id="main">
@@ -33,6 +34,7 @@ permalink: /global-standard.html
   <section id="exam" role="tabpanel" aria-labelledby="tab-exam" hidden></section>
  </div>
 </main>
+<script src="app/ui/sources-ui.js?v=27.1.75" defer></script>
 <script type="module">
 import {shell} from './shell.js?v=20261210-1';
 shell();
@@ -93,7 +95,6 @@ function renderQuestion(host,q,onResolved){
     if(q.model)h+=`<div class="gs-model"><b>Πρότυπη απάντηση</b><span>${esc(q.model)}</span></div>`;
     if(crit.length)h+=`<b class="gs-crit-h">Τσέκαρε ποια κρίσιμα σημεία κάλυψες</b><div class="gs-check">`+
       crit.map((c,j)=>`<label class="gs-chk"><input type="checkbox" data-j="${j}"><span>${esc(c)}</span></label>`).join('')+`</div><p class="gs-score" aria-live="polite"></p>`;
-    if(q.source)h+=`<p class="gs-src">Πηγή: ${esc(q.source)}</p>`;
     fb.innerHTML=h;
     const sc=fb.querySelector('.gs-score');
     const passNow=()=>{const t=crit.length;if(!t)return true;return fb.querySelectorAll('.gs-check input:checked').length/t>=0.7;};
@@ -104,7 +105,7 @@ function renderQuestion(host,q,onResolved){
    if(GS_AI_GRADING){
     gradeWithAI(q,ta.value).then(res=>{
      fb.innerHTML=(q.model?`<div class="gs-model"><b>Πρότυπη απάντηση</b><span>${esc(q.model)}</span></div>`:'')+
-       `<p class="gs-why">${esc(res.feedback||'')}</p>`+(q.source?`<p class="gs-src">Πηγή: ${esc(q.source)}</p>`:'');
+       `<p class="gs-why">${esc(res.feedback||'')}</p>`;
      host.append(fb);finishQ(()=>!!res.pass);
     }).catch(rubric);
    }else rubric();
@@ -133,7 +134,6 @@ function renderQuestion(host,q,onResolved){
    const fb=document.createElement('div');fb.className='gs-fb';
    let h=`<p class="gs-score ${correct?'pass':'fail'}">${correct?'Σωστό':'Λάθος'} — σωστή τιμή: ${esc(q.answer)}${q.unit?' '+esc(q.unit):''}</p>`;
    if(q.solution)h+=`<div class="gs-model"><b>Λυμένη πορεία</b><span>${esc(q.solution)}</span></div>`;
-   if(q.source)h+=`<p class="gs-src">Πηγή: ${esc(q.source)}</p>`;
    fb.innerHTML=h;host.append(fb);finishQ(()=>correct);
   });
   host.append(row,err,btn);return;
@@ -147,7 +147,7 @@ function renderQuestion(host,q,onResolved){
    [...opts.children].forEach((c,j)=>{c.disabled=true;if(j===q.correct)c.classList.add('ok');else if(j===i)c.classList.add('bad');});
    const fb=document.createElement('div');fb.className='gs-fb';
    fb.innerHTML=(q.safety?'<p class="gs-safety">Κρίσιμο σημείο ασφάλειας</p>':'')+
-    `<p class="gs-why">${esc(q.why)}</p>`+(q.source?`<p class="gs-src">Πηγή: ${esc(q.source)}</p>`:'');
+    `<p class="gs-why">${esc(q.why)}</p>`;
    host.append(fb);const correct=i===q.correct;finishQ(()=>correct);
   });
   opts.append(b);
@@ -258,8 +258,7 @@ function renderReader(id){
  const chips=[l.minutes?`<span class="gs-min">${l.minutes} λεπτά</span>`:'',...(l.key||[]).map(k=>`<span>${esc(k)}</span>`)].filter(Boolean).join('');
  let html=`<h2>${esc(l.title)}</h2>`+(l.subtitle?`<p class="gs-sub">${esc(l.subtitle)}</p>`:'');
  if(chips)html+=`<div class="gs-chips">${chips}</div>`;
- if(l.sources&&l.sources.length)html+=`<p class="gs-src">Πηγές: ${l.sources.map(esc).join(' · ')}</p>`;
- if(l.theory&&l.theory.length){html+=`<p class="gs-h3">Παθοφυσιολογία και θεωρία</p>`+l.theory.map(p=>`<p>${esc(p)}</p>`).join('');}
+  if(l.theory&&l.theory.length){html+=`<p class="gs-h3">Παθοφυσιολογία και θεωρία</p>`+l.theory.map(p=>`<p>${esc(p)}</p>`).join('');}
  if(l.protocol){
   html+=`<p class="gs-h3">Κλινικό πρωτόκολλο</p><div class="gs-card">`;
   if(l.protocol.summary)html+=`<p>${esc(l.protocol.summary)}</p>`;
@@ -311,6 +310,9 @@ function startExam(ex){
 fetch('./global-standard/global-standard.json').then(r=>r.json()).then(d=>{
  DATA=d;
  renderLearnList();renderExamPicker();
+ // Sources of lessons and questions: only in the closing fold of the page, never beside a lesson or an answer.
+ const srcs=[];for(const lv of d.levels)for(const l of lv.lessons){for(const s of l.sources||[])srcs.push(s);for(const q of l.quiz||[])if(q.source)srcs.push(q.source);}for(const ex of d.exams)for(const q of ex.questions||[])if(q.source)srcs.push(q.source);
+ window.EkabSourcesFold?.([...new Set(srcs)].sort((a,b)=>a.localeCompare(b,'el')).map(s=>({label:s})),'Πηγές μαθημάτων και ερωτήσεων');
  const asked=new URLSearchParams(location.search).get('view');
  showTab(TABS.includes(asked)?asked:'learn');
  if((!asked||asked==='learn')&&location.hash.slice(1))routeLearn();

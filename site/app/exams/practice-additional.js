@@ -27,8 +27,7 @@
         }
         feedback.append(node('strong', correct ? 'Σωστό.' : 'Λάθος.'), node('p', question.explanation));
         if (typeof question.source === 'string' && question.source.startsWith('https://')) {
-          const source = node('a', 'Πηγή συμπληρωματικής άσκησης'); source.href = question.source;
-          source.target = '_blank'; source.rel = 'noopener noreferrer'; feedback.append(source);
+          window.EkabSourcesFold?.([{ href: question.source, label: new URL(question.source).hostname }], 'Πηγές συμπληρωματικών ασκήσεων');
         }
       }); options.append(button);
     });
