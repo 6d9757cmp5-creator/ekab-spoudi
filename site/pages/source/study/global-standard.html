@@ -157,6 +157,13 @@ function renderQuestion(host,q,onResolved){
 
 /* One question at a time: the next question stays hidden until the current is answered,
    so one question can never reveal another's answer (build-rules §4). */
+/* Each answer joins the question's timeline (time, 1 or 0), so "Εσύ" shows this section separately,
+   with memory from the shared learning model. Device only; nothing is sent. */
+function gsRecord(id,ok,group){
+ if(!id)return;
+ try{const k='ekab.gs.answers.v1';let s=JSON.parse(localStorage.getItem(k)||'{}');if(!s||typeof s!=='object'||Array.isArray(s))s={};
+  const ev=Array.isArray(s[id]?.ev)?s[id].ev:[];s[id]={g:String(group||''),ev:[...ev,[Date.now(),ok?1:0]].slice(-24)};localStorage.setItem(k,JSON.stringify(s));}catch(e){}
+}
 function runQuiz(root,questions,opts){
  opts=opts||{};const st={i:0,results:[]};
  function step(){
@@ -172,7 +179,7 @@ function runQuiz(root,questions,opts){
   renderQuestion(card,q,passFn=>{
    const nx=document.createElement('button');nx.type='button';nx.className='b-btn';
    nx.textContent=st.i<questions.length-1?'Επόμενη':'Τέλος';
-   nx.onclick=()=>{st.results[st.i]=!!passFn();if(st.i<questions.length-1){st.i++;step();}else finish();};
+   nx.onclick=()=>{st.results[st.i]=!!passFn();gsRecord(q.id,st.results[st.i],opts.group);if(st.i<questions.length-1){st.i++;step();}else finish();};
    bw.append(nx);
   });
   root.append(nav);if(opts.scrollTop!==false)window.scrollTo(0,0);
@@ -272,7 +279,7 @@ function renderReader(id){
  if(l.quiz&&l.quiz.length){
   const qh=document.createElement('p');qh.className='gs-h3';qh.textContent='Έλεγξε τον εαυτό σου';art.append(qh);
   const qroot=document.createElement('div');art.append(qroot);
-  runQuiz(qroot,l.quiz,{scrollTop:false});
+  runQuiz(qroot,l.quiz,{scrollTop:false,group:lv.title});
  }
  const note=document.createElement('p');note.className='gs-note';note.textContent='Beta υλικό, υπό έλεγχο. Διεθνές εύρος: περιλαμβάνει πράξεις εκτός αρμοδιοτήτων Έλληνα διασώστη. Δεν αντικαθιστά τα επίσημα πρωτόκολλα του ΕΚΑΒ.';
  root.append(back,art,note);window.scrollTo(0,0);
@@ -303,7 +310,7 @@ function startExam(ex){
  const qroot=document.createElement('div');
  root.append(back,qroot);
  const lvl=/^[0-9]+$/.test(ex.key)?+ex.key:null;
- runQuiz(qroot,ex.questions,{onComplete:(ok)=>{if(lvl!=null&&ok){unlockLevel(lvl);renderLearnList();}}});
+ runQuiz(qroot,ex.questions,{group:ex.label,onComplete:(ok)=>{if(lvl!=null&&ok){unlockLevel(lvl);renderLearnList();}}});
 }
 
 /* ---- boot ---- */

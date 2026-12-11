@@ -31,7 +31,7 @@ function record(history,item,success){
  const model=window.EkabLearningModel;
  let gap=[0,DAY,3*DAY,7*DAY,14*DAY][Math.min(streak,4)];
  if(success&&typeof model?.stabilityFromEvents==='function'){const {S}=model.stabilityFromEvents(ev.map(([t,g])=>({t,g})));if(S>0)gap=Math.max(1,Math.round(S))*DAY}
- history[item.id]={attempts:p.attempts+1,correct:p.correct+(success?1:0),streak,ev,
+ history[item.id]={attempts:p.attempts+1,correct:p.correct+(success?1:0),streak,ev,topic:item.topic,
   lastAt:now,dueAt:success?now+gap:0};
  try{localStorage.setItem(KEY,JSON.stringify(history))}catch{}
 }

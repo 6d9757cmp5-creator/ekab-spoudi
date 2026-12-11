@@ -6,6 +6,7 @@
 import { canonicalLearnerProfile } from '../../atla/student/profile.mjs';
 const PROGRESS_BASE=new URL('../../',import.meta.url);
 import { parseExams, nextExam, daysUntil, EXAM_TYPES } from '../../services/study-plan/plan.mjs';
+import * as SEC from '../../services/learning-model/sections.mjs';
 
 const $ = id => document.getElementById(id);
 const fmt = n => new Intl.NumberFormat('el-GR').format(Math.max(0, Math.trunc(Number(n) || 0)));
@@ -257,6 +258,8 @@ async function renderModel() {
     $('youAccLegend').textContent = 'γκρι: πρόβλεψη · μπλε: τι έγινε';
   } else { $('youAccPct').textContent = '—'; $('youAccSub').textContent = `Ο έλεγχος ακρίβειας ξεκινά μετά από 30 απαντήσεις ΕΟΠΠΕΠ (τώρα ${timeline.length})`; $('youAccBins').innerHTML = ''; $('youAccLegend').textContent = ''; }
 
+  renderSections(saekStore, eopStore);
+
   /* courses: expected success now per SAEK course, weakest first */
   if (S.ab && sItems.length) {
     const by = {}; for (const it of sItems) { const st = M.itemState(it, M.thetaFor(it, S.ab)); (by[it.courseId] ||= { name: it.course, q: 0, n: 0, seen: 0 }); by[it.courseId].q += st.q; by[it.courseId].n++; if (st.seen) by[it.courseId].seen++; }
@@ -269,6 +272,30 @@ async function renderModel() {
     $('youCourseAll').innerHTML = rows.slice(5).map(li).join('');
     const go = $('youWeakGo'); if (go) go.hidden = true; if (go && rows.length) { go.href = `saek-exams.html?course=${encodeURIComponent(rows[0].id)}`; go.hidden = false; }
   }
+}
+/* Per section: what you know and where (services/learning-model/sections.mjs), weakest first; untouched sections last. */
+function renderSections(saekStore, eopStore) {
+  const list = $('youSectionBars'); if (!list) return;
+  const now = Date.now();
+  const sections = [
+    SEC.summarize({ id: 'saek', name: 'Τράπεζα ΣΑΕΚ', href: 'saek-exams.html', total: saekBank.length, rows: SEC.saekRows(M, saekBank, saekStore.history, now) }),
+    SEC.summarize({ id: 'eoppep', name: 'ΕΟΠΠΕΠ', href: 'theory.html?mode=exam&section=practice', total: eopIds.length, rows: SEC.eoppepRows(M, eopIds, eopStore, now) }),
+    SEC.summarize({ id: 'gs', name: 'Διεθνές πρότυπο διασώστη', href: 'global-standard.html', total: SEC.GS_TOTAL, rows: SEC.globalStandardRows(M, json('ekab.gs.answers.v1', {}), now) }),
+    SEC.summarize({ id: 'pharma', name: 'Σενάρια φαρμάκων', href: 'farmaka.html#clinicalThinking', total: SEC.PHARMA_TOTAL, rows: SEC.pharmaRows(M, json('ekab.pharma.adaptive.v1', {}), now) }),
+    SEC.summarize({ id: 'seminars', name: 'Σεμινάρια και αλγόριθμοι', href: 'seminar-prep.html', total: Object.keys(SEC.SEMINARS).length * SEC.SEMINAR_ITEMS, rows: SEC.seminarRows(json('ekab.seminar-prep.local.v1', {})) })
+  ].sort((a, b) => (a.pct === null) - (b.pct === null) || (a.pct ?? 0) - (b.pct ?? 0));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const lvl = q => q < 0.5 ? 'lvl-low' : q < 0.7 ? 'lvl-mid' : 'lvl-high';
+  list.innerHTML = sections.map(s => {
+    if (s.pct === null) return `<li><a href="${esc(s.href)}"><span>${esc(s.name)}</span><b>—</b><i style="--pct:0%"></i><small>Δεν έχεις απαντήσει ακόμη · ${fmt(s.total)} ερωτήσεις</small></a></li>`;
+    const bits = [`${fmt(s.answered)}/${fmt(s.total)} απαντημένες`];
+    if (s.memory !== null) bits.push(`μνήμη ${pctTxt(s.memory)}`);
+    if (s.due) bits.push(`${fmt(s.due)} για επανάληψη`);
+    if (s.weakest) bits.push(`πιο αδύναμο: ${esc(s.weakest.group)} (${pctTxt(s.weakest.pct)})`);
+    return `<li class="${lvl(s.pct)}"><a href="${esc(s.href)}"><span>${esc(s.name)}</span><b>${pctTxt(s.pct)}</b><i style="--pct:${(s.pct * 100).toFixed(0)}%"></i><small>${bits.join(' · ')}</small></a></li>`;
+  }).join('');
+  const sim = SEC.examSimSummary(json('ekab.examsim.history.v1', []));
+  $('youSimLine').textContent = sim.runs ? `Προσομοιώσεις εξετάσεων: ${fmt(sim.runs)} · πέρασες ${fmt(sim.passed)}` + (sim.avgGrade !== null ? ` · μέσος βαθμός ${sim.avgGrade.toFixed(1).replace('.', ',')}/20` : '') : 'Προσομοιώσεις εξετάσεων: καμία ακόμη';
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pass]'); if (!b) return; try { localStorage.setItem(PASS_KEY, b.dataset.pass); } catch {} renderModel(); });
 renderModel();
