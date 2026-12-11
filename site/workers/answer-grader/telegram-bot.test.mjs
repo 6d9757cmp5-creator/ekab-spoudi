@@ -105,3 +105,12 @@ test('commandToTidy removes a group command after the answer, never a private ch
   assert.equal(commandToTidy(grp('Καλημέρα σε όλους')), null, 'an ordinary message is left alone');
   assert.equal(commandToTidy({ message: { chat: { id: 9, type: 'private' }, message_id: 2, text: '/site', from: { id: 9, is_bot: false } } }), null, 'a private chat is left alone');
 });
+
+test('the extra commands answer with their text, and the bot is named in them', () => {
+  for (const cmd of ['/exams', '/ask', '/topics', '/about']) {
+    const text = commandReply(cmd, 1);
+    assert.ok(typeof text === 'string' && text.length > 20, `${cmd} has a reply`);
+  }
+  assert.equal(commandReply('/exams@ekab_spoudi_bot', 1), commandReply('/exams', 1));
+  assert.equal(commandReply('/exams@other_bot', 1), null);
+});
