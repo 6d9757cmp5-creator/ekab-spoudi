@@ -15,7 +15,7 @@ html[data-theme="dark"] .saek-lesson-video>summary{background:#1e3925;color:#e9f
 @media(max-width:520px){.saek-lesson-video .saek-video-player{aspect-ratio:16/11}}
 </style><link rel="stylesheet" href="styles/sources-ui.css?v=27.1.73">
 <script src="app/ui/sources-ui.js?v=27.1.73" defer></script>
-<link rel="stylesheet" href="ui-tools/anatomy-3d/saek-jumps.css"><style>
+<link rel="stylesheet" href="tools/anatomy-3d/saek-jumps.css"><style>
 /* Compact, single-chapter reader: Anatomy pilot */
 .reader-chapters .reader-fold:not([open]){display:none}
 .reader-chapters .reader-fold[open]{display:block}
@@ -111,4 +111,4 @@ if(location.hash.startsWith('#lesson-')){
  chapters.forEach((ch,i)=>ch.addEventListener('toggle',()=>{if(ch.open&&i!==index)select(i,false)}));
  select(index,false);
 })();
-</script><script>(function(){document.querySelectorAll('section.panel').forEach(section=>{if(!section.querySelector('img.course-diagram'))return;const heading=section.querySelector('h2');if(!heading)return;const details=document.createElement('details');details.className='saek-visual-fold';const summary=document.createElement('summary');summary.textContent=heading.textContent;details.append(summary);heading.remove();while(section.firstChild)details.append(section.firstChild);section.append(details);});})();</script><script src="app/exams/saek-visual-ui.js?v=20261028-0032"></script><script defer src="app/exams/saek-reviewed-image-ui.js?v=20261208-1"></script><script src="app/exams/saek-videos.js" defer></script><script src="app/exams/saek-course-series.js?v=27.1.89" defer></script><script defer src="ui-tools/anatomy-3d/saek-jumps.js"></script><script type="module" src="study-addons.mjs"></script></body></html>
+</script><script>(function(){document.querySelectorAll('section.panel').forEach(section=>{if(!section.querySelector('img.course-diagram'))return;const heading=section.querySelector('h2');if(!heading)return;const details=document.createElement('details');details.className='saek-visual-fold';const summary=document.createElement('summary');summary.textContent=heading.textContent;details.append(summary);heading.remove();while(section.firstChild)details.append(section.firstChild);section.append(details);});})();</script><script src="app/exams/saek-visual-ui.js?v=20261028-0032"></script><script defer src="app/exams/saek-reviewed-image-ui.js?v=20261208-1"></script><script src="app/exams/saek-videos.js" defer></script><script src="app/exams/saek-course-series.js?v=27.1.89" defer></script><script defer src="tools/anatomy-3d/saek-jumps.js"></script><script type="module" src="study-addons.mjs"></script></body></html>
