@@ -13,7 +13,7 @@ import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety
 import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
-import { replyPayload, welcomePayload } from '../telegram-bot.mjs';
+import { replyPayload, welcomePayload, moderationAction } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -402,6 +402,18 @@ async fetch(request,env){
     console.log('telegram-bot: sendMessage failed: ' + String(e && e.message || e).slice(0, 300));
    }
   };
+  const del = moderationAction(update);
+  if (del) {
+   try {
+    const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/deleteMessage', {
+     method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
+     body: JSON.stringify(del),
+    });
+    console.log('telegram-bot: deleteMessage HTTP ' + r.status + ' message ' + del.message_id);
+   } catch (e) {
+    console.log('telegram-bot: deleteMessage failed: ' + String(e && e.message || e).slice(0, 300));
+   }
+  }
   await tgSend(replyPayload(update));
   await tgSend(welcomePayload(update));
   return reply({ ok: true }, 200);

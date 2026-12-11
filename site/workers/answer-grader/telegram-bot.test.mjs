@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, welcomePayload, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, moderationAction, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
@@ -75,4 +75,14 @@ test('replyPayload answers the group anonymous-admin sender, but not other bots'
   const anon = replyPayload({ message: { ...base, from: { id: GROUP_ANONYMOUS_BOT_ID, is_bot: true } } });
   assert.ok(anon && anon.message_thread_id === 2, 'a command from the anonymous-admin sender is answered in its topic');
   assert.equal(replyPayload({ message: { ...base, from: { id: 555, is_bot: true } } }), null, 'other bots are still ignored');
+});
+
+test('moderationAction deletes invite links and spam, never bots or ordinary messages', () => {
+  const msg = (text, from = { id: 5, is_bot: false }) => ({ message: { chat: { id: -100 }, message_id: 7, text, from } });
+  assert.deepEqual(moderationAction(msg('γίνε μέλος εδώ https://t.me/+AbCdEf')), { chat_id: -100, message_id: 7 });
+  assert.deepEqual(moderationAction(msg('Win big at the casino now')), { chat_id: -100, message_id: 7 });
+  assert.equal(moderationAction(msg('Πώς μετράμε την πίεση στο ΕΚΑΒ;')), null, 'an ordinary question is left alone');
+  assert.equal(moderationAction(msg('https://example.org/άρθρο')), null, 'an ordinary link is left alone');
+  assert.equal(moderationAction(msg('t.me/+AbCdEf', { id: 99, is_bot: true })), null, 'bots are never moderated');
+  assert.equal(moderationAction({ message: { chat: { id: -100 }, message_id: 8 } }), null, 'a service message has no text to judge');
 });
