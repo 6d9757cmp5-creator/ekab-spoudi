@@ -32,7 +32,7 @@ function start(){
    if(existing)existing.click();
    else if(target)target.scrollIntoView({block:'start',behavior:'smooth'});
   });
-  const contents=h('button','','☰ Περιεχόμενα');contents.type='button';
+  const contents=h('button','','Περιεχόμενα');contents.type='button';
   contents.addEventListener('click',()=>{
    const target=document.querySelector('.chapter-toc');
    if(!target)return;
