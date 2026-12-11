@@ -388,6 +388,7 @@ async fetch(request,env){
   if (!env.TELEGRAM_WEBHOOK_SECRET || !sameSecret(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), env.TELEGRAM_WEBHOOK_SECRET)) return reply(null, 403);
   if (!env.TELEGRAM_BOT_TOKEN) return reply(null, 503);
   let update; try { update = await request.json(); } catch { return reply(null, 400); }
+  console.log('telegram-bot update: ' + JSON.stringify(update && update.message ? { text: update.message.text, chat: update.message.chat && update.message.chat.id, thread: update.message.message_thread_id, from_bot: !!(update.message.from && update.message.from.is_bot) } : Object.keys(update || {})));
   const tgSend = async payload => {
    if (!payload) { console.log('telegram-bot: no reply for this update'); return; }
    try {
@@ -395,7 +396,7 @@ async fetch(request,env){
      method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
      body: JSON.stringify(payload),
     });
-    if (!r.ok) console.log('telegram-bot: sendMessage HTTP ' + r.status + ' ' + (await r.text()).slice(0, 300));
+    console.log('telegram-bot: sendMessage HTTP ' + r.status + ' ' + (await r.text()).slice(0, 300));
    } catch (e) {
     // Telegram retries a webhook that does not answer 200; a dropped reply is not fatal, but it is logged.
     console.log('telegram-bot: sendMessage failed: ' + String(e && e.message || e).slice(0, 300));
