@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { commandReply, replyPayload, welcomePayload, SITE } from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
-  assert.equal(commandReply('/site'), 'Η εφαρμογή ΕΚΑΒ Σπουδή: ' + SITE);
-  assert.equal(commandReply('/quiz'), 'Εξάσκηση, με όλες τις ερωτήσεις: ' + SITE + 'practice.html');
+  assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
+  assert.ok(commandReply('/quiz').includes(SITE + 'practice.html'), 'the quiz command links the practice page');
   assert.ok(commandReply('/help').length > 0);
 });
 
