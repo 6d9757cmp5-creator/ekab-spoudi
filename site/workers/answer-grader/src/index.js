@@ -13,7 +13,7 @@ import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety
 import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
-import { replyPayload, welcomePayload, moderationAction } from '../telegram-bot.mjs';
+import { replyPayload, welcomePayload, moderationAction, penaltyFor, WARNING } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -404,14 +404,33 @@ async fetch(request,env){
   };
   const del = moderationAction(update);
   if (del) {
+   const tg = (method, body) => fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/' + method, {
+    method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+   });
    try {
-    const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/deleteMessage', {
-     method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
-     body: JSON.stringify(del),
-    });
+    const r = await tg('deleteMessage', { chat_id: del.chat_id, message_id: del.message_id });
     console.log('telegram-bot: deleteMessage HTTP ' + r.status + ' message ' + del.message_id);
    } catch (e) {
     console.log('telegram-bot: deleteMessage failed: ' + String(e && e.message || e).slice(0, 300));
+   }
+   // Counts offences per person (a number only, no text), kept 30 days. Without KV every offence is a first one.
+   let strikes = 1;
+   if (del.user_id && env.GRADES && typeof env.GRADES.get === 'function') {
+    const key = 'tgstrike:' + del.chat_id + ':' + del.user_id;
+    strikes = (Number(await env.GRADES.get(key)) || 0) + 1;
+    await env.GRADES.put(key, String(strikes), { expirationTtl: 2592000 });
+   }
+   const penalty = penaltyFor(strikes);
+   try {
+    if (penalty.kind === 'warn') {
+     await tg('sendMessage', { chat_id: del.chat_id, text: WARNING, ...(update.message.is_topic_message && update.message.message_thread_id ? { message_thread_id: update.message.message_thread_id } : {}) });
+    } else {
+     const until = Math.floor(Date.now() / 1000) + penalty.seconds;
+     const r = await tg('restrictChatMember', { chat_id: del.chat_id, user_id: del.user_id, until_date: until, permissions: { can_send_messages: false } });
+     console.log('telegram-bot: restrictChatMember HTTP ' + r.status + ' strike ' + strikes + ' for ' + penalty.seconds + 's');
+    }
+   } catch (e) {
+    console.log('telegram-bot: penalty failed: ' + String(e && e.message || e).slice(0, 300));
    }
   }
   await tgSend(replyPayload(update));

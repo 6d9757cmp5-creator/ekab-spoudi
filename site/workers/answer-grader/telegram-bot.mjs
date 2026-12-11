@@ -74,14 +74,18 @@ export function welcomePayload(update) {
 }
 
 /* Moderation, kept to the rules of the group that a bot can judge from the text alone (rule 3 of the
-   group's rules: no ads and no unrelated links). It only deletes; it never bans, warns or mutes, so a
-   wrong match costs one message and a person can repeat it. Every deletion is logged by the Worker. */
+   group's rules: no ads and no unrelated links). A match is deleted and counted per person. The first
+   offence gets a short warning, the second a 10-minute mute, the third and later a 24-hour mute. The bot
+   never bans. A person who is muted can be unmuted by an admin at any time. */
+const WORD = (words) => new RegExp('(?<!\\p{L})(?:' + words.join('|') + ')(?!\\p{L})', 'iu');
+
 export const SPAM_PATTERNS = Object.freeze([
   /(?:^|[\s/])t\.me\/\+/i,                 // invite link to another Telegram group
   /t\.me\/joinchat\//i,
   /telegram\.me\/\+/i,
-  /\b(?:bit\.ly|tinyurl\.com|cutt\.ly|rebrand\.ly)\//i, // link shorteners, used by spam
-  /\b(?:casino|καζίνο|bet365|crypto|forex|airdrop|κέρδη χωρίς)\b/i,
+  /(?:^|[\s/.])(?:bit\.ly|tinyurl\.com|cutt\.ly|rebrand\.ly)\//i, // link shorteners, common in spam
+  WORD(['casino', 'καζίνο', 'bet365', '1xbet', 'στοίχημα', 'στοιχηματ\\p{L}*', 'crypto', 'κρυπτονόμισμ\\p{L}*',
+    'forex', 'airdrop', 'δάνειο χωρίς', 'γρήγορο δάνειο', 'δωρεάν iphone', 'κέρδη χωρίς', 'κέρδος χωρίς', 'γίνε πλούσιος']),
 ]);
 
 /** The deleteMessage body for a message that breaks the group's rules, or null for anything else. */
@@ -92,5 +96,14 @@ export function moderationAction(update) {
   // Bots and the group's anonymous-admin sender are never moderated: they are the group's own posts.
   if (sender && sender.is_bot) return null;
   if (!SPAM_PATTERNS.some(re => re.test(message.text))) return null;
-  return { chat_id: message.chat.id, message_id: message.message_id };
+  return { chat_id: message.chat.id, message_id: message.message_id, user_id: sender && sender.id };
 }
+
+/** What happens on the nth offence (1 = first): a warning, then a 10-minute mute, then a 24-hour mute. */
+export function penaltyFor(strikes) {
+  if (strikes <= 1) return { kind: 'warn' };
+  if (strikes === 2) return { kind: 'mute', seconds: 600 };
+  return { kind: 'mute', seconds: 86400 };
+}
+
+export const WARNING = 'Το μήνυμα αφαιρέθηκε, γιατί έχει διαφήμιση ή άσχετο link. Οι κανόνες της ομάδας ισχύουν για όλους. Την επόμενη φορά θα σιγαστείς για λίγο.';

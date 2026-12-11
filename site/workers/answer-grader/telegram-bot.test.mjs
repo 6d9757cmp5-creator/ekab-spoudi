@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, welcomePayload, moderationAction, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
@@ -79,10 +79,21 @@ test('replyPayload answers the group anonymous-admin sender, but not other bots'
 
 test('moderationAction deletes invite links and spam, never bots or ordinary messages', () => {
   const msg = (text, from = { id: 5, is_bot: false }) => ({ message: { chat: { id: -100 }, message_id: 7, text, from } });
-  assert.deepEqual(moderationAction(msg('γίνε μέλος εδώ https://t.me/+AbCdEf')), { chat_id: -100, message_id: 7 });
-  assert.deepEqual(moderationAction(msg('Win big at the casino now')), { chat_id: -100, message_id: 7 });
+  assert.deepEqual(moderationAction(msg('γίνε μέλος εδώ https://t.me/+AbCdEf')), { chat_id: -100, message_id: 7, user_id: 5 });
+  assert.deepEqual(moderationAction(msg('Win big at the casino now')), { chat_id: -100, message_id: 7, user_id: 5 });
   assert.equal(moderationAction(msg('Πώς μετράμε την πίεση στο ΕΚΑΒ;')), null, 'an ordinary question is left alone');
   assert.equal(moderationAction(msg('https://example.org/άρθρο')), null, 'an ordinary link is left alone');
   assert.equal(moderationAction(msg('t.me/+AbCdEf', { id: 99, is_bot: true })), null, 'bots are never moderated');
   assert.equal(moderationAction({ message: { chat: { id: -100 }, message_id: 8 } }), null, 'a service message has no text to judge');
+});
+
+test('moderation matches Greek words as whole words and escalates the penalty', () => {
+  const msg = text => ({ message: { chat: { id: -100 }, message_id: 1, text, from: { id: 5, is_bot: false } } });
+  assert.ok(moderationAction(msg('παίζω στοίχημα απόψε')), 'a Greek gambling word as a whole word');
+  assert.ok(moderationAction(msg('καζίνο online')), 'a Greek word at the start of the text');
+  assert.equal(moderationAction(msg('ο καζινομάνος φίλος μου')), null, 'a longer Greek word is not matched');
+  assert.deepEqual(penaltyFor(1), { kind: 'warn' });
+  assert.deepEqual(penaltyFor(2), { kind: 'mute', seconds: 600 });
+  assert.deepEqual(penaltyFor(3), { kind: 'mute', seconds: 86400 });
+  assert.deepEqual(penaltyFor(9), { kind: 'mute', seconds: 86400 });
 });
