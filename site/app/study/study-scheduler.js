@@ -37,6 +37,15 @@
    .map(e=>Math.round((new Date(e.date+'T00:00:00')-start)/DAY)).filter(n=>n>=1).sort((a,b)=>a-b)[0];
   return left?Math.max(1,Math.min(Math.round(left*0.15),left-1)):Infinity;
  }
+ // The next review falls when the learning model's recall R = 0.9^(t/S) drops to 0.9, i.e. after S days
+ // (services/learning-model/model.js, the same memory model as the forecasts). Fixed steps only if the model is not loaded.
+ function modelDays(state){
+  const m=root.EkabLearningModel;
+  if(!m||typeof m.eoppepEvents!=='function'||typeof m.stabilityFromEvents!=='function')return null;
+  const {S}=m.stabilityFromEvents(m.eoppepEvents('item',state));
+  return S>0?Math.max(1,Math.round(S)):null;
+ }
+ function fixedDays(state){const count=correctRun(state).length;return INTERVAL_DAYS[Math.min(Math.max(count,1)-1,INTERVAL_DAYS.length-1)]}
  function isDue(state,now){
   if(!state||typeof state!=='object')return false;
   const time=when(now),hist=events(state);
@@ -54,8 +63,7 @@
   if(result==='correct'){
    state.selfCorrect=(Number(state.selfCorrect)||0)+1;
    state.streak=(Number(state.streak)||0)+1;
-   const count=correctRun(state).length;
-   const days=Math.min(INTERVAL_DAYS[Math.min(count-1,INTERVAL_DAYS.length-1)],examCapDays(time));
+   const days=Math.min(modelDays(state)??fixedDays(state),examCapDays(time));
    state.nextReviewAt=new Date(time.getTime()+days*DAY).toISOString();
   }else{
    state.streak=0;

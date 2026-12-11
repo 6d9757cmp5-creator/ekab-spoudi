@@ -12,8 +12,10 @@
  *    Not yet answered: σ(θ_c − b − δ), δ = 0.4 if read, 1.5 if never opened.
  * 3. Memory — R(t) = 0.9^(t/S). Stability from the answer history (spacing effect, FSRS-style):
  *    first answer S = 2 / 1 / 0.5 days (correct / partial / wrong); then, with R the recall probability at that moment,
- *    correct: S ← S·(1.15 + 2.2·(1 − R)),  partial: S ← S·(1 + 0.6·(1 − R)),  wrong: S ← max(0.5, 0.35·S).
- *    (A hard recall after a long gap strengthens memory most.) Without a timeline: S = 1.5·2.5^(c − w).
+ *    correct: S ← S·(1 + 11·(1 − R)),  partial: S ← S·(1 + 0.6·(1 − R)),  wrong: S ← max(0.5, 0.35·S).
+ *    (A hard recall after a long gap strengthens memory most; a same-day repeat adds almost nothing. A correct recall
+ *    at R = 0.9 multiplies S by 2.1, close to the ×2–3 growth of SM-2/FSRS.) Without a timeline: S = 1.5·2.5^(c − w).
+ *    The review dates (app/study/study-scheduler.js) fall when R reaches 0.9, i.e. S days after the last answer.
  *    Probability now: q = R·p̂ + (1 − R)·σ(θ_c − b − 0.4) — what is forgotten falls back to the 'read but not
  *    practised' level, not to zero.
  * 4. Exam forecast — n questions drawn from the pool: score ~ Binomial(n, q̄) (exact tail, not a normal
@@ -28,7 +30,7 @@
 (function(root){
  'use strict';
  const DAY=86400000,LN09=Math.log(0.9);
- const B_LEVEL={1:-0.8,2:0.2,3:1.2},GAP_READ=0.4,GAP_NEW=1.5,HALF_LIFE=120,COURSE_SD=0.6;
+ const B_LEVEL={1:-0.8,2:0.2,3:1.2},GAP_READ=0.4,GAP_NEW=1.5,HALF_LIFE=120,COURSE_SD=0.6,GROWTH=11;
  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
  const sigmoid=x=>1/(1+Math.exp(-x));
  function phi(x){const t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
@@ -75,7 +77,7 @@
   for(const e of events){
    if(!S){S=e.g>=1?2:e.g>0?1:0.5}
    else{const R=Math.exp(LN09*Math.max(0,(e.t-last)/DAY)/S);
-    S=e.g>=1?S*(1.15+2.2*(1-R)):e.g>0?S*(1+0.6*(1-R)):Math.max(0.5,0.35*S)}
+    S=e.g>=1?S*(1+GROWTH*(1-R)):e.g>0?S*(1+0.6*(1-R)):Math.max(0.5,0.35*S)}
    S=clamp(S,0.5,365);last=e.t;
   }
   return {S,lastAt:last};
