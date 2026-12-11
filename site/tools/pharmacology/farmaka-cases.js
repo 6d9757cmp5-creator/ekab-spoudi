@@ -24,9 +24,15 @@ function load(){
 }
 function record(history,item,success){
  const p=history[item.id]||{attempts:0,correct:0,streak:0};
- const streak=success?(p.streak||0)+1:0;
- history[item.id]={attempts:p.attempts+1,correct:p.correct+(success?1:0),streak,
-  lastAt:Date.now(),dueAt:success?Date.now()+[0,DAY,3*DAY,7*DAY,14*DAY][Math.min(streak,4)]:0};
+ const streak=success?(p.streak||0)+1:0,now=Date.now();
+ // Answer timeline [time, 1|0]; the next review falls when the shared learning model's recall drops to 0.9
+ // (services/learning-model/model.js). Fixed steps only if the model is not loaded.
+ const ev=[...(Array.isArray(p.ev)?p.ev:[]).filter(e=>Array.isArray(e)&&Number.isFinite(e[0])&&(e[1]===0||e[1]===1)),[now,success?1:0]].slice(-24);
+ const model=window.EkabLearningModel;
+ let gap=[0,DAY,3*DAY,7*DAY,14*DAY][Math.min(streak,4)];
+ if(success&&typeof model?.stabilityFromEvents==='function'){const {S}=model.stabilityFromEvents(ev.map(([t,g])=>({t,g})));if(S>0)gap=Math.max(1,Math.round(S))*DAY}
+ history[item.id]={attempts:p.attempts+1,correct:p.correct+(success?1:0),streak,ev,
+  lastAt:now,dueAt:success?now+gap:0};
  try{localStorage.setItem(KEY,JSON.stringify(history))}catch{}
 }
 function selectFive(history,mode,previous){
