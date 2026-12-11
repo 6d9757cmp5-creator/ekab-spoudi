@@ -163,6 +163,35 @@ function eoppepCountdown(rotation, date) {
   return { kind: 'countdown', text };
 }
 
+/* The daily countdown: one message in General that is pinned and edited each morning, not re-posted. It is
+   found by its first line, so no id has to be stored between runs. */
+export const COUNTDOWN_MARK = 'Αντίστροφη μέτρηση ΕΟΠΠΕΠ';
+
+/** The countdown text for a date: days left to the EOPPEP exam, or nothing once the exam has passed. */
+export function countdownText(examDate, date) {
+  if (!examDate) return null;
+  const days = daysUntil(examDate, date);
+  if (days < 0) return null;
+  const when = examDate.split('-').reverse().join('/');
+  if (days === 0) return `${COUNTDOWN_MARK}: σήμερα!\n\nΗ εξέταση είναι σήμερα, ${when}. Καλή επιτυχία σε όλους.`;
+  return `${COUNTDOWN_MARK}: ${days} ${days === 1 ? 'μέρα' : 'μέρες'}\n\nΗ εξέταση είναι στις ${when}.`;
+}
+
+/** Edits the pinned countdown in General, or posts and pins a new one when none is pinned yet. */
+export async function updateCountdownPin(call, chat, examDate, date) {
+  const text = countdownText(examDate, date);
+  if (!text) return 'no exam date ahead, nothing to update';
+  const pinned = (await call('getChat', { chat_id: chat })).pinned_message;
+  if (pinned && String(pinned.text || '').startsWith(COUNTDOWN_MARK)) {
+    if (pinned.text === text) return 'countdown already current';
+    await call('editMessageText', { chat_id: chat, message_id: pinned.message_id, text, link_preview_options: { is_disabled: true } });
+    return 'countdown updated';
+  }
+  const sent = await call('sendMessage', { chat_id: chat, text, link_preview_options: { is_disabled: true }, disable_notification: true });
+  await call('pinChatMessage', { chat_id: chat, message_id: sent.message_id, disable_notification: true });
+  return 'countdown pinned in General';
+}
+
 /** Weekly theme announcement for Monday based on the week number. */
 function weeklyTheme(rotation, week) {
   const themes = rotation.weeklyThemes;
@@ -316,6 +345,8 @@ async function main() {
   if (mode === 'weekly') {
     const posts = file('tools/telegram/week-posts.json').posts;
     const date = process.env.WEEKLY_DATE || athensDate();
+    const rotationForCountdown = file('tools/telegram/weekly-rotation.json');
+    await step('countdown pin', () => updateCountdownPin(call, chat, rotationForCountdown.eoppepExamDate, date));
     let today = postsFor(date, posts);
     today.forEach(checkPost);
     if (!today.length) {

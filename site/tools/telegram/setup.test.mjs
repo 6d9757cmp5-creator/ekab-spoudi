@@ -166,3 +166,12 @@ test('posts go out on their own Greek date', () => {
   assert.equal(postsFor('2026-12-16', week.posts).length, 1);
   assert.equal(postsFor('2026-12-12', week.posts).length, 0);
 });
+
+import { countdownText, COUNTDOWN_MARK } from './setup.mjs';
+test('the daily countdown says the days left, and stops after the exam', () => {
+  assert.equal(countdownText('2027-05-15', '2027-05-14'), `${COUNTDOWN_MARK}: 1 μέρα\n\nΗ εξέταση είναι στις 15/05/2027.`);
+  assert.ok(countdownText('2027-05-15', '2026-12-11').includes('155 μέρες'));
+  assert.ok(countdownText('2027-05-15', '2027-05-15').includes('σήμερα'));
+  assert.equal(countdownText('2027-05-15', '2027-05-16'), null, 'nothing once the exam has passed');
+  assert.equal(countdownText(undefined, '2026-12-11'), null, 'nothing without an exam date');
+});
