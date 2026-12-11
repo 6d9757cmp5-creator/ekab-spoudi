@@ -52,42 +52,21 @@ permalink: /practice.html
   </section>
 
   <section class="b-section b-hub" id="seminars" role="tabpanel" aria-labelledby="tab-seminars">
-      <a class="b-feature" href="seminar-prep.html?section=practice#bls">
-    <span class="b-feature-text"><b>BLS / AED</b><span>Βασική υποστήριξη ζωής</span></span>
-   </a>
-   <a class="b-feature" href="seminar-prep.html?section=practice#pbls">
-    <span class="b-feature-text"><b>PBLS</b><span>Παιδιατρική</span></span>
-   </a>
-   <a class="b-feature" href="seminar-prep.html?section=practice#ils">
-    <span class="b-feature-text"><b>ILS</b><span>Άμεση υποστήριξη ζωής</span></span>
-   </a>
-   <a class="b-feature" href="seminar-prep.html?section=practice#phtls">
-    <span class="b-feature-text"><b>PHTLS</b><span>Τραύμα</span></span>
-   </a>
-   <a class="b-feature" href="seminar-prep.html?section=practice#als">
-    <span class="b-feature-text"><b>ALS</b><span>Εξειδικευμένη υποστήριξη</span></span>
-   </a>
+  <section class="b-form" aria-label="Σεμινάρια">
+ <div class="b-fcard">
+ <div class="b-frow"><label for="semCourse">Σεμινάριο</label><select id="semCourse"><option value="seminar-prep.html?section=practice#bls">BLS / AED</option><option value="seminar-prep.html?section=practice#pbls">PBLS</option><option value="seminar-prep.html?section=practice#ils">ILS</option><option value="seminar-prep.html?section=practice#phtls">PHTLS</option><option value="seminar-prep.html?section=practice#als">ALS</option></select></div>
+ </div>
+ <div class="b-fstart"><p role="status">5 σεμινάρια</p><div class="b-factions"><button type="button" class="btn" data-go="semCourse">Άνοιξε το σεμινάριο</button></div></div>
+</section>
   </section>
 
   <section class="b-section b-hub" id="skills" role="tabpanel" aria-labelledby="tab-skills">
-      <a class="b-feature" href="mentor-vitals.html">
-    <span class="b-feature-text"><b>Ζωτικά σημεία</b><span>Σφύξεις, πίεση, SpO₂, αναπνοές</span></span>
-   </a>
-   <a class="b-feature" href="mentor-airway.html">
-    <span class="b-feature-text"><b>Αεραγωγός</b><span>Αξιολόγηση, βοηθήματα, ασκός, οξυγόνο</span></span>
-   </a>
-   <a class="b-feature" href="mentor-auscultation.html">
-    <span class="b-feature-text"><b>Ακρόαση</b><span>Καρδιά και πνεύμονες</span></span>
-   </a>
-   <a class="b-feature" href="mentor-ecg.html">
-    <span class="b-feature-text"><b>Εργαστήριο ΗΚΓ</b><span>Ρυθμοί, κύματα P–QRS–T και μέτρηση ρυθμού</span></span>
-   </a>
-   <a class="b-feature" href="mentor-equipment.html">
-    <span class="b-feature-text"><b>Εξοπλισμός</b><span>Συσκευές, φορεία, βάρδια</span></span>
-   </a>
-   <a class="b-feature" href="mentor-handover.html">
-    <span class="b-feature-text"><b>Παράδοση ασθενή</b><span>Δομή, προειδοποίηση, καταγραφή</span></span>
-   </a>
+  <section class="b-form" aria-label="Δεξιότητες">
+ <div class="b-fcard">
+ <div class="b-frow"><label for="sklSkill">Δεξιότητα</label><select id="sklSkill"><option value="mentor-vitals.html">Ζωτικά σημεία</option><option value="mentor-airway.html">Αεραγωγός</option><option value="mentor-auscultation.html">Ακρόαση</option><option value="mentor-ecg.html">Εργαστήριο ΗΚΓ</option><option value="mentor-equipment.html">Εξοπλισμός</option><option value="mentor-handover.html">Παράδοση ασθενή</option></select></div>
+ </div>
+ <div class="b-fstart"><p role="status">6 δεξιότητες</p><div class="b-factions"><button type="button" class="btn" data-go="sklSkill">Άνοιξε τη δεξιότητα</button></div></div>
+</section>
   </section>
 
  </div>
@@ -104,6 +83,7 @@ const show=(id,push)=>{
 };
 const asked=new URLSearchParams(location.search).get('type')||location.hash.slice(1);
 show(TABS.includes(asked)?asked:TABS.includes(store.get('ekab.practice.tab'))?store.get('ekab.practice.tab'):'saek');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.href=document.getElementById(b.dataset.go).value}));
 const seg=document.querySelector('.b-seg');
 seg.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)show(b.id.slice(4),true)});
 seg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=TABS.indexOf(document.activeElement.id.slice(4)),n=TABS[(i+(e.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length];show(n,true);document.getElementById('tab-'+n).focus()});
