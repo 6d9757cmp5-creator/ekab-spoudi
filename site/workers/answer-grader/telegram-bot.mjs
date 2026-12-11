@@ -36,9 +36,15 @@ export function commandReply(text, userId) {
 
 /** The sendMessage body for a Telegram update, or null when there is nothing to answer: no message, no
     matching command, or a message Telegram marks as itself coming from a bot (never answer a bot). */
+export const GROUP_ANONYMOUS_BOT_ID = 1087968824;
+
 export function replyPayload(update) {
   const message = update && update.message;
-  if (!message || (message.from && message.from.is_bot)) return null;
+  if (!message) return null;
+  // Telegram marks a message sent in the group's anonymous-admin mode as coming from a bot
+  // (GroupAnonymousBot). Those are people's commands, so they are answered. Other bots are not.
+  const sender = message.from;
+  if (sender && sender.is_bot && sender.id !== GROUP_ANONYMOUS_BOT_ID) return null;
   const userId = message.from && message.from.id;
   const text = commandReply(message.text, userId);
   if (!text) return null;

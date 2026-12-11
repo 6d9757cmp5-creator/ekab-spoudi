@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, welcomePayload, SITE } from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
@@ -68,4 +68,11 @@ test('welcomePayload skips bots joining the group', () => {
 test('welcomePayload returns null for non-join messages', () => {
   assert.equal(welcomePayload({ message: { text: '/site', chat: { id: 1 }, message_id: 4 } }), null);
   assert.equal(welcomePayload({}), null);
+});
+
+test('replyPayload answers the group anonymous-admin sender, but not other bots', () => {
+  const base = { chat: { id: -100 }, message_id: 9, is_topic_message: true, message_thread_id: 2, text: '/help@ekab_spoudi_bot' };
+  const anon = replyPayload({ message: { ...base, from: { id: GROUP_ANONYMOUS_BOT_ID, is_bot: true } } });
+  assert.ok(anon && anon.message_thread_id === 2, 'a command from the anonymous-admin sender is answered in its topic');
+  assert.equal(replyPayload({ message: { ...base, from: { id: 555, is_bot: true } } }), null, 'other bots are still ignored');
 });
