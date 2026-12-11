@@ -389,13 +389,17 @@ async fetch(request,env){
   if (!env.TELEGRAM_BOT_TOKEN) return reply(null, 503);
   let update; try { update = await request.json(); } catch { return reply(null, 400); }
   const tgSend = async payload => {
-   if (!payload) return;
+   if (!payload) { console.log('telegram-bot: no reply for this update'); return; }
    try {
-    await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', {
+    const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/sendMessage', {
      method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
      body: JSON.stringify(payload),
     });
-   } catch { /* Telegram retries a webhook that does not answer 200; a dropped reply is not fatal. */ }
+    if (!r.ok) console.log('telegram-bot: sendMessage HTTP ' + r.status + ' ' + (await r.text()).slice(0, 300));
+   } catch (e) {
+    // Telegram retries a webhook that does not answer 200; a dropped reply is not fatal, but it is logged.
+    console.log('telegram-bot: sendMessage failed: ' + String(e && e.message || e).slice(0, 300));
+   }
   };
   await tgSend(replyPayload(update));
   await tgSend(welcomePayload(update));
