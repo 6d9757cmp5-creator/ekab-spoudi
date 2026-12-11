@@ -358,6 +358,22 @@ async function main() {
     const member = await call('getChatMember', { chat_id: channel, user_id: me.id });
     console.log(`Bot: ${member.status === 'administrator' && member.can_manage_topics ? 'διαχειριστής με διαχείριση υποενοτήτων' : 'ΔΕΝ είναι διαχειριστής με διαχείριση υποενοτήτων'}`);
     for (const key of ['announcements', 'quiz']) console.log(`Υποενότητα ${key}: ${topics[key] ? 'ορίστηκε' : 'ΛΕΙΠΕΙ από το topics.json'}`);
+    const wh = await call('getWebhookInfo');
+    console.log(`Webhook URL: ${wh.url || '(κενό — δεν έχει οριστεί)'}`);
+    console.log(`Webhook pending: ${wh.pending_update_count ?? 0}`);
+    if (wh.last_error_message) console.log(`Webhook τελευταίο σφάλμα: ${wh.last_error_message}`);
+    return;
+  }
+
+  if (mode === 'test-message') {
+    if (dry || !ready) { console.log('dry-run: δεν στάλθηκε τίποτα.'); return; }
+    const topic = topics.announcements;
+    const r = await call('sendMessage', {
+      chat_id: channel,
+      message_thread_id: topic,
+      text: '🧪 Δοκιμαστικό μήνυμα — το bot λειτουργεί! Απάντησε /help ή /site για να ελέγξεις τις εντολές.',
+    });
+    console.log(r.message_id ? `✅ Στάλθηκε (message_id=${r.message_id})` : `❌ Αποτυχία: ${JSON.stringify(r)}`);
     return;
   }
 

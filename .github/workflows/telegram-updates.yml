@@ -25,7 +25,7 @@ on:
       mode:
         description: What to send
         type: choice
-        options: [check, quiz, tip, release, content, commands, webhook, make-admin, describe-topics, setup, weekly]
+        options: [check, test-message, quiz, tip, release, content, commands, webhook, make-admin, describe-topics, setup, weekly]
         default: check
       user_id:
         description: Telegram user_id for make-admin mode (send /myid to @ekab_spoudi_bot to get it)
