@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, commandToTidy, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
@@ -96,4 +96,12 @@ test('moderation matches Greek words as whole words and escalates the penalty', 
   assert.deepEqual(penaltyFor(2), { kind: 'mute', seconds: 600 });
   assert.deepEqual(penaltyFor(3), { kind: 'mute', seconds: 86400 });
   assert.deepEqual(penaltyFor(9), { kind: 'mute', seconds: 86400 });
+});
+
+test('commandToTidy removes a group command after the answer, never a private chat or a plain message', () => {
+  const grp = (text, from = { id: 5, is_bot: false }) => ({ message: { chat: { id: -100, type: 'supergroup' }, message_id: 11, text, from } });
+  assert.deepEqual(commandToTidy(grp('/site@ekab_spoudi_bot')), { chat_id: -100, message_id: 11 });
+  assert.equal(commandToTidy(grp('/help@some_other_bot')), null, 'a command for another bot is left alone');
+  assert.equal(commandToTidy(grp('Καλημέρα σε όλους')), null, 'an ordinary message is left alone');
+  assert.equal(commandToTidy({ message: { chat: { id: 9, type: 'private' }, message_id: 2, text: '/site', from: { id: 9, is_bot: false } } }), null, 'a private chat is left alone');
 });

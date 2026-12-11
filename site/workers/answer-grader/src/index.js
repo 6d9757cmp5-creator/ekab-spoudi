@@ -13,7 +13,7 @@ import { guardHighRiskFullCredit } from '../../../functions/answer-grader/safety
 import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
-import { replyPayload, welcomePayload, moderationAction, penaltyFor, WARNING } from '../telegram-bot.mjs';
+import { replyPayload, welcomePayload, moderationAction, penaltyFor, WARNING, commandToTidy } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -435,6 +435,18 @@ async fetch(request,env){
   }
   await tgSend(replyPayload(update));
   await tgSend(welcomePayload(update));
+  // The answer is posted; the command itself is removed so the group reads cleanly. Needs delete rights.
+  const tidy = commandToTidy(update);
+  if (tidy) {
+   try {
+    const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/deleteMessage', {
+     method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' }, body: JSON.stringify(tidy),
+    });
+    console.log('telegram-bot: command tidied HTTP ' + r.status);
+   } catch (e) {
+    console.log('telegram-bot: tidy failed: ' + String(e && e.message || e).slice(0, 300));
+   }
+  }
   return reply({ ok: true }, 200);
  }
  if (new URL(request.url).pathname === '/grading-health') {

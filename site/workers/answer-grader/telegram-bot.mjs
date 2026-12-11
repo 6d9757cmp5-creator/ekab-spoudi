@@ -84,8 +84,10 @@ export const SPAM_PATTERNS = Object.freeze([
   /t\.me\/joinchat\//i,
   /telegram\.me\/\+/i,
   /(?:^|[\s/.])(?:bit\.ly|tinyurl\.com|cutt\.ly|rebrand\.ly)\//i, // link shorteners, common in spam
-  WORD(['casino', 'καζίνο', 'bet365', '1xbet', 'στοίχημα', 'στοιχηματ\\p{L}*', 'crypto', 'κρυπτονόμισμ\\p{L}*',
-    'forex', 'airdrop', 'δάνειο χωρίς', 'γρήγορο δάνειο', 'δωρεάν iphone', 'κέρδη χωρίς', 'κέρδος χωρίς', 'γίνε πλούσιος']),
+  WORD(['casino', 'καζίνο', 'online casino', 'bet365', '1xbet', 'στοίχημα', 'στοιχηματ\\p{L}*', 'ποντάρ\\p{L}*',
+    'crypto', 'κρυπτονόμισμ\\p{L}*', 'bitcoin', 'usdt', 'forex', 'airdrop', 'free spins', 'δωρεάν spins',
+    'work from home', 'δάνειο χωρίς', 'γρήγορο δάνειο', 'εύκολα χρήματα', 'γρήγορα χρήματα', 'δωρεάν iphone',
+    'δωρεάν premium', 'κέρδη χωρίς', 'κέρδος χωρίς', 'γίνε πλούσιος', 'porn', 'πορνό']),
 ]);
 
 /** The deleteMessage body for a message that breaks the group's rules, or null for anything else. */
@@ -107,3 +109,13 @@ export function penaltyFor(strikes) {
 }
 
 export const WARNING = 'Το μήνυμα αφαιρέθηκε, γιατί έχει διαφήμιση ή άσχετο link. Οι κανόνες της ομάδας ισχύουν για όλους. Την επόμενη φορά θα σιγαστείς για λίγο.';
+
+/** The deleteMessage body for a command typed in the group (/site, /help, ...), once the bot has answered it,
+    so the group shows the answer and not the command. Null in a private chat or for anything else. */
+export function commandToTidy(update) {
+  const message = update && update.message;
+  if (!message || !message.chat || message.chat.type === 'private') return null;
+  if (!message.from || message.from.is_bot) return null;
+  if (!commandReply(message.text, message.from.id)) return null;
+  return { chat_id: message.chat.id, message_id: message.message_id };
+}
