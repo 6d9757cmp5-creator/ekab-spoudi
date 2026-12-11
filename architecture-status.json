@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "checkedAt": "2026-12-11T20:32:39.572Z",
+  "checkedAt": "2026-12-11T20:34:01.518Z",
   "routeCounts": {
     "ok": 91,
     "error": 0,
@@ -8,13 +8,13 @@
   },
   "inventoryVerified": true,
   "grading": {
-    "checkedAt": "2026-12-11T19:01:38.368Z",
+    "checkedAt": "2026-12-11T20:33:22.522Z",
     "sections": {
       "saek": "available",
       "eoppep": "available",
       "eoppep_practical": "available",
       "seminar": "available",
-      "seminar_case": "available",
+      "seminar_case": "unavailable",
       "old_written": "available",
       "mentor_oral": "available"
     }
@@ -51,7 +51,7 @@
     },
     "graderDeploy": {
       "conclusion": "failure",
-      "at": "2026-12-11T19:12:03.000Z"
+      "at": "2026-12-11T20:33:26.000Z"
     },
     "sourceScan": {
       "conclusion": "success",
