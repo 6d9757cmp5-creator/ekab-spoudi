@@ -402,14 +402,35 @@ async fetch(request,env){
   if (!env.TELEGRAM_BOT_TOKEN) return reply(null, 503);
   let update; try { update = await request.json(); } catch { return reply(null, 400); }
   console.log('telegram-bot update: ' + JSON.stringify(update && update.message ? { text: update.message.text, chat: update.message.chat && update.message.chat.id, thread: update.message.message_thread_id, from_bot: !!(update.message.from && update.message.from.is_bot) } : Object.keys(update || {})));
+  /* A command answer replaces the bot's previous answer in the same topic instead of adding to it, so a
+     busy group keeps at most one bot message per topic rather than a wall of them. The id is kept in KV
+     for a day; without KV the answers simply stay, which is the old behaviour. */
+  const lastKey = payload => 'tglast:' + payload.chat_id + ':' + (payload.message_thread_id || 0);
   const tgSend = async payload => {
    if (!payload) { console.log('telegram-bot: no reply for this update'); return; }
+   const kv = env.GRADES && typeof env.GRADES.get === 'function' ? env.GRADES : null;
+   if (kv) {
+    try {
+     const previous = await kv.get(lastKey(payload));
+     if (previous) await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/deleteMessage', {
+      method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: payload.chat_id, message_id: Number(previous) }),
+     });
+    } catch (e) { console.log('telegram-bot: could not clear the previous answer: ' + String(e && e.message || e).slice(0, 200)); }
+   }
    try {
     const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/sendMessage', {
      method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
      body: JSON.stringify(payload),
     });
-    console.log('telegram-bot: sendMessage HTTP ' + r.status + ' ' + (await r.text()).slice(0, 300));
+    const text = await r.text();
+    console.log('telegram-bot: sendMessage HTTP ' + r.status + ' ' + text.slice(0, 300));
+    if (kv && r.ok) {
+     try {
+      const sent = JSON.parse(text);
+      if (sent && sent.result && sent.result.message_id) await kv.put(lastKey(payload), String(sent.result.message_id), { expirationTtl: 86400 });
+     } catch { /* the answer went out; remembering it is best effort */ }
+    }
    } catch (e) {
     // Telegram retries a webhook that does not answer 200; a dropped reply is not fatal, but it is logged.
     console.log('telegram-bot: sendMessage failed: ' + String(e && e.message || e).slice(0, 300));
