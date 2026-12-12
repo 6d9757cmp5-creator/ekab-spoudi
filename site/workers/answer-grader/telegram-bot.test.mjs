@@ -113,5 +113,5 @@ test('the extra commands answer with their text, and the bot is named in them', 
   }
   assert.equal(commandReply('/ask@ekab_spoudi_bot', 1), commandReply('/ask', 1));
   assert.equal(commandReply('/ask@other_bot', 1), null);
-  assert.match(commandReply('/exams', 1), /15\/05\/2027/);
+  assert.match(commandReply('/exams', 1), /επίσημο φορέα/);
 });
