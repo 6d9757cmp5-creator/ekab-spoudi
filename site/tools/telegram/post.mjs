@@ -461,7 +461,7 @@ async function main() {
     const r = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ url: webhookUrl, secret_token: secret, allowed_updates: ['message'] }),
+      body: JSON.stringify({ url: webhookUrl, secret_token: secret, allowed_updates: ['message', 'inline_query'] }),
     });
     const out = await r.json();
     if (!out.ok) { console.error('setWebhook απέτυχε:', out.description || out.error_code); process.exit(1); }
