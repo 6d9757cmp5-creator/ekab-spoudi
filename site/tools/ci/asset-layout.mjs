@@ -38,6 +38,7 @@ export const PUBLIC_ASSET_SOURCE = Object.freeze({
   "pdf-library.js": "app/media/pdf-library.js",
   "quick-access.js": "app/ui/quick-access.js",
   "robots.txt": "content/policies/robots.txt",
+  "telegram-callback.js": "app/account/telegram-callback.js",
   "saek-exams-bank.json": "content/saek/exam-bank.json",
   "saek-search-A.json": "content/search/saek-semester-a-index.json",
   "saek-search-B.json": "content/search/saek-semester-b-index.json",

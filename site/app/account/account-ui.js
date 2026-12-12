@@ -21,51 +21,21 @@ export function loginWithGoogle() {
   return account.createOAuth2Token({ provider: 'google', success, failure });
 }
 
-// Telegram login. The widget popup signs the user's Telegram data; our Worker checks that signature with the
-// bot token and answers with a one-time Appwrite token. The page never sees the bot token and cannot fake a user.
-const TELEGRAM_LOGIN_URL = 'https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/telegram-login';
-// Telegram's widget wants the bot's numeric id, not its @username.
+// Telegram login. Telegram signs the user's data on its own page, then sends them back to our callback page
+// with that signature in the address fragment. The callback page asks our Worker to check it with the bot token.
+// A redirect, not the popup widget: the popup comes back to the domain root, which is not this app's folder.
 const TELEGRAM_BOT_ID = '9189611721';
-const TELEGRAM_WIDGET = 'https://telegram.org/js/telegram-widget.js?22';
-let widgetScript = null;
 
-/** Loads Telegram's widget script once, on the first login attempt, so no third-party script runs unasked. */
-function loadTelegramWidget() {
-  if (window.Telegram?.Login) return Promise.resolve(true);
-  if (widgetScript) return widgetScript;
-  widgetScript = new Promise(resolve => {
-    const script = document.createElement('script');
-    script.src = TELEGRAM_WIDGET;
-    script.async = true;
-    script.onload = () => resolve(Boolean(window.Telegram?.Login));
-    script.onerror = () => { widgetScript = null; resolve(false); };
-    document.head.append(script);
-  });
-  return widgetScript;
+/** The Telegram page that asks the user to allow this site, and comes back to our callback page. */
+export function telegramAuthUrl(origin = location.origin, base = import.meta.url) {
+  const returnTo = new URL('./telegram-callback.html', base).href;
+  const query = new URLSearchParams({ bot_id: TELEGRAM_BOT_ID, origin, return_to: returnTo, embed: '0' });
+  return 'https://oauth.telegram.org/auth?' + query;
 }
 
-/** Opens the Telegram widget popup and resolves with what Telegram signed, or null if the user closed it. */
-export async function requestTelegramAuth(botId = TELEGRAM_BOT_ID) {
-  if (!await loadTelegramWidget()) return null;
-  return new Promise(resolve => {
-    const widget = window.Telegram?.Login;
-    if (!widget || typeof widget.auth !== 'function') { resolve(null); return; }
-    try { widget.auth({ bot_id: botId, request_access: false }, data => resolve(data || null)); }
-    catch { resolve(null); }
-  });
-}
-
-export async function loginWithTelegram() {
+export function loginWithTelegram() {
   if (!cloudFeatures.telegramLogin) throw new Error('telegram-not-configured');
-  const data = await requestTelegramAuth();
-  if (!data) throw new Error('telegram-cancelled');
-  const response = await fetch(TELEGRAM_LOGIN_URL, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
-  });
-  if (!response.ok) throw new Error('telegram-rejected');
-  const { userId, secret } = await response.json();
-  if (!userId || !secret) throw new Error('telegram-rejected');
-  return account.createSession(userId, secret);
+  location.assign(telegramAuthUrl());
 }
 
 export function initAccountUI() {
@@ -212,17 +182,12 @@ export function initAccountUI() {
     try { await loginWithGoogle(); }
     catch { message.textContent = 'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά αργότερα.'; login.disabled = !cloudFeatures.googleLogin; }
   });
-  telegramLogin.addEventListener('click', async () => {
+  telegramLogin.addEventListener('click', () => {
     telegramLogin.disabled = true;
-    message.textContent = 'Άνοιξε το παράθυρο του Telegram…';
-    try {
-      await loginWithTelegram();
-      sessionHint('yes');
-      location.reload();
-    } catch (error) {
-      message.textContent = error?.message === 'telegram-cancelled'
-        ? 'Η σύνδεση με Telegram ακυρώθηκε. Η τοπική σου πρόοδος δεν επηρεάστηκε.'
-        : 'Η σύνδεση με Telegram δεν ολοκληρώθηκε. Δοκίμασε ξανά αργότερα.';
+    message.textContent = 'Άνοιγμα του Telegram…';
+    try { loginWithTelegram(); }
+    catch {
+      message.textContent = 'Η σύνδεση με Telegram δεν ολοκληρώθηκε. Δοκίμασε ξανά αργότερα.';
       telegramLogin.disabled = !cloudFeatures.telegramLogin;
     }
   });
