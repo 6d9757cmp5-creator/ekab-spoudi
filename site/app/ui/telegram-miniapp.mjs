@@ -7,6 +7,36 @@ export function insideTelegram(tg) {
   return Boolean(tg && typeof tg.initData === 'string' && tg.initData.length > 0);
 }
 
+/* Telegram opens the app in its own window and adds tgWebApp* to the URL fragment, but the page only
+   becomes a Mini App once Telegram's own script is on it: that script creates window.Telegram.WebApp and
+   tells Telegram the app is ready. Without it Telegram shows its loading placeholder for ever. */
+export const TELEGRAM_SDK = 'https://telegram.org/js/telegram-web-app.js';
+
+/** True when Telegram itself opened this URL. Telegram always puts tgWebApp* in the fragment. */
+export function openedByTelegram(href) {
+  const hash = String(href || '').split('#')[1] || '';
+  return /(^|[&?])tgWebApp(Data|Platform|Version|ThemeParams)=/.test(hash);
+}
+
+/** Adds Telegram's script once and resolves when it has run. Resolves false if it cannot be loaded,
+    so a blocked or offline script leaves the plain website working instead of a blank window. */
+export function loadTelegramSdk(doc = globalThis.document, src = TELEGRAM_SDK) {
+  if (globalThis.Telegram && globalThis.Telegram.WebApp) return Promise.resolve(true);
+  const already = doc.querySelector('script[data-telegram-sdk]');
+  if (already && already.__ekabLoaded) return already.__ekabLoaded;
+  const tag = already || doc.createElement('script');
+  const done = new Promise(resolve => {
+    tag.addEventListener('load', () => resolve(Boolean(globalThis.Telegram && globalThis.Telegram.WebApp)));
+    tag.addEventListener('error', () => resolve(false));
+  });
+  tag.__ekabLoaded = done;
+  if (!already) {
+    tag.src = src; tag.async = true; tag.setAttribute('data-telegram-sdk', '');
+    (doc.head || doc.documentElement).append(tag);
+  }
+  return done;
+}
+
 /** Telegram's theme colours, as CSS variables the app can use. Unknown or malformed colours are dropped,
     so a bad value from the client can never write arbitrary text into our stylesheet. */
 export function themeVariables(theme) {
@@ -25,7 +55,7 @@ export function wantsBackButton(pathname) {
 }
 
 export function setUpMiniApp(tg = globalThis.Telegram?.WebApp, doc = globalThis.document, loc = globalThis.location) {
-  if (!insideTelegram(tg)) return false;
+  if (!insideTelegram(tg) && !(tg && openedByTelegram(loc && loc.href))) return false;
   try { tg.ready(); } catch { /* an older Telegram client without ready() still works */ }
   try { tg.expand(); } catch { /* not fatal */ }
   doc.documentElement.classList.add('in-telegram');

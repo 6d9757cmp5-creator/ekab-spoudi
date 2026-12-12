@@ -56,4 +56,4 @@
 
 /* Telegram Mini App: only when the page really is inside Telegram. In a plain browser the import
    never happens, so nothing extra is loaded for ordinary visitors. */
-(function(){if(!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData))return;const base=document.currentScript?.src||location.href;import(new URL('app/ui/telegram-miniapp.mjs?v=1',new URL('./',base)).href).then(m=>m.setUpMiniApp()).catch(()=>{})})();
+(function(){var base=document.currentScript&&document.currentScript.src||location.href;var tg=window.Telegram&&window.Telegram.WebApp;var inside=(tg&&tg.initData)||/(^|[&?])tgWebApp(Data|Platform|Version|ThemeParams)=/.test(location.hash.slice(1));if(!inside)return;import(new URL('app/ui/telegram-miniapp.mjs?v=2',new URL('./',base)).href).then(function(m){return m.loadTelegramSdk().then(function(){return m.setUpMiniApp()})}).catch(function(){})})();
