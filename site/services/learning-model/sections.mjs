@@ -57,7 +57,7 @@ export function timelineEvents(rec) {
 
 /** Global standard (ekab.gs.answers.v1): {id: {g: lesson level or set, ev}}. Totals are checked against the
  * data files by the test, so the progress page does not download them. */
-export const GS_TOTAL = 259, PHARMA_TOTAL = 152;
+export const GS_TOTAL = 410, PHARMA_TOTAL = 152;
 export function globalStandardCatalog(data) {
   const out = [];
   for (const lv of data?.levels || []) for (const l of lv.lessons || []) for (const q of l.quiz || []) if (q.id) out.push({ id: q.id, group: lv.title });

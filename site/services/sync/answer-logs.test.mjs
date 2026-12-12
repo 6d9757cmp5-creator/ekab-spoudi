@@ -59,3 +59,14 @@ test('a manifest carrying answer logs validates end to end', () => {
   const entries = captureEdits({}, {}, observed, A, T);
   assert.doesNotThrow(() => validateManifest({ schema: SCHEMA, userId: 'u', device: A, entries }, 'u'));
 });
+
+test('the whole global standard fits in one synced log, with every answer kept', async () => {
+  const { readFileSync } = await import('node:fs');
+  const d = JSON.parse(readFileSync(new URL('../../global-standard/global-standard.json', import.meta.url), 'utf8'));
+  const ids = [...d.levels.flatMap(l => l.lessons.flatMap(x => [...x.quiz.map(q => q.id), 'done.' + x.id])), ...d.exams.flatMap(e => [...e.questions.map(q => q.id), 'done.exam-' + e.key])];
+  assert.equal(new Set(ids).size, ids.length, 'question ids are unique');
+  const ev = Array.from({ length: 24 }, (_, i) => [T + i, i % 2]);
+  const log = Object.fromEntries(ids.map(id => [id, { g: 'Επίπεδο 5 · Ειδικά Κλινικά Περιστατικά, Ειδικοί Πληθυσμοί & Κρίσεις', ev }]));
+  assert.ok(validAnswerLog('a:gs', log), `${ids.length} records with full timelines are valid`);
+  assert.ok(validValue('a:gs', log));
+});
