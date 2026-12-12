@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "checkedAt": "2026-12-12T06:44:51.401Z",
+  "checkedAt": "2026-12-12T06:45:42.559Z",
   "routeCounts": {
     "ok": 95,
     "error": 0,
@@ -8,11 +8,11 @@
   },
   "inventoryVerified": true,
   "grading": {
-    "checkedAt": "2026-12-12T00:30:47.599Z",
+    "checkedAt": "2026-12-12T06:44:55.602Z",
     "sections": {
       "saek": "available",
       "eoppep": "available",
-      "eoppep_practical": "unavailable",
+      "eoppep_practical": "available",
       "seminar": "available",
       "seminar_case": "available",
       "old_written": "available",
@@ -47,11 +47,11 @@
     },
     "hygiene": {
       "conclusion": "success",
-      "at": "2026-12-12T06:43:38.000Z"
+      "at": "2026-12-12T06:44:52.000Z"
     },
     "graderDeploy": {
-      "conclusion": "failure",
-      "at": "2026-12-12T00:30:50.000Z"
+      "conclusion": "success",
+      "at": "2026-12-12T06:44:59.000Z"
     },
     "sourceScan": {
       "conclusion": "success",
