@@ -19,8 +19,10 @@ export function readTelegramResult(href) {
   return data;
 }
 
-/** Scrubs the fragment, asks the Worker to check the signature, then opens the session. */
-export async function finishTelegramReturn({ href, clearAddress, exchange, createSession, getUser }) {
+/** Scrubs the fragment, asks the Worker to check the signature, then opens the session.
+ *  Someone may already be signed in here with Google or an older Telegram session. Asking to continue with
+ *  Telegram means this account from now on, so the old session is closed and the new one opened in its place. */
+export async function finishTelegramReturn({ href, clearAddress, exchange, createSession, closeSession, getUser }) {
   const data = readTelegramResult(href);
   const url = new URL(href);
   url.hash = '';
@@ -29,7 +31,13 @@ export async function finishTelegramReturn({ href, clearAddress, exchange, creat
   if (!data) throw new Error('invalid-telegram-return');
   const { userId, secret } = await exchange(data);
   if (!userId || !secret) throw new Error('invalid-telegram-return');
-  await createSession({ userId, secret });
+  try {
+    await createSession({ userId, secret });
+  } catch (error) {
+    if (error?.type !== 'user_session_already_exists') throw error;
+    await closeSession();
+    await createSession({ userId, secret });
+  }
   const user = await getUser();
   if (!user || user.$id !== userId) throw new Error('session-not-confirmed');
   return user;

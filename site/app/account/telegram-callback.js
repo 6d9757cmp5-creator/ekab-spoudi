@@ -16,6 +16,7 @@ finishTelegramReturn({
     return response.json();
   },
   createSession: data => account.createSession(data),
+  closeSession: () => account.deleteSession('current'),
   getUser: () => account.get()
 }).then(() => {
   location.replace(new URL('./index.html?login=success', import.meta.url).href);

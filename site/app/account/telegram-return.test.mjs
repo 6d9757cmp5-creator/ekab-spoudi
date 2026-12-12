@@ -24,6 +24,7 @@ test('the fragment is scrubbed before anything is sent, and the session is confi
     clearAddress: value => { order.push('clear:' + value); },
     exchange: data => { order.push('exchange'); assert.equal(data.id, 777); return { userId: 'tg777', secret: 's' }; },
     createSession: ({ userId }) => { order.push('session:' + userId); },
+    closeSession: () => { order.push('close'); },
     getUser: () => ({ $id: 'tg777' })
   });
   assert.equal(user.$id, 'tg777');
@@ -34,7 +35,7 @@ test('a bad fragment still scrubs the address, then fails without a network call
   let cleared = null, called = false;
   await assert.rejects(finishTelegramReturn({
     href: href('!!!'), clearAddress: v => { cleared = v; },
-    exchange: () => { called = true; }, createSession: () => {}, getUser: () => ({})
+    exchange: () => { called = true; }, createSession: () => {}, closeSession: () => {}, getUser: () => ({})
   }), /invalid-telegram-return/);
   assert.equal(cleared, 'https://site.example/telegram-callback.html');
   assert.equal(called, false);
@@ -43,6 +44,34 @@ test('a bad fragment still scrubs the address, then fails without a network call
 test('a session for another user is refused', async () => {
   await assert.rejects(finishTelegramReturn({
     href: href(encode(SIGNED)), clearAddress: () => {},
-    exchange: () => ({ userId: 'tg777', secret: 's' }), createSession: () => {}, getUser: () => ({ $id: 'tg999' })
+    exchange: () => ({ userId: 'tg777', secret: 's' }), createSession: () => {}, closeSession: () => {}, getUser: () => ({ $id: 'tg999' })
   }), /session-not-confirmed/);
+});
+
+test('an account already signed in here is replaced by the Telegram one', async () => {
+  const order = [];
+  let first = true;
+  const user = await finishTelegramReturn({
+    href: href(encode(SIGNED)), clearAddress: () => {},
+    exchange: () => ({ userId: 'tg777', secret: 's' }),
+    createSession: () => {
+      order.push('create');
+      if (first) { first = false; const e = new Error('session exists'); e.type = 'user_session_already_exists'; throw e; }
+    },
+    closeSession: () => { order.push('close'); },
+    getUser: () => ({ $id: 'tg777' })
+  });
+  assert.equal(user.$id, 'tg777');
+  assert.deepEqual(order, ['create', 'close', 'create']);
+});
+
+test('any other session error is passed on, and the old session is left alone', async () => {
+  let closed = false;
+  await assert.rejects(finishTelegramReturn({
+    href: href(encode(SIGNED)), clearAddress: () => {},
+    exchange: () => ({ userId: 'tg777', secret: 's' }),
+    createSession: () => { const e = new Error('rate limit'); e.type = 'general_rate_limit_exceeded'; throw e; },
+    closeSession: () => { closed = true; }, getUser: () => ({ $id: 'tg777' })
+  }), /rate limit/);
+  assert.equal(closed, false);
 });
