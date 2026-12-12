@@ -33,6 +33,8 @@ test('global standard: catalog from lessons and sets, memory from the answer tim
   assert.equal(rows[1].group, 'Διεθνές πρότυπο', 'older records without a group');
   assert.equal(rows[1].n, 1, 'malformed events are ignored');
   assert.equal(rows[1].wrong, true); assert.equal(rows[1].R, undefined, 'no memory value for a question last answered wrong');
+  const withDone = S.globalStandardRows(M, { L1: { g: 'Επίπεδο 1', ev: [[now, 1]] }, 'done.L1-01': { g: 'Επίπεδο 1', ev: [[now, 1]] }, 'done.exam-1': { ev: [[now, 1]] } }, now);
+  assert.equal(withDone.length, 1, 'path markers (done.*) are not counted as answered questions');
 });
 
 test('pharmacology cases: topic groups, older records without topic or timeline still count', () => {
