@@ -2,9 +2,11 @@
    Each is one sync key holding {questionId: record}. Records keep a short answer timeline ev = [[time, 1|0]].
    Merging always unions the two timelines, so a device that had not yet received the other device's
    answers never erases them; a reset is a null tombstone, as for other keys. No network, no logs. */
+/* a:gs room: 401 questions + 41 path markers today, with space for the lessons still to be added to the
+   global standard, so the limit does not have to change again (an older app rejects values over its limit). */
 export const ANSWER_LOGS = Object.freeze({
-  'a:gs': { storage: 'ekab.gs.answers.v1', max: 400 },
-  'a:pharma': { storage: 'ekab.pharma.adaptive.v1', max: 200 },
+  'a:gs': { storage: 'ekab.gs.answers.v1', max: 2000, chars: 1000000 },
+  'a:pharma': { storage: 'ekab.pharma.adaptive.v1', max: 200, chars: 150000 },
 });
 const plain = v => v && typeof v === 'object' && !Array.isArray(v);
 const idOk = id => /^[A-Za-z0-9][\w.-]{0,63}$/.test(id);
@@ -28,7 +30,7 @@ export function validAnswerLog(key, value) {
   if (!spec || !plain(value)) return false;
   const entries = Object.entries(value);
   if (entries.length > spec.max) return false;
-  try { if (JSON.stringify(value).length > 150000) return false } catch { return false }
+  try { if (JSON.stringify(value).length > spec.chars) return false } catch { return false }
   return entries.every(([id, r]) => idOk(id) && recordOk(key, r));
 }
 

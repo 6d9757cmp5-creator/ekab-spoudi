@@ -14,7 +14,7 @@ permalink: /global-standard.html
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="styles/shell.css?v=69">
-<link rel="stylesheet" href="styles/global-standard.css?v=6">
+<link rel="stylesheet" href="styles/global-standard.css?v=7">
 <link rel="stylesheet" href="styles/sources-ui.css?v=27.1.73">
 </head>
 <body>
@@ -73,7 +73,7 @@ function nextStep(){
  const lessonsOf=(lv,i)=>{if(i>u)return null;const j=lv.lessons.findIndex(l=>!gsPassed(l.id,s));return j<0?null:{kind:'lesson',lv,l:lv.lessons[j],no:lessonNo(lv,j)}};
  for(const {lv,i} of order){
   const st=lessonsOf(lv,i);if(st)return st;if(i>u)return null;
-  const ex=examOf(lv.key);if(ex&&u<=i&&!gsPassed('exam-'+lv.key,s))return {kind:'exam',ex,label:'Τεστ '+lv.code};
+  const ex=examOf(lv.key);if(ex&&u<=i&&!gsPassed('exam-'+lv.key,s))return {kind:'exam',ex,label:'Τεστ επιπέδου '+lv.key};
  }
  const fin=examOf('final');if(fin&&!gsPassed('exam-final',s))return {kind:'exam',ex:fin,label:'Τελική εξέταση'};
  if(spec>=0){const lv=DATA.levels[spec],st=lessonsOf(lv,spec);if(st)return st;const ex=examOf(lv.key);if(ex&&!gsPassed('exam-'+lv.key,s))return {kind:'exam',ex,label:'Τεστ εξειδίκευσης'};}
@@ -261,8 +261,8 @@ function renderLearnList(){
   const h=document.createElement('div');h.className='gs-lvl-h';
   const n=lv.lessons.filter(l=>gsPassed(l.id,s)).length;
   h.innerHTML=`<b>${esc(lv.code)} · ${esc(lv.title)}</b>`+
-   (lv.englishTitle?`<span class="gs-en">${esc(lv.englishTitle)}</span>`:'')+
-   (lv.summary?`<span class="gs-sum">${esc(lv.summary)}</span>`:'')+
+   (lv.englishTitle&&!locked?`<span class="gs-en">${esc(lv.englishTitle)}</span>`:'')+
+   (lv.summary&&!locked?`<span class="gs-sum">${esc(lv.summary)}</span>`:'')+
    `<span class="gs-prog">${n} από ${lv.lessons.length} μαθήματα</span>`;
   sec.append(h);
   if(locked){
@@ -274,11 +274,11 @@ function renderLearnList(){
   lv.lessons.forEach((l,j)=>{
    const ok=gsPassed(l.id,s);
    const a=document.createElement('a');a.href='#'+l.id;if(ok)a.className='gs-done';
-   a.innerHTML=`<b><span class="gs-no">${lessonNo(lv,j)}</span> ${esc(l.title)}</b><span>${esc(l.subtitle)}</span>`+(ok?'<span class="gs-ok">✓ Ολοκληρώθηκε</span>':'');
+   a.innerHTML=`<b><span class="gs-no">${lessonNo(lv,j)}</span> ${esc(l.title)}</b><span>${esc(l.subtitle)}</span>`+(ok?'<span class="gs-ok">Ολοκληρώθηκε</span>':'');
    list.append(a);
   });
   const ex=examOf(lv.key);
-  if(ex)list.append(examCard(ex,isNum(lv.key)?'Τεστ '+lv.code:'Τεστ εξειδίκευσης',gsPassed('exam-'+lv.key,s)||(isNum(lv.key)&&unlocked>i)));
+  if(ex)list.append(examCard(ex,isNum(lv.key)?'Τεστ επιπέδου '+lv.key:'Τεστ εξειδίκευσης',gsPassed('exam-'+lv.key,s)||(isNum(lv.key)&&unlocked>i)));
   sec.append(list);root.append(sec);
  });
  renderMaster(root);
@@ -351,7 +351,7 @@ function renderReader(id){
   nextBox.append(p);
   const nl=lv.lessons[li+1];
   if(nl)nextBox.append(stepLink({kind:'lesson',l:nl,no:lessonNo(lv,li+1)}));
-  else{const ex=examOf(lv.key);if(ex)nextBox.append(stepLink({kind:'exam',ex,label:isNum(lv.key)?'Τεστ '+lv.code:'Τεστ εξειδίκευσης'}));}
+  else{const ex=examOf(lv.key);if(ex)nextBox.append(stepLink({kind:'exam',ex,label:isNum(lv.key)?'Τεστ επιπέδου '+lv.key:'Τεστ εξειδίκευσης'}));}
   const lnk=nextBox.querySelector('.gs-go');if(lnk&&nl)lnk.textContent=`Επόμενο: ${lessonNo(lv,li+1)} ${nl.title}`;
  }
  drawNext();
@@ -384,8 +384,13 @@ function startExam(ex){
  const qroot=document.createElement('div');
  root.append(back,qroot);
  const lvl=/^[0-9]+$/.test(ex.key)?+ex.key:null;
- runQuiz(qroot,ex.questions,{group:ex.label,onComplete:(ok)=>{if(ok){if(!gsPassed('exam-'+ex.key))gsRecord('done.exam-'+ex.key,true,ex.label);if(lvl!=null)unlockLevel(lvl);renderLearnList();
-  const st=nextStep();if(st){const box=document.createElement('div');box.className='gs-next';const a=stepLink(st);if(st.kind==='lesson')a.addEventListener('click',()=>showTab('learn',true));box.append(a);qroot.append(box);}}}});
+ runQuiz(qroot,ex.questions,{group:ex.label,onComplete:(ok)=>{
+  const card=qroot.querySelector('.gs-card'),msg=document.createElement('p');msg.className='gs-result';
+  if(!ok){msg.textContent='Χρειάζεσαι 70%. Ξαναδιάβασε τα μαθήματα του επιπέδου και πάτα «Ξανά».';card?.insertBefore(msg,card.querySelector('.b-btn'));return;}
+  if(!gsPassed('exam-'+ex.key))gsRecord('done.exam-'+ex.key,true,ex.label);if(lvl!=null)unlockLevel(lvl);renderLearnList();
+  const opened=lvl!=null&&DATA.levels[lvl]?DATA.levels[lvl]:null;
+  if(opened){msg.textContent=isNum(opened.key)?`Άνοιξε το Επίπεδο ${opened.key}.`:'Άνοιξαν η τελική εξέταση και η εξειδίκευση.';card?.insertBefore(msg,card.querySelector('.b-btn'));}
+  const st=nextStep();if(st){const box=document.createElement('div');box.className='gs-next';const a=stepLink(st);if(st.kind==='lesson')a.addEventListener('click',()=>showTab('learn',true));box.append(a);qroot.append(box);}}});
 }
 
 /* ---- boot ---- */

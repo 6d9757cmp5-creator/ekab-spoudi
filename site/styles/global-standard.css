@@ -25,13 +25,17 @@
 .gs-lvl-h b{font-size:20px;font-weight:700}
 .gs-lvl-h .gs-en{color:var(--muted);font-size:14px}
 .gs-lvl-h .gs-sum{color:var(--muted);font-size:14px;line-height:1.5;margin-top:4px}
-.gs-lvl-h .gs-prog{color:var(--ink-2);font-size:14px;font-weight:600;margin-top:6px}
+.gs-lvl-h .gs-prog{color:var(--ink);font-size:14px;font-weight:600;margin-top:6px}
 
 /* Η πορεία σου: progress and the one next step */
 .gs-path{margin:6px 0 8px}
 .gs-path-h{font-size:17px;font-weight:700;margin:0 0 10px}
 .gs-bar{height:8px;border-radius:999px;background:rgba(118,118,128,.16);overflow:hidden}
-.gs-bar i{display:block;height:100%;background:var(--ink-2);border-radius:inherit}
+.gs-bar i{display:block;height:100%;min-width:0;background:#34c759;border-radius:inherit}
+:root[data-theme="dark"] .gs-bar i{background:#30d158}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-bar i{background:#30d158}}
+:root[data-theme="dark"] .gs-bar{background:rgba(118,118,128,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-bar{background:rgba(118,118,128,.3)}}
 .gs-path-n{color:var(--muted);font-size:14px;margin:8px 0 12px}
 .gs-path-how{color:var(--muted);font-size:13px;margin:12px 0 0}
 .gs-go{display:inline-flex;align-items:center;min-height:44px;height:auto;text-decoration:none;max-width:100%;
@@ -39,7 +43,10 @@
 .gs-next{margin:22px 0 0}
 .gs-no{color:var(--muted);font-weight:600;margin-right:4px}
 .gs-ok{color:var(--muted);font-size:13px;margin-top:6px}
-.b-cards a.gs-done b{color:var(--ink-2)}
+.gs-ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:6px;vertical-align:1px}
+/* one column on phones: long lesson titles were squeezed into two narrow columns */
+@media (max-width:600px){.gs-lvl .b-cards{grid-template-columns:1fr}}
+.gs-result{margin:10px 0 0;font-size:15px}
 
 /* reader */
 .gs-reader h2{font-size:22px;margin:0 0 4px}
@@ -165,13 +172,14 @@
 
 /* locked level in the lessons list */
 .gs-lvl.gs-locked{opacity:.72}
-.gs-lock-note{margin:6px 0 2px;color:var(--ink-2);font-size:14px}
+.gs-lock-note{margin:6px 0 2px;color:var(--ink);font-size:14px}
 
 /* master key: a quiet teacher unlock at the foot of the lessons list */
 .gs-master{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:26px 0 0}
 .gs-master-toggle{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;min-height:44px}
 .gs-master-toggle:hover{color:var(--accent)}
 .gs-master-form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gs-master-form[hidden]{display:none}
 .gs-master-msg{margin:0;color:#d70015;font-size:14px}
 :root[data-theme="dark"] .gs-master-msg{color:#ff453a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-master-msg{color:#ff453a}}
