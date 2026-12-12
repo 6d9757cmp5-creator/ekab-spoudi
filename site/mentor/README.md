@@ -9,8 +9,6 @@ mentor/
 ├── app/                 Όλες οι κύριες λειτουργίες και εκπαιδευτικές οθόνες
 │   ├── home.js          Εμφάνιση στην αρχική της εφαρμογής
 │   ├── lab.js           Κεντρικό εργαστήριο
-│   ├── adaptive.js      Προσαρμοστικός εκπαιδευτής
-│   ├── personal-v1.js   Προσωπικός εκπαιδευτής
 │   ├── live.js          Αποστολές
 │   ├── ecg.js           ECG
 │   ├── oral.js          Προφορικές εξετάσεις
@@ -33,7 +31,7 @@ mentor/
 
 Οι παλιές διευθύνσεις αρχείων ES module `/mentor-lab.js`, `/mentor-home.js`, `/mentor-voice.mjs`, κ.ά. αποτελούν πλέον **μικρές γέφυρες** (`import` / `export *`) που κατευθύνουν στο `mentor/`. Έτσι, τρίτοι σύνδεσμοι/παλιές μνήμες cache εξακολουθούν να λειτουργούν.
 
-Τα παλιά αντίγραφα `app/mentor/mentor-adaptive.js` και `app/mentor/mentor-personal-v1.js` αφαιρέθηκαν (12/12/2026): ήταν ίδια με τα `mentor/app/adaptive.js` και `mentor/app/personal-v1.js` και δεν τα φόρτωνε καμία σελίδα. Τα δύο κεντρικά αρχεία μένουν εδώ, αλλά προς το παρόν δεν τα φορτώνει καμία σελίδα.
+Τα παλιά αντίγραφα `app/mentor/mentor-adaptive.js` και `app/mentor/mentor-personal-v1.js` αφαιρέθηκαν (12/12/2026): ήταν ίδια με τα `mentor/app/adaptive.js` και `mentor/app/personal-v1.js` και δεν τα φόρτωνε καμία σελίδα. Αφαιρέθηκαν και τα δύο κεντρικά `mentor/app/adaptive.js` και `personal-v1.js` (12/12/2026), επειδή δεν τα φόρτωνε καμία σελίδα.
 
 Αντίστοιχα, τα παλιά root CSS και `assets/mentor-*` είναι fallback για παλαιές δημοσιεύσεις. Τα ενεργά styles είναι πλέον `mentor/styles/`, το πλήρες 3D bundle `mentor/avatar/real3d.bundle.mjs` και το GLB `mentor/assets/mentor-real-3d.glb`. Η αντιγραφή του μεγάλου GLB επαναχρησιμοποιεί το **ίδιο Git blob**, χωρίς επανασυμπίεση/αλλοίωση.
 
