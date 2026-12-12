@@ -87,5 +87,13 @@ flowchart LR
 > [!IMPORTANT]
 > Εκπαιδευτικό υλικό, όχι κλινική οδηγία. Στη βάρδια ακολουθείς τα ισχύοντα πρωτόκολλα του ΕΚΑΒ.
 
-<p align="center"><sub>Φτιαγμένο με ❤️ για τους διασώστες της Ελλάδας · <a href="#readme">↑ Επιστροφή πάνω</a></sub></p>
+---
+
+<p align="center">
+  <img src=".github/brand/ekab-spoudi.svg" width="44" height="44" alt="ΕΚΑΒ Σπουδή" />
+</p>
+
+<p align="center"><strong>Φτιαγμένο με ❤️ για τους διασώστες της Ελλάδας</strong></p>
+
+<p align="center"><a href="#εκαβ-σπουδή">↑ Επιστροφή πάνω</a></p>
 
