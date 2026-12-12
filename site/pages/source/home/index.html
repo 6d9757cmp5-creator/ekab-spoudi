@@ -26,12 +26,17 @@ permalink: /index.html
 <meta name="twitter:description" content="Δωρεάν, ανεξάρτητο βοήθημα για σπουδαστές και επαγγελματίες: προετοιμασία ΕΟΠΠΕΠ, σενάρια και επανάληψη δεξιοτήτων.">
 <meta name="twitter:image" content="https://6d9757cmp5-creator.github.io/ekab-spoudi/media/ekab-share-card.jpg">
 <meta name="twitter:image:alt" content="ΕΚΑΒ Σπουδή. Μελέτη, σενάρια και επανάληψη δεξιοτήτων προνοσοκομειακής φροντίδας.">
-<script>if(location.hash&&!/^#\/?(home)?$/.test(location.hash))location.replace('index-v6.html'+location.hash)</script>
+<script>/* Telegram opens the app with its own fragment (#tgWebApp...). That is not a route: without this
+   exception the page redirected itself and Telegram showed an empty window. */
+if(location.hash&&!/^#\/?(home)?$/.test(location.hash)&&!/(^|[&?])tgWebApp/.test(location.hash.slice(1)))location.replace('index-v6.html'+location.hash)</script>
 <link rel="icon" href="./media/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="module">/* Inside Telegram the app tells Telegram it is ready, takes its colours and shows its back
+   button. In an ordinary browser nothing of this runs. */
+import("./app/ui/telegram-miniapp.mjs?v=2").then(m=>m.setUpMiniApp()).catch(()=>{});</script>
 <link rel="stylesheet" href="./styles/radio.css?v=20261122-1">
 <link rel="stylesheet" href="./styles/radio-channels.css?v=20261122-1">
 <link rel="stylesheet" href="styles/shell.css?v=69">
