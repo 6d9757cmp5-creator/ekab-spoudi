@@ -66,7 +66,7 @@ export function questionText(root=new URL('../../',import.meta.url)){
  return map;
 }
 const pct=x=>Math.round(x*100)+'%';
-const SOURCE={exam_sim:'Προσομοίωση',eoppep_theory:'Θεωρία ΕΟΠΠΕΠ',saek_test:'Τεστ ΣΑΕΚ',flashcards:'Κάρτες'};
+const SOURCE={exam_sim:'Προσομοίωση',eoppep_theory:'Θεωρία ΕΟΠΠΕΠ',saek_test:'Τεστ ΣΑΕΚ'};
 const REASON={exam:'εξέταση κοντά','due-cards':'κάρτες για επανάληψη','due-review':'επανάληψη ΕΟΠΠΕΠ','historical-errors':'επαναλαμβανόμενα λάθη',resume:'συνέχεια μαθήματος'};
 
 export function markdown({from,to,hard,exams,pages,home,labs,lessons},texts=new Map()){

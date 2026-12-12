@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {hardest,markdown,questionText} from './weekly.mjs';
 const r=(q,v,s,n)=>({d:[q,v,s],m:[n]});
-const h=hardest([r('a','correct','exam_sim',8),r('a','incorrect','exam_sim',2),r('b','incorrect','flashcards',4),r('b','partial','flashcards',2),r('b','unanswered','flashcards',0),r('c','incorrect','saek_test',3),r('(not set)','incorrect','x',50)]);
+const h=hardest([r('a','correct','exam_sim',8),r('a','incorrect','exam_sim',2),r('b','incorrect','saek_test',4),r('b','partial','saek_test',2),r('b','unanswered','saek_test',0),r('c','incorrect','saek_test',3),r('(not set)','incorrect','x',50)]);
 assert.deepEqual(h.map(x=>x.q),['b','a'],'c has under 5 answers; (not set) ignored; b is wrong more often');
 assert.equal(h[0].rate,5/6,'partial counts half');
 const md=markdown({from:'2026-12-01',to:'2026-12-07',hard:h,exams:[{type:'eoppep',n:4,avg:11.5,pass:.5}],pages:[],home:[{reason:'resume',n:3}],labs:[],lessons:[]},new Map([['b','Τι είναι η ΚΑΡΠΑ;']]));
-assert.match(md,/\| 83% \| 6 \| Κάρτες \| Τι είναι η ΚΑΡΠΑ; \(`b`\) \|/);
+assert.match(md,/\| 83% \| 6 \| Τεστ ΣΑΕΚ \| Τι είναι η ΚΑΡΠΑ; \(`b`\) \|/);
 assert.match(md,/eoppep: 4 τεστ, μέσος βαθμός 11\.5\/20, πέρασαν 50%/);
 assert.doesNotMatch(md,/@|email/i,'no personal data in the report');
 const text=questionText();

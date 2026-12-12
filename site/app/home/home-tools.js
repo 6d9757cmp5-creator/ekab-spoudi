@@ -15,7 +15,6 @@ const clock = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 
 
 export const ICON = {
   quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>',
-  cards: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
   cpr: '<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
   events: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
   tap: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
@@ -56,33 +55,6 @@ export const TOOLS = {
       };
       once(el, () => $('[data-next]', el).addEventListener('click', ask));
       paintScore(); ask();
-    } },
-
-  cards: { title: 'Κάρτες επανάληψης', group: 'study', size: 'm', icon: ICON.cards,
-    desc: 'Ερωτήσεις από τα κεφάλαια ΣΑΕΚ που έχεις διαβάσει. Απαντάς από μνήμης και μετά βλέπεις.',
-    html: () => head(ICON.cards, 'Κάρτες επανάληψης', '<span class="w-tag w-card-src"></span>') + '<div class="w-card" aria-live="polite"><p class="w-q"></p><p class="w-card-a" hidden></p></div><div class="w-actions"><button class="b-btn" type="button" data-flip>Δες την απάντηση</button><button class="b-btn ghost" type="button" data-know hidden>Το ήξερα</button><button class="b-btn ghost" type="button" data-again hidden>Ξανά</button></div>',
-    async paint(el) {
-      const bank = (await load('./saek-exams-bank.json'))?.items || [];
-      if (!bank.length) { $('.w-q', el).textContent = 'Οι κάρτες δεν φορτώθηκαν.'; return; }
-      const read = bank.filter(x => isRead(x.courseId, x.chapter));
-      const pool = read.length ? read : bank;
-      $('.w-card-src', el).textContent = read.length ? `${read.length} από διαβασμένα` : 'Όλη η ύλη';
-      // Cards answered "again" come back first, then the rest in random order.
-      let again = json('ekab.home.cards.v1', []); if (!Array.isArray(again)) again = [];
-      let deck = [...pool.filter(x => again.includes(x.id)), ...shuffle(pool.filter(x => !again.includes(x.id)))], i = 0;
-      const show = () => {
-        const c = deck[i % deck.length];
-        $('.w-q', el).textContent = c.question; $('.w-card-a', el).textContent = c.answer; $('.w-card-a', el).hidden = true;
-        $('[data-flip]', el).hidden = false; $('[data-know]', el).hidden = true; $('[data-again]', el).hidden = true;
-        el.dataset.card = c.id;
-      };
-      once(el, () => {
-        $('[data-flip]', el).addEventListener('click', () => { $('.w-card-a', el).hidden = false; $('[data-flip]', el).hidden = true; $('[data-know]', el).hidden = false; $('[data-again]', el).hidden = false; $('[data-know]', el).focus(); });
-        const mark = keep => { const id = el.dataset.card; again = again.filter(x => x !== id); if (keep) again.push(id); store.set('ekab.home.cards.v1', JSON.stringify(again.slice(-200))); i++; show(); };
-        $('[data-know]', el).addEventListener('click', () => mark(false));
-        $('[data-again]', el).addEventListener('click', () => mark(true));
-      });
-      show();
     } },
 
   /* ---- Shift tools ---- */

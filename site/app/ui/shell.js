@@ -60,7 +60,7 @@ const NAV=[['index.html','home','Αρχική'],['study.html','book','Μελέτ
 const SECTION={'global-standard.html':'progress-v6.html','supplementary_practice.html':'practice.html','mentor-oral.html':'practice.html','mentor-airway.html':'practice.html','mentor-vitals.html':'practice.html','mentor-auscultation.html':'practice.html','mentor-equipment.html':'practice.html','mentor-handover.html':'practice.html','theory.html':'study.html','written_exam.html':'practice.html','exam_focus.html':'practice.html','study_map.html':'study.html','eoppep.html':'study.html','seminar-prep.html':'study.html','profession-law.html':'tools.html','mentor-library.html':'study.html','pdf-library.html':'study.html','eclass.html':'study.html','manual.html':'study.html','ui-tools/anatomy-3d/index.html':'tools.html','mentor-ecg.html':'practice.html','courses.html':'study.html','chapter.html':'study.html','saek.html':'study.html','saek-videos.html':'study.html','saek-images.html':'study.html',
  'saek-exams.html':'practice.html','practical_exam.html':'study.html','mentor-oral.html':'practice.html',
  'farmaka.html':'tools.html','protocols.html':'study.html','contacts.html':'tools.html',
- 'study-plan.html':'tools.html','subscription.html':'progress-v6.html','legal.html':'progress-v6.html','exam-sim.html':'practice.html','flashcards.html':'practice.html','algorithms.html':'study.html','leaderboard.html':'progress-v6.html'};
+ 'study-plan.html':'tools.html','subscription.html':'progress-v6.html','legal.html':'progress-v6.html','exam-sim.html':'practice.html','algorithms.html':'study.html','leaderboard.html':'progress-v6.html'};
 
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
 
@@ -505,7 +505,6 @@ const CLEAN={
  'exam-sim.html':{title:'#simTitle',info:['main p.sim-info'],foot:[]},
  'algorithms.html':{title:'#algTitle',info:['main p.alg-info'],foot:[]},
  'leaderboard.html':{title:'#lbTitle',info:['main p.lb-info'],foot:[]},
- 'flashcards.html':{title:'#fcTitle',info:['main p.fc-info'],foot:[]},
  'subscription.html':{title:'main section.sub-page>h1',info:['main p.sub-info'],foot:[]},
  'study-plan.html':{title:'main section.panel>h1',info:['main section.panel>h1+p','main section.plan-method'],foot:[]},
  'profession-law.html':{title:'main .law-hero>h2',info:['main .law-hero>p.law-muted'],foot:[]},
@@ -626,7 +625,7 @@ async function reminders(){
   const now=new Date();if(now.getHours()<18)return;
   const days=new Set(JSON.parse(localStorage.getItem('ekab.study.days.v1')||'[]'));if(days.has(key(now)))return;
   const d=new Date(now);d.setDate(d.getDate()-1);let run=0;while(days.has(key(d))){run++;d.setDate(d.getDate()-1)}
-  if(run>=2)once({id:'streak-'+key(now),title:`Σερί ${run} ημερών`,body:'Δεν έχεις μελετήσει σήμερα. Λίγες κάρτες επανάληψης αρκούν για να συνεχίσει.',href:'flashcards.html'});
+  if(run>=2)once({id:'streak-'+key(now),title:`Σερί ${run} ημερών`,body:'Δεν έχεις μελετήσει σήμερα. Λίγη εξάσκηση αρκεί για να συνεχίσει.',href:'practice.html'});
  }catch{}
 }
 // Grade answers that were waiting, from whichever page is open (one at a time across tabs).

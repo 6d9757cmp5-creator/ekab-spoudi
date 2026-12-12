@@ -121,7 +121,6 @@ async function focusData(){
  try{const {canonicalLearnerProfile}=await import('./atla/student/profile.mjs');out.rec=canonicalLearnerProfile(localStorage,{scheduler:window.EkabStudyScheduler||null}).recommendation||null}catch(_){}
  try{
   const M=window.EkabLearningModel,hist=JSON.parse(store.get('ekab.saek.exams.v1')||'{}').history||{};
-  if(M&&Object.keys(hist).length){const {queue}=await import('./tools/flashcards/core.mjs');bank||=(await (await fetch('saek-exams-bank.json')).json()).items||[];out.dueCards=queue(bank,hist,M).due}
  }catch(_){}
  return out;
 }
