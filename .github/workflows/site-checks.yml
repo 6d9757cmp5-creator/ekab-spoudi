@@ -53,7 +53,7 @@ jobs:
           node site/tools/ci/root-guard.mjs --base FETCH_HEAD
           node --test site/tools/ci/root-guard.test.mjs
           node --test site/tools/ci/architecture-facts.test.mjs
-          node --test site/tools/ci/glossary-sources.test.mjs site/tools/ci/saek-bank-sources.test.mjs site/tools/ci/eoppep-sources.test.mjs site/tools/ci/pharmacology-sources.test.mjs site/tools/ci/global-standard-sources.test.mjs site/tools/telegram/setup.test.mjs
+          node --test site/tools/ci/glossary-sources.test.mjs site/tools/ci/saek-bank-sources.test.mjs site/tools/ci/eoppep-sources.test.mjs site/tools/ci/pharmacology-sources.test.mjs site/tools/ci/global-standard-sources.test.mjs site/tools/ci/global-standard-lessons-sources.test.mjs site/tools/telegram/setup.test.mjs
       - name: Verify that approved excerpts occur in their archived PDFs
         run: |
           if node -e 'process.exit(require("./site/functions/answer-grader/book-passage-reviews.json").records.some(r => ["approved-for-grading", "pending"].includes(r.decision)) ? 0 : 1)' && ! command -v pdftotext >/dev/null; then

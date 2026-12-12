@@ -1,0 +1,485 @@
+{
+ "date": "2026-12-12",
+ "method": "Lesson by lesson: every theory paragraph (T), protocol step (S), red flag (R) and quiz question (Q) is read against open primary sources. checked = its key statements match a verbatim passage; partial = some statements matched, the rest are standard material for which no open source was reached and no error was found; corrected = an error was found and the text now follows the quoted source; reviewed = no open source reached and no error found. Sources are shown to students only in the page's closing fold.",
+ "lessons": {
+  "L1-01": {
+   "date": "2026-12-12",
+   "units": [
+    {
+     "id": "T1",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+       "section": "OpenStax A&P 2e §19.4",
+       "quote": "Using these numbers, the mean CO is 5.25 L/min, with a range of 4.0–8.0 L/min."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+       "section": "OpenStax A&P 2e §19.4",
+       "quote": "A mean SV for a resting 70-kg (150-lb) individual would be approximately 70 mL."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+       "section": "OpenStax A&P 2e §19.4",
+       "quote": "the contraction of the atria, the atrial kick, plays a crucial role by providing the last 20–30 percent of ventricular filling."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+       "section": "OpenStax A&P 2e §19.4",
+       "quote": "within physiological limits, the force of heart contraction is directly proportional to the initial length of the muscle fiber."
+      }
+     ],
+     "note": "DO2/VO2/O2ER/SvO2/SVR values: standard physiology, no open source reached."
+    },
+    {
+     "id": "T2",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+       "section": "OpenStax A&P 2e §22.2",
+       "quote": "The right lung consists of three lobes: the superior, middle, and inferior lobes. The left lung consists of two lobes: the superior and inferior lobes."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+       "section": "OpenStax A&P 2e §22.2",
+       "quote": "The cardiac notch is an indentation on the surface of the left lung, and it allows space for the heart"
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+       "section": "OpenStax A&P 2e §22.3",
+       "quote": "Boyle discovered that the pressure of a gas is inversely proportional to its volume"
+      }
+     ]
+    },
+    {
+     "id": "T3",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+       "section": "OpenStax A&P 2e §22.5",
+       "quote": "A lower, more acidic pH promotes oxygen dissociation from hemoglobin."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+       "section": "OpenStax A&P 2e §22.5",
+       "quote": "BPG promotes the disassociation of oxygen from hemoglobin."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+       "section": "OpenStax A&P 2e §22.5",
+       "quote": "a higher temperature promotes hemoglobin and oxygen to dissociate faster, whereas a lower temperature inhibits dissociation"
+      }
+     ],
+     "note": "P50 26.8 mmHg and CaO2 formula: no open source reached."
+    },
+    {
+     "id": "T4",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+       "section": "OpenStax A&P 2e §22.4",
+       "quote": "factors such as regional gravity effects on blood, blocked alveolar ducts, or disease can cause ventilation and perfusion to be imbalanced."
+      }
+     ]
+    },
+    {
+     "id": "T5",
+     "status": "reviewed",
+     "evidence": [],
+     "note": "Type I/II thresholds: no open source reached; no error found."
+    },
+    {
+     "id": "T6",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "When CPP falls below 50 mm Hg, the brain may become ischemic."
+      },
+      {
+       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines",
+       "section": "RCUK 2025 Post-resuscitation care",
+       "quote": "titrate the inspired oxygen to achieve an arterial oxygen saturation of 94-98%, and ventilate lungs to achieve normocapnia. Aim for a systolic blood pressure > 100 mmHg or a mean arterial pressure > 60-65 mmHg."
+      }
+     ],
+     "note": "Autoregulation range 50–150 contradicted T11 (60–160); numbers removed. CPP target aligned to MSD."
+    },
+    {
+     "id": "T7",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "T8",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+       "section": "OpenStax A&P 2e §22.3",
+       "quote": "anatomical dead space , which is air that is present in the airway that never reaches the alveoli and therefore never participates in gas exchange."
+      }
+     ]
+    },
+    {
+     "id": "T9",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "T10",
+     "status": "checked",
+     "evidence": [
+      {
+       "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/emergency-oxygen/",
+       "section": "BTS Emergency Oxygen guideline page",
+       "quote": "the recommended target saturation range for acutely ill patients not at risk of hypercapnic respiratory failure is 94–98% and for those with known COPD, or other known risk factors for hypercapnic respiratory failure, a target saturation range of 88–92% is suggested"
+      }
+     ]
+    },
+    {
+     "id": "T11",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "Systemic complications from trauma (eg, hypotension from hemorrhage or hypoxia from pulmonary injuries) can also contribute to cerebral ischemia and are often known as secondary brain insults."
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "Hypertension (usually with increased pulse pressure) Bradycardia Respiratory depression"
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "Cerebral venous drainage can be enhanced (thus lowering ICP) by elevating the head of the bed to 30° and by keeping the patient’s head in a midline position."
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "Prophylactic hyperventilation (PaCO 2 25 to 35 mm Hg) is not recommended."
+      }
+     ],
+     "note": "\"One SBP < 90 doubles mortality\" had no reachable source; replaced with MSD statement. Autoregulation range removed."
+    },
+    {
+     "id": "T12",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+       "section": "OpenStax A&P 2e §22.4",
+       "quote": "The partial pressure of oxygen in alveolar air is about 104 mm Hg, whereas the partial pressure of oxygenated blood in pulmonary veins is about 100 mm Hg."
+      }
+     ],
+     "note": "A−a gradient rule: no open source reached."
+    },
+    {
+     "id": "T13",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "T14",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "T15",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock",
+       "section": "MSD Manual Professional, Shock",
+       "quote": "laboratory results (eg, elevated lactate [> 2.0 mmol/L])"
+      }
+     ]
+    },
+    {
+     "id": "T16",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "T17",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "T18",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+       "section": "OpenStax A&P 2e §22.3",
+       "quote": "Tidal volume (TV) is the amount of air that normally enters the lungs during quiet breathing, which is about 500 milliliters."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+       "section": "OpenStax A&P 2e §22.3",
+       "quote": "anatomical dead space , which is air that is present in the airway that never reaches the alveoli and therefore never participates in gas exchange."
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.nice.org.uk/guidance/ng232/chapter/Recommendations",
+       "section": "NICE NG232 rec. 1.8.10",
+       "quote": "Maintain the mean arterial pressure at 80 mmHg or more by infusion of fluid and vasopressors, as indicated."
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "the goal is to maintain ICP at < 25 mm Hg (sometimes a cutoff of 20 mm Hg) and CPP as close as possible to 60 mm Hg."
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "When CPP falls below 50 mm Hg, the brain may become ischemic."
+      },
+      {
+       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines",
+       "section": "RCUK 2025 Post-resuscitation care",
+       "quote": "titrate the inspired oxygen to achieve an arterial oxygen saturation of 94-98%, and ventilate lungs to achieve normocapnia. Aim for a systolic blood pressure > 100 mmHg or a mean arterial pressure > 60-65 mmHg."
+      }
+     ],
+     "note": "Was \"SBP ≥ 110 (MAP ≥ 80–85)\"; now NICE MAP ≥ 80."
+    },
+    {
+     "id": "S2",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "S3",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/emergency-oxygen/",
+       "section": "BTS Emergency Oxygen guideline page",
+       "quote": "the recommended target saturation range for acutely ill patients not at risk of hypercapnic respiratory failure is 94–98% and for those with known COPD, or other known risk factors for hypercapnic respiratory failure, a target saturation range of 88–92% is suggested"
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/carbon-monoxide-poisoning",
+       "section": "MSD Manual Professional, Carbon Monoxide Poisoning",
+       "quote": "They are given 100% oxygen (by nonrebreather mask) and treated supportively"
+      },
+      {
+       "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750038.html",
+       "section": "CDC/NIOSH ERSH-DB, Hydrogen cyanide",
+       "quote": "Immediately administer 100% oxygen."
+      },
+      {
+       "url": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
+       "section": "NICE NG229 rec. 1.5.12",
+       "quote": "Do not offer maternal facial oxygen therapy as part of conservative measures because it may harm the baby. However, it can be used if it is given for maternal issues such as hypoxia"
+      },
+      {
+       "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pneumothorax",
+       "section": "MSD Manual Professional, Pneumothorax",
+       "quote": "Oxygen therapy for primary spontaneous pneumothorax in patients who are not hypoxemic, though used by some, has minimal evidence and is not part of current recommendations"
+      },
+      {
+       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/post-resuscitation-care-guidelines",
+       "section": "RCUK 2025 Post-resuscitation care",
+       "quote": "titrate the inspired oxygen to achieve an arterial oxygen saturation of 94-98%, and ventilate lungs to achieve normocapnia. Aim for a systolic blood pressure > 100 mmHg or a mean arterial pressure > 60-65 mmHg."
+      }
+     ],
+     "note": "Removed \"100% O2 regardless of SpO2\" for pneumothorax and for pregnancy with fetal distress."
+    },
+    {
+     "id": "S4",
+     "status": "corrected",
+     "evidence": [],
+     "note": "Removed an unsupported inference (\"worse dyspnoea means a contractility problem\")."
+    },
+    {
+     "id": "S5",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+       "section": "RCUK 2025 Adult ALS",
+       "quote": "ventilate the lungs at a rate of 10 min –1 and continue chest compressions without pausing during ventilations."
+      },
+      {
+       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines",
+       "section": "RCUK 2025 Adult ALS",
+       "quote": "Give each inspiratory breath over 1 s to achieve a visible chest rise."
+      }
+     ],
+     "note": "Was 10–12/min; RCUK 2025 states 10/min, each breath over 1 s."
+    },
+    {
+     "id": "S6",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "R1",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/carbon-monoxide-poisoning",
+       "section": "MSD Manual Professional, Carbon Monoxide Poisoning",
+       "quote": "the pulse oximeter cannot differentiate normal hemoglobin from carboxyhemoglobin and thus provides a falsely elevated oxyhemoglobin reading"
+      },
+      {
+       "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750038.html",
+       "section": "CDC/NIOSH ERSH-DB, Hydrogen cyanide",
+       "quote": "Severe signs of oxygen deprivation in the absence of blue discoloration of the skin suggest cyanide poisoning."
+      }
+     ],
+     "note": "The oximeter error applies to CO, not to cyanide."
+    },
+    {
+     "id": "R2",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "R3",
+     "status": "checked",
+     "evidence": [
+      {
+       "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/emergency-oxygen/",
+       "section": "BTS Emergency Oxygen guideline page",
+       "quote": "the recommended target saturation range for acutely ill patients not at risk of hypercapnic respiratory failure is 94–98% and for those with known COPD, or other known risk factors for hypercapnic respiratory failure, a target saturation range of 88–92% is suggested"
+      }
+     ]
+    },
+    {
+     "id": "Q1",
+     "status": "checked",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+       "section": "OpenStax A&P 2e §22.5",
+       "quote": "A lower, more acidic pH promotes oxygen dissociation from hemoglobin."
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+       "section": "OpenStax A&P 2e §22.5",
+       "quote": "a higher temperature promotes hemoglobin and oxygen to dissociate faster, whereas a lower temperature inhibits dissociation"
+      }
+     ]
+    },
+    {
+     "id": "Q2",
+     "status": "checked",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "Hypertension (usually with increased pulse pressure) Bradycardia Respiratory depression"
+      }
+     ],
+     "note": "MAP arithmetic checked."
+    },
+    {
+     "id": "Q3",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "Q4",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+       "section": "OpenStax A&P 2e §19.4",
+       "quote": "the contraction of the atria, the atrial kick, plays a crucial role by providing the last 20–30 percent of ventricular filling."
+      }
+     ]
+    },
+    {
+     "id": "Q5",
+     "status": "reviewed",
+     "evidence": []
+    },
+    {
+     "id": "Q6",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "Systemic complications from trauma (eg, hypotension from hemorrhage or hypoxia from pulmonary injuries) can also contribute to cerebral ischemia and are often known as secondary brain insults."
+      }
+     ]
+    },
+    {
+     "id": "Q7",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/emergency-oxygen/",
+       "section": "BTS Emergency Oxygen guideline page",
+       "quote": "the recommended target saturation range for acutely ill patients not at risk of hypercapnic respiratory failure is 94–98% and for those with known COPD, or other known risk factors for hypercapnic respiratory failure, a target saturation range of 88–92% is suggested"
+      },
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+       "section": "OpenStax A&P 2e §22.5",
+       "quote": "Hemoglobin that is saturated with oxygen does not readily bind carbon dioxide."
+      }
+     ]
+    },
+    {
+     "id": "Q8",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+       "section": "OpenStax A&P 2e §22.3",
+       "quote": "anatomical dead space , which is air that is present in the airway that never reaches the alveoli and therefore never participates in gas exchange."
+      }
+     ]
+    },
+    {
+     "id": "Q9",
+     "status": "checked",
+     "evidence": [],
+     "note": "Arithmetic: (100 + 120) / 3 = 73.3."
+    },
+    {
+     "id": "Q10",
+     "status": "partial",
+     "evidence": [
+      {
+       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+       "section": "OpenStax A&P 2e §22.4",
+       "quote": "The partial pressure of oxygen in alveolar air is about 104 mm Hg, whereas the partial pressure of oxygenated blood in pulmonary veins is about 100 mm Hg."
+      }
+     ],
+     "note": "Arithmetic checked: 0.21 × 713 − 50 = 99.7."
+    },
+    {
+     "id": "Q11",
+     "status": "corrected",
+     "evidence": [
+      {
+       "url": "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi",
+       "section": "MSD Manual Professional, Traumatic Brain Injury",
+       "quote": "the goal is to maintain ICP at < 25 mm Hg (sometimes a cutoff of 20 mm Hg) and CPP as close as possible to 60 mm Hg."
+      }
+     ],
+     "note": "Arithmetic checked; target aligned to MSD."
+    },
+    {
+     "id": "Q12",
+     "status": "reviewed",
+     "evidence": []
+    }
+   ]
+  }
+ }
+}
