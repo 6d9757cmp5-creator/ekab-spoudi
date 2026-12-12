@@ -28,10 +28,12 @@ jobs:
         run: node site/tools/ci/prepare-site.mjs "$RUNNER_TEMP/preview"
       - name: Production exclusions and route catalog
         run: python3 site/tools/ci/pages-artifact.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/pages"
+      - name: Material counts for the README badges
+        run: node site/tools/readme-stats/build-stats.mjs "$RUNNER_TEMP/pages/readme-stats.json"
       - name: Every page and its local links resolve in the published tree
         working-directory: ${{ runner.temp }}/pages
         run: |
-          test -f index.html && test -f sw.js && test -f architecture-routes.json && test -f .well-known/tdmrep.json
+          test -f index.html && test -f sw.js && test -f architecture-routes.json && test -f .well-known/tdmrep.json && test -s readme-stats.json
           left=$(find . -name '*.html' -exec sh -c '[ "$(head -n 1 "$1")" = "---" ] && echo "$1"' _ {} \; | head -n 5)
           if [ -n "$left" ]; then echo "Front matter left in: $left" >&2; exit 1; fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

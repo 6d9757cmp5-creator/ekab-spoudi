@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="150" viewBox="0 0 800 150" role="img" aria-label="Μόνιτορ: φλεβοκομβικός ρυθμός 75 σφύξεις το λεπτό, με καρδιά που χτυπά σε κάθε QRS">
+  <title>Μόνιτορ ΗΚΓ: φλεβοκομβικός ρυθμός 75/λεπτό</title>
+  <style>
+    .beat { animation: pulse 0.8s linear infinite; transform-origin: 12px 12px; }
+    .trace { animation: scroll 0.8s linear infinite; }
+    .pen { animation: pen 0.8s linear infinite; }
+    .hr { animation: blink 0.8s linear infinite; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+    @keyframes pulse {
+      0%, 30% { transform: scale(1); }
+      35% { transform: scale(1.28); }
+      42% { transform: scale(0.96); }
+      50%, 100% { transform: scale(1); }
+    }
+    @keyframes pen {
+      0%, 8.3% { transform: translateY(0); }
+      14.2% { transform: translateY(-4px); }
+      20%, 28.3% { transform: translateY(0); }
+      30.8% { transform: translateY(4px); }
+      34.2% { transform: translateY(-42px); }
+      37.5% { transform: translateY(12px); }
+      40%, 50% { transform: translateY(0); }
+      60% { transform: translateY(-6px); }
+      70%, 100% { transform: translateY(0); }
+    }
+    @keyframes blink { 0%, 30% { opacity: .55; } 35% { opacity: 1; } 55%, 100% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .beat, .trace, .pen, .hr { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="fade" x1="90" y1="0" x2="690" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="tail"><rect x="90" y="0" width="600" height="150" fill="url(#fade)"/></mask>
+    <clipPath id="screen"><rect x="90" y="10" width="600" height="130"/></clipPath>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="1" y="1" width="798" height="148" rx="16" fill="#08161b" stroke="#1d3a42" stroke-width="2"/>
+  <path d="M90,14V136M110,14V136M130,14V136M150,14V136M170,14V136M190,14V136M210,14V136M230,14V136M250,14V136M270,14V136M290,14V136M310,14V136M330,14V136M350,14V136M370,14V136M390,14V136M410,14V136M430,14V136M450,14V136M470,14V136M490,14V136M510,14V136M530,14V136M550,14V136M570,14V136M590,14V136M610,14V136M630,14V136M650,14V136M670,14V136M690,14V136M90,14H690M90,34H690M90,54H690M90,74H690M90,94H690M90,114H690M90,134H690" stroke="#123a33" stroke-width="1" fill="none"/>
+  <g transform="translate(19,43) scale(2.6)">
+    <g class="beat" filter="url(#glow)">
+      <path d="M12 21.2l-1.4-1.3C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6L12 21.2z" fill="none" stroke="#ff4d5a" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g clip-path="url(#screen)" mask="url(#tail)">
+    <path class="trace" d="M90,70 L100,70 Q107,62 114,70 L124,70 L127,74 L131,28 L135,82 L138,70 L150,70 Q162,58 174,70 L210,70 L220,70 Q227,62 234,70 L244,70 L247,74 L251,28 L255,82 L258,70 L270,70 Q282,58 294,70 L330,70 L340,70 Q347,62 354,70 L364,70 L367,74 L371,28 L375,82 L378,70 L390,70 Q402,58 414,70 L450,70 L460,70 Q467,62 474,70 L484,70 L487,74 L491,28 L495,82 L498,70 L510,70 Q522,58 534,70 L570,70 L580,70 Q587,62 594,70 L604,70 L607,74 L611,28 L615,82 L618,70 L630,70 Q642,58 654,70 L690,70 L700,70 Q707,62 714,70 L724,70 L727,74 L731,28 L735,82 L738,70 L750,70 Q762,58 774,70 L810,70 L820,70 Q827,62 834,70 L844,70 L847,74 L851,28 L855,82 L858,70 L870,70 Q882,58 894,70 L930,70" fill="none" stroke="#3dfc8f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+  </g>
+  <circle class="pen" cx="690" cy="70" r="4" fill="#d8ffe8" filter="url(#glow)"/>
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="748" y="40" font-size="13" fill="#3dfc8f" letter-spacing="1">HR</text>
+    <text class="hr" x="748" y="88" font-size="40" font-weight="700" fill="#3dfc8f">75</text>
+    <text x="748" y="112" font-size="12" fill="#7fbf9c">bpm</text>
+  </g>
+</svg>
