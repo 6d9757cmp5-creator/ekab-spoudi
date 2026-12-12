@@ -234,7 +234,7 @@ function filterCatalog(){
   heading.hidden=!Array.from(list?.children||[]).some(li=>!li.hidden);
  }
  const count=$('#catalogResultInfo');if(count)count.textContent=total?`Εμφανίζονται ${visible} από ${total} αποτελέσματα · κύλισε τη σελίδα για τα υπόλοιπα.`:'Δεν βρέθηκε αντίστοιχη ερώτηση.';
- const more=$('#catalogMore');if(more){more.hidden=total<=catalogVisibleLimit;more.textContent=`Εμφάνιση ${Math.min(24,total-catalogVisibleLimit)} ακόμη ερωτήσεων`;}
+ const more=$("#catalogMore");if(more){const step=window.matchMedia("(min-width:960px)").matches?4:24;more.hidden=total<=catalogVisibleLimit;more.textContent=`Εμφάνιση ${Math.min(step,total-catalogVisibleLimit)} ακόμη ερωτήσεων`;}
  updateCatalogReaderNavigation();
 }
 // Catalog navigation uses the same group/search filters as the visible question list.
@@ -342,7 +342,7 @@ for(const [field,key] of [['#catalogReaderSosNotes','sosNotes'],['#catalogReader
 }
 $('#catalogSearch').addEventListener('input',()=>{catalogVisibleLimit=24;filterCatalog()});
 $('#catalogGroupFilter').addEventListener('change',()=>{catalogVisibleLimit=24;filterCatalog()});
-$('#catalogMore').addEventListener('click',()=>{catalogVisibleLimit+=24;filterCatalog()});
+$('#catalogMore').addEventListener('click',()=>{catalogVisibleLimit+=window.matchMedia('(min-width:960px)').matches?4:24;filterCatalog()});
 const allQuestionsPanel=$('#allQuestionsPanel'),allQuestionsToggle=$('#allQuestionsToggle');
 if(allQuestionsPanel&&allQuestionsToggle){
  const home=$('#homeView'),reader=$('#catalogReader');
@@ -370,7 +370,7 @@ if(allQuestionsPanel&&allQuestionsToggle){
  allQuestionsPanel.addEventListener('toggle',()=>{if(allQuestionsPanel.open)renderAllQuestions();syncCatalogLayout()});
  allQuestionsToggle.addEventListener('click',()=>{
   allQuestionsPanel.open=!allQuestionsPanel.open;
-  if(allQuestionsPanel.open){renderAllQuestions();catalogVisibleLimit=24;filterCatalog()}
+  if(allQuestionsPanel.open){renderAllQuestions();catalogVisibleLimit=desktop.matches?4:24;filterCatalog()}
   syncCatalogLayout();
   if(allQuestionsPanel.open&&!desktop.matches)allQuestionsPanel.scrollIntoView({behavior:'smooth',block:'start'});
  });
