@@ -151,7 +151,12 @@ function render(container,result){
  if(takeaway&&takeaway.trim()!==correct?.trim()&&takeaway.trim()!==result.explanation?.trim())
   section('Τι να θυμάσαι',takeaway,'ai-grading-takeaway');
  const src=result.studySource;
- if(src&&typeof src.href==='string'&&/^(https:\/\/|saek-course-\d+\.html#lesson-\d+$)/.test(src.href)){
+ // External sources never appear in the feedback itself: they go to the page's closing
+ // «Πηγές και τεκμηρίωση» fold. Only an in-app SAEK chapter is shown, as where to study.
+ if(src&&typeof src.href==='string'&&/^https:\/\//.test(src.href)){
+  try{window.EkabSourcesFold?.([{label:String(src.label||src.href),href:src.href}],'Πηγές αξιολογήσεων')}catch{}
+ }
+ else if(src&&typeof src.href==='string'&&/^saek-course-\d+\.html#lesson-\d+$/.test(src.href)){
   const block=document.createElement('section');block.className='ai-grading-section ai-grading-source';
   const name=document.createElement('strong');name.className='ai-grading-heading';name.textContent='Πού να το διαβάσεις';
   const link=document.createElement('a');link.href=src.href;link.textContent=String(src.label||src.href);
