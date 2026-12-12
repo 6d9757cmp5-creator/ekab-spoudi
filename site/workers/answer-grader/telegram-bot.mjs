@@ -19,6 +19,7 @@ const REPLIES = Object.freeze({
     '💬 Απορίες: ρώτα ό,τι δεν κατάλαβες\n' +
     '📅 Εξετάσεις / Πρακτικές: ημερομηνίες και ωράρια\n' +
     '🏠 Γενικά: γνωριμίες και ομάδες μελέτης\n\n' +
+    'Γράψε /oros και μια λέξη για τη μετάφραση ενός ιατρικού όρου.\n' +
     'Αν κάτι δεν δουλεύει στην εφαρμογή, γράψε μας. Το διαβάζουμε.',
   exams: 'Οι ημερομηνίες εξετάσεων ΕΟΠΠΕΠ ανακοινώνονται από τον επίσημο φορέα. Θα τις βρεις στις Εξετάσεις / Πρακτικές, όταν επιβεβαιωθούν.',
   ask: 'Για να πάρεις γρήγορη απάντηση, γράψε στις Απορίες:\n' +
@@ -38,6 +39,15 @@ export function commandReply(text, userId) {
   const cmd = match[1].toLowerCase();
   if (cmd === 'myid' || cmd === 'start') return userId ? `Το Telegram user ID σου είναι: ${userId}` : null;
   return REPLIES[cmd] || null;
+}
+
+/** The term asked for with /oros (or /όρος), or null when the message is not that command. An empty
+    argument still returns '' so the bot can explain how to use it, rather than ignoring the student. */
+export function termQuery(text) {
+  const match = /^\/(oros|όρος)(?:@(\w+))?(?:\s+([\s\S]{1,80}))?$/iu.exec(String(text || '').trim());
+  if (!match) return null;
+  if (match[2] && match[2].toLowerCase() !== 'ekab_spoudi_bot') return null;
+  return (match[3] || '').trim();
 }
 
 /** The sendMessage body for a Telegram update, or null when there is nothing to answer: no message, no
@@ -125,4 +135,42 @@ export function commandToTidy(update) {
   if (!message.from || message.from.is_bot) return null;
   if (!commandReply(message.text, message.from.id)) return null;
   return { chat_id: message.chat.id, message_id: message.message_id };
+}
+
+/* Term lookup. The lexicon is English→Greek, so a student can ask either way: the English term they met
+   in a book, or the Greek one they want the English for. Accents and case are ignored, because nobody
+   types a medical term with the right tonos on a phone. */
+export const TERM_LIMIT = 6;
+
+/** Strips accents and case so "Υπόταση", "υποταση" and "ΥΠΟΤΑΣΗ" all match. */
+export function foldTerm(text) {
+  return String(text ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+}
+
+/** Looks a term up both ways. Exact matches come first, then terms that start with it, then the rest. */
+export function findTerms(items, query, limit = TERM_LIMIT) {
+  const q = foldTerm(query);
+  if (q.length < 2 || !Array.isArray(items)) return [];
+  const score = entry => {
+    const all = [entry.en, ...(Array.isArray(entry.el) ? entry.el : [entry.el])].filter(Boolean).map(foldTerm);
+    if (all.includes(q)) return 0;
+    if (all.some(t => t.startsWith(q))) return 1;
+    if (all.some(t => t.includes(q))) return 2;
+    return 3;
+  };
+  return items
+    .map(entry => ({ entry, rank: score(entry) }))
+    .filter(x => x.rank < 3)
+    .sort((a, b) => a.rank - b.rank || a.entry.en.localeCompare(b.entry.en))
+    .slice(0, limit)
+    .map(x => x.entry);
+}
+
+/** What the bot says back. It never guesses a translation the lexicon does not have. */
+export function termReply(items, query) {
+  if (foldTerm(query).length < 2) return 'Γράψε τον όρο μετά την εντολή, π.χ. /oros υπόταση';
+  const found = findTerms(items, query);
+  if (!found.length) return `Δεν βρήκα τον όρο «${query}» στο λεξικό της εφαρμογής. Δοκίμασε άλλη γραφή ή τον αγγλικό όρο.`;
+  const lines = found.map(e => `• ${e.en} — ${(Array.isArray(e.el) ? e.el : [e.el]).join(', ')}`);
+  return `Όροι για «${query}»:\n${lines.join('\n')}\n\nΑπό το λεξικό της εφαρμογής. Δεν είναι κλινική οδηγία.`;
 }

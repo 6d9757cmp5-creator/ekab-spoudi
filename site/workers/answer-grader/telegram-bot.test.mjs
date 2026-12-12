@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, commandToTidy, SITE, GROUP_ANONYMOUS_BOT_ID } from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, commandToTidy, SITE, GROUP_ANONYMOUS_BOT_ID, findTerms, termReply, termQuery} from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
@@ -114,4 +114,37 @@ test('the extra commands answer with their text, and the bot is named in them', 
   assert.equal(commandReply('/ask@ekab_spoudi_bot', 1), commandReply('/ask', 1));
   assert.equal(commandReply('/ask@other_bot', 1), null);
   assert.match(commandReply('/exams', 1), /επίσημο φορέα/);
+});
+
+test('a term is found whatever the accents, the case or the language', () => {
+  const items = [
+    { en: 'hypotension', el: ['υπόταση'] },
+    { en: 'hypertension', el: ['υπέρταση'] },
+    { en: 'hypothermia', el: ['υποθερμία'] },
+  ];
+  assert.deepEqual(findTerms(items, 'ΥΠΟΤΑΣΗ').map(e => e.en), ['hypotension'], 'accents and case are ignored');
+  assert.deepEqual(findTerms(items, 'υπόταση').map(e => e.en), ['hypotension']);
+  assert.deepEqual(findTerms(items, 'hypot').map(e => e.en), ['hypotension', 'hypothermia'], 'a prefix finds both');
+  assert.deepEqual(findTerms(items, 'tension').map(e => e.en), ['hypertension', 'hypotension'], 'a part of the word still finds it');
+  assert.deepEqual(findTerms(items, 'ζ'), [], 'one letter is too little to search on');
+  assert.deepEqual(findTerms(items, 'καρδιά'), [], 'a term the lexicon lacks gives nothing');
+});
+
+test('the answer never invents a translation, and says where it comes from', () => {
+  const items = [{ en: 'hypotension', el: ['υπόταση', 'χαμηλή πίεση'] }];
+  const hit = termReply(items, 'υπόταση');
+  assert.match(hit, /hypotension — υπόταση, χαμηλή πίεση/);
+  assert.match(hit, /λεξικό της εφαρμογής/);
+  assert.match(termReply(items, 'καρδιά'), /Δεν βρήκα τον όρο/);
+  assert.match(termReply(items, ''), /Γράψε τον όρο μετά την εντολή/);
+});
+
+test('/oros is recognised with or without a word, in Greek or English, and not for other bots', () => {
+  assert.equal(termQuery('/oros υπόταση'), 'υπόταση');
+  assert.equal(termQuery('/όρος  υπόταση '), 'υπόταση');
+  assert.equal(termQuery('/oros@ekab_spoudi_bot hypotension'), 'hypotension');
+  assert.equal(termQuery('/oros'), '', 'no word still answers, with how to use it');
+  assert.equal(termQuery('/oros@other_bot x'), null);
+  assert.equal(termQuery('υπόταση'), null, 'plain talk in the group is not a lookup');
+  assert.equal(termQuery('/help'), null);
 });

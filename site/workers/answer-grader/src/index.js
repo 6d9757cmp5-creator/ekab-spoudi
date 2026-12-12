@@ -15,6 +15,7 @@ export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
 import { replyPayload, welcomePayload, moderationAction, penaltyFor, WARNING, commandToTidy } from '../telegram-bot.mjs';
 import { verifyTelegramLogin, appwriteUserId, displayName } from '../telegram-login.mjs';
+import { termQuery, termReply, GROUP_ANONYMOUS_BOT_ID } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -434,6 +435,14 @@ async fetch(request,env){
     console.log('telegram-bot: penalty failed: ' + String(e && e.message || e).slice(0, 300));
    }
   }
+  // /oros looks a term up in the app's own lexicon. Only the lexicon answers: the bot invents no translation.
+  const msg = update && update.message;
+  const asked = msg && !(msg.from && msg.from.is_bot && msg.from.id !== GROUP_ANONYMOUS_BOT_ID) ? termQuery(msg.text) : null;
+  if (asked !== null && asked !== undefined) {
+   const payload = { chat_id: msg.chat.id, text: termReply(await lexiconItems(LEXICON_SITE), asked), reply_to_message_id: msg.message_id };
+   if (msg.is_topic_message && msg.message_thread_id) payload.message_thread_id = msg.message_thread_id;
+   await tgSend(payload);
+  }
   await tgSend(replyPayload(update));
   await tgSend(welcomePayload(update));
   // The answer is posted; the command itself is removed so the group reads cleanly. Needs delete rights.
@@ -485,6 +494,16 @@ async fetch(request,env){
    headers:{'X-Appwrite-Project':env.APPWRITE_PROJECT_ID||'6ade83ec00260198ae34','X-Appwrite-Key':env.APPWRITE_API_KEY}}).catch(()=>null);
   return r&&(r.ok||r.status===404)?reply({ok:true},200,origin):reply({error:'Η διαγραφή δεν ολοκληρώθηκε'},502,origin);
  }
+const LEXICON_SITE='https://6d9757cmp5-creator.github.io/ekab-spoudi/';
+let lexiconCache=null,lexiconAt=0;
+async function lexiconItems(site){
+ if(lexiconCache&&Date.now()-lexiconAt<3600000)return lexiconCache;
+ const r=await fetch(site+'medical-lexicon.json',{signal:AbortSignal.timeout(8000)}).catch(()=>null);
+ if(!r||!r.ok)return lexiconCache||[];
+ const body=await r.json().catch(()=>null);
+ lexiconCache=Array.isArray(body&&body.items)?body.items:[];lexiconAt=Date.now();
+ return lexiconCache;
+}
  // Telegram login: the browser sends what the Telegram widget signed. We check that signature with the bot
  // token, then hand back a one-time Appwrite token. A browser can never assert who it is on its own.
  if(new URL(request.url).pathname.replace(/\/+$/,'')==='/telegram-login'){

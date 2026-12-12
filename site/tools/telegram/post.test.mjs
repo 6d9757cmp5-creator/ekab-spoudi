@@ -10,8 +10,7 @@ import { dirname, join } from 'node:path';
 import {
   isoWeek, announceText, changesText, tipText, quizPool, quizOfDay, quizMeta, flashcardOfDay,
   introOfDay, decoratedQuestion, labelledQuestion, trueFalseOfDay, mistakeOfDay, flashcardText, statsText,
-  LIMITS, SITE,
-} from './post.mjs';
+  LIMITS, SITE, photoChapters, photoQuizOfDay} from './post.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = f => JSON.parse(readFileSync(join(ROOT, ...f.split('/')), 'utf8'));
@@ -197,4 +196,34 @@ test('stats after the quiz read back only real numbers, and say nothing when nob
   assert.equal(text, 'Χθες απάντησαν 10 άτομα, 80% σωστά.');
   const one = statsText({ total_voter_count: 1, options: [{ voter_count: 0 }, { voter_count: 1 }] }, q);
   assert.equal(one, 'Χθες απάντησαν 1 άτομο, 100% σωστά.');
+});
+
+test('the picture question picks a chapter that really has a photo, and credits it', () => {
+  const review = {
+    assets: {
+      drawing: { filename: 'a.svg', title: 'Σχέδιο' },
+      photo: { filename: 'real-01-02.jpg', title: 'Οστά', caption: 'Πρόσθια όψη.', author: 'Αντιγόνη', license: 'Public domain' },
+    },
+    placements: { '01-01': ['drawing'], '01-02': ['drawing', 'photo'] },
+  };
+  assert.deepEqual(photoChapters(review), { '01-02': 'photo' }, 'a chapter with only an SVG is left out');
+
+  const pool = [
+    { id: 'a', courseId: '01', chapter: '1', question: 'Χωρίς εικόνα;', answer: 'Ναι', wrong: ['Όχι'], course: 'Ανατομία', chapterTitle: 'Κ1', href: 'x.html' },
+    { id: 'b', courseId: '01', chapter: '2', question: 'Τι δείχνει;', answer: 'Οστά', wrong: ['Μύες'], course: 'Ανατομία', chapterTitle: 'Κ2', href: 'y.html' },
+  ];
+  const q = photoQuizOfDay(pool, review, 0);
+  assert.equal(q.id, 'b', 'only the chapter with a photo can be picked');
+  assert.match(q.photo, /\/assets\/education\/real-01-02\.jpg$/);
+  assert.match(q.caption, /Αντιγόνη · Public domain/, 'the credit comes from the image, not from us');
+  assert.equal(q.options[q.correct], 'Οστά');
+  assert.equal(photoQuizOfDay(pool, { assets: {}, placements: {} }, 0), null, 'no photos, no question');
+});
+
+test('a photo whose name is not plain ASCII is skipped, so the URL we hand Telegram always works', () => {
+  const review = {
+    assets: { greek: { filename: 'Ανατομία.png', title: 'Τ' }, plain: { filename: 'real-01-02.jpg', title: 'Τ' } },
+    placements: { '01-01': ['greek'], '01-02': ['plain'] },
+  };
+  assert.deepEqual(photoChapters(review), { '01-02': 'plain' });
 });

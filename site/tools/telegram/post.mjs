@@ -114,6 +114,38 @@ export function quizMeta(pool, item) {
 /* Same bank, a different everyday day-to-day item than the poll, so a question never shows up twice on the
    same day in two guises. A flashcard is read, not answered: the question, then the real answer behind a
    spoiler, for a quick self-check instead of a multiple-choice tap. */
+/** The chapters that have a photo Telegram can actually show. SVG drawings are left out: sendPhoto
+    does not render them. Keyed "courseId-chapter", the way image-review-2026.json places them. */
+export function photoChapters(review) {
+  const assets = review?.assets || {}, placements = review?.placements || {};
+  const shows = key => /^[\w.-]+\.(jpe?g|png|webp)$/i.test(assets[key]?.filename || '');
+  const out = {};
+  for (const [chapter, keys] of Object.entries(placements)) {
+    const first = (keys || []).find(shows);
+    if (first) out[chapter] = first;
+  }
+  return out;
+}
+
+/** One question a day from a chapter that has a photo. The credit line is the image's own, never invented:
+    these are other people's pictures and their licence asks for it. */
+export function photoQuizOfDay(pool, review, day = dayNumber()) {
+  const chapters = photoChapters(review);
+  const assets = review?.assets || {};
+  const withPhoto = pool.filter(i => chapters[`${i.courseId}-${String(i.chapter).padStart(2, '0')}`]);
+  if (!withPhoto.length) return null;
+  const quiz = quizOfDay(withPhoto, day);
+  if (!quiz) return null;
+  const item = withPhoto[day % withPhoto.length];
+  const asset = assets[chapters[`${item.courseId}-${String(item.chapter).padStart(2, '0')}`]];
+  const credit = [asset.author, asset.license].filter(Boolean).join(' · ');
+  return {
+    ...quiz,
+    photo: SITE + 'assets/education/' + asset.filename,
+    caption: [asset.title, asset.caption, credit && `Εικόνα: ${credit}`].filter(Boolean).join('\n').slice(0, 1024),
+  };
+}
+
 export function flashcardOfDay(pool, day = dayNumber()) {
   if (!pool.length) return null;
   const item = pool[(day + Math.ceil(pool.length / 2)) % pool.length];
@@ -161,6 +193,7 @@ export function labelledQuestion(label, q, meta) {
 
 const TRUE_FALSE_LABEL = 'Σωστό ή λάθος, γρήγορα';
 const MISTAKE_LABEL = 'Βρες το λάθος';
+const PHOTO_LABEL = 'Η εικόνα της ημέρας';
 
 /* A faster, two-option tap: the same vetted answer and one of the same vetted wrong options the full quiz
    already uses, never a rewritten statement — just fewer options, picked a different day than the quiz or
@@ -294,6 +327,8 @@ export const BOT_COMMANDS = Object.freeze([
   { command: 'site', description: 'Άνοιγμα της εφαρμογής ΕΚΑΒ Σπουδή' },
   { command: 'quiz', description: 'Ερώτηση εξάσκησης, στην Εξάσκηση' },
   { command: 'help', description: 'Πώς είναι οργανωμένη η ομάδα' },
+  { command: 'ask', description: 'Πώς να γράψεις μια απορία' },
+  { command: 'oros', description: 'Μετάφραση ιατρικού όρου, π.χ. /oros υπόταση' },
 ]);
 
 /* Telegram δεν έχει ξεχωριστή «περιγραφή» ανά υποενότητα (topic) — μόνο όνομα και εικονίδιο. Η πιο κοντινή
@@ -489,12 +524,14 @@ async function main() {
 
   // Every poll-type game shares one selection function per kind, so yesterday's poll — whichever of the
   // four it was — can be re-picked the same deterministic way to read its stats back.
+  const review = file('content/saek/image-review-2026.json');
   const POLL_GAME = {
     quiz: { of: quizOfDay, label: null },
     truefalse: { of: trueFalseOfDay, label: TRUE_FALSE_LABEL },
     mistake: { of: mistakeOfDay, label: MISTAKE_LABEL },
+    photo: { of: (p, d) => photoQuizOfDay(p, review, d), label: PHOTO_LABEL },
   };
-  const FORMAT_BY_DAY = ['quiz', 'truefalse', 'flashcard', 'mistake'];
+  const FORMAT_BY_DAY = ['quiz', 'truefalse', 'flashcard', 'mistake', 'photo'];
   const format = FORMAT_BY_DAY[day % FORMAT_BY_DAY.length];
 
   // Yesterday's poll, if there was one (a flashcard has none to close): close it and say how many
@@ -542,8 +579,10 @@ async function main() {
   if (!q) return console.log('quiz: the pool is empty, posted nothing');
   const meta = quizMeta(pool, q);
   const question = game.label ? labelledQuestion(game.label, q, meta) : decoratedQuestion(q, meta, day);
-  say(`${format} ${q.id}, ${meta.position} of ${meta.total}`, `${question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
+  say(`${format} ${q.id}, ${meta.position} of ${meta.total}`, `${q.photo ? q.caption + '\n' + q.photo + '\n\n' : ''}${question}\n${q.options.map((o, i) => `${i === q.correct ? '*' : ' '} ${o}`).join('\n')}\n(${q.explanation})\n${q.href}`);
   if (dry || !ready) return;
+  // The picture goes up first; a Telegram poll cannot carry one. If it fails, the question still goes out.
+  if (q.photo) await send('quiz', 'sendPhoto', { photo: q.photo, caption: q.caption });
   const posted = await send('quiz', 'sendPoll', {
     question,
     options: q.options.map(text => ({ text })),
