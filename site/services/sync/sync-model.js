@@ -1,5 +1,6 @@
 import { validSeminarCourse, mergeSeminarCourse, SEMINAR_COURSES } from '../../app/seminars/seminar-sync.js';
 import { validNote, validNoteId } from '../notes/notes-store.js';
+import { ANSWER_LOGS, validAnswerLog, mergeAnswerLog } from './answer-logs.js';
 export const SCHEMA = 'ekab-sync-v1';
 export const DRAFT_SEPARATOR = '\n\n—— Σημείωση από άλλη συσκευή ——\n\n';
 const fields = new Set(['seen','weak','selfCorrect','selfAttempts','streak','draft','reviewHistory','nextReviewAt','readCompletedAt','sosNotes','readerNotes']);
@@ -34,6 +35,7 @@ export function validValue(key, value) {
       &&Number.isSafeInteger(h.lastAt)&&h.lastAt>=0&&h.lastAt<=4102444800000);
   }
   if (key.startsWith('n:')&&validNoteId(key.slice(2)))return value===null||validNote(value);
+  if (Object.hasOwn(ANSWER_LOGS,key)) return value===null || validAnswerLog(key,value);
   if (key==='theme') return value===null || value==='dark' || value==='light';
   if (/^s:(bls|pbls|ils|phtls|als)$/.test(key)) return value===null || validSeminarCourse(value);
   if (/^p:[A-Za-z0-9_-]{1,80}$/.test(key)) {
@@ -108,6 +110,12 @@ export function mergeEntry(key,a,b) {
     const preferred=a.at>b.at || a.at===b.at&&(a.writer>b.writer||a.writer===b.writer&&stable(a.v)>stable(b.v))?a:b;
     return {v:mergeSeminarCourse(a.v,b.v,preferred.v),clock:joinClock(a.clock,b.clock),
       at:Math.max(a.at,b.at),writer:preferred.writer,retired};
+  }
+  // Answer logs: always the union of both timelines, even for a causally newer write, so answers given on a
+  // device that had not yet received the other device's answers are never lost. A reset stays a null tombstone.
+  if(Object.hasOwn(ANSWER_LOGS,key)&&a.v!==null&&b.v!==null&&stable(a.v)!==stable(b.v)){
+    const preferred=a.at>b.at || a.at===b.at&&a.writer>=b.writer?a:b;
+    return {v:mergeAnswerLog(key,a.v,b.v),clock:joinClock(a.clock,b.clock),at:Math.max(a.at,b.at),writer:preferred.writer,retired};
   }
   // Independent device time counters only increase; never sum two copies of the same device.
   if(key.startsWith('t:')&&a.v!==null&&b.v!==null){

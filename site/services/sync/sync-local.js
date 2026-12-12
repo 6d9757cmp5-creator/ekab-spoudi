@@ -1,5 +1,6 @@
 import { readSeminarValues, applySeminarValues } from '../../app/seminars/seminar-sync.js';
 import { noteValues, applyNoteValues } from '../notes/notes-store.js';
+import { readAnswerLogValues, applyAnswerLogValues } from './answer-logs.js';
 export const QKEY='ekab-eoppep-official-v15';
 let syncDb, pdfDb;
 function open(name, stores) {
@@ -44,6 +45,7 @@ export function readLocalValues() {
   }
   Object.assign(values,readSeminarValues());
   Object.assign(values,noteValues());
+  Object.assign(values,readAnswerLogValues());
   return values;
 }
 export async function checkpoint(userId) {
@@ -93,6 +95,7 @@ export function applyValues(values) {
   }
   applySeminarValues(values);
   applyNoteValues(values);
+  applyAnswerLogValues(values);
   window.dispatchEvent(new Event('ekab:cloud-applied'));
   window.dispatchEvent(new Event('ekab:notes-changed'));
 }
