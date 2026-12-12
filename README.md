@@ -28,6 +28,14 @@
 
 Προετοιμασία για τις εξετάσεις ΕΟΠΠΕΠ, εξάσκηση με σενάρια και επανάληψη δεξιοτήτων.
 
+<p align="center">
+  <a href="site/content/eoppep/priority-questions.json"><img src="https://img.shields.io/badge/314-%CE%B5%CF%81%CF%89%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82%20%CE%95%CE%9F%CE%A0%CE%A0%CE%95%CE%A0-c62828?style=flat-square" alt="314 ερωτήσεις ΕΟΠΠΕΠ" /></a>
+  <a href="site/content/saek/exam-mcq.json"><img src="https://img.shields.io/badge/741-%CE%B5%CF%81%CF%89%CF%84%CE%AE%CF%83%CE%B5%CE%B9%CF%82%20%CE%A3%CE%91%CE%95%CE%9A-1565c0?style=flat-square" alt="741 ερωτήσεις ΣΑΕΚ" /></a>
+  <a href="site/content/saek/exam-bank.json"><img src="https://img.shields.io/badge/20-%CE%BC%CE%B1%CE%B8%CE%AE%CE%BC%CE%B1%CF%84%CE%B1%20%CE%A3%CE%91%CE%95%CE%9A-2e7d32?style=flat-square" alt="20 μαθήματα ΣΑΕΚ" /></a>
+  <a href="site/pages/source/mentor"><img src="https://img.shields.io/badge/6-%CE%B5%CF%81%CE%B3%CE%B1%CE%BB%CE%B5%CE%AF%CE%B1%20%CE%B4%CE%B5%CE%BE%CE%B9%CE%BF%CF%84%CE%AE%CF%84%CF%89%CE%BD-6a1b9a?style=flat-square" alt="6 εργαλεία δεξιοτήτων" /></a>
+  <a href="site/content/glossary/medical-lexicon.json"><img src="https://img.shields.io/badge/7.140-%CF%8C%CF%81%CE%BF%CE%B9%20%CE%BB%CE%B5%CE%BE%CE%B9%CE%BA%CE%BF%CF%8D-ef6c00?style=flat-square" alt="7.140 όροι λεξικού" /></a>
+</p>
+
 <p align="center"><a href="site/pages/source/project/arxitektoniki.html" title="Κάλυψη παραπομπών, όχι πλήρης επιστημονική επικύρωση"><img src="https://img.shields.io/badge/%CE%8E%CE%BB%CE%B7-%E2%9C%93%20PASS-brightgreen?style=flat-square" alt="Ύλη: κάλυψη παραπομπών στα κρίσιμα σημεία" /></a></p>
 
 <p align="center">
@@ -93,7 +101,7 @@ flowchart LR
   <img src=".github/brand/ekab-spoudi.svg" width="44" height="44" alt="ΕΚΑΒ Σπουδή" />
 </p>
 
-<p align="center"><strong>Φτιαγμένο με ❤️ για τους διασώστες της Ελλάδας</strong></p>
+<p align="center"><strong>Φτιαγμένο με <img src=".github/brand/heart-beat.svg" width="18" height="18" alt="❤️" /> για τους διασώστες της Ελλάδας</strong></p>
 
 <p align="center"><a href="#εκαβ-σπουδή">↑ Επιστροφή πάνω</a></p>
 
