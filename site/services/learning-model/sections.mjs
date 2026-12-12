@@ -65,7 +65,8 @@ export function globalStandardCatalog(data) {
   return out;
 }
 export function globalStandardRows(M, store, now = Date.now()) {
-  return Object.values(obj(store)).map(rec => {
+  // "done.*" records mark a passed lesson quiz or set on the step-by-step path; they are not questions.
+  return Object.entries(obj(store)).filter(([id]) => !id.startsWith('done.')).map(([, rec]) => {
     const ev = timelineEvents(rec);
     return { group: typeof rec?.g === 'string' && rec.g ? rec.g : 'Διεθνές πρότυπο', n: ev.length, s: ev.reduce((a, e) => a + e.g, 0), wrong: lastWrong(ev), R: withR(M, ev, now) };
   }).filter(r => r.n > 0);

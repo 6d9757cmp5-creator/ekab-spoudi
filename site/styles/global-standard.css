@@ -25,10 +25,21 @@
 .gs-lvl-h b{font-size:20px;font-weight:700}
 .gs-lvl-h .gs-en{color:var(--muted);font-size:14px}
 .gs-lvl-h .gs-sum{color:var(--muted);font-size:14px;line-height:1.5;margin-top:4px}
-.gs-std{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.gs-std span{background:rgba(118,118,128,.12);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:12px}
-:root[data-theme="dark"] .gs-std span{background:rgba(118,118,128,.24)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gs-std span{background:rgba(118,118,128,.24)}}
+.gs-lvl-h .gs-prog{color:var(--ink-2);font-size:14px;font-weight:600;margin-top:6px}
+
+/* Η πορεία σου: progress and the one next step */
+.gs-path{margin:6px 0 8px}
+.gs-path-h{font-size:17px;font-weight:700;margin:0 0 10px}
+.gs-bar{height:8px;border-radius:999px;background:rgba(118,118,128,.16);overflow:hidden}
+.gs-bar i{display:block;height:100%;background:var(--ink-2);border-radius:inherit}
+.gs-path-n{color:var(--muted);font-size:14px;margin:8px 0 12px}
+.gs-path-how{color:var(--muted);font-size:13px;margin:12px 0 0}
+.gs-go{display:inline-flex;align-items:center;min-height:44px;height:auto;text-decoration:none;max-width:100%;
+ white-space:normal;text-align:left;line-height:1.35;padding-top:10px;padding-bottom:10px;overflow-wrap:anywhere}
+.gs-next{margin:22px 0 0}
+.gs-no{color:var(--muted);font-weight:600;margin-right:4px}
+.gs-ok{color:var(--muted);font-size:13px;margin-top:6px}
+.b-cards a.gs-done b{color:var(--ink-2)}
 
 /* reader */
 .gs-reader h2{font-size:22px;margin:0 0 4px}
