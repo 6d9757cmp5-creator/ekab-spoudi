@@ -166,6 +166,7 @@ function eoppepCountdown(rotation, date) {
 /* The daily countdown: one message in General that is pinned and edited each morning, not re-posted. It is
    found by its first line, so no id has to be stored between runs. */
 export const COUNTDOWN_MARK = 'Αντίστροφη μέτρηση ΕΟΠΠΕΠ';
+const THEME_MARK = 'Το θέμα της εβδομάδας';
 
 /** The countdown text for a date: days left to the EOPPEP exam, or nothing once the exam has passed. */
 export function countdownText(examDate, date) {
@@ -198,6 +199,45 @@ export async function updateCountdownPin(call, chat, examDate, date, state, exam
   state.countdownMessageId = sent.message_id;
   state.countdownText = text;
   return 'countdown posted and pinned in Εξετάσεις / Πρακτικές';
+}
+
+/** Weeks since the rotation's start date — the same count the rest of this file uses. */
+export function weekFromStart(rotation, date) {
+  const start = new Date(String(rotation && rotation.start) + 'T12:00:00Z');
+  if (Number.isNaN(start.getTime())) return 0;
+  return Math.max(0, Math.floor((new Date(date + 'T12:00:00Z') - start) / (7 * 86400000)));
+}
+
+/** The pinned "theme of the week" text. Returns null when the rotation has no themes. */
+export function weeklyThemeText(rotation, week) {
+  const themes = rotation && rotation.weeklyThemes;
+  if (!Array.isArray(themes) || !themes.length) return null;
+  const theme = themes[week % themes.length];
+  if (!theme || !theme.title) return null;
+  return `${THEME_MARK}: ${theme.title}\n\n${theme.description || ''}`.trim();
+}
+
+/** Keeps one pinned message in Ανακοινώσεις showing this week's theme. It is edited, never re-sent, so the
+    topic does not fill up with one message a week. The message id is kept in theme-state.json. */
+export async function updateThemePin(call, chat, rotation, week, state, announcementsThread) {
+  const text = weeklyThemeText(rotation, week);
+  if (!text) return 'no weekly themes, nothing to pin';
+  if (state.themeMessageId) {
+    if (state.themeText === text) return 'theme already current';
+    try {
+      await call('editMessageText', { chat_id: chat, message_id: state.themeMessageId, text, link_preview_options: { is_disabled: true } });
+      state.themeText = text;
+      return 'theme updated';
+    } catch (e) {
+      // Someone deleted it by hand: a new one is posted below.
+      console.log(`theme message gone (${e.message}), posting a new one`);
+    }
+  }
+  const sent = await call('sendMessage', { chat_id: chat, message_thread_id: announcementsThread, text, link_preview_options: { is_disabled: true }, disable_notification: true });
+  await call('pinChatMessage', { chat_id: chat, message_id: sent.message_id, disable_notification: true });
+  state.themeMessageId = sent.message_id;
+  state.themeText = text;
+  return 'theme posted and pinned in Ανακοινώσεις';
 }
 
 /** Weekly theme announcement for Monday based on the week number. */
@@ -358,6 +398,11 @@ async function main() {
     const countdownState = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {};
     await step('countdown pin', () => updateCountdownPin(call, chat, rotationForCountdown.eoppepExamDate, date, countdownState, topics.examsAndPractical));
     writeFileSync(statePath, JSON.stringify(countdownState, null, 2) + '\n');
+
+    const themePath = join(ROOT, 'tools', 'telegram', 'theme-state.json');
+    const themeState = existsSync(themePath) ? JSON.parse(readFileSync(themePath, 'utf8')) : {};
+    await step('theme pin', () => updateThemePin(call, chat, rotationForCountdown, weekFromStart(rotationForCountdown, date), themeState, topics.announcements));
+    writeFileSync(themePath, JSON.stringify(themeState, null, 2) + '\n');
     let today = postsFor(date, posts);
     today.forEach(checkPost);
     if (!today.length) {

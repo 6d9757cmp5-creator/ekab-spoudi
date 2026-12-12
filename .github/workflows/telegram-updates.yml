@@ -68,6 +68,11 @@ jobs:
           curl -sf -H "Authorization: token ${{ github.token }}" \
             "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/countdown-state.json?ref=state" \
             | python3 -c "import sys,json,base64;d=json.load(sys.stdin);open('site/tools/telegram/countdown-state.json','wb').write(base64.b64decode(d.get('content','e30=')))" || true
+      - name: Load theme state from state branch
+        run: |
+          curl -sf -H "Authorization: token ${{ github.token }}" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/theme-state.json?ref=state" \
+            | python3 -c "import sys,json,base64;d=json.load(sys.stdin);open('site/tools/telegram/theme-state.json','wb').write(base64.b64decode(d.get('content','e30=')))" || true
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -117,6 +122,24 @@ jobs:
               "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/countdown-state.json" \
               -d "$body"
             echo "countdown-state.json saved to state branch"
+          fi
+      - name: Save theme message id, so next week's theme edits the same pinned message
+        if: steps.post.outputs.mode == 'weekly'
+        run: |
+          if [ -f site/tools/telegram/theme-state.json ]; then
+            content=$(base64 -w0 site/tools/telegram/theme-state.json)
+            sha=$(curl -sf -H "Authorization: token ${{ github.token }}" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/theme-state.json?ref=state" \
+              | python3 -c "import sys,json; print(json.load(sys.stdin).get('sha',''))" 2>/dev/null || echo "")
+            body="{\"message\":\"Telegram: θέμα της εβδομάδας [skip ci]\",\"content\":\"$content\",\"branch\":\"state\""
+            [ -n "$sha" ] && body="$body,\"sha\":\"$sha\""
+            body="$body}"
+            curl -sf -X PUT \
+              -H "Authorization: token ${{ github.token }}" \
+              -H "Content-Type: application/json" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/site/tools/telegram/theme-state.json" \
+              -d "$body"
+            echo "theme-state.json saved to state branch"
           fi
       - name: Save which poll is open, so tomorrow's quiz can close it
         if: steps.post.outputs.mode == 'quiz'

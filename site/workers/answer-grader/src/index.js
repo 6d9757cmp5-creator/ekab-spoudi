@@ -15,7 +15,7 @@ export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
 import { replyPayload, welcomePayload, moderationAction, penaltyFor, WARNING, commandToTidy } from '../telegram-bot.mjs';
 import { verifyTelegramLogin, appwriteUserId, displayName } from '../telegram-login.mjs';
-import { termQuery, termReply, GROUP_ANONYMOUS_BOT_ID } from '../telegram-bot.mjs';
+import { termQuery, termReply, inlineResults, INLINE_CACHE_SECONDS, GROUP_ANONYMOUS_BOT_ID } from '../telegram-bot.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -446,6 +446,22 @@ async fetch(request,env){
     console.log('telegram-bot: penalty failed: ' + String(e && e.message || e).slice(0, 300));
    }
   }
+  // Inline search: the student types @ekab_spoudi_bot and a word anywhere. Telegram shows the results only
+  // to them; nothing is posted unless they pick one, so no group is filled up by someone else's lookups.
+  if (update && update.inline_query) {
+   const results = inlineResults(await lexiconItems(LEXICON_SITE), update.inline_query.query);
+   try {
+    const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN.trim() + '/answerInlineQuery', {
+     method: 'POST', signal: AbortSignal.timeout(8000), headers: { 'content-type': 'application/json' },
+     body: JSON.stringify({ inline_query_id: update.inline_query.id, results, cache_time: INLINE_CACHE_SECONDS, is_personal: false }),
+    });
+    console.log('telegram-bot: answerInlineQuery HTTP ' + r.status);
+   } catch (e) {
+    console.log('telegram-bot: answerInlineQuery failed: ' + String(e && e.message || e).slice(0, 200));
+   }
+   return reply(null, 200);
+  }
+
   // /oros looks a term up in the app's own lexicon. Only the lexicon answers: the bot invents no translation.
   const msg = update && update.message;
   const asked = msg && !(msg.from && msg.from.is_bot && msg.from.id !== GROUP_ANONYMOUS_BOT_ID) ? termQuery(msg.text) : null;

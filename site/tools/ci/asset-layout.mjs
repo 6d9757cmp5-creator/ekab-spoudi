@@ -39,6 +39,7 @@ export const PUBLIC_ASSET_SOURCE = Object.freeze({
   "quick-access.js": "app/ui/quick-access.js",
   "robots.txt": "content/policies/robots.txt",
   "telegram-callback.js": "app/account/telegram-callback.js",
+  "telegram-miniapp.mjs": "app/ui/telegram-miniapp.mjs",
   "saek-exams-bank.json": "content/saek/exam-bank.json",
   "saek-search-A.json": "content/search/saek-semester-a-index.json",
   "saek-search-B.json": "content/search/saek-semester-b-index.json",

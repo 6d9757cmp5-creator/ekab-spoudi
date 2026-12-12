@@ -1331,3 +1331,10 @@ html main .b-you :is(#_,.b-form){margin:0 0 24px!important}
 .b-home-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .b-home-help .b-btn{flex:0 0 auto}
 .b-home-help [data-site-rating-status]{flex-basis:100%;margin:0}
+
+/* Inside Telegram the app borrows the user's own Telegram colours, so it does not look like a website
+   pasted into the client. Outside Telegram none of this applies. */
+html.in-telegram{background:var(--tg-bg-color,inherit)}
+html.in-telegram body{background:var(--tg-bg-color,inherit);color:var(--tg-text-color,inherit)}
+html.in-telegram .b-topbar,html.in-telegram .b-side{display:none}
+html.in-telegram .b-main{padding-top:12px}

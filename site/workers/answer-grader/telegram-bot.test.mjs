@@ -1,7 +1,7 @@
 // What the bot replies to a Telegram command, checked without any network call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, commandToTidy, SITE, GROUP_ANONYMOUS_BOT_ID, findTerms, termReply, termQuery} from './telegram-bot.mjs';
+import { commandReply, replyPayload, welcomePayload, moderationAction, penaltyFor, commandToTidy, SITE, GROUP_ANONYMOUS_BOT_ID, findTerms, termReply, termQuery, inlineResults} from './telegram-bot.mjs';
 
 test('commandReply answers the three known commands', () => {
   assert.ok(commandReply('/site').includes(SITE), 'the site command links the app');
@@ -147,4 +147,17 @@ test('/oros is recognised with or without a word, in Greek or English, and not f
   assert.equal(termQuery('/oros@other_bot x'), null);
   assert.equal(termQuery('υπόταση'), null, 'plain talk in the group is not a lookup');
   assert.equal(termQuery('/help'), null);
+});
+
+test('inline search offers terms to pick, and posts nothing by itself', () => {
+  const items = [{ en: 'epidemic', el: ['επιδημία'] }, { en: 'outbreak', el: ['έκρηξη', 'επιδημία'] }];
+  const hits = inlineResults(items, 'επιδημία');
+  assert.equal(hits.length, 2);
+  assert.match(hits[0].title, /epidemic — επιδημία/);
+  assert.match(hits[0].input_message_content.message_text, /λεξικό της ΕΚΑΒ Σπουδή/);
+  assert.ok(hits.every(h => h.type === 'article' && h.id), 'every result needs a type and an id');
+  assert.equal(new Set(hits.map(h => h.id)).size, hits.length, 'ids must differ or Telegram drops results');
+
+  assert.match(inlineResults(items, '')[0].title, /Γράψε μια ιατρική λέξη/);
+  assert.match(inlineResults(items, 'ζζζζ')[0].title, /Δεν βρέθηκε/);
 });

@@ -174,3 +174,37 @@ export function termReply(items, query) {
   const lines = found.map(e => `• ${e.en} — ${(Array.isArray(e.el) ? e.el : [e.el]).join(', ')}`);
   return `Όροι για «${query}»:\n${lines.join('\n')}\n\nΑπό το λεξικό της εφαρμογής. Δεν είναι κλινική οδηγία.`;
 }
+
+/* Inline mode: a student types @ekab_spoudi_bot and a word in any chat, picks a term, and only then is
+   anything posted. Nothing reaches a group unless the student chooses it, so no chat is filled up. */
+export const INLINE_CACHE_SECONDS = 300;
+
+/** The answerInlineQuery results for a term search, or the help entry when nothing was typed yet. */
+export function inlineResults(items, query, limit = TERM_LIMIT) {
+  const asked = String(query ?? '').trim();
+  if (foldTerm(asked).length < 2) return [{
+    type: 'article',
+    id: 'how',
+    title: 'Γράψε μια ιατρική λέξη',
+    description: 'Ελληνικά ή αγγλικά, π.χ. επιδημία ή epidemic.',
+    input_message_content: { message_text: 'Γράψε @ekab_spoudi_bot και μια ιατρική λέξη για τη μετάφρασή της.' },
+  }];
+  const found = findTerms(items, asked, limit);
+  if (!found.length) return [{
+    type: 'article',
+    id: 'none',
+    title: `Δεν βρέθηκε «${asked}»`,
+    description: 'Δοκίμασε άλλη γραφή ή τον αγγλικό όρο.',
+    input_message_content: { message_text: `Ο όρος «${asked}» δεν είναι στο λεξικό της ΕΚΑΒ Σπουδή.` },
+  }];
+  return found.map((entry, i) => {
+    const greek = (Array.isArray(entry.el) ? entry.el : [entry.el]).filter(Boolean).join(', ');
+    return {
+      type: 'article',
+      id: String(i) + '-' + entry.en.slice(0, 48),
+      title: `${entry.en} — ${greek}`.slice(0, 120),
+      description: 'Από το λεξικό της ΕΚΑΒ Σπουδή',
+      input_message_content: { message_text: `${entry.en} — ${greek}\n\nΑπό το λεξικό της ΕΚΑΒ Σπουδή. Δεν είναι κλινική οδηγία.` },
+    };
+  });
+}

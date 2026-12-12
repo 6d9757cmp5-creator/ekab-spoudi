@@ -194,3 +194,34 @@ test('the countdown is posted once in the Exams topic, then edited, not posted a
   assert.equal(sent.at(-1).method, 'editMessageText');
   assert.equal(sent.at(-1).body.message_id, 77);
 });
+
+import { weeklyThemeText, updateThemePin, weekFromStart } from './setup.mjs';
+test('the week count follows the rotation start date', () => {
+  const r = { start: '2026-01-05' };
+  assert.equal(weekFromStart(r, '2026-01-05'), 0);
+  assert.equal(weekFromStart(r, '2026-01-12'), 1);
+  assert.equal(weekFromStart(r, '2025-12-01'), 0, 'a date before the start is week 0, never negative');
+  assert.equal(weekFromStart({}, '2026-01-05'), 0, 'a rotation without a start does not crash');
+});
+
+test('the theme of the week is pinned once, then edited each week', async () => {
+  const rotation = { weeklyThemes: [{ title: 'Αεραγωγός', description: 'Α' }, { title: 'Κυκλοφορικό', description: 'Β' }] };
+  assert.match(weeklyThemeText(rotation, 0), /Το θέμα της εβδομάδας: Αεραγωγός/);
+  assert.equal(weeklyThemeText({ weeklyThemes: [] }, 0), null);
+
+  const sent = [];
+  const call = async (method, body) => { sent.push({ method, body }); return method === 'sendMessage' ? { message_id: 55 } : true; };
+  const state = {};
+  await updateThemePin(call, -100, rotation, 0, state, 5);
+  assert.equal(sent[0].body.message_thread_id, 5, 'it goes to Ανακοινώσεις');
+  assert.equal(sent[1].method, 'pinChatMessage');
+  assert.equal(state.themeMessageId, 55);
+
+  assert.equal(await updateThemePin(call, -100, rotation, 0, state, 5), 'theme already current');
+  assert.equal(sent.length, 2, 'the same week sends nothing new');
+
+  await updateThemePin(call, -100, rotation, 1, state, 5);
+  assert.equal(sent.at(-1).method, 'editMessageText', 'a new week edits the pinned message');
+  assert.match(sent.at(-1).body.text, /Κυκλοφορικό/);
+  assert.equal(sent.filter(x => x.method === 'sendMessage').length, 1, 'never a second message');
+});
