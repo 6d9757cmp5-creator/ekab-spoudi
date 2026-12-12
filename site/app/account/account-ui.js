@@ -21,6 +21,53 @@ export function loginWithGoogle() {
   return account.createOAuth2Token({ provider: 'google', success, failure });
 }
 
+// Telegram login. The widget popup signs the user's Telegram data; our Worker checks that signature with the
+// bot token and answers with a one-time Appwrite token. The page never sees the bot token and cannot fake a user.
+const TELEGRAM_LOGIN_URL = 'https://ekab-spoudi-answer-grader.6d9757cmp5.workers.dev/telegram-login';
+// Telegram's widget wants the bot's numeric id, not its @username.
+const TELEGRAM_BOT_ID = '9189611721';
+const TELEGRAM_WIDGET = 'https://telegram.org/js/telegram-widget.js?22';
+let widgetScript = null;
+
+/** Loads Telegram's widget script once, on the first login attempt, so no third-party script runs unasked. */
+function loadTelegramWidget() {
+  if (window.Telegram?.Login) return Promise.resolve(true);
+  if (widgetScript) return widgetScript;
+  widgetScript = new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = TELEGRAM_WIDGET;
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.Telegram?.Login));
+    script.onerror = () => { widgetScript = null; resolve(false); };
+    document.head.append(script);
+  });
+  return widgetScript;
+}
+
+/** Opens the Telegram widget popup and resolves with what Telegram signed, or null if the user closed it. */
+export async function requestTelegramAuth(botId = TELEGRAM_BOT_ID) {
+  if (!await loadTelegramWidget()) return null;
+  return new Promise(resolve => {
+    const widget = window.Telegram?.Login;
+    if (!widget || typeof widget.auth !== 'function') { resolve(null); return; }
+    try { widget.auth({ bot_id: botId, request_access: false }, data => resolve(data || null)); }
+    catch { resolve(null); }
+  });
+}
+
+export async function loginWithTelegram() {
+  if (!cloudFeatures.telegramLogin) throw new Error('telegram-not-configured');
+  const data = await requestTelegramAuth();
+  if (!data) throw new Error('telegram-cancelled');
+  const response = await fetch(TELEGRAM_LOGIN_URL, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+  });
+  if (!response.ok) throw new Error('telegram-rejected');
+  const { userId, secret } = await response.json();
+  if (!userId || !secret) throw new Error('telegram-rejected');
+  return account.createSession(userId, secret);
+}
+
 export function initAccountUI() {
   if (initialized) return;
   initialized = true;
@@ -50,6 +97,7 @@ export function initAccountUI() {
     <div class="account-dialog-heading"><h2 id="accountTitle">Ο λογαριασμός σου</h2><button class="dialog-close" type="button" aria-label="Κλείσιμο λογαριασμού">×</button></div>
     <p data-account-message></p>
     <button class="btn google-signin full" type="button" data-google-login><span class="google-mark" aria-hidden="true">G</span>Συνέχεια με Google</button>
+    <button class="btn telegram-signin full" type="button" data-telegram-login><span class="telegram-mark" aria-hidden="true">✈</span>Συνέχεια με Telegram</button>
     <button class="btn secondary full apple-signin" type="button" disabled aria-describedby="appleSoon">Συνέχεια με Apple <span id="appleSoon" class="soon-tag">Σύντομα</span></button>
     <a class="btn secondary full" href="pages/you/subscription.html">Συνδρομή</a>
     <button class="btn secondary full" type="button" data-account-logout hidden>Αποσύνδεση</button>
@@ -81,6 +129,7 @@ export function initAccountUI() {
   document.body.append(dialog);
   const message = dialog.querySelector('[data-account-message]');
   const login = dialog.querySelector('[data-google-login]');
+  const telegramLogin = dialog.querySelector('[data-telegram-login]');
   const logout = dialog.querySelector('[data-account-logout]');
   const remove = dialog.querySelector('[data-account-delete]');
   const recallToggle=dialog.querySelector('[data-atlas-recall-toggle]');
@@ -128,13 +177,16 @@ export function initAccountUI() {
   function paint() {
     login.hidden = Boolean(user);
     login.disabled = !cloudFeatures.googleLogin;
+    telegramLogin.hidden = Boolean(user) || !cloudFeatures.telegramLogin;
+    telegramLogin.disabled = !cloudFeatures.telegramLogin;
     logout.hidden = !user;
     remove.hidden = !user;
+    const ways = [cloudFeatures.googleLogin && 'Google', cloudFeatures.telegramLogin && 'Telegram'].filter(Boolean);
     message.textContent = user
       ? 'Έχεις συνδεθεί ως ' + (user.name || user.email || 'χρήστης') + '.'
-      : cloudFeatures.googleLogin
-        ? 'Συνδέσου με τον λογαριασμό σου Google.'
-        : 'Η σύνδεση Google είναι σε προετοιμασία. Μπορείς να συνεχίσεις κανονικά τη μελέτη σου χωρίς λογαριασμό.';
+      : ways.length
+        ? 'Συνδέσου με ' + ways.join(' ή ') + '.'
+        : 'Η σύνδεση είναι σε προετοιμασία. Μπορείς να συνεχίσεις κανονικά τη μελέτη σου χωρίς λογαριασμό.';
   }
   const openAccount = () => {
     paint();
@@ -159,6 +211,20 @@ export function initAccountUI() {
     login.disabled = true;
     try { await loginWithGoogle(); }
     catch { message.textContent = 'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά αργότερα.'; login.disabled = !cloudFeatures.googleLogin; }
+  });
+  telegramLogin.addEventListener('click', async () => {
+    telegramLogin.disabled = true;
+    message.textContent = 'Άνοιξε το παράθυρο του Telegram…';
+    try {
+      await loginWithTelegram();
+      sessionHint('yes');
+      location.reload();
+    } catch (error) {
+      message.textContent = error?.message === 'telegram-cancelled'
+        ? 'Η σύνδεση με Telegram ακυρώθηκε. Η τοπική σου πρόοδος δεν επηρεάστηκε.'
+        : 'Η σύνδεση με Telegram δεν ολοκληρώθηκε. Δοκίμασε ξανά αργότερα.';
+      telegramLogin.disabled = !cloudFeatures.telegramLogin;
+    }
   });
   logout.addEventListener('click', async () => {
     logout.disabled = true;

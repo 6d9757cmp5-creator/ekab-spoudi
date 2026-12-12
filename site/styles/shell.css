@@ -565,6 +565,8 @@ a.w:active{transform:scale(.98)}
 #accountDialog .btn:disabled{opacity:.5;cursor:default}
 #accountDialog .google-signin{background:var(--raise);color:var(--ink);border:1px solid var(--line)}
 #accountDialog .google-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#4285f4;color:#fff;font-weight:700;font-size:13px}
+#accountDialog .telegram-signin{background:var(--raise);color:var(--ink);border:1px solid var(--line)}
+#accountDialog .telegram-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#229ed9;color:#fff;font-weight:700;font-size:13px}
 #accountDialog .danger-button{background:rgba(255,59,48,.12);color:#d70015}
 #accountDialog .actions{display:flex;flex-wrap:wrap;gap:8px}
 #accountDialog details{border:1px solid var(--line);border-radius:var(--radius-in);background:var(--surface)}

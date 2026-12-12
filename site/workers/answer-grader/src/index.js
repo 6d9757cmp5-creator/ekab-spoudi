@@ -14,6 +14,7 @@ import { forwardSiteRating, SiteRatings } from './site-ratings.mjs';
 export { SiteRatings };
 import { checkGradingHealth, readGradingHealth, mayRunGradingHealth } from './grading-health.mjs';
 import { replyPayload, welcomePayload, moderationAction, penaltyFor, WARNING, commandToTidy } from '../telegram-bot.mjs';
+import { verifyTelegramLogin, appwriteUserId, displayName } from '../telegram-login.mjs';
 
 const gradingSamples = {
   saek: { section:'saek', questionId:saekRubrics.items[0]?.id },
@@ -483,6 +484,27 @@ async fetch(request,env){
   const r=await fetch(endpoint+'/users/'+encodeURIComponent(who.id),{method:'DELETE',signal:AbortSignal.timeout(8000),
    headers:{'X-Appwrite-Project':env.APPWRITE_PROJECT_ID||'6ade83ec00260198ae34','X-Appwrite-Key':env.APPWRITE_API_KEY}}).catch(()=>null);
   return r&&(r.ok||r.status===404)?reply({ok:true},200,origin):reply({error:'Η διαγραφή δεν ολοκληρώθηκε'},502,origin);
+ }
+ // Telegram login: the browser sends what the Telegram widget signed. We check that signature with the bot
+ // token, then hand back a one-time Appwrite token. A browser can never assert who it is on its own.
+ if(new URL(request.url).pathname.replace(/\/+$/,'')==='/telegram-login'){
+  if(!env.APPWRITE_API_KEY||!env.TELEGRAM_BOT_TOKEN)return reply({error:'unavailable'},503,origin);
+  let data;try{data=await request.json()}catch{return reply({error:'Μη έγκυρα δεδομένα'},400,origin);}
+  let ok=false;try{ok=await verifyTelegramLogin(data,env.TELEGRAM_BOT_TOKEN)}catch{ok=false}
+  if(!ok)return reply({error:'Η σύνδεση Telegram δεν επιβεβαιώθηκε. Δοκίμασε ξανά.'},401,origin);
+  const endpoint=env.APPWRITE_ENDPOINT||'https://fra.cloud.appwrite.io/v1';
+  const headers={'Content-Type':'application/json','X-Appwrite-Project':env.APPWRITE_PROJECT_ID||'6ade83ec00260198ae34','X-Appwrite-Key':env.APPWRITE_API_KEY};
+  const userId=appwriteUserId(data.id);
+  // Appwrite answers 409 when the user is already there, which is the normal case on every login after the first.
+  const made=await fetch(endpoint+'/users',{method:'POST',signal:AbortSignal.timeout(8000),headers,
+   body:JSON.stringify({userId,name:displayName(data)})}).catch(()=>null);
+  if(!made||!(made.ok||made.status===409))return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},502,origin);
+  const token=await fetch(endpoint+'/users/'+encodeURIComponent(userId)+'/tokens',{method:'POST',
+   signal:AbortSignal.timeout(8000),headers,body:JSON.stringify({length:64,expire:120})}).catch(()=>null);
+  if(!token||!token.ok)return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},502,origin);
+  let body;try{body=await token.json()}catch{body=null}
+  if(!body||!body.secret)return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},502,origin);
+  return reply({userId,secret:body.secret},200,origin);
  }
  // Community: daily reminder by push (no account) and the opt-in leaderboard with study groups (account).
  path=new URL(request.url).pathname.replace(/\/+$/,'');

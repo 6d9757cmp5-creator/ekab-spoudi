@@ -6,7 +6,9 @@ export const client = new Client()
   .setProject('6ade83ec00260198ae34');
 
 // Google provider enabled in Console. Private file sync enabled after backend isolation and two-device tests.
-export const cloudFeatures = Object.freeze({ googleLogin: true, sync: true });
+// Telegram login goes through our Worker (/telegram-login): it checks the widget signature with the bot token
+// and answers with a one-time Appwrite token. Needs the bot's domain set in BotFather with /setdomain.
+export const cloudFeatures = Object.freeze({ googleLogin: true, telegramLogin: true, sync: true });
 
 let startup;
 export let connectionStatus = Object.freeze({ state: 'idle' });
