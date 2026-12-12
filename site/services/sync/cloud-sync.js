@@ -123,7 +123,7 @@ export async function initCloudSync({user,status,enableButton,nowButton,pauseBut
     // Changes during upload remain a durable pending outbox; never label them uploaded.
     const current=readLocalValues();const expected=Object.fromEntries(Object.entries(visible).filter(([k])=>!k.startsWith('p:')));
     if(stable(current)!==stable(expected)){say('Οι νέες αλλαγές περιμένουν αποστολή.');schedule();return;}
-    say('Συγχρονίστηκε: ΣΑΕΚ, ΕΟΠΠΕΠ, σεμινάρια, σημειώσεις, PDF και ρυθμίσεις · '+new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'}),'synced');
+    say('Συγχρονίστηκε: ΣΑΕΚ, ΕΟΠΠΕΠ, σεμινάρια, διεθνές πρότυπο, φάρμακα, σημειώσεις, PDF και ρυθμίσεις · '+new Date().toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit'}),'synced');
   }
   async function run(){
     if(busy||!active())return;busy=true;nowButton.disabled=true;
