@@ -498,10 +498,11 @@ async fetch(request,env){
   // Appwrite answers 409 when the user is already there, which is the normal case on every login after the first.
   const made=await fetch(endpoint+'/users',{method:'POST',signal:AbortSignal.timeout(8000),headers,
    body:JSON.stringify({userId,name:displayName(data)})}).catch(()=>null);
-  if(!made||!(made.ok||made.status===409))return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},502,origin);
+  // The step and the upstream status say which half failed. No account data and no key ever leave here.
+  if(!made||!(made.ok||made.status===409))return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.',step:'create',upstream:made?made.status:0},502,origin);
   const token=await fetch(endpoint+'/users/'+encodeURIComponent(userId)+'/tokens',{method:'POST',
-   signal:AbortSignal.timeout(8000),headers,body:JSON.stringify({length:64,expire:120})}).catch(()=>null);
-  if(!token||!token.ok)return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},502,origin);
+   signal:AbortSignal.timeout(8000),headers,body:JSON.stringify({length:64,expire:900})}).catch(()=>null);
+  if(!token||!token.ok)return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.',step:'token',upstream:token?token.status:0},502,origin);
   let body;try{body=await token.json()}catch{body=null}
   if(!body||!body.secret)return reply({error:'Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.'},502,origin);
   return reply({userId,secret:body.secret},200,origin);
