@@ -10,7 +10,7 @@
    A right the bot does not have is reported and skipped; nothing else stops.
 
    Run: node tools/telegram/setup.mjs <setup|weekly> [--dry-run] */
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STUDY_TECHNIQUES, SOURCES as STUDY_SOURCES } from '../../services/study-plan/plan.mjs';
@@ -177,19 +177,27 @@ export function countdownText(examDate, date) {
   return `${COUNTDOWN_MARK}: ${days} ${days === 1 ? 'μέρα' : 'μέρες'}\n\nΗ εξέταση είναι στις ${when}.`;
 }
 
-/** Edits the pinned countdown in General, or posts and pins a new one when none is pinned yet. */
-export async function updateCountdownPin(call, chat, examDate, date) {
+/** The countdown lives in the Εξετάσεις / Πρακτικές topic. Its message id is kept in countdown-state.json (saved to the
+    state branch by the workflow), so the same message is edited each day and never posted twice. */
+export async function updateCountdownPin(call, chat, examDate, date, state, examsThread) {
   const text = countdownText(examDate, date);
   if (!text) return 'no exam date ahead, nothing to update';
-  const pinned = (await call('getChat', { chat_id: chat })).pinned_message;
-  if (pinned && String(pinned.text || '').startsWith(COUNTDOWN_MARK)) {
-    if (pinned.text === text) return 'countdown already current';
-    await call('editMessageText', { chat_id: chat, message_id: pinned.message_id, text, link_preview_options: { is_disabled: true } });
-    return 'countdown updated';
+  if (state.countdownMessageId) {
+    if (state.countdownText === text) return 'countdown already current';
+    try {
+      await call('editMessageText', { chat_id: chat, message_id: state.countdownMessageId, text, link_preview_options: { is_disabled: true } });
+      state.countdownText = text;
+      return 'countdown updated';
+    } catch (e) {
+      // The message was deleted by hand: a new one is posted below.
+      console.log(`countdown message gone (${e.message}), posting a new one`);
+    }
   }
-  const sent = await call('sendMessage', { chat_id: chat, text, link_preview_options: { is_disabled: true }, disable_notification: true });
+  const sent = await call('sendMessage', { chat_id: chat, message_thread_id: examsThread, text, link_preview_options: { is_disabled: true }, disable_notification: true });
   await call('pinChatMessage', { chat_id: chat, message_id: sent.message_id, disable_notification: true });
-  return 'countdown pinned in General';
+  state.countdownMessageId = sent.message_id;
+  state.countdownText = text;
+  return 'countdown posted and pinned in Εξετάσεις / Πρακτικές';
 }
 
 /** Weekly theme announcement for Monday based on the week number. */
@@ -346,7 +354,10 @@ async function main() {
     const posts = file('tools/telegram/week-posts.json').posts;
     const date = process.env.WEEKLY_DATE || athensDate();
     const rotationForCountdown = file('tools/telegram/weekly-rotation.json');
-    await step('countdown pin', () => updateCountdownPin(call, chat, rotationForCountdown.eoppepExamDate, date));
+    const statePath = join(ROOT, 'tools', 'telegram', 'countdown-state.json');
+    const countdownState = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {};
+    await step('countdown pin', () => updateCountdownPin(call, chat, rotationForCountdown.eoppepExamDate, date, countdownState, topics.examsAndPractical));
+    writeFileSync(statePath, JSON.stringify(countdownState, null, 2) + '\n');
     let today = postsFor(date, posts);
     today.forEach(checkPost);
     if (!today.length) {

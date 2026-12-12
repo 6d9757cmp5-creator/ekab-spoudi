@@ -175,3 +175,22 @@ test('the daily countdown says the days left, and stops after the exam', () => {
   assert.equal(countdownText('2027-05-15', '2027-05-16'), null, 'nothing once the exam has passed');
   assert.equal(countdownText(undefined, '2026-12-11'), null, 'nothing without an exam date');
 });
+
+import { updateCountdownPin } from './setup.mjs';
+test('the countdown is posted once in the Exams topic, then edited, not posted again', async () => {
+  const sent = [];
+  const call = async (method, body) => {
+    sent.push({ method, body });
+    if (method === 'sendMessage') return { message_id: 77 };
+    return true;
+  };
+  const state = {};
+  await updateCountdownPin(call, -100, '2027-05-15', '2026-12-11', state, 14);
+  assert.equal(state.countdownMessageId, 77);
+  assert.equal(sent[0].body.message_thread_id, 14, 'posted in the Exams topic');
+  assert.equal(sent[1].method, 'pinChatMessage');
+  await updateCountdownPin(call, -100, '2027-05-15', '2026-12-12', state, 14);
+  assert.equal(sent.filter(x => x.method === 'sendMessage').length, 1, 'not posted again');
+  assert.equal(sent.at(-1).method, 'editMessageText');
+  assert.equal(sent.at(-1).body.message_id, 77);
+});
