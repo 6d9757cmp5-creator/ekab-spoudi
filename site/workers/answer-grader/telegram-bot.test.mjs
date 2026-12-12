@@ -107,11 +107,11 @@ test('commandToTidy removes a group command after the answer, never a private ch
 });
 
 test('the extra commands answer with their text, and the bot is named in them', () => {
-  for (const cmd of ['/ask']) {
+  for (const cmd of ['/ask', '/exams']) {
     const text = commandReply(cmd, 1);
     assert.ok(typeof text === 'string' && text.length > 20, `${cmd} has a reply`);
   }
   assert.equal(commandReply('/ask@ekab_spoudi_bot', 1), commandReply('/ask', 1));
   assert.equal(commandReply('/ask@other_bot', 1), null);
-  assert.equal(commandReply('/exams', 1), null);
+  assert.match(commandReply('/exams', 1), /15\/05\/2027/);
 });
